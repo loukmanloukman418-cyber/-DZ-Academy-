@@ -900,5 +900,24 @@ async function trackStudentByParentCode() {
       });
     });
   </script>
+  <!-- بطاقة تنبيه مخصصة بديلة لـ alert المتصفح -->
+<div id="customAlertModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:99999;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#ffffff;border-radius:16px;padding:22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,0.2);font-family:inherit;">
+    <div style="font-size:30px;margin-bottom:8px;">ℹ️</div>
+    <p id="customAlertText" style="font-size:15px;color:#1e293b;margin:0 0 18px;line-height:1.6;font-weight:bold;"></p>
+    <button type="button" onclick="document.getElementById('customAlertModal').style.display='none'" style="background:#0284c7;color:#fff;border:none;border-radius:10px;padding:10px 28px;font-size:14px;font-weight:bold;cursor:pointer;width:100%;">حسناً</button>
+  </div>
+</div>
+
+<script>
+  window.alert = function(message) {
+    const modal = document.getElementById('customAlertModal');
+    const text = document.getElementById('customAlertText');
+    if (modal && text) {
+      text.textContent = message;
+      modal.style.display = 'flex';
+    }
+  };
+</script>
 </body>
 </html>
