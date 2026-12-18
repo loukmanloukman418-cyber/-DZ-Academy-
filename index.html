@@ -702,6 +702,11 @@ db.auth.getSession().then(({ data, error }) => {
         console.log('خطأ في الحفظ:', error.message);
       }
     }
+    function openBooksPage() {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const bp = document.getElementById('booksPage');
+      if (bp) bp.classList.add('active');
+    }
      </script>
     <!-- Auth Modal (تسجيل الدخول وإنشاء حساب) -->
   <div class="modal-overlay show" id="authModal" style="z-index:200;align-items:center;">
