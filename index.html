@@ -731,11 +731,6 @@
   if (refInput) refInput.value = '';
 }
 
-  if (error) return alert('خطأ في إرسال الطلب: ' + error.message);
-  alert('✅ تم إرسال طلب الاشتراك بنجاح! سيتم تفعيل حسابك فور مراجعة الدفع من طرف الإدارة.');
-  if (refInput) refInput.value = '';
-}
-
 // ربط ولي الأمر بالتلميذ عبر الكود (DZ-P-XXXXX)
 async function trackStudentByParentCode() {
   const codeInput = document.getElementById('parentCodeInput');
