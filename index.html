@@ -655,9 +655,7 @@ db.auth.getSession().then(({ data, error }) => {
       } else {
         document.getElementById('authModal').classList.add('show');
       }
-    });
-      
-  </script>
+    }); 
     <!-- Auth Modal (تسجيل الدخول وإنشاء حساب) -->
   <div class="modal-overlay" id="authModal" style="z-index:200;align-items:center;">
     <div class="modal-box" style="border-radius:24px;margin:16px;max-width:390px;">
@@ -671,6 +669,9 @@ db.auth.getSession().then(({ data, error }) => {
         <button class="btn" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
         <button class="btn outline" id="tabSignup" onclick="switchAuthTab('signup')">إنشاء حساب</button>
       </div>
+      
+  </script>
+    
 
       <div id="signupExtra" style="display:none;">
         <input class="chat-input" id="authName" placeholder="الاسم الكامل (مثال: لقمان)" style="width:100%;margin-bottom:8px;" />
