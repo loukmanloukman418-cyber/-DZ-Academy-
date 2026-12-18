@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>DZ Academy — منصة التعليم الجزائرية</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -22,16 +21,11 @@
       --border: #334155; --primary-light: #172554; --gold-light: #451a03; --green-light: #064e3b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-        img.emoji {
-      height: 1.15em;
-      width: 1.15em;
-      margin: 0 .08em;
-      vertical-align: -0.18em;
-      display: inline-block;
+    img.emoji {
+      height: 1.15em; width: 1.15em; margin: 0 .08em; vertical-align: -0.18em; display: inline-block;
     }
-
     body { background: #cbd5e1; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
-    .app-shell { width: 100%; max-width: 430px; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 118px; box-shadow: 0 0 30px rgba(0,0,0,0.15); overflow-x: hidden; }
+    .app-shell { width: 100%; max-width: 430px; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 125px; box-shadow: 0 0 30px rgba(0,0,0,0.15); overflow-x: hidden; }
     .topbar { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: 8px; }
     .brand-logo { width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(135deg, var(--primary), #3b82f6); color: #fff; display: grid; place-items: center; font-size: 18px; }
@@ -122,7 +116,7 @@
     input:checked + .slider:before { transform: translateX(-20px); }
     .floating-time { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); z-index: 45; background: #0f172a; color: #fff; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 800; box-shadow: 0 6px 16px rgba(0,0,0,0.28); }
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; z-index: 50; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 4px 10px; }
-    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 700; cursor: pointer; position: relative; }
     .nav-btn .ico { font-size: 19px; line-height: 1; }
     .nav-btn.active { color: var(--primary); font-weight: 900; }
     .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
@@ -130,7 +124,7 @@
     .modal-box { width: 100%; max-width: 430px; background: var(--card); border-radius: 24px 24px 0 0; padding: 20px 18px 26px; }
     .pay-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; font-size: 12.5px; margin: 12px 0; line-height: 1.6; }
   </style>
-    <script>
+  <script>
     function applyAppleEmojis() {
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
       let node;
@@ -153,7 +147,6 @@
     }
     document.addEventListener('DOMContentLoaded', applyAppleEmojis);
   </script>
-
 </head>
 <body>
   <div class="app-shell">
@@ -183,8 +176,11 @@
 
       <div class="hero-card">
         <div class="hero-top">
-          <div><div class="hero-name">مساء الخير، لقمان! 👋</div><div class="hero-role">الثانية ثانوي · آداب وفلسفة</div></div>
-          <div class="hero-avatar">L</div>
+          <div>
+            <div class="hero-name" id="heroNameText">مساء الخير، لقمان! 👋</div>
+            <div class="hero-role" id="heroRoleText">الثانية ثانوي · آداب وفلسفة</div>
+          </div>
+          <div class="hero-avatar" id="heroAvatarText">L</div>
         </div>
         <div class="hero-pills">
           <div class="pill" id="accountPill">🆓 حساب مجاني</div>
@@ -218,20 +214,21 @@
         <div class="ring" id="goalRing"><div class="ring-inner"><span id="goalMinsText">0 د</span><small>اليوم</small></div></div>
         <div><div style="font-size:14px;font-weight:800;">هدفك اليومي: 60 دقيقة</div><div style="font-size:12px;color:var(--muted);" id="goalRemainText">كل دقيقة تقضيها داخل التطبيق تُحسب تلقائياً!</div></div>
       </div>
-<!-- 📚 إضافات الرئيسية: مواضيع الباك + اختبارات فائتة -->
-        <div class="sec-title">الأرشيف والامتحانات <span>نماذج رسمية مع الحل</span></div>
-        <div class="grid-2" style="margin-bottom:14px;">
-          <div class="tile" onclick="alert('مواضيع الباكالوريا مع الحل النموذجي — قريباً إضافة PDF لكل سنة!')">
-            <div class="tile-icon" style="background:#dbeafe;">🎓</div>
-            <div class="tile-title">مواضيع الباك</div>
-            <div class="tile-sub">2008 – 2026 مع الحل</div>
-          </div>
-          <div class="tile" onclick="alert('اختبارات وفروض الفصول الفائتة (ثانية ثانوي) — قريباً!')">
-            <div class="tile-icon" style="background:#fce7f3;">📝</div>
-            <div class="tile-title">اختبارات فائتة</div>
-            <div class="tile-sub">فروض واختبارات محلولة</div>
-          </div>
+
+      <div class="sec-title">الأرشيف والامتحانات <span>نماذج رسمية مع الحل</span></div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="tile" onclick="alert('مواضيع الباكالوريا مع الحل النموذجي — قريباً إضافة PDF لكل سنة!')">
+          <div class="tile-icon" style="background:#dbeafe;">🎓</div>
+          <div class="tile-title">مواضيع الباك</div>
+          <div class="tile-sub">2008 – 2026 مع الحل</div>
         </div>
+        <div class="tile" onclick="alert('اختبارات وفروض الفصول الفائتة (ثانية ثانوي) — قريباً!')">
+          <div class="tile-icon" style="background:#fce7f3;">📝</div>
+          <div class="tile-title">اختبارات فائتة</div>
+          <div class="tile-sub">فروض واختبارات محلولة</div>
+        </div>
+      </div>
+
       <button class="premium-banner" onclick="openPremiumModal('الاشتراك الشامل في DZ Academy')">
         <div><h4>👑 اشترك في Premium — 500 دج/شهر</h4><p>افتح جميع الكتب، الملخصات والاختبارات المتكررة بدون قيود</p></div>
         <div style="font-size:20px;font-weight:900;">←</div>
@@ -259,47 +256,44 @@
           <div class="tile-title">إحصائياتي</div>
           <div class="tile-sub">المعدل وساعات الدراسة</div>
         </div>
-       <div class="tile" onclick="alert('قسم الملخصات المجانية — قريباً إضافة الملفات!')">
-  <div class="tile-icon" style="background:#dcfce7;">📚</div>
-  <div class="tile-title">ملخصات</div>
-  <div class="tile-sub">ملخصات مجانية لكل المواد</div>
-</div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات سريعة ⚡')">
-     <div class="lock-badge">🔒 Premium</div>
-     <div class="tile-icon" style="background:#fef3c7;">⚡</div>
-     <div class="tile-title">دروس وملخصات سريعة ⚡</div>
-     <div class="tile-sub">مراجعة مركّزة للمشتركين</div>
-   </div>
+        <div class="tile" onclick="alert('قسم الملخصات المجانية — قريباً إضافة الملفات!')">
+          <div class="tile-icon" style="background:#dcfce7;">📚</div>
+          <div class="tile-title">ملخصات</div>
+          <div class="tile-sub">ملخصات مجانية لكل المواد</div>
+        </div>
+        <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات سريعة ⚡', 'books')">
+          <div class="lock-badge">🔒 Premium</div>
+          <div class="tile-icon" style="background:#fef3c7;">⚡</div>
+          <div class="tile-title">دروس وملخصات سريعة ⚡</div>
+          <div class="tile-sub">مراجعة مركّزة للمشتركين</div>
+        </div>
         <div class="tile locked-item" onclick="handlePremiumFeature('الأسئلة والاختبارات المتكررة', 'exams')">
           <div class="lock-badge">🔒 Premium</div>
           <div class="tile-icon" style="background:#fee2e2;">📝</div>
           <div class="tile-title">الاختبارات المتكررة</div>
           <div class="tile-sub">أهم أسئلة الامتحانات</div>
         </div>
+        <div class="tile" onclick="openBooksPage()">
+          <div class="tile-icon" style="background:#dcfce7;">📖</div>
+          <div class="tile-title">الكتب</div>
+          <div class="tile-sub">مجانية — حسب شعبتك</div>
+        </div>
       </div>
-<!-- 📚 خانة الكتب (تفتح صفحة كل المواد) -->
-       <div class="tile" onclick="openBooksPage()" style="margin-bottom: 14px; text-align: center;">
-       <div class="tile-icon" style="background:#dcfce7; margin: 0 auto 6px;">📚</div>
-       <div class="tile-title">الكتب</div>
-       <div class="tile-sub">مجانية — اضغط لعرض كل المواد</div>
-     </div>
-     <main>
-       <!-- 📚 صفحة الكتب (كل المواد - مجانية) -->
-   📐</div>
-         
     </main>
-        <!-- AI ASSISTANT -->
+
+    <!-- AI ASSISTANT -->
     <main id="page-ai" class="page">
       <div class="sec-title" style="margin-top:0;">🤖 المساعد الذكي AI <span id="aiLimitTxt">متبقي 3/3 أسئلة اليوم</span></div>
       <div class="card">
         <div class="chat-box" id="chatBox">
-          <div class="msg ai">مرحباً لقمان! اسألني أي سؤال في الفلسفة، التاريخ، الأدب العربي أو اللغات.</div>
+          <div class="msg ai">مرحباً! اسألني أي سؤال في الفلسفة، التاريخ، الأدب العربي أو اللغات.</div>
         </div>
         <div class="chat-input-row">
           <input class="chat-input" id="aiInput" placeholder="اكتب سؤالك هنا..." />
           <button class="btn" style="width:auto;padding:9px 14px;" onclick="sendAiMsg()">إرسال</button>
         </div>
       </div>
+    </main>
 
     <!-- RANKING (CLASSEMENT) -->
     <main id="page-ranking" class="page">
@@ -308,7 +302,7 @@
         <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#fef08a;">🥇</div><div><div class="li-title">1. أمينة بن علي</div><div class="li-sub">آداب وفلسفة · 14 ساعة هذا الأسبوع</div></div></div><span class="li-val">180 XP</span></div>
         <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#e2e8f0;">🥈</div><div><div class="li-title">2. يوسف مزيان</div><div class="li-sub">علوم تجريبية · 11 ساعة</div></div></div><span class="li-val">140 XP</span></div>
         <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#fed7aa;">🥉</div><div><div class="li-title">3. سارة بوزيد</div><div class="li-sub">آداب وفلسفة · 9 ساعات</div></div></div><span class="li-val">110 XP</span></div>
-        <div class="list-item" style="background:var(--primary-light);border-radius:12px;padding:10px;"><div class="li-left"><div class="li-icon" style="background:var(--gold);">L</div><div><div class="li-title">12. لقمان (أنت)</div><div class="li-sub">واصل المذاكرة لتصعد للمركز الأول!</div></div></div><span class="li-val" id="rankXp">45 XP</span></div>
+        <div class="list-item" style="background:var(--primary-light);border-radius:12px;padding:10px;"><div class="li-left"><div class="li-icon" style="background:var(--gold);">L</div><div><div class="li-title">12. أنت</div><div class="li-sub">واصل المذاكرة لتصعد للمركز الأول!</div></div></div><span class="li-val" id="rankXp">45 XP</span></div>
       </div>
     </main>
 
@@ -356,9 +350,8 @@
       <div class="card"><div class="li-title">🤲 أذكار المساء</div><div class="li-sub">«ربّ زدني علماً» — بالتوفيق في دراستك.</div></div>
     </main>
 
-       <!-- PROFILE -->
+    <!-- PROFILE -->
     <main id="page-profile" class="page">
-      <!-- بطاقة التلميذ + شريط XP -->
       <div class="hero-card" style="text-align:center;">
         <div class="hero-avatar" id="profAvatar" style="margin:0 auto 8px;width:68px;height:68px;font-size:28px;">L</div>
         <div class="hero-name" id="profName">لقمان</div>
@@ -371,16 +364,12 @@
             <span id="profXpText">45 XP</span><span>الهدف التالي: 100 XP</span>
           </div>
           <div style="height:7px;background:rgba(255,255,255,0.25);border-radius:99px;overflow:hidden;">
-            <div style="height:100%;width:45%;background:#fbbf24;border-radius:99px;"></div>
+            <div id="profXpBar" style="height:100%;width:45%;background:#fbbf24;border-radius:99px;"></div>
           </div>
         </div>
         <div style="margin-top:10px;font-size:12px;" id="profileTotalTime">⏱ مجموع الدراسة اليوم: 0 د</div>
-        <button onclick="openEditProfile()" style="margin-top:10px;background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:10px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;">
-          ✏️ تعديل الملف الشخصي
-        </button>
       </div>
 
-      <!-- إحصائيات سريعة -->
       <div class="stats-row">
         <div class="stat-box"><strong>16.25</strong><span>المعدل</span></div>
         <div class="stat-box"><strong>3</strong><span>أيام متتالية</span></div>
@@ -388,7 +377,6 @@
         <div class="stat-box"><strong>12</strong><span>اختبار</span></div>
       </div>
 
-      <!-- الأوسمة والإنجازات -->
       <div class="sec-title">🏆 أوسمتي وإنجازاتي</div>
       <div class="card" style="padding:12px;">
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;">
@@ -399,7 +387,6 @@
         </div>
       </div>
 
-      <!-- الاشتراك وولي الأمر -->
       <div class="sec-title">👑 الاشتراك والمتابعة</div>
       <div class="card">
         <div class="list-item" onclick="openPremiumModal('الاشتراك في Premium')">
@@ -410,19 +397,10 @@
           <div class="li-left"><div class="li-icon" style="background:#ecfdf5;">🧪</div><div><div class="li-title">تجربة فتح القفل</div><div class="li-sub">تبديل مجاني / Premium</div></div></div>
           <span class="li-val">تبديل</span>
         </div>
-        <div class="list-item" onclick="copyParentCode()">
-          <div class="li-left"><div class="li-icon" style="background:#eff6ff;">👨‍👩‍👦</div><div><div class="li-title">كود ولي الأمر (اضغط للنسخ)</div><div class="li-sub">للأب أو الأم لمتابعة نتائجك</div></div></div>
-          <span class="li-val" style="direction:ltr;">DZ-P-52150 📋</span>
-        </div>
       </div>
 
-      <!-- الإعدادات -->
       <div class="sec-title">⚙️ الإعدادات والتفضيلات</div>
       <div class="card">
-        <div class="list-item" onclick="changeDailyGoal()">
-          <div class="li-left"><div class="li-icon" style="background:#e0e7ff;">🎯</div><div><div class="li-title">هدف الدراسة اليومي</div><div class="li-sub">اضغط لتغيير المدة المطلوبة</div></div></div>
-          <span class="li-val" id="profGoalVal">60 د</span>
-        </div>
         <div class="list-item" onclick="openPage('notifications')">
           <div class="li-left"><div class="li-icon" style="background:#fee2e2;">🔔</div><div><div class="li-title">الإشعارات والتذكيرات</div><div class="li-sub">التذكير اليومي وأذكار التوفيق</div></div></div>
           <span class="li-val">إدارة ←</span>
@@ -433,32 +411,32 @@
         </div>
       </div>
 
-      <!-- معلومات الحساب والدعم -->
       <div class="sec-title">ℹ️ الدعم والحساب</div>
       <div class="card">
-        <div class="list-item" onclick="alert('للتواصل مع الدعم الفني: عبر تيليغرام أو البريد الإلكتروني support@dz-academy.dz')">
-          <div class="li-left"><div class="li-icon" style="background:#dcfce7;">💬</div><div><div class="li-title">الدعم الفني وتواصل معنا</div><div class="li-sub">مساعدة في الاشتراك أو الدروس</div></div></div>
-          <span class="li-val">←</span>
-        </div>
-        <div class="list-item" onclick="alert('سيتم تفعيل تسجيل الخروج الحقيقي عند الربط مع Supabase.')">
+        <div class="list-item" onclick="logoutUser()">
           <div class="li-left"><div class="li-icon" style="background:#fee2e2;">🚪</div><div><div class="li-title" style="color:var(--red);">تسجيل الخروج</div><div class="li-sub">الخروج من حسابك الحالي</div></div></div>
           <span class="li-val" style="color:var(--red);">←</span>
         </div>
       </div>
     </main>
-    
 
+    <!-- العداد العائم للوقت المقضي في التطبيق -->
     <div class="floating-time">🔥 <span id="floatMins">0</span> د اليوم</div>
 
+    <!-- الشريط السفلي -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-page="home" onclick="openPage('home')"><span class="ico">🏠</span>الرئيسية</button>
       <button class="nav-btn" data-page="ai" onclick="openPage('ai')"><span class="ico">🤖</span>الذكاء AI</button>
-      <button class="nav-item" onclick="openMyPlanTab()" style="position:relative;"><span style="position:absolute;top:-5px;left:50%;transform:translateX(-50%);background:#fef3c7;color:#b45309;font-size:7px;font-weight:800;padding:1px 4px;border-radius:5px;white-space:nowrap;border:1px solid #f59e0b;">🔒 Premium</span><span class="ico">📅</span>خطتي</button>
+      <button class="nav-btn" onclick="handlePremiumFeature('خطتي الدراسية', 'home')">
+        <span style="position:absolute;top:-5px;left:50%;transform:translateX(-50%);background:#fef3c7;color:#b45309;font-size:7px;font-weight:800;padding:1px 4px;border-radius:5px;white-space:nowrap;border:1px solid #f59e0b;">🔒 Premium</span>
+        <span class="ico">📅</span>خطتي
+      </button>
       <button class="nav-btn" data-page="ranking" onclick="openPage('ranking')"><span class="ico">🏆</span>الكلاسمون</button>
       <button class="nav-btn" data-page="profile" onclick="openPage('profile')"><span class="ico">👤</span>حسابي</button>
     </nav>
   </div>
 
+  <!-- Premium Modal -->
   <div class="modal-overlay" id="premiumModal" onclick="if(event.target===this) closePremiumModal()">
     <div class="modal-box">
       <div style="font-size:36px;text-align:center;">🔒</div>
@@ -470,8 +448,48 @@
     </div>
   </div>
 
+  <!-- Auth Modal (تسجيل الدخول وإنشاء حساب) -->
+  <div class="modal-overlay show" id="authModal" style="z-index:200;align-items:center;">
+    <div class="modal-box" style="border-radius:24px;margin:16px;max-width:390px;">
+      <div style="text-align:center;margin-bottom:12px;">
+        <div style="font-size:34px;">🎓</div>
+        <div style="font-size:18px;font-weight:900;">مرحباً بك في DZ Academy</div>
+        <div style="font-size:12px;color:var(--muted);">سجّل دخولك لحفظ نقاطك وتقدمك الدراسي</div>
+      </div>
+
+      <div style="display:flex;gap:6px;margin-bottom:12px;">
+        <button class="btn" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button class="btn outline" id="tabSignup" onclick="switchAuthTab('signup')">إنشاء حساب</button>
+      </div>
+
+      <div id="signupExtra" style="display:none;">
+        <input class="chat-input" id="authName" placeholder="الاسم الكامل (مثال: لقمان)" style="width:100%;margin-bottom:8px;" />
+        <select class="chat-input" id="authRole" style="width:100%;margin-bottom:8px;">
+          <option value="student">تلميذ</option>
+          <option value="parent">ولي أمر</option>
+        </select>
+        <select class="chat-input" id="authStream" style="width:100%;margin-bottom:8px;">
+          <option value="آداب وفلسفة">آداب وفلسفة</option>
+          <option value="لغات أجنبية">لغات أجنبية</option>
+          <option value="علوم تجريبية">علوم تجريبية</option>
+          <option value="رياضيات">رياضيات</option>
+          <option value="تسيير واقتصاد">تسيير واقتصاد</option>
+          <option value="تقني رياضي">تقني رياضي</option>
+        </select>
+      </div>
+
+      <input class="chat-input" id="authEmail" type="email" placeholder="البريد الإلكتروني" style="width:100%;margin-bottom:8px;direction:ltr;text-align:right;" />
+      <input class="chat-input" id="authPass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" style="width:100%;margin-bottom:10px;direction:ltr;text-align:right;" />
+
+      <div id="authMsg" style="font-size:12px;color:var(--red);text-align:center;margin-bottom:8px;display:none;"></div>
+
+      <button class="btn" id="authSubmitBtn" onclick="handleAuthSubmit()">دخول</button>
+      <button class="btn outline" style="margin-top:8px;" onclick="document.getElementById('authModal').classList.remove('show')">المتابعة كزائر (للمعاينة)</button>
+    </div>
+  </div>
+
   <script>
-    let isPremium = false, xp = 45, aiLeft = 3;
+    let isPremium = false, xp = 45, aiLeft = 3, currentUserStream = 'آداب وفلسفة';
     let studySeconds = parseInt(localStorage.getItem('dz_study_sec') || '0', 10);
 
     function openPage(name) {
@@ -495,14 +513,19 @@
         if (b) b.textContent = isPremium ? '✅ مفتوح' : '🔒 Premium';
       });
     }
+
     function updateStudyUI() {
       const m = Math.floor(studySeconds / 60);
-      document.getElementById('floatMins').textContent = m;
-      document.getElementById('goalMinsText').textContent = m + ' د';
-      document.getElementById('profileTotalTime').textContent = '⏱ مجموع الدراسة اليوم: ' + m + ' د';
-      document.getElementById('goalRing').style.background = `conic-gradient(var(--primary) ${Math.min(100,(m/60)*100)}%, var(--border) 0%)`;
+      if (document.getElementById('floatMins')) document.getElementById('floatMins').textContent = m;
+      if (document.getElementById('goalMinsText')) document.getElementById('goalMinsText').textContent = m + ' د';
+      if (document.getElementById('profileTotalTime')) document.getElementById('profileTotalTime').textContent = '⏱ مجموع الدراسة اليوم: ' + m + ' د';
+      if (document.getElementById('goalRing')) document.getElementById('goalRing').style.background = `conic-gradient(var(--primary) ${Math.min(100,(m/60)*100)}%, var(--border) 0%)`;
     }
-    setInterval(() => { studySeconds++; localStorage.setItem('dz_study_sec', studySeconds); if (studySeconds % 5 === 0) updateStudyUI(); }, 1000);
+    setInterval(() => {
+      studySeconds++;
+      localStorage.setItem('dz_study_sec', studySeconds);
+      if (studySeconds % 5 === 0) updateStudyUI();
+    }, 1000);
     updateStudyUI();
 
     function sendAiMsg() {
@@ -528,7 +551,7 @@
         btn.textContent = '⏸ إيقاف مؤقت';
         pomoTimer = setInterval(() => {
           if (pomoLeft > 0) { pomoLeft--; renderPomo(); }
-          else { clearInterval(pomoTimer); pomoTimer = null; xp += 10;saveProgressToDB(10, 25); document.getElementById('xpPill').textContent = `⭐ ${xp} XP`; document.getElementById('profileXp').textContent = xp; document.getElementById('rankXp').textContent = `${xp} XP`; resetPomodoro(); }
+          else { clearInterval(pomoTimer); pomoTimer = null; xp += 10; saveProgressToDB(10, 25); document.getElementById('xpPill').textContent = `⭐ ${xp} XP`; document.getElementById('profileXp').textContent = xp; document.getElementById('rankXp').textContent = `${xp} XP`; resetPomodoro(); }
         }, 1000);
       }
     }
@@ -556,18 +579,13 @@
     function nextCard() { cIdx = (cIdx+1) % fcData[curSub].length; flipped = false; renderFC(); }
     function prevCard() { cIdx = (cIdx-1+fcData[curSub].length) % fcData[curSub].length; flipped = false; renderFC(); }
     initFC();
+
+    // Supabase
     const SUPABASE_URL = 'https://thiixzmpocvcsabifhpe.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_k_8o3uogaDj_XLkbLBTVfg_5blqfTo4';
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SUPABASE_KEY = 'sb_publishable_k_8o3uogaDj_XLkbLBTVfg_5blqfTo4';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-db.auth.getSession().then(({ data, error }) => {
-  if (error) console.log('Supabase error:', error.message);
-  else console.log('✅ تم الاتصال بـ Supabase بنجاح!');
-});
-    
-     // 🔐 نظام تسجيل الدخول وإنشاء الحساب الحقيقي مع Supabase
     let authMode = 'login';
-
     function switchAuthTab(mode) {
       authMode = mode;
       document.getElementById('signupExtra').style.display = mode === 'signup' ? 'block' : 'none';
@@ -576,7 +594,6 @@ db.auth.getSession().then(({ data, error }) => {
       document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'دخول' : 'إنشاء الحساب الآن';
       document.getElementById('authMsg').style.display = 'none';
     }
-
     function showAuthMsg(text, isError = true) {
       const el = document.getElementById('authMsg');
       el.textContent = text;
@@ -588,34 +605,23 @@ db.auth.getSession().then(({ data, error }) => {
       const email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPass').value.trim();
       if (!email || !password) return showAuthMsg('يرجى إدخال البريد الإلكتروني وكلمة المرور.');
-
       const btn = document.getElementById('authSubmitBtn');
-      btn.disabled = true;
-      btn.textContent = 'جاري المعالجة...';
-
+      btn.disabled = true; btn.textContent = 'جاري المعالجة...';
       try {
         if (authMode === 'signup') {
           const fullName = document.getElementById('authName').value.trim() || 'تلميذ';
           const role = document.getElementById('authRole').value;
+          const stream = document.getElementById('authStream').value;
           const { data, error } = await db.auth.signUp({ email, password });
           if (error) throw error;
-
           if (data.user) {
             const parentCode = 'DZ-P-' + Math.floor(10000 + Math.random() * 90000);
             await db.from('profiles').insert({
-              id: data.user.id,
-              full_name: fullName,
-              role: role,
-              parent_code: parentCode,
-              xp: 0,
-              streak: 1,
-              is_premium: false
+              id: data.user.id, full_name: fullName, role: role, stream: stream,
+              parent_code: parentCode, xp: 0, streak: 1, is_premium: false
             });
             showAuthMsg('✅ تم إنشاء الحساب بنجاح!', false);
-            setTimeout(() => {
-              document.getElementById('authModal').classList.remove('show');
-              loadUserProfile(data.user.id);
-            }, 900);
+            setTimeout(() => { document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.user.id); }, 900);
           }
         } else {
           const { data, error } = await db.auth.signInWithPassword({ email, password });
@@ -626,31 +632,32 @@ db.auth.getSession().then(({ data, error }) => {
       } catch (err) {
         showAuthMsg('خطأ: ' + err.message);
       } finally {
-        btn.disabled = false;
-        btn.textContent = authMode === 'login' ? 'دخول' : 'إنشاء الحساب الآن';
+        btn.disabled = false; btn.textContent = authMode === 'login' ? 'دخول' : 'إنشاء الحساب الآن';
       }
     }
 
     async function loadUserProfile(userId) {
       const { data: prof } = await db.from('profiles').select('*').eq('id', userId).single();
       if (!prof) return;
+      if (prof.stream) currentUserStream = prof.stream;
       if (prof.full_name) {
-        const hn = document.querySelector('.hero-name');
-        if (hn) hn.textContent = 'أهلاً، ' + prof.full_name + '! 👋';
-        const pn = document.getElementById('profName');
-        if (pn) pn.textContent = prof.full_name;
-        const pa = document.getElementById('profAvatar');
-        if (pa) pa.textContent = prof.full_name.charAt(0).toUpperCase();
+        document.getElementById('heroNameText').textContent = 'أهلاً، ' + prof.full_name + '! 👋';
+        document.getElementById('heroRoleText').textContent = 'الثانية ثانوي · ' + currentUserStream;
+        document.getElementById('heroAvatarText').textContent = prof.full_name.charAt(0).toUpperCase();
+        document.getElementById('profName').textContent = prof.full_name;
+        document.getElementById('profRole').textContent = 'تلميذ · الثانية ثانوي · ' + currentUserStream;
+        document.getElementById('profAvatar').textContent = prof.full_name.charAt(0).toUpperCase();
       }
       if (typeof prof.xp === 'number') {
         xp = prof.xp;
-        if (document.getElementById('xpPill')) document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
-        if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
-        if (document.getElementById('rankXp')) document.getElementById('rankXp').textContent = `${xp} XP`;
+        document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
+        document.getElementById('profileXp').textContent = xp;
+        document.getElementById('profXpText').textContent = `${xp} XP`;
+        document.getElementById('rankXp').textContent = `${xp} XP`;
       }
       isPremium = !!prof.is_premium;
-      if (document.getElementById('accountPill')) document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
-      if (document.getElementById('profilePlan')) document.getElementById('profilePlan').textContent = isPremium ? 'Premium' : 'مجاني';
+      document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
+      document.getElementById('profilePlan').textContent = isPremium ? 'Premium' : 'مجاني';
       document.querySelectorAll('.locked-item').forEach(el => {
         el.classList.toggle('unlocked', isPremium);
         const b = el.querySelector('.lock-badge');
@@ -660,146 +667,86 @@ db.auth.getSession().then(({ data, error }) => {
 
     async function logoutUser() {
       await db.auth.signOut();
-      alert('تم تسجيل الخروج بنجاح.');
       document.getElementById('authModal').classList.add('show');
     }
 
-   // التحقق من الجلسة بعد تحميل الصفحة بالكامل
-    window.addEventListener('DOMContentLoaded', () => {
-      db.auth.getSession().then(({ data }) => {
-        if (data.session) {
-          loadUserProfile(data.session.user.id);
-        } else {
-          document.getElementById('authModal').classList.add('show');
-        }
-      });
-    });
-    // 💾 دالة حفظ النقاط (XP) ودقائق الدراسة في Supabase
     async function saveProgressToDB(addedXp = 0, addedMinutes = 0) {
       const { data: { session } } = await db.auth.getSession();
-      if (!session) return; // إذا كان زائر، ما نحفظوش في قاعدة البيانات
-
+      if (!session) return;
       const userId = session.user.id;
-      const { data: prof } = await db
-        .from('profiles')
-        .select('xp, daily_minutes')
-        .eq('id', userId)
-        .single();
-
+      const { data: prof } = await db.from('profiles').select('xp, daily_minutes').eq('id', userId).single();
       const newXp = (prof?.xp || 0) + addedXp;
       const newMinutes = (prof?.daily_minutes || 0) + addedMinutes;
-
-      const { error } = await db
-        .from('profiles')
-        .update({ xp: newXp, daily_minutes: newMinutes })
-        .eq('id', userId);
-
+      const { error } = await db.from('profiles').update({ xp: newXp, daily_minutes: newMinutes }).eq('id', userId);
       if (!error) {
         xp = newXp;
-        if (document.getElementById('xpPill')) document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
-        if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
-        if (document.getElementById('rankXp')) document.getElementById('rankXp').textContent = `${xp} XP`;
-        console.log(`✅ تم حفظ +${addedXp} XP و +${addedMinutes} د في Supabase!`);
-      } else {
-        console.log('خطأ في الحفظ:', error.message);
+        document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
+        document.getElementById('profileXp').textContent = xp;
+        document.getElementById('rankXp').textContent = `${xp} XP`;
       }
     }
- async function openBooksPage() {
-      // جلب شعبة المستخدم الحالي من Supabase (الافتراضي: آداب وفلسفة)
-      let userStream = 'آداب وفلسفة';
+
+    async function openBooksPage() {
+      let userStream = currentUserStream || 'آداب وفلسفة';
       try {
         const { data: { session } } = await db.auth.getSession();
         if (session?.user?.id) {
-          const { data: prof } = await db
-            .from('profiles')
-            .select('stream')
-            .eq('id', session.user.id)
-            .single();
+          const { data: prof } = await db.from('profiles').select('stream').eq('id', session.user.id).single();
           if (prof?.stream) userStream = prof.stream;
         }
       } catch (e) {}
 
-      // جميع الشعب الـ 6 والمواد الخاصة بكل شعبة
       const streamBooks = {
         'آداب وفلسفة': [
-          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
-          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
-          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
-          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
-          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
-          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' }, { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' }, { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
+          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' }, { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
           { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }
         ],
         'لغات أجنبية': [
-          { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' },
-          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
-          { name: 'اللغة الثالثة', icon: '🌐', bg: '#e0f2fe' },
-          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
-          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
-          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
-          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
-          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' }
+          { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }, { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
+          { name: 'اللغة الثالثة', icon: '🌐', bg: '#e0f2fe' }, { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' }, { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
+          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' }, { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' }
         ],
         'علوم تجريبية': [
-          { name: 'علوم طبيعية', icon: '🧬', bg: '#d1fae5' },
-          { name: 'الفيزياء', icon: '⚛️', bg: '#e0f2fe' },
-          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
-          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
-          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
-          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
-          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
-          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
+          { name: 'علوم طبيعية', icon: '🧬', bg: '#d1fae5' }, { name: 'الفيزياء', icon: '⚛️', bg: '#e0f2fe' },
+          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' }, { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' }, { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
+          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' }, { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
           { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }
         ],
         'رياضيات': [
-          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
-          { name: 'الفيزياء', icon: '⚛️', bg: '#e0f2fe' },
-          { name: 'علوم طبيعية', icon: '🧬', bg: '#d1fae5' },
-          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
-          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
-          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
-          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
-          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
+          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' }, { name: 'الفيزياء', icon: '⚛️', bg: '#e0f2fe' },
+          { name: 'علوم طبيعية', icon: '🧬', bg: '#d1fae5' }, { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' }, { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
+          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' }, { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
           { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }
         ],
         'تسيير واقتصاد': [
-          { name: 'التسيير المحاسبي', icon: '📊', bg: '#fef3c7' },
-          { name: 'الاقتصاد والمناجمنت', icon: '💹', bg: '#d1fae5' },
-          { name: 'القانون', icon: '⚖️', bg: '#f1f5f9' },
-          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
-          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
-          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
-          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
-          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
-          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
-          { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }
+          { name: 'التسيير المحاسبي', icon: '📊', bg: '#fef3c7' }, { name: 'الاقتصاد والمناجمنت', icon: '💹', bg: '#d1fae5' },
+          { name: 'القانون', icon: '⚖️', bg: '#f1f5f9' }, { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
+          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' }, { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' }, { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
+          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' }, { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }
         ],
         'تقني رياضي': [
-          { name: 'التكنولوجيا / الهندسة', icon: '⚙️', bg: '#f1f5f9' },
-          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
-          { name: 'الفيزياء', icon: '⚛️', bg: '#e0f2fe' },
-          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
-          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
-          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
-          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
-          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
+          { name: 'التكنولوجيا / الهندسة', icon: '⚙️', bg: '#f1f5f9' }, { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
+          { name: 'الفيزياء', icon: '⚛️', bg: '#e0f2fe' }, { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' }, { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
+          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' }, { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
           { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }
         ]
       };
 
-      // مطابقة الشعبة تلقائياً
       let matchedKey = 'آداب وفلسفة';
       for (const key of Object.keys(streamBooks)) {
-        if (userStream.includes(key)) {
-          matchedKey = key;
-          break;
-        }
+        if (userStream.includes(key)) { matchedKey = key; break; }
       }
       const books = streamBooks[matchedKey];
 
       let bp = document.getElementById('booksModal');
       if (bp) bp.remove();
-
       bp = document.createElement('div');
       bp.id = 'booksModal';
       bp.style.cssText = 'position:fixed;inset:0;background:#f8fafc;z-index:9999;overflow-y:auto;padding:18px;direction:rtl;font-family:inherit;';
@@ -822,61 +769,18 @@ db.auth.getSession().then(({ data, error }) => {
       `;
       document.body.appendChild(bp);
     }
-    // إجبار التلميذ على تسجيل الدخول أو إنشاء حساب أول ما يفتح الموقع
-    window.addEventListener('DOMContentLoaded', async () => {
-      try {
-        const { data: { session } } = await db.auth.getSession();
-        if (!session) {
-          const authModal = document.getElementById('authModal');
-         if (authModal) {
-  authModal.classList.add('show');
-  authModal.style.display = 'flex';
-}
+
+    // التحقق من الجلسة أول ما يفتح الموقع
+    window.addEventListener('DOMContentLoaded', () => {
+      db.auth.getSession().then(({ data }) => {
+        if (data.session) {
+          document.getElementById('authModal').classList.remove('show');
+          loadUserProfile(data.session.user.id);
+        } else {
+          document.getElementById('authModal').classList.add('show');
         }
-      } catch (e) {}
+      });
     });
-     </script>
-    <!-- Auth Modal (تسجيل الدخول وإنشاء حساب) -->
-  <div class="modal-overlay show" id="authModal" style="z-index:200;align-items:center;">
-    <div class="modal-box" style="border-radius:24px;margin:16px;max-width:390px;">
-      <div style="text-align:center;margin-bottom:12px;">
-        <div style="font-size:34px;">🎓</div>
-        <div style="font-size:18px;font-weight:900;">مرحباً بك في DZ Academy</div>
-        <div style="font-size:12px;color:var(--muted);">سجّل دخولك لحفظ نقاطك وتقدمك الدراسي</div>
-      </div>
-
-      <div style="display:flex;gap:6px;margin-bottom:12px;">
-        <button class="btn" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
-        <button class="btn outline" id="tabSignup" onclick="switchAuthTab('signup')">إنشاء حساب</button>
-      </div>
-      
-    
-
-      <div id="signupExtra" style="display:none;">
-        <input class="chat-input" id="authName" placeholder="الاسم الكامل (مثال: لقمان)" style="width:100%;margin-bottom:8px;" />
-        <select class="chat-input" id="authRole" style="width:100%;margin-bottom:8px;">
-          <option value="student">تلميذ</option>
-          <option value="parent">ولي أمر</option>
-        </select>
-        <select class="chat-input" id="authStream" style="width:100%;margin-bottom:8px;">
-  <option value="آداب وفلسفة">آداب وفلسفة</option>
-  <option value="لغات أجنبية">لغات أجنبية</option>
-  <option value="علوم تجريبية">علوم تجريبية</option>
-  <option value="رياضيات">رياضيات</option>
-  <option value="تسيير واقتصاد">تسيير واقتصاد</option>
-  <option value="تقني رياضي">تقني رياضي</option>
-</select>
-      </div>
-
-      <input class="chat-input" id="authEmail" type="email" placeholder="البريد الإلكتروني" style="width:100%;margin-bottom:8px;direction:ltr;text-align:right;" />
-      <input class="chat-input" id="authPass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" style="width:100%;margin-bottom:10px;direction:ltr;text-align:right;" />
-
-      <div id="authMsg" style="font-size:12px;color:var(--red);text-align:center;margin-bottom:8px;display:none;"></div>
-
-      <button class="btn" id="authSubmitBtn" onclick="handleAuthSubmit()">دخول</button>
-      <button class="btn outline" style="margin-top:8px;" onclick="document.getElementById('authModal').classList.remove('show')">المتابعة كزائر (للمعاينة)</button>
-    </div>
-  </div>
-  
+  </script>
 </body>
 </html>
