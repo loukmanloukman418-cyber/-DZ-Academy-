@@ -376,7 +376,23 @@
         <div class="stat-box"><strong id="profileXp">45</strong><span>XP</span></div>
         <div class="stat-box"><strong>12</strong><span>اختبار</span></div>
       </div>
+<!-- قسم الاشتراك Premium -->
+<div style="margin-top:15px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;">
+  <h4>⭐ ترقية إلى Premium (500 دج عبر BaridiMob)</h4>
+  <input id="baridiRefInput" type="text" placeholder="أدخل رقم العملية / المرجع" style="width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid #cbd5e1;">
+  <button onclick="submitPremiumRequest()" style="width:100%;padding:10px;background:#f59e0b;color:#fff;border:none;border-radius:8px;font-weight:bold;">إرسال طلب الاشتراك</button>
+</div>
 
+<!-- قسم متابعة ولي الأمر -->
+<div style="margin-top:15px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;">
+  <h4>👨‍👩‍👦 متابعة ولي الأمر</h4>
+  <input id="parentCodeInput" type="text" placeholder="أدخل كود التلميذ (مثال: DZ-P-12345)" style="width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid #cbd5e1;">
+  <button onclick="trackStudentByParentCode()" style="width:100%;padding:10px;background:#0ea5e9;color:#fff;border:none;border-radius:8px;font-weight:bold;">عرض تقدم التلميذ</button>
+  <div id="parentTrackResult"></div>
+</div>
+
+<!-- زر تسجيل الخروج -->
+<button onclick="logoutUser()" style="width:100%;margin-top:15px;padding:10px;background:#ef4444;color:#fff;border:none;border-radius:8px;font-weight:bold;">تسجيل الخروج</button>
       <div class="sec-title">🏆 أوسمتي وإنجازاتي</div>
       <div class="card" style="padding:12px;">
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;">
@@ -657,6 +673,7 @@
         document.getElementById('heroRoleText').textContent = 'الثانية ثانوي · ' + currentUserStream;
         document.getElementById('heroAvatarText').textContent = prof.full_name.charAt(0).toUpperCase();
         document.getElementById('profName').textContent = prof.full_name;
+      
         document.getElementById('profRole').textContent = 'تلميذ · الثانية ثانوي · ' + currentUserStream;
         document.getElementById('profAvatar').textContent = prof.full_name.charAt(0).toUpperCase();
       }
