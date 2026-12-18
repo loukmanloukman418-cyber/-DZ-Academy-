@@ -749,6 +749,22 @@ db.auth.getSession().then(({ data, error }) => {
       const bp = document.getElementById('booksPage');
       if (bp) bp.classList.add('active');
     }
+    function openBooksPage() {
+      // إخفاء كل الصفحات الأخرى
+      document.querySelectorAll('.page, main').forEach(p => {
+        p.classList.remove('active');
+        p.style.display = 'none';
+      });
+      // إظهار صفحة الكتب بالقوة
+      const bp = document.getElementById('booksPage');
+      if (bp) {
+        bp.classList.add('active');
+        bp.style.display = 'block';
+        window.scrollTo(0, 0);
+      } else {
+        alert('لم يتم العثور على booksPage! تأكد أنك ألصقت كود صفحة الكتب في index.html');
+      }
+    }
      </script>
     <!-- Auth Modal (تسجيل الدخول وإنشاء حساب) -->
   <div class="modal-overlay show" id="authModal" style="z-index:200;align-items:center;">
