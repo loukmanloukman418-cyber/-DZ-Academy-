@@ -648,14 +648,16 @@ db.auth.getSession().then(({ data, error }) => {
       document.getElementById('authModal').classList.add('show');
     }
 
-    // التحقق من الجلسة عند فتح الموقع
-    db.auth.getSession().then(({ data }) => {
-      if (data.session) {
-        loadUserProfile(data.session.user.id);
-      } else {
-        document.getElementById('authModal').classList.add('show');
-      }
-    }); 
+   // التحقق من الجلسة بعد تحميل الصفحة بالكامل
+    window.addEventListener('DOMContentLoaded', () => {
+      db.auth.getSession().then(({ data }) => {
+        if (data.session) {
+          loadUserProfile(data.session.user.id);
+        } else {
+          document.getElementById('authModal').classList.add('show');
+        }
+      });
+    });
      </script>
     <!-- Auth Modal (تسجيل الدخول وإنشاء حساب) -->
   <div class="modal-overlay" id="authModal" style="z-index:200;align-items:center;">
