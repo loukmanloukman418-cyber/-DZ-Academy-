@@ -601,10 +601,15 @@
       el.style.display = 'block';
     }
 
-    async function handleAuthSubmit() {
-      const email = document.getElementById('authEmail').value.trim();
+  async function handleAuthSubmit() {
+      const rawInput = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPass').value.trim();
-      if (!email || !password) return showAuthMsg('يرجى إدخال البريد الإلكتروني وكلمة المرور.');
+      if (!rawInput || !password) return showAuthMsg('يرجى إدخال البريد الإلكتروني أو رقم الهاتف مع كلمة المرور.');
+
+      const isPhone = /^(0|\+213|213)?[567]\d{8}$/.test(rawInput.replace(/\s+/g, ''));
+      const cleanPhone = rawInput.replace(/\s+/g, '');
+      const email = isPhone ? `${cleanPhone}@dz-academy.app` : rawInput;
+
       const btn = document.getElementById('authSubmitBtn');
       btn.disabled = true; btn.textContent = 'جاري المعالجة...';
       try {
@@ -617,8 +622,15 @@
           if (data.user) {
             const parentCode = 'DZ-P-' + Math.floor(10000 + Math.random() * 90000);
             await db.from('profiles').insert({
-              id: data.user.id, full_name: fullName, role: role, stream: stream,
-              parent_code: parentCode, xp: 0, streak: 1, is_premium: false
+              id: data.user.id,
+              full_name: fullName,
+              role: role,
+              stream: stream,
+              phone: isPhone ? cleanPhone : null,
+              parent_code: parentCode,
+              xp: 0,
+              streak: 1,
+              is_premium: false
             });
             showAuthMsg('✅ تم إنشاء الحساب بنجاح!', false);
             setTimeout(() => { document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.user.id); }, 900);
