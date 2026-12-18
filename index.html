@@ -277,18 +277,14 @@
           <div class="tile-sub">أهم أسئلة الامتحانات</div>
         </div>
       </div>
-
-      <div class="sec-title">الكتب حسب المادة <span>اضغط للفتح</span></div>
-      <div class="grid-3">
-        <div class="tile locked-item" onclick="handlePremiumFeature('كتاب الفلسفة الشامل', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#ede9fe;">🧠</div><div class="tile-title">الفلسفة</div></div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('ملخصات التاريخ والجغرافيا', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#ffedd5;">🌍</div><div class="tile-title">تاريخ وجغرافيا</div></div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('بنك الأدب العربي', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#dbeafe;">📖</div><div class="tile-title">أدب عربي</div></div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('ملخص الإنجليزية', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#fce7f3;">🇬🇧</div><div class="tile-title">إنجليزية</div></div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('ملخص الفرنسية', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#e0f2fe;">🇫🇷</div><div class="tile-title">فرنسية</div></div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('العلوم الإسلامية', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#dcfce7;">☪️</div><div class="tile-title">إسلامية</div></div>
-      </div>
-    </main>
-
+<!-- 📚 خانة الكتب (تفتح صفحة كل المواد) -->
+        <div class="tile locked-item" onclick="openBooksPage()" style="margin-bottom: 14px; text-align: center;">
+          <div class="lock-badge">🔒 Premium</div>
+          <div class="tile-icon" style="background:#fef3c7; margin: 0 auto 6px;">📚</div>
+          <div class="tile-title">الكتب</div>
+          <div class="tile-sub">اضغط لعرض كل المواد (الكتب والمراجع)</div>
+        </div>
+     <main>
         <!-- AI ASSISTANT -->
     <main id="page-ai" class="page">
       <div class="sec-title" style="margin-top:0;">🤖 المساعد الذكي AI <span id="aiLimitTxt">متبقي 3/3 أسئلة اليوم</span></div>
