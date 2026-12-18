@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -538,6 +540,15 @@
     function nextCard() { cIdx = (cIdx+1) % fcData[curSub].length; flipped = false; renderFC(); }
     function prevCard() { cIdx = (cIdx-1+fcData[curSub].length) % fcData[curSub].length; flipped = false; renderFC(); }
     initFC();
+    const SUPABASE_URL = 'https://thiixzmpocvcsabifhpe.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_k_8o3uogaDj_XLkbLBTVfg_5blqfTo4';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+db.auth.getSession().then(({ data, error }) => {
+  if (error) console.log('Supabase error:', error.message);
+  else console.log('✅ تم الاتصال بـ Supabase بنجاح!');
+});
+    
   </script>
 </body>
 </html>
