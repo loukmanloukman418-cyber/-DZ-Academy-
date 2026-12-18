@@ -549,6 +549,146 @@ db.auth.getSession().then(({ data, error }) => {
   else console.log('✅ تم الاتصال بـ Supabase بنجاح!');
 });
     
+     // 🔐 نظام تسجيل الدخول وإنشاء الحساب الحقيقي مع Supabase
+    let authMode = 'login';
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById('signupExtra').style.display = mode === 'signup' ? 'block' : 'none';
+      document.getElementById('tabLogin').className = mode === 'login' ? 'btn' : 'btn outline';
+      document.getElementById('tabSignup').className = mode === 'signup' ? 'btn' : 'btn outline';
+      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'دخول' : 'إنشاء الحساب الآن';
+      document.getElementById('authMsg').style.display = 'none';
+    }
+
+    function showAuthMsg(text, isError = true) {
+      const el = document.getElementById('authMsg');
+      el.textContent = text;
+      el.style.color = isError ? 'var(--red)' : 'var(--green)';
+      el.style.display = 'block';
+    }
+
+    async function handleAuthSubmit() {
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPass').value.trim();
+      if (!email || !password) return showAuthMsg('يرجى إدخال البريد الإلكتروني وكلمة المرور.');
+
+      const btn = document.getElementById('authSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري المعالجة...';
+
+      try {
+        if (authMode === 'signup') {
+          const fullName = document.getElementById('authName').value.trim() || 'تلميذ';
+          const role = document.getElementById('authRole').value;
+          const { data, error } = await db.auth.signUp({ email, password });
+          if (error) throw error;
+
+          if (data.user) {
+            const parentCode = 'DZ-P-' + Math.floor(10000 + Math.random() * 90000);
+            await db.from('profiles').insert({
+              id: data.user.id,
+              full_name: fullName,
+              role: role,
+              parent_code: parentCode,
+              xp: 0,
+              streak: 1,
+              is_premium: false
+            });
+            showAuthMsg('✅ تم إنشاء الحساب بنجاح!', false);
+            setTimeout(() => {
+              document.getElementById('authModal').classList.remove('show');
+              loadUserProfile(data.user.id);
+            }, 900);
+          }
+        } else {
+          const { data, error } = await db.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          document.getElementById('authModal').classList.remove('show');
+          loadUserProfile(data.user.id);
+        }
+      } catch (err) {
+        showAuthMsg('خطأ: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = authMode === 'login' ? 'دخول' : 'إنشاء الحساب الآن';
+      }
+    }
+
+    async function loadUserProfile(userId) {
+      const { data: prof } = await db.from('profiles').select('*').eq('id', userId).single();
+      if (!prof) return;
+      if (prof.full_name) {
+        const hn = document.querySelector('.hero-name');
+        if (hn) hn.textContent = 'أهلاً، ' + prof.full_name + '! 👋';
+        const pn = document.getElementById('profName');
+        if (pn) pn.textContent = prof.full_name;
+        const pa = document.getElementById('profAvatar');
+        if (pa) pa.textContent = prof.full_name.charAt(0).toUpperCase();
+      }
+      if (typeof prof.xp === 'number') {
+        xp = prof.xp;
+        if (document.getElementById('xpPill')) document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
+        if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
+        if (document.getElementById('rankXp')) document.getElementById('rankXp').textContent = `${xp} XP`;
+      }
+      isPremium = !!prof.is_premium;
+      if (document.getElementById('accountPill')) document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
+      if (document.getElementById('profilePlan')) document.getElementById('profilePlan').textContent = isPremium ? 'Premium' : 'مجاني';
+      document.querySelectorAll('.locked-item').forEach(el => {
+        el.classList.toggle('unlocked', isPremium);
+        const b = el.querySelector('.lock-badge');
+        if (b) b.textContent = isPremium ? '✅ مفتوح' : '🔒 Premium';
+      });
+    }
+
+    async function logoutUser() {
+      await db.auth.signOut();
+      alert('تم تسجيل الخروج بنجاح.');
+      document.getElementById('authModal').classList.add('show');
+    }
+
+    // التحقق من الجلسة عند فتح الموقع
+    db.auth.getSession().then(({ data }) => {
+      if (data.session) {
+        loadUserProfile(data.session.user.id);
+      } else {
+        document.getElementById('authModal').classList.add('show');
+      }
+    });
+      
   </script>
+    <!-- Auth Modal (تسجيل الدخول وإنشاء حساب) -->
+  <div class="modal-overlay" id="authModal" style="z-index:200;align-items:center;">
+    <div class="modal-box" style="border-radius:24px;margin:16px;max-width:390px;">
+      <div style="text-align:center;margin-bottom:12px;">
+        <div style="font-size:34px;">🎓</div>
+        <div style="font-size:18px;font-weight:900;">مرحباً بك في DZ Academy</div>
+        <div style="font-size:12px;color:var(--muted);">سجّل دخولك لحفظ نقاطك وتقدمك الدراسي</div>
+      </div>
+
+      <div style="display:flex;gap:6px;margin-bottom:12px;">
+        <button class="btn" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button class="btn outline" id="tabSignup" onclick="switchAuthTab('signup')">إنشاء حساب</button>
+      </div>
+
+      <div id="signupExtra" style="display:none;">
+        <input class="chat-input" id="authName" placeholder="الاسم الكامل (مثال: لقمان)" style="width:100%;margin-bottom:8px;" />
+        <select class="chat-input" id="authRole" style="width:100%;margin-bottom:8px;">
+          <option value="student">تلميذ</option>
+          <option value="parent">ولي أمر</option>
+        </select>
+      </div>
+
+      <input class="chat-input" id="authEmail" type="email" placeholder="البريد الإلكتروني" style="width:100%;margin-bottom:8px;direction:ltr;text-align:right;" />
+      <input class="chat-input" id="authPass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" style="width:100%;margin-bottom:10px;direction:ltr;text-align:right;" />
+
+      <div id="authMsg" style="font-size:12px;color:var(--red);text-align:center;margin-bottom:8px;display:none;"></div>
+
+      <button class="btn" id="authSubmitBtn" onclick="handleAuthSubmit()">دخول</button>
+      <button class="btn outline" style="margin-top:8px;" onclick="document.getElementById('authModal').classList.remove('show')">المتابعة كزائر (للمعاينة)</button>
+    </div>
+  </div>
+  
 </body>
 </html>
