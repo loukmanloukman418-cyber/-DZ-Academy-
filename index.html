@@ -919,5 +919,29 @@ async function trackStudentByParentCode() {
     }
   };
 </script>
+  <!-- زر الرجوع للرئيسية (تحت الهيدر ويظهر في كل الخانات) -->
+<button id="globalBackBtn" type="button" onclick="goBackHome()" style="display:none;position:fixed;top:78px;right:12px;z-index:9998;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.08);cursor:pointer;">
+  ← رجوع
+</button>
+
+<script>
+  function goBackHome() {
+    const btns = document.querySelectorAll('button, a, div');
+    for (const el of btns) {
+      if (el.textContent.trim() === 'الرئيسية' && el.id !== 'globalBackBtn') {
+        el.click();
+        break;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  setInterval(() => {
+    const btn = document.getElementById('globalBackBtn');
+    if (!btn) return;
+    const isHome = document.body.innerText.includes('هدفك اليومي') && document.body.innerText.includes('الأرشيف والامتحانات');
+    btn.style.display = isHome ? 'none' : 'inline-block';
+  }, 300);
+</script>
 </body>
 </html>
