@@ -704,34 +704,123 @@ db.auth.getSession().then(({ data, error }) => {
         console.log('خطأ في الحفظ:', error.message);
       }
     }
-  function openBooksPage() {
-      // إذا ما كانتش الصفحة موجودة، ننشئوها تلقائياً في لحظتها بكل المواد!
-      let bp = document.getElementById('booksPage');
-      if (!bp) {
-        bp = document.createElement('div');
-        bp.id = 'booksPage';
-        bp.style.cssText = 'position:fixed;inset:0;background:#f8fafc;z-index:9999;overflow-y:auto;padding:18px;direction:rtl;font-family:inherit;';
-        bp.innerHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-            <div style="font-size:18px;font-weight:900;">📚 الكتب (كل المواد مجانية)</div>
-            <button onclick="document.getElementById('booksPage').remove()" style="background:#ef4444;color:#fff;border:none;padding:6px 14px;border-radius:10px;font-weight:800;cursor:pointer;">إغلاق ✖</button>
-          </div>
-          <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
-            <div class="tile" onclick="alert('كتاب الفلسفة — قريباً!')"><div class="tile-icon" style="background:#fce7f3;">🧠</div><div class="tile-title">الفلسفة</div></div>
-            <div class="tile" onclick="alert('كتاب التاريخ والجغرافيا — قريباً!')"><div class="tile-icon" style="background:#dbeafe;">🌍</div><div class="tile-title">تاريخ وجغرافيا</div></div>
-            <div class="tile" onclick="alert('كتاب الأدب العربي — قريباً!')"><div class="tile-icon" style="background:#dcfce7;">📖</div><div class="tile-title">أدب عربي</div></div>
-            <div class="tile" onclick="alert('كتاب الرياضيات — قريباً!')"><div class="tile-icon" style="background:#e0e7ff;">📐</div><div class="tile-title">رياضيات</div></div>
-            <div class="tile" onclick="alert('كتاب العلوم الإسلامية — قريباً!')"><div class="tile-icon" style="background:#fef9c3;">☪️</div><div class="tile-title">إسلامية</div></div>
-            <div class="tile" onclick="alert('كتاب اللغة الفرنسية — قريباً!')"><div class="tile-icon" style="background:#fee2e2;">FR</div><div class="tile-title">فرنسية</div></div>
-            <div class="tile" onclick="alert('كتاب اللغة الإنجليزية — قريباً!')"><div class="tile-icon" style="background:#ede9fe;">EN</div><div class="tile-title">إنجليزية</div></div>
-            <div class="tile" onclick="alert('كتاب العلوم الطبيعية — قريباً!')"><div class="tile-icon" style="background:#d1fae5;">🧬</div><div class="tile-title">علوم طبيعية</div></div>
-            <div class="tile" onclick="alert('كتاب الفيزياء — قريباً!')"><div class="tile-icon" style="background:#e0f2fe;">⚛️</div><div class="tile-title">فيزياء</div></div>
-          </div>
-        `;
-        document.body.appendChild(bp);
-      } else {
-        bp.style.display = 'block';
+ async function openBooksPage() {
+      // جلب شعبة المستخدم الحالي من Supabase (الافتراضي: آداب وفلسفة)
+      let userStream = 'آداب وفلسفة';
+      try {
+        const { data: { session } } = await db.auth.getSession();
+        if (session?.user?.id) {
+          const { data: prof } = await db
+            .from('profiles')
+            .select('stream')
+            .eq('id', session.user.id)
+            .single();
+          if (prof?.stream) userStream = prof.stream;
+        }
+      } catch (e) {}
+
+      // جميع الشعب الـ 6 والمواد الخاصة بكل شعبة
+      const streamBooks = {
+        'آداب وفلسفة': [
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
+          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
+          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
+          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
+          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
+          { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }
+        ],
+        'لغات أجنبية': [
+          { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' },
+          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
+          { name: 'اللغة الثالثة', icon: '🌐', bg: '#e0f2fe' },
+          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
+          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
+          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
+          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' }
+        ],
+        'علوم تجريبية': [
+          { name: 'علوم طبيعية', icon: '🧬', bg: '#d1fae5' },
+          { name: 'الفيزياء', icon: '⚛️', bg: '#e0f2fe' },
+          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
+          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
+          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
+          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
+          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
+          { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }
+        ],
+        'رياضيات': [
+          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
+          { name: 'الفيزياء', icon: '⚛️', bg: '#e0f2fe' },
+          { name: 'علوم طبيعية', icon: '🧬', bg: '#d1fae5' },
+          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
+          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
+          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
+          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
+          { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }
+        ],
+        'تسيير واقتصاد': [
+          { name: 'التسيير المحاسبي', icon: '📊', bg: '#fef3c7' },
+          { name: 'الاقتصاد والمناجمنت', icon: '💹', bg: '#d1fae5' },
+          { name: 'القانون', icon: '⚖️', bg: '#f1f5f9' },
+          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
+          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
+          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
+          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
+          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
+          { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }
+        ],
+        'تقني رياضي': [
+          { name: 'التكنولوجيا / الهندسة', icon: '⚙️', bg: '#f1f5f9' },
+          { name: 'الرياضيات', icon: '📐', bg: '#e0e7ff' },
+          { name: 'الفيزياء', icon: '⚛️', bg: '#e0f2fe' },
+          { name: 'الأدب العربي', icon: '📖', bg: '#dcfce7' },
+          { name: 'الفلسفة', icon: '🧠', bg: '#fce7f3' },
+          { name: 'الاجتماعيات', icon: '🌍', bg: '#dbeafe' },
+          { name: 'العلوم الإسلامية', icon: '☪️', bg: '#fef9c3' },
+          { name: 'اللغة الفرنسية', icon: 'FR', bg: '#fee2e2' },
+          { name: 'اللغة الإنجليزية', icon: 'EN', bg: '#ede9fe' }
+        ]
+      };
+
+      // مطابقة الشعبة تلقائياً
+      let matchedKey = 'آداب وفلسفة';
+      for (const key of Object.keys(streamBooks)) {
+        if (userStream.includes(key)) {
+          matchedKey = key;
+          break;
+        }
       }
+      const books = streamBooks[matchedKey];
+
+      let bp = document.getElementById('booksModal');
+      if (bp) bp.remove();
+
+      bp = document.createElement('div');
+      bp.id = 'booksModal';
+      bp.style.cssText = 'position:fixed;inset:0;background:#f8fafc;z-index:9999;overflow-y:auto;padding:18px;direction:rtl;font-family:inherit;';
+      bp.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div>
+            <div style="font-size:18px;font-weight:900;">📚 الكتب (${matchedKey})</div>
+            <div style="font-size:11px;color:#64748b;">مواد شعبتك فقط — مجانية</div>
+          </div>
+          <button onclick="document.getElementById('booksModal').remove()" style="background:#ef4444;color:#fff;border:none;padding:6px 14px;border-radius:10px;font-weight:800;cursor:pointer;">إغلاق ✖</button>
+        </div>
+        <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          ${books.map(b => `
+            <div class="tile" onclick="alert('كتاب ${b.name} (${matchedKey}) — قريباً!')">
+              <div class="tile-icon" style="background:${b.bg};">${b.icon}</div>
+              <div class="tile-title">${b.name}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.body.appendChild(bp);
     }
      </script>
     <!-- Auth Modal (تسجيل الدخول وإنشاء حساب) -->
