@@ -306,26 +306,97 @@
       <div class="card"><div class="li-title">🤲 أذكار المساء</div><div class="li-sub">«ربّ زدني علماً» — بالتوفيق في دراستك.</div></div>
     </main>
 
-    <!-- PROFILE -->
+       <!-- PROFILE -->
     <main id="page-profile" class="page">
+      <!-- بطاقة التلميذ + شريط XP -->
       <div class="hero-card" style="text-align:center;">
-        <div class="hero-avatar" style="margin:0 auto 8px;width:62px;height:62px;font-size:26px;">L</div>
-        <div class="hero-name">لقمان</div>
-        <div class="hero-role">تلميذ · الثانية ثانوي · آداب وفلسفة</div>
-        <div style="margin-top:8px;font-size:12px;" id="profileTotalTime">⏱ مجموع الدراسة اليوم: 0 د</div>
+        <div class="hero-avatar" id="profAvatar" style="margin:0 auto 8px;width:68px;height:68px;font-size:28px;">L</div>
+        <div class="hero-name" id="profName">لقمان</div>
+        <div class="hero-role" id="profRole">تلميذ · الثانية ثانوي · آداب وفلسفة</div>
+        <div style="margin-top:8px;display:inline-block;background:rgba(255,255,255,0.2);padding:3px 12px;border-radius:99px;font-size:11px;font-weight:800;">
+          🏅 المستوى 3 — مجتهد
+        </div>
+        <div style="margin-top:12px;text-align:right;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:4px;">
+            <span id="profXpText">45 XP</span><span>الهدف التالي: 100 XP</span>
+          </div>
+          <div style="height:7px;background:rgba(255,255,255,0.25);border-radius:99px;overflow:hidden;">
+            <div style="height:100%;width:45%;background:#fbbf24;border-radius:99px;"></div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:12px;" id="profileTotalTime">⏱ مجموع الدراسة اليوم: 0 د</div>
+        <button onclick="openEditProfile()" style="margin-top:10px;background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:10px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;">
+          ✏️ تعديل الملف الشخصي
+        </button>
       </div>
+
+      <!-- إحصائيات سريعة -->
       <div class="stats-row">
         <div class="stat-box"><strong>16.25</strong><span>المعدل</span></div>
         <div class="stat-box"><strong>3</strong><span>أيام متتالية</span></div>
         <div class="stat-box"><strong id="profileXp">45</strong><span>XP</span></div>
         <div class="stat-box"><strong>12</strong><span>اختبار</span></div>
       </div>
+
+      <!-- الأوسمة والإنجازات -->
+      <div class="sec-title">🏆 أوسمتي وإنجازاتي</div>
+      <div class="card" style="padding:12px;">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;">
+          <div style="background:var(--bg);padding:8px 4px;border-radius:12px;"><div style="font-size:20px;">🔥</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">3 أيام التزام</div></div>
+          <div style="background:var(--bg);padding:8px 4px;border-radius:12px;"><div style="font-size:20px;">⏱️</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">بطل التركيز</div></div>
+          <div style="background:var(--bg);padding:8px 4px;border-radius:12px;"><div style="font-size:20px;">🗂️</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">مراجع ذكي</div></div>
+          <div style="background:var(--bg);padding:8px 4px;border-radius:12px;opacity:0.45;"><div style="font-size:20px;">👑</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">المتصدر</div></div>
+        </div>
+      </div>
+
+      <!-- الاشتراك وولي الأمر -->
+      <div class="sec-title">👑 الاشتراك والمتابعة</div>
       <div class="card">
-        <div class="list-item" onclick="openPremiumModal('الاشتراك في Premium')"><div class="li-left"><div class="li-icon" style="background:#fef3c7;">👑</div><div><div class="li-title">حالة الاشتراك</div><div class="li-sub">500 دج/شهر</div></div></div><span class="li-val" id="profilePlan">مجاني</span></div>
-        <div class="list-item" onclick="toggleDemoPremium()"><div class="li-left"><div class="li-icon" style="background:#ecfdf5;">🧪</div><div><div class="li-title">تجربة فتح القفل</div><div class="li-sub">تبديل مجاني / Premium</div></div></div><span class="li-val">تبديل</span></div>
-        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#eff6ff;">👨‍👩‍👦</div><div><div class="li-title">كود ولي الأمر</div><div class="li-sub">للأب أو الأم</div></div></div><span class="li-val" style="direction:ltr;">DZ-P-52150</span></div>
+        <div class="list-item" onclick="openPremiumModal('الاشتراك في Premium')">
+          <div class="li-left"><div class="li-icon" style="background:#fef3c7;">👑</div><div><div class="li-title">حالة الاشتراك</div><div class="li-sub">500 دج/شهر · بريدي موب / USDT</div></div></div>
+          <span class="li-val" id="profilePlan">مجاني</span>
+        </div>
+        <div class="list-item" onclick="toggleDemoPremium()">
+          <div class="li-left"><div class="li-icon" style="background:#ecfdf5;">🧪</div><div><div class="li-title">تجربة فتح القفل</div><div class="li-sub">تبديل مجاني / Premium</div></div></div>
+          <span class="li-val">تبديل</span>
+        </div>
+        <div class="list-item" onclick="copyParentCode()">
+          <div class="li-left"><div class="li-icon" style="background:#eff6ff;">👨‍👩‍👦</div><div><div class="li-title">كود ولي الأمر (اضغط للنسخ)</div><div class="li-sub">للأب أو الأم لمتابعة نتائجك</div></div></div>
+          <span class="li-val" style="direction:ltr;">DZ-P-52150 📋</span>
+        </div>
+      </div>
+
+      <!-- الإعدادات -->
+      <div class="sec-title">⚙️ الإعدادات والتفضيلات</div>
+      <div class="card">
+        <div class="list-item" onclick="changeDailyGoal()">
+          <div class="li-left"><div class="li-icon" style="background:#e0e7ff;">🎯</div><div><div class="li-title">هدف الدراسة اليومي</div><div class="li-sub">اضغط لتغيير المدة المطلوبة</div></div></div>
+          <span class="li-val" id="profGoalVal">60 د</span>
+        </div>
+        <div class="list-item" onclick="openPage('notifications')">
+          <div class="li-left"><div class="li-icon" style="background:#fee2e2;">🔔</div><div><div class="li-title">الإشعارات والتذكيرات</div><div class="li-sub">التذكير اليومي وأذكار التوفيق</div></div></div>
+          <span class="li-val">إدارة ←</span>
+        </div>
+        <div class="list-item">
+          <div class="li-left"><div class="li-icon" style="background:#f1f5f9;">🌙</div><div><div class="li-title">الوضع الليلي</div><div class="li-sub">تبديل مظهر التطبيق</div></div></div>
+          <label class="switch"><input type="checkbox" onchange="toggleTheme()"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <!-- معلومات الحساب والدعم -->
+      <div class="sec-title">ℹ️ الدعم والحساب</div>
+      <div class="card">
+        <div class="list-item" onclick="alert('للتواصل مع الدعم الفني: عبر تيليغرام أو البريد الإلكتروني support@dz-academy.dz')">
+          <div class="li-left"><div class="li-icon" style="background:#dcfce7;">💬</div><div><div class="li-title">الدعم الفني وتواصل معنا</div><div class="li-sub">مساعدة في الاشتراك أو الدروس</div></div></div>
+          <span class="li-val">←</span>
+        </div>
+        <div class="list-item" onclick="alert('سيتم تفعيل تسجيل الخروج الحقيقي عند الربط مع Supabase.')">
+          <div class="li-left"><div class="li-icon" style="background:#fee2e2;">🚪</div><div><div class="li-title" style="color:var(--red);">تسجيل الخروج</div><div class="li-sub">الخروج من حسابك الحالي</div></div></div>
+          <span class="li-val" style="color:var(--red);">←</span>
+        </div>
       </div>
     </main>
+    
 
     <div class="floating-time">🔥 <span id="floatMins">0</span> د اليوم</div>
 
