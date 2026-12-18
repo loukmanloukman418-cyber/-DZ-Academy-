@@ -744,20 +744,33 @@ db.auth.getSession().then(({ data, error }) => {
         console.log('خطأ في الحفظ:', error.message);
       }
     }
-    function openBooksPage() {
-      // إخفاء كل الصفحات الأخرى
-      document.querySelectorAll('.page, main').forEach(p => {
-        p.classList.remove('active');
-        p.style.display = 'none';
-      });
-      // إظهار صفحة الكتب بالقوة
-      const bp = document.getElementById('booksPage');
-      if (bp) {
-        bp.classList.add('active');
-        bp.style.display = 'block';
-        window.scrollTo(0, 0);
+  function openBooksPage() {
+      // إذا ما كانتش الصفحة موجودة، ننشئوها تلقائياً في لحظتها بكل المواد!
+      let bp = document.getElementById('booksPage');
+      if (!bp) {
+        bp = document.createElement('div');
+        bp.id = 'booksPage';
+        bp.style.cssText = 'position:fixed;inset:0;background:#f8fafc;z-index:9999;overflow-y:auto;padding:18px;direction:rtl;font-family:inherit;';
+        bp.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div style="font-size:18px;font-weight:900;">📚 الكتب (كل المواد مجانية)</div>
+            <button onclick="document.getElementById('booksPage').remove()" style="background:#ef4444;color:#fff;border:none;padding:6px 14px;border-radius:10px;font-weight:800;cursor:pointer;">إغلاق ✖</button>
+          </div>
+          <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+            <div class="tile" onclick="alert('كتاب الفلسفة — قريباً!')"><div class="tile-icon" style="background:#fce7f3;">🧠</div><div class="tile-title">الفلسفة</div></div>
+            <div class="tile" onclick="alert('كتاب التاريخ والجغرافيا — قريباً!')"><div class="tile-icon" style="background:#dbeafe;">🌍</div><div class="tile-title">تاريخ وجغرافيا</div></div>
+            <div class="tile" onclick="alert('كتاب الأدب العربي — قريباً!')"><div class="tile-icon" style="background:#dcfce7;">📖</div><div class="tile-title">أدب عربي</div></div>
+            <div class="tile" onclick="alert('كتاب الرياضيات — قريباً!')"><div class="tile-icon" style="background:#e0e7ff;">📐</div><div class="tile-title">رياضيات</div></div>
+            <div class="tile" onclick="alert('كتاب العلوم الإسلامية — قريباً!')"><div class="tile-icon" style="background:#fef9c3;">☪️</div><div class="tile-title">إسلامية</div></div>
+            <div class="tile" onclick="alert('كتاب اللغة الفرنسية — قريباً!')"><div class="tile-icon" style="background:#fee2e2;">FR</div><div class="tile-title">فرنسية</div></div>
+            <div class="tile" onclick="alert('كتاب اللغة الإنجليزية — قريباً!')"><div class="tile-icon" style="background:#ede9fe;">EN</div><div class="tile-title">إنجليزية</div></div>
+            <div class="tile" onclick="alert('كتاب العلوم الطبيعية — قريباً!')"><div class="tile-icon" style="background:#d1fae5;">🧬</div><div class="tile-title">علوم طبيعية</div></div>
+            <div class="tile" onclick="alert('كتاب الفيزياء — قريباً!')"><div class="tile-icon" style="background:#e0f2fe;">⚛️</div><div class="tile-title">فيزياء</div></div>
+          </div>
+        `;
+        document.body.appendChild(bp);
       } else {
-        alert('لم يتم العثور على booksPage! تأكد أنك ألصقت كود صفحة الكتب في index.html');
+        bp.style.display = 'block';
       }
     }
      </script>
