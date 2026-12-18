@@ -9,377 +9,135 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-light: #eff6ff;
-      --gold: #f59e0b;
-      --gold-light: #fef3c7;
-      --green: #10b981;
-      --green-light: #ecfdf5;
-      --red: #ef4444;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 18px;
+      --primary: #1d4ed8; --primary-dark: #1e3a8a; --primary-light: #eff6ff;
+      --gold: #f59e0b; --gold-light: #fef3c7; --green: #10b981; --green-light: #ecfdf5;
+      --red: #ef4444; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a;
+      --muted: #64748b; --border: #e2e8f0; --radius: 18px;
       --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
-
     body.dark {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
-      --primary-light: #172554;
-      --gold-light: #451a03;
-      --green-light: #064e3b;
+      --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+      --border: #334155; --primary-light: #172554; --gold-light: #451a03; --green-light: #064e3b;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      background: #cbd5e1;
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
-      background: var(--bg);
-      position: relative;
-      padding-bottom: 120px;
-      box-shadow: 0 0 30px rgba(0,0,0,0.15);
-      overflow-x: hidden;
-    }
-
-    /* Top Bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    body { background: #cbd5e1; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 430px; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 118px; box-shadow: 0 0 30px rgba(0,0,0,0.15); overflow-x: hidden; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: 8px; }
-    .brand-logo {
-      width: 36px; height: 36px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--primary), #3b82f6);
-      color: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 900;
-    }
+    .brand-logo { width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(135deg, var(--primary), #3b82f6); color: #fff; display: grid; place-items: center; font-size: 18px; }
     .brand-title { font-size: 16px; font-weight: 800; line-height: 1.1; }
     .brand-sub { font-size: 11px; color: var(--muted); }
     .top-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg);
-      color: var(--text); cursor: pointer; display: grid; place-items: center;
-      position: relative; font-size: 16px;
-    }
-    .badge {
-      position: absolute; top: -4px; left: -4px;
-      background: var(--red); color: #fff; font-size: 10px; font-weight: 800;
-      min-width: 17px; height: 17px; border-radius: 99px; display: grid; place-items: center; padding: 0 4px;
-    }
-
-    /* Pages */
-    .page { display: none; padding: 14px 14px 0; animation: fadeIn 0.2s ease; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; display: grid; place-items: center; position: relative; font-size: 16px; }
+    .badge { position: absolute; top: -4px; left: -4px; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; min-width: 17px; height: 17px; border-radius: 99px; display: grid; place-items: center; padding: 0 4px; }
+    .page { display: none; padding: 14px 14px 0; }
     .page.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    /* Prayer Bar */
-    .prayer-card {
-      background: var(--green-light);
-      border: 1px solid rgba(16,185,129,0.28);
-      border-radius: var(--radius);
-      padding: 11px 12px;
-      margin-bottom: 12px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .prayer-card { background: var(--green-light); border: 1px solid rgba(16,185,129,0.28); border-radius: var(--radius); padding: 11px 12px; margin-bottom: 12px; }
     .prayer-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: #065f46; margin-bottom: 8px; }
     body.dark .prayer-head { color: #6ee7b7; }
     .prayer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; text-align: center; }
-    .prayer-item {
-      background: var(--card); border-radius: 10px; padding: 5px 2px; font-size: 10px; font-weight: 700; border: 1px solid transparent;
-    }
-    .prayer-item span { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .prayer-item { background: var(--card); border-radius: 10px; padding: 5px 2px; font-size: 10px; font-weight: 700; border: 1px solid transparent; }
+    .prayer-item span { display: block; font-size: 11px; color: var(--muted); }
     .prayer-item.next { border-color: var(--green); background: #d1fae5; color: #064e3b; }
-    body.dark .prayer-item.next { background: #065f46; color: #fff; }
-
-    /* Hero Greeting */
-    .hero-card {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary), #2563eb);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
-    }
+    .hero-card { background: linear-gradient(135deg, var(--primary-dark), var(--primary), #2563eb); color: #fff; border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .hero-avatar {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: var(--gold); color: #1e293b; font-size: 20px; font-weight: 900;
-      display: grid; place-items: center; border: 2px solid #fff; flex-shrink: 0;
-    }
+    .hero-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: #1e293b; font-size: 20px; font-weight: 900; display: grid; place-items: center; border: 2px solid #fff; flex-shrink: 0; }
     .hero-name { font-size: 18px; font-weight: 800; }
     .hero-role { font-size: 12px; opacity: 0.9; }
     .hero-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .pill {
-      background: rgba(255,255,255,0.18); backdrop-filter: blur(4px);
-      padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700;
-    }
-
-    /* Countdown */
-    .countdown-card {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 13px 14px;
-      margin-bottom: 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
+    .pill { background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; }
+    .countdown-card { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; border-radius: var(--radius); padding: 13px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .cd-title { font-size: 13px; font-weight: 800; color: #fbbf24; }
     .cd-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
     .cd-boxes { display: flex; gap: 6px; direction: ltr; }
-    .cd-box {
-      background: rgba(255,255,255,0.12); border-radius: 10px;
-      padding: 5px 8px; text-align: center; min-width: 42px;
-    }
-    .cd-box strong { display: block; font-size: 15px; font-weight: 900; line-height: 1.1; }
+    .cd-box { background: rgba(255,255,255,0.12); border-radius: 10px; padding: 5px 8px; text-align: center; min-width: 42px; }
+    .cd-box strong { display: block; font-size: 15px; font-weight: 900; }
     .cd-box small { font-size: 9px; color: #cbd5e1; }
-
-    /* Pomodoro Card */
-    .pomo-card {
-      background: linear-gradient(135deg, #1e40af, #3b82f6);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 12px;
-    }
+    .pomo-card { background: linear-gradient(135deg, #1e40af, #3b82f6); color: #fff; border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
     .pomo-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .pomo-time { font-size: 30px; font-weight: 900; letter-spacing: 1px; direction: ltr; }
-    .pomo-btn {
-      background: #fff; color: var(--primary-dark); border: none; border-radius: 12px;
-      padding: 9px 16px; font-weight: 800; font-size: 13px; cursor: pointer;
-    }
+    .pomo-time { font-size: 28px; font-weight: 900; direction: ltr; }
+    .pomo-btn { background: #fff; color: var(--primary-dark); border: none; border-radius: 12px; padding: 9px 16px; font-weight: 800; font-size: 13px; cursor: pointer; }
     .pomo-btn.secondary { background: rgba(255,255,255,0.2); color: #fff; padding: 9px 12px; }
     .pomo-bar { height: 6px; background: rgba(255,255,255,0.25); border-radius: 99px; margin-top: 10px; overflow: hidden; }
     .pomo-bar > div { height: 100%; width: 0%; background: #fbbf24; transition: width 0.5s linear; }
-
-    /* Goal Ring */
     .goal-card { display: flex; align-items: center; gap: 14px; }
-    .ring {
-      width: 78px; height: 78px; border-radius: 50%; flex-shrink: 0;
-      background: conic-gradient(var(--primary) 0%, #e2e8f0 0%);
-      display: grid; place-items: center; position: relative;
-    }
-    .ring-inner {
-      width: 60px; height: 60px; border-radius: 50%; background: var(--card);
-      display: grid; place-items: center; text-align: center; font-weight: 900; font-size: 14px; line-height: 1.1;
-    }
-    .ring-inner small { display: block; font-size: 9.5px; color: var(--muted); font-weight: 700; }
-
-    /* Premium Banner */
-    .premium-banner {
-      background: linear-gradient(135deg, #f59e0b, #fbbf24);
-      color: #1e293b; border-radius: var(--radius); padding: 13px 14px;
-      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
-      cursor: pointer; border: none; width: 100%; text-align: right;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
-    }
+    .ring { width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0; background: conic-gradient(var(--primary) 0%, #e2e8f0 0%); display: grid; place-items: center; }
+    .ring-inner { width: 58px; height: 58px; border-radius: 50%; background: var(--card); display: grid; place-items: center; text-align: center; font-weight: 900; font-size: 13px; line-height: 1.1; }
+    .ring-inner small { display: block; font-size: 9px; color: var(--muted); }
+    .premium-banner { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #1e293b; border-radius: var(--radius); padding: 13px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; border: none; width: 100%; text-align: right; }
     .premium-banner h4 { font-size: 14px; font-weight: 900; }
-    .premium-banner p { font-size: 11.5px; font-weight: 600; opacity: 0.9; }
-    .premium-banner .arrow { font-size: 20px; font-weight: 900; }
-
-    /* Section Title & Grid */
+    .premium-banner p { font-size: 11.5px; font-weight: 600; }
     .sec-title { font-size: 14px; font-weight: 800; margin: 12px 2px 8px; display: flex; align-items: center; justify-content: space-between; }
     .sec-title span { font-size: 11px; color: var(--muted); font-weight: 700; }
-
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
-
-    .tile {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 13px 10px; text-align: center; cursor: pointer; position: relative;
-      box-shadow: var(--shadow); transition: transform 0.12s ease;
-    }
-    .tile:active { transform: scale(0.97); }
-    .tile-icon {
-      width: 44px; height: 44px; border-radius: 13px; margin: 0 auto 7px;
-      display: grid; place-items: center; font-size: 21px;
-    }
+    .tile { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px 10px; text-align: center; cursor: pointer; position: relative; box-shadow: var(--shadow); }
+    .tile-icon { width: 42px; height: 42px; border-radius: 12px; margin: 0 auto 7px; display: grid; place-items: center; font-size: 20px; }
     .tile-title { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
     .tile-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-
-    .lock-badge {
-      position: absolute; top: 8px; left: 8px;
-      background: var(--gold-light); color: #b45309;
-      border: 1px solid rgba(245,158,11,0.35);
-      font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 99px;
-      display: flex; align-items: center; gap: 3px;
-    }
-    .unlocked .lock-badge { background: var(--green-light); color: #047857; border-color: rgba(16,185,129,0.3); }
-
-    /* Flashcards */
+    .lock-badge { position: absolute; top: 7px; left: 7px; background: var(--gold-light); color: #b45309; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 99px; }
+    .unlocked .lock-badge { background: var(--green-light); color: #047857; }
     .fc-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
-    .fc-tab {
-      border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
-    }
+    .fc-tab { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
     .fc-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .flashcard {
-      background: linear-gradient(135deg, var(--primary-light), var(--card));
-      border: 2px dashed var(--primary);
-      border-radius: 20px; min-height: 180px; padding: 22px 18px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; cursor: pointer; transition: all 0.2s ease; margin-bottom: 12px;
-    }
-    .flashcard.flipped {
-      background: linear-gradient(135deg, var(--green-light), var(--card));
-      border-style: solid; border-color: var(--green);
-    }
-    .fc-label { font-size: 11px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
-    .flashcard.flipped .fc-label { color: var(--green); }
-    .fc-text { font-size: 17px; font-weight: 800; line-height: 1.5; }
-    .fc-hint { font-size: 11px; color: var(--muted); margin-top: 12px; }
-    .fc-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .btn {
-      background: var(--primary); color: #fff; border: none; border-radius: 12px;
-      padding: 10px 14px; font-weight: 800; font-size: 13px; cursor: pointer; flex: 1;
-    }
+    .flashcard { background: linear-gradient(135deg, var(--primary-light), var(--card)); border: 2px dashed var(--primary); border-radius: 20px; min-height: 170px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; margin-bottom: 12px; }
+    .flashcard.flipped { background: linear-gradient(135deg, var(--green-light), var(--card)); border-style: solid; border-color: var(--green); }
+    .fc-text { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 8px 0; }
+    .btn { background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 10px 14px; font-weight: 800; font-size: 13px; cursor: pointer; width: 100%; }
     .btn.outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .btn.gold { background: var(--gold); color: #1e293b; }
-
-    /* List Items (Profile & Notifications) */
+    .list-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .list-item:last-child { border-bottom: none; }
+    .li-left { display: flex; align-items: center; gap: 10px; }
+    .li-icon { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 17px; flex-shrink: 0; }
+    .li-title { font-size: 13px; font-weight: 800; }
+    .li-sub { font-size: 11px; color: var(--muted); }
+    .li-val { font-size: 12px; font-weight: 800; color: var(--primary); }
     .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
     .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 4px; text-align: center; }
     .stat-box strong { display: block; font-size: 15px; font-weight: 900; color: var(--primary); }
     .stat-box span { font-size: 10px; color: var(--muted); font-weight: 700; }
-
-    .list-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 0; border-bottom: 1px solid var(--border); cursor: pointer;
-    }
-    .list-item:last-child { border-bottom: none; }
-    .li-left { display: flex; align-items: center; gap: 10px; }
-    .li-icon {
-      width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 17px; flex-shrink: 0;
-    }
-    .li-title { font-size: 13px; font-weight: 800; }
-    .li-sub { font-size: 11px; color: var(--muted); }
-    .li-val { font-size: 12px; font-weight: 800; color: var(--primary); }
-
-    /* Toggle Switch */
+    .chat-box { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; margin-bottom: 10px; }
+    .msg { padding: 9px 12px; border-radius: 14px; font-size: 12.5px; line-height: 1.5; max-width: 85%; }
+    .msg.ai { background: var(--primary-light); align-self: flex-start; }
+    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input { flex: 1; border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px; background: var(--bg); color: var(--text); font-size: 13px; }
     .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; cursor: pointer; inset: 0; background: #cbd5e1;
-      border-radius: 99px; transition: 0.2s;
-    }
-    .slider:before {
-      content: ""; position: absolute; height: 18px; width: 18px; right: 3px; bottom: 3px;
-      background: #fff; border-radius: 50%; transition: 0.2s;
-    }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; border-radius: 99px; transition: 0.2s; }
+    .slider:before { content: ""; position: absolute; height: 18px; width: 18px; right: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
     input:checked + .slider { background: var(--primary); }
     input:checked + .slider:before { transform: translateX(-20px); }
-
-    /* Notification Card */
-    .notif-card { display: flex; gap: 10px; align-items: flex-start; }
-    .notif-dot { width: 38px; height: 38px; border-radius: 12px; background: var(--gold-light); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
-    .notif-body h4 { font-size: 13px; font-weight: 800; }
-    .notif-body p { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
-    .notif-body small { font-size: 10px; color: var(--muted); display: block; margin-top: 4px; }
-
-    /* Floating Daily Timer */
-    .floating-time {
-      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
-      z-index: 45; background: #0f172a; color: #fff;
-      padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 800;
-      display: flex; align-items: center; gap: 6px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
-    }
-
-    /* Bottom Nav */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 430px; z-index: 50;
-      background: var(--card); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 7px 4px 10px;
-    }
-    .nav-btn {
-      background: none; border: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 10.5px; font-weight: 700; cursor: pointer;
-    }
+    .floating-time { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); z-index: 45; background: #0f172a; color: #fff; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 800; box-shadow: 0 6px 16px rgba(0,0,0,0.28); }
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; z-index: 50; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 4px 10px; }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
     .nav-btn .ico { font-size: 19px; line-height: 1; }
     .nav-btn.active { color: var(--primary); font-weight: 900; }
-
-    /* Modal */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
-      z-index: 100; display: none; align-items: flex-end; justify-content: center;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
     .modal-overlay.show { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 430px; background: var(--card);
-      border-radius: 24px 24px 0 0; padding: 20px 18px 26px;
-      animation: slideUp 0.22s ease;
-    }
-    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-    .modal-title { font-size: 17px; font-weight: 900; margin-bottom: 6px; text-align: center; }
-    .modal-desc { font-size: 13px; color: var(--muted); text-align: center; line-height: 1.5; margin-bottom: 14px; }
-    .pay-box {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.6;
-    }
+    .modal-box { width: 100%; max-width: 430px; background: var(--card); border-radius: 24px 24px 0 0; padding: 20px 18px 26px; }
+    .pay-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; font-size: 12.5px; margin: 12px 0; line-height: 1.6; }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo">🎓</div>
-        <div>
-          <div class="brand-title">DZ Academy 🇩🇿</div>
-          <div class="brand-sub">منصة التفوق الجزائرية</div>
-        </div>
+        <div><div class="brand-title">DZ Academy 🇩🇿</div><div class="brand-sub">منصة التفوق الجزائرية</div></div>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" onclick="toggleTheme()" title="الوضع الليلي">🌙</button>
-        <button class="icon-btn" onclick="openPage('notifications')" title="الإشعارات">
-          🔔<span class="badge" id="notifBadge">3</span>
-        </button>
+        <button class="icon-btn" onclick="toggleTheme()">🌙</button>
+        <button class="icon-btn" onclick="openPage('notifications')">🔔<span class="badge">3</span></button>
       </div>
     </header>
 
-    <!-- 1. HOME PAGE -->
+    <!-- HOME -->
     <main id="page-home" class="page active">
-      <!-- Prayer Times -->
       <div class="prayer-card">
-        <div class="prayer-head">
-          <span>🕌 الصلاة القادمة: المغرب 17:42</span>
-          <span style="font-size:11px;">توقيت الجزائر</span>
-        </div>
+        <div class="prayer-head"><span>🕌 الصلاة القادمة: المغرب 17:42</span><span style="font-size:11px;">توقيت الجزائر</span></div>
         <div class="prayer-grid">
           <div class="prayer-item">الفجر<span>06:15</span></div>
           <div class="prayer-item">الظهر<span>12:48</span></div>
@@ -389,13 +147,9 @@
         </div>
       </div>
 
-      <!-- Greeting Card -->
       <div class="hero-card">
         <div class="hero-top">
-          <div>
-            <div class="hero-name">مساء الخير، لقمان! 👋</div>
-            <div class="hero-role">الثانية ثانوي · آداب وفلسفة</div>
-          </div>
+          <div><div class="hero-name">مساء الخير، لقمان! 👋</div><div class="hero-role">الثانية ثانوي · آداب وفلسفة</div></div>
           <div class="hero-avatar">L</div>
         </div>
         <div class="hero-pills">
@@ -405,12 +159,8 @@
         </div>
       </div>
 
-      <!-- Official Exam Countdown -->
       <div class="countdown-card">
-        <div>
-          <div class="cd-title">⏳ العد التنازلي للامتحانات الرسمية</div>
-          <div class="cd-sub">باكالوريا الجزائر 2027 — استعد من اليوم</div>
-        </div>
+        <div><div class="cd-title">⏳ العد التنازلي للامتحانات الرسمية</div><div class="cd-sub">باكالوريا الجزائر 2027 — استعد من اليوم</div></div>
         <div class="cd-boxes">
           <div class="cd-box"><strong id="cdDays">178</strong><small>يوم</small></div>
           <div class="cd-box"><strong id="cdHours">12</strong><small>ساعة</small></div>
@@ -418,13 +168,9 @@
         </div>
       </div>
 
-      <!-- Focus Session (Pomodoro) -->
       <div class="pomo-card">
         <div class="pomo-row">
-          <div>
-            <div style="font-size:13px;font-weight:800;">⏱️ جلسة تركيز ومذاكرة (بومودورو)</div>
-            <div style="font-size:11px;opacity:0.9;">25 د دراسة + 5 د استراحة · اكسب +10 XP</div>
-          </div>
+          <div><div style="font-size:13px;font-weight:800;">⏱️ جلسة تركيز ومذاكرة (بومودورو)</div><div style="font-size:11px;opacity:0.9;">25 د دراسة + 5 د استراحة · +10 XP</div></div>
           <div class="pomo-time" id="pomoDisplay">25:00</div>
         </div>
         <div class="pomo-bar"><div id="pomoProgress"></div></div>
@@ -434,30 +180,261 @@
         </div>
       </div>
 
-      <!-- Daily Goal -->
       <div class="card goal-card">
-        <div class="ring" id="goalRing">
-          <div class="ring-inner"><span id="goalMinsText">0 د</span><small>اليوم</small></div>
+        <div class="ring" id="goalRing"><div class="ring-inner"><span id="goalMinsText">0 د</span><small>اليوم</small></div></div>
+        <div><div style="font-size:14px;font-weight:800;">هدفك اليومي: 60 دقيقة</div><div style="font-size:12px;color:var(--muted);" id="goalRemainText">كل دقيقة تقضيها داخل التطبيق تُحسب تلقائياً!</div></div>
+      </div>
+
+      <button class="premium-banner" onclick="openPremiumModal('الاشتراك الشامل في DZ Academy')">
+        <div><h4>👑 اشترك في Premium — 500 دج/شهر</h4><p>افتح جميع الكتب، الملخصات والاختبارات المتكررة بدون قيود</p></div>
+        <div style="font-size:20px;font-weight:900;">←</div>
+      </button>
+
+      <div class="sec-title">الأقسام والمراجع <span>🔒 = للمشتركين فقط</span></div>
+      <div class="grid-2">
+        <div class="tile" onclick="openPage('ai')">
+          <div class="tile-icon" style="background:#e0e7ff;">🤖</div>
+          <div class="tile-title">المساعد الذكي AI</div>
+          <div class="tile-sub">إجابة فورية على دروسك</div>
         </div>
-        <div>
-          <div style="font-size:14px;font-weight:800;">هدفك اليومي: 60 دقيقة</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:3px;" id="goalRemainText">
-            كل دقيقة تقضيها داخل التطبيق تُحسب تلقائياً!
-          </div>
+        <div class="tile" onclick="openPage('ranking')">
+          <div class="tile-icon" style="background:#fef9c3;">🏆</div>
+          <div class="tile-title">الكلاسمون (الترتيب)</div>
+          <div class="tile-sub">ترتيب التلاميذ الأوائل</div>
+        </div>
+        <div class="tile" onclick="openPage('flashcards')">
+          <div class="tile-icon" style="background:#eff6ff;">🗂️</div>
+          <div class="tile-title">بطاقات المراجعة</div>
+          <div class="tile-sub">Flashcards لكل المواد</div>
+        </div>
+        <div class="tile" onclick="openPage('profile')">
+          <div class="tile-icon" style="background:#ecfdf5;">📊</div>
+          <div class="tile-title">إحصائياتي</div>
+          <div class="tile-sub">المعدل وساعات الدراسة</div>
+        </div>
+        <div class="tile locked-item" onclick="handlePremiumFeature('الكتب والملخصات', 'books')">
+          <div class="lock-badge">🔒 Premium</div>
+          <div class="tile-icon" style="background:#fef3c7;">📚</div>
+          <div class="tile-title">الكتب والملخصات</div>
+          <div class="tile-sub">مرتبة حسب كل مادة</div>
+        </div>
+        <div class="tile locked-item" onclick="handlePremiumFeature('الأسئلة والاختبارات المتكررة', 'exams')">
+          <div class="lock-badge">🔒 Premium</div>
+          <div class="tile-icon" style="background:#fee2e2;">📝</div>
+          <div class="tile-title">الاختبارات المتكررة</div>
+          <div class="tile-sub">أهم أسئلة الامتحانات</div>
         </div>
       </div>
 
-      <!-- Premium Banner -->
-      <button class="premium-banner" onclick="openPremiumModal('الاشتراك الشامل في DZ Academy')">
-        <div>
-          <h4>👑 اشترك في Premium — 500 دج/شهر</h4>
-          <p>افتح جميع الكتب، الملخصات والاختبارات المتكررة بدون قيود</p>
-        </div>
-        <div class="arrow">←</div>
-      </button>
+      <div class="sec-title">الكتب حسب المادة <span>اضغط للفتح</span></div>
+      <div class="grid-3">
+        <div class="tile locked-item" onclick="handlePremiumFeature('كتاب الفلسفة الشامل', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#ede9fe;">🧠</div><div class="tile-title">الفلسفة</div></div>
+        <div class="tile locked-item" onclick="handlePremiumFeature('ملخصات التاريخ والجغرافيا', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#ffedd5;">🌍</div><div class="tile-title">تاريخ وجغرافيا</div></div>
+        <div class="tile locked-item" onclick="handlePremiumFeature('بنك الأدب العربي', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#dbeafe;">📖</div><div class="tile-title">أدب عربي</div></div>
+        <div class="tile locked-item" onclick="handlePremiumFeature('ملخص الإنجليزية', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#fce7f3;">🇬🇧</div><div class="tile-title">إنجليزية</div></div>
+        <div class="tile locked-item" onclick="handlePremiumFeature('ملخص الفرنسية', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#e0f2fe;">🇫🇷</div><div class="tile-title">فرنسية</div></div>
+        <div class="tile locked-item" onclick="handlePremiumFeature('العلوم الإسلامية', 'books')"><div class="lock-badge">🔒</div><div class="tile-icon" style="background:#dcfce7;">☪️</div><div class="tile-title">إسلامية</div></div>
+      </div>
+    </main>
 
-      <!-- Main Grid with Locks -->
-      <div class="sec-title">الأقسام والمراجع <span>🔒 = للمشتركين فقط</span></div>
-      <div class="grid-2">
-        <div class="tile" onclick="openPage('flashcards')">
-          <div class="tile-icon" s
+        <!-- AI ASSISTANT -->
+    <main id="page-ai" class="page">
+      <div class="sec-title" style="margin-top:0;">🤖 المساعد الذكي AI <span id="aiLimitTxt">متبقي 3/3 أسئلة اليوم</span></div>
+      <div class="card">
+        <div class="chat-box" id="chatBox">
+          <div class="msg ai">مرحباً لقمان! اسألني أي سؤال في الفلسفة، التاريخ، الأدب العربي أو اللغات.</div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="aiInput" placeholder="اكتب سؤالك هنا..." />
+          <button class="btn" style="width:auto;padding:9px 14px;" onclick="sendAiMsg()">إرسال</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- RANKING (CLASSEMENT) -->
+    <main id="page-ranking" class="page">
+      <div class="sec-title" style="margin-top:0;">🏆 الكلاسمون (ترتيب التلاميذ)</div>
+      <div class="card">
+        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#fef08a;">🥇</div><div><div class="li-title">1. أمينة بن علي</div><div class="li-sub">آداب وفلسفة · 14 ساعة هذا الأسبوع</div></div></div><span class="li-val">180 XP</span></div>
+        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#e2e8f0;">🥈</div><div><div class="li-title">2. يوسف مزيان</div><div class="li-sub">علوم تجريبية · 11 ساعة</div></div></div><span class="li-val">140 XP</span></div>
+        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#fed7aa;">🥉</div><div><div class="li-title">3. سارة بوزيد</div><div class="li-sub">آداب وفلسفة · 9 ساعات</div></div></div><span class="li-val">110 XP</span></div>
+        <div class="list-item" style="background:var(--primary-light);border-radius:12px;padding:10px;"><div class="li-left"><div class="li-icon" style="background:var(--gold);">L</div><div><div class="li-title">12. لقمان (أنت)</div><div class="li-sub">واصل المذاكرة لتصعد للمركز الأول!</div></div></div><span class="li-val" id="rankXp">45 XP</span></div>
+      </div>
+    </main>
+
+    <!-- FLASHCARDS -->
+    <main id="page-flashcards" class="page">
+      <div class="sec-title" style="margin-top:0;">🗂️ بطاقات المراجعة لكل المواد</div>
+      <div class="fc-tabs" id="fcTabs"></div>
+      <div class="flashcard" id="flashcardBox" onclick="flipCard()">
+        <div style="font-size:11px;font-weight:800;color:var(--primary);" id="fcLabel">السؤال</div>
+        <div class="fc-text" id="fcText">...</div>
+        <div style="font-size:11px;color:var(--muted);" id="fcHint">اضغط لإظهار الإجابة 👆</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn outline" onclick="prevCard()">→ السابقة</button>
+        <div style="font-size:12px;font-weight:800;color:var(--muted);" id="fcCounter">1 / 2</div>
+        <button class="btn" onclick="nextCard()">التالية ←</button>
+      </div>
+    </main>
+
+    <!-- BOOKS / EXAMS -->
+    <main id="page-books" class="page">
+      <div class="sec-title" style="margin-top:0;">📚 مكتبة الكتب والملخصات</div>
+      <div class="card">
+        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#ede9fe;">🧠</div><div><div class="li-title">مقالات الفلسفة الجاهزة</div><div class="li-sub">جدلية + استقصاء بالوضع</div></div></div><span class="li-val">فتح ←</span></div>
+        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#ffedd5;">🌍</div><div><div class="li-title">مصطلحات وشخصيات التاريخ</div><div class="li-sub">جميع الوحدات</div></div></div><span class="li-val">فتح ←</span></div>
+      </div>
+    </main>
+
+    <main id="page-exams" class="page">
+      <div class="sec-title" style="margin-top:0;">📝 الأسئلة والاختبارات المتكررة</div>
+      <div class="card">
+        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#fee2e2;">🔥</div><div><div class="li-title">أكثر أسئلة التاريخ تكراراً</div><div class="li-sub">25 سؤال مع الحل النموذجي</div></div></div><span class="li-val">ابدأ ←</span></div>
+        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#fef3c7;">🎯</div><div><div class="li-title">مواضيع فلسفة مقترحة</div><div class="li-sub">مع خطة المقالة</div></div></div><span class="li-val">ابدأ ←</span></div>
+      </div>
+    </main>
+
+    <!-- NOTIFICATIONS -->
+    <main id="page-notifications" class="page">
+      <div class="sec-title" style="margin-top:0;">🔔 الإشعارات والتذكير اليومي</div>
+      <div class="card">
+        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#eff6ff;">📢</div><div><div class="li-title">إشعارات المنصة</div><div class="li-sub">اختبارات جديدة وتنبيهات</div></div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#fef3c7;">⏰</div><div><div class="li-title">تذكير يومي بالدراسة (18:00)</div></div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+      </div>
+      <div class="card"><div class="li-title">⏰ تذكير يومي</div><div class="li-sub">الوقت هو اليوم، والنتيجة تتبنى من دروك!</div></div>
+      <div class="card"><div class="li-title">🤲 أذكار المساء</div><div class="li-sub">«ربّ زدني علماً» — بالتوفيق في دراستك.</div></div>
+    </main>
+
+    <!-- PROFILE -->
+    <main id="page-profile" class="page">
+      <div class="hero-card" style="text-align:center;">
+        <div class="hero-avatar" style="margin:0 auto 8px;width:62px;height:62px;font-size:26px;">L</div>
+        <div class="hero-name">لقمان</div>
+        <div class="hero-role">تلميذ · الثانية ثانوي · آداب وفلسفة</div>
+        <div style="margin-top:8px;font-size:12px;" id="profileTotalTime">⏱ مجموع الدراسة اليوم: 0 د</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><strong>16.25</strong><span>المعدل</span></div>
+        <div class="stat-box"><strong>3</strong><span>أيام متتالية</span></div>
+        <div class="stat-box"><strong id="profileXp">45</strong><span>XP</span></div>
+        <div class="stat-box"><strong>12</strong><span>اختبار</span></div>
+      </div>
+      <div class="card">
+        <div class="list-item" onclick="openPremiumModal('الاشتراك في Premium')"><div class="li-left"><div class="li-icon" style="background:#fef3c7;">👑</div><div><div class="li-title">حالة الاشتراك</div><div class="li-sub">500 دج/شهر</div></div></div><span class="li-val" id="profilePlan">مجاني</span></div>
+        <div class="list-item" onclick="toggleDemoPremium()"><div class="li-left"><div class="li-icon" style="background:#ecfdf5;">🧪</div><div><div class="li-title">تجربة فتح القفل</div><div class="li-sub">تبديل مجاني / Premium</div></div></div><span class="li-val">تبديل</span></div>
+        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#eff6ff;">👨‍👩‍👦</div><div><div class="li-title">كود ولي الأمر</div><div class="li-sub">للأب أو الأم</div></div></div><span class="li-val" style="direction:ltr;">DZ-P-52150</span></div>
+      </div>
+    </main>
+
+    <div class="floating-time">🔥 <span id="floatMins">0</span> د اليوم</div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-page="home" onclick="openPage('home')"><span class="ico">🏠</span>الرئيسية</button>
+      <button class="nav-btn" data-page="ai" onclick="openPage('ai')"><span class="ico">🤖</span>الذكاء AI</button>
+      <button class="nav-btn" data-page="ranking" onclick="openPage('ranking')"><span class="ico">🏆</span>الكلاسمون</button>
+      <button class="nav-btn" data-page="flashcards" onclick="openPage('flashcards')"><span class="ico">🗂️</span>المراجعة</button>
+      <button class="nav-btn" data-page="profile" onclick="openPage('profile')"><span class="ico">👤</span>حسابي</button>
+    </nav>
+  </div>
+
+  <div class="modal-overlay" id="premiumModal" onclick="if(event.target===this) closePremiumModal()">
+    <div class="modal-box">
+      <div style="font-size:36px;text-align:center;">🔒</div>
+      <div style="font-size:17px;font-weight:900;text-align:center;margin:6px 0;" id="modalFeatureTitle">محتوى Premium</div>
+      <div style="font-size:13px;color:var(--muted);text-align:center;">اشترك في <strong>DZ Academy Premium</strong> بسعر <strong>500 دج/شهر</strong> لفتح جميع الكتب والاختبارات المتكررة.</div>
+      <div class="pay-box">• <strong>بريدي موب (BaridiMob)</strong><br>• <strong>USDT (TRC20)</strong></div>
+      <button class="btn gold" style="margin-bottom:8px;" onclick="alert('سيتم ربط نموذج الدفع بـ Supabase في الخطوة القادمة!');">👑 طلب التفعيل الآن</button>
+      <button class="btn outline" onclick="closePremiumModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    let isPremium = false, xp = 45, aiLeft = 3;
+    let studySeconds = parseInt(localStorage.getItem('dz_study_sec') || '0', 10);
+
+    function openPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const t = document.getElementById('page-' + name);
+      if (t) t.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleTheme() { document.body.classList.toggle('dark'); }
+    function handlePremiumFeature(title, pageName) { isPremium ? openPage(pageName) : openPremiumModal(title); }
+    function openPremiumModal(title) { document.getElementById('modalFeatureTitle').textContent = title + ' — مغلق'; document.getElementById('premiumModal').classList.add('show'); }
+    function closePremiumModal() { document.getElementById('premiumModal').classList.remove('show'); }
+    function toggleDemoPremium() {
+      isPremium = !isPremium;
+      document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
+      document.getElementById('profilePlan').textContent = isPremium ? 'Premium' : 'مجاني';
+      document.querySelectorAll('.locked-item').forEach(el => {
+        el.classList.toggle('unlocked', isPremium);
+        const b = el.querySelector('.lock-badge');
+        if (b) b.textContent = isPremium ? '✅ مفتوح' : '🔒 Premium';
+      });
+    }
+    function updateStudyUI() {
+      const m = Math.floor(studySeconds / 60);
+      document.getElementById('floatMins').textContent = m;
+      document.getElementById('goalMinsText').textContent = m + ' د';
+      document.getElementById('profileTotalTime').textContent = '⏱ مجموع الدراسة اليوم: ' + m + ' د';
+      document.getElementById('goalRing').style.background = `conic-gradient(var(--primary) ${Math.min(100,(m/60)*100)}%, var(--border) 0%)`;
+    }
+    setInterval(() => { studySeconds++; localStorage.setItem('dz_study_sec', studySeconds); if (studySeconds % 5 === 0) updateStudyUI(); }, 1000);
+    updateStudyUI();
+
+    function sendAiMsg() {
+      const inp = document.getElementById('aiInput'), q = inp.value.trim();
+      if (!q) return;
+      if (!isPremium && aiLeft <= 0) { openPremiumModal('الأسئلة غير المحدودة في AI'); return; }
+      const box = document.getElementById('chatBox');
+      box.innerHTML += `<div class="msg user">${q}</div>`;
+      inp.value = '';
+      if (!isPremium) { aiLeft--; document.getElementById('aiLimitTxt').textContent = `متبقي ${aiLeft}/3 أسئلة اليوم`; }
+      setTimeout(() => { box.innerHTML += `<div class="msg ai">إجابة تجريبية لسؤالك "${q}" — سيتم ربطها بالذكاء الاصطناعي الحقيقي قريباً!</div>`; box.scrollTop = box.scrollHeight; }, 350);
+    }
+
+    const POMO_TOTAL = 25 * 60; let pomoLeft = POMO_TOTAL, pomoTimer = null;
+    function renderPomo() {
+      document.getElementById('pomoDisplay').textContent = `${String(Math.floor(pomoLeft/60)).padStart(2,'0')}:${String(pomoLeft%60).padStart(2,'0')}`;
+      document.getElementById('pomoProgress').style.width = (((POMO_TOTAL-pomoLeft)/POMO_TOTAL)*100) + '%';
+    }
+    function togglePomodoro() {
+      const btn = document.getElementById('pomoToggleBtn');
+      if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; btn.textContent = '▶ متابعة'; }
+      else {
+        btn.textContent = '⏸ إيقاف مؤقت';
+        pomoTimer = setInterval(() => {
+          if (pomoLeft > 0) { pomoLeft--; renderPomo(); }
+          else { clearInterval(pomoTimer); pomoTimer = null; xp += 10; document.getElementById('xpPill').textContent = `⭐ ${xp} XP`; document.getElementById('profileXp').textContent = xp; document.getElementById('rankXp').textContent = `${xp} XP`; resetPomodoro(); }
+        }, 1000);
+      }
+    }
+    function resetPomodoro() { if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; } pomoLeft = POMO_TOTAL; document.getElementById('pomoToggleBtn').textContent = '▶ ابدأ التركيز'; renderPomo(); }
+
+    const fcData = {
+      'الفلسفة': [{q:'ما الفرق بين السؤال العلمي والفلسفي؟',a:'العلمي تجريبي، والفلسفي تأملي عقلي.'},{q:'خطوات الجدلية؟',a:'أطروحة، نقيض، تركيب.'}],
+      'تاريخ': [{q:'مؤتمر باندونغ؟',a:'1955 بإندونيسيا لدعم حركات التحرر.'},{q:'النيباد NEPAD؟',a:'الشراكة الجديدة لتنمية إفريقيا.'}],
+      'أدب': [{q:'التشبيه البليغ؟',a:'حُذف منه الوجه والأداة مثل: العلم نور.'}]
+    };
+    let curSub = 'الفلسفة', cIdx = 0, flipped = false;
+    function initFC() {
+      const t = document.getElementById('fcTabs'); t.innerHTML = '';
+      Object.keys(fcData).forEach(s => { const b = document.createElement('button'); b.className = 'fc-tab' + (s===curSub?' active':''); b.textContent = s; b.onclick = () => { curSub=s; cIdx=0; flipped=false; initFC(); renderFC(); }; t.appendChild(b); });
+      renderFC();
+    }
+    function renderFC() {
+      const list = fcData[curSub], it = list[cIdx];
+      document.getElementById('flashcardBox').classList.toggle('flipped', flipped);
+      document.getElementById('fcLabel').textContent = flipped ? '✅ الإجابة' : '❓ السؤال';
+      document.getElementById('fcText').textContent = flipped ? it.a : it.q;
+      document.getElementById('fcCounter').textContent = `${cIdx+1} / ${list.length}`;
+    }
+    function flipCard() { flipped = !flipped; renderFC(); }
+    function nextCard() { cIdx = (cIdx+1) % fcData[curSub].length; flipped = false; renderFC(); }
+    function prevCard() { cIdx = (cIdx-1+fcData[curSub].length) % fcData[curSub].length; flipped = false; renderFC(); }
+    initFC();
+  </script>
+</body>
+</html>
