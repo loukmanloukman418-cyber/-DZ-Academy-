@@ -381,6 +381,7 @@
   <h4>⭐ ترقية إلى Premium (500 دج عبر BaridiMob)</h4>
   <input id="baridiRefInput" type="text" placeholder="أدخل رقم العملية / المرجع" style="width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid #cbd5e1;">
   <button onclick="submitPremiumRequest()" style="width:100%;padding:10px;background:#f59e0b;color:#fff;border:none;border-radius:8px;font-weight:bold;">إرسال طلب الاشتراك</button>
+<div id="premiumMsg" style="margin-top:8px;font-size:13px;font-weight:bold;text-align:center;"></div>
 </div>
 
 <!-- قسم متابعة ولي الأمر -->
@@ -699,13 +700,20 @@
       document.getElementById('authModal').classList.add('show');
     }
 // إرسال طلب الاشتراك Premium (BaridiMob / 500 دج)
-async function submitPremiumRequest() {
+
+    async function submitPremiumRequest() {
   const refInput = document.getElementById('baridiRefInput');
+  const msgBox = document.getElementById('premiumMsg');
+  const showMsg = (text, isError = false) => {
+    if (!msgBox) return;
+    msgBox.innerHTML = `<div style="padding:10px;border-radius:8px;background:${isError ? '#fee2e2' : '#dcfce7'};color:${isError ? '#b91c1c' : '#15803d'};border:1px solid ${isError ? '#fca5a5' : '#86efac'};">${text}</div>`;
+  };
+
   const refNum = refInput ? refInput.value.trim() : '';
-  if (!refNum) return alert('يرجى إدخال رقم العملية / المرجع الخاص بـ BaridiMob.');
+  if (!refNum) return showMsg('⚠️ يرجى إدخال رقم العملية / المرجع الخاص بـ BaridiMob.', true);
 
   const { data: { user } } = await db.auth.getUser();
-  if (!user) return alert('يرجى تسجيل الدخول أولاً.');
+  if (!user) return showMsg('⚠️ يرجى تسجيل الدخول أولاً.', true);
 
   const { data: prof } = await db.from('profiles').select('full_name, phone').eq('id', user.id).single();
 
@@ -717,6 +725,11 @@ async function submitPremiumRequest() {
     amount: 500,
     status: 'pending'
   });
+
+  if (error) return showMsg('❌ خطأ في إرسال الطلب: ' + error.message, true);
+  showMsg('✅ تم إرسال طلب الاشتراك بنجاح! سيتم تفعيل حسابك فور مراجعة الدفع من طرف الإدارة.', false);
+  if (refInput) refInput.value = '';
+}
 
   if (error) return alert('خطأ في إرسال الطلب: ' + error.message);
   alert('✅ تم إرسال طلب الاشتراك بنجاح! سيتم تفعيل حسابك فور مراجعة الدفع من طرف الإدارة.');
