@@ -147,6 +147,8 @@
     }
     document.addEventListener('DOMContentLoaded', applyAppleEmojis);
   </script>
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0284c7">
 </head>
 <body>
   <div class="app-shell">
@@ -966,6 +968,11 @@ async function trackStudentByParentCode() {
   }
 
   setInterval(ensureBackBar, 250);
+</script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+  }
 </script>
 </body>
 </html>
