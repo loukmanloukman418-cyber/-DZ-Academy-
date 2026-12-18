@@ -284,6 +284,49 @@
        <div class="tile-sub">مجانية — اضغط لعرض كل المواد</div>
      </div>
      <main>
+       <!-- 📚 صفحة الكتب (كل المواد - مجانية) -->
+    <main class="page" id="booksPage" style="padding:16px;">
+      <div class="sec-title">📚 الكتب حسب المادة <span>كل المواد مجانية</span></div>
+      <div class="grid-3">
+        <div class="tile" onclick="alert('كتاب الفلسفة — قريباً إضافة رابط التحميل!')">
+          <div class="tile-icon" style="background:#fce7f3;">🧠</div>
+          <div class="tile-title">الفلسفة</div>
+        </div>
+        <div class="tile" onclick="alert('كتاب التاريخ والجغرافيا — قريباً إضافة رابط التحميل!')">
+          <div class="tile-icon" style="background:#dbeafe;">🌍</div>
+          <div class="tile-title">تاريخ وجغرافيا</div>
+        </div>
+        <div class="tile" onclick="alert('كتاب الأدب العربي — قريباً إضافة رابط التحميل!')">
+          <div class="tile-icon" style="background:#dcfce7;">📖</div>
+          <div class="tile-title">أدب عربي</div>
+        </div>
+        <div class="tile" onclick="alert('كتاب الرياضيات — قريباً إضافة رابط التحميل!')">
+          <div class="tile-icon" style="background:#e0e7ff;">📐</div>
+          <div class="tile-title">رياضيات</div>
+        </div>
+        <div class="tile" onclick="alert('كتاب العلوم الإسلامية — قريباً إضافة رابط التحميل!')">
+          <div class="tile-icon" style="background:#fef9c3;">☪️</div>
+          <div class="tile-title">إسلامية</div>
+        </div>
+        <div class="tile" onclick="alert('كتاب اللغة الفرنسية — قريباً إضافة رابط التحميل!')">
+          <div class="tile-icon" style="background:#fee2e2;">FR</div>
+          <div class="tile-title">فرنسية</div>
+        </div>
+        <div class="tile" onclick="alert('كتاب اللغة الإنجليزية — قريباً إضافة رابط التحميل!')">
+          <div class="tile-icon" style="background:#ede9fe;">EN</div>
+          <div class="tile-title">إنجليزية</div>
+        </div>
+        <div class="tile" onclick="alert('كتاب العلوم الطبيعية — قريباً إضافة رابط التحميل!')">
+          <div class="tile-icon" style="background:#d1fae5;">🧬</div>
+          <div class="tile-title">علوم طبيعية</div>
+        </div>
+        <div class="tile" onclick="alert('كتاب الفيزياء — قريباً إضافة رابط التحميل!')">
+          <div class="tile-icon" style="background:#e0f2fe;">⚛️</div>
+          <div class="tile-title">فيزياء</div>
+        </div>
+      </div>
+      <button class="btn outline" style="margin-top:16px;" onclick="document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.querySelector('.page').classList.add('active');">رجوع للرئيسية</button>
+    </main>
         <!-- AI ASSISTANT -->
     <main id="page-ai" class="page">
       <div class="sec-title" style="margin-top:0;">🤖 المساعد الذكي AI <span id="aiLimitTxt">متبقي 3/3 أسئلة اليوم</span></div>
