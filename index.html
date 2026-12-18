@@ -681,7 +681,61 @@
       await db.auth.signOut();
       document.getElementById('authModal').classList.add('show');
     }
+// إرسال طلب الاشتراك Premium (BaridiMob / 500 دج)
+async function submitPremiumRequest() {
+  const refInput = document.getElementById('baridiRefInput');
+  const refNum = refInput ? refInput.value.trim() : '';
+  if (!refNum) return alert('يرجى إدخال رقم العملية / المرجع الخاص بـ BaridiMob.');
 
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) return alert('يرجى تسجيل الدخول أولاً.');
+
+  const { data: prof } = await db.from('profiles').select('full_name, phone').eq('id', user.id).single();
+
+  const { error } = await db.from('payment_requests').insert({
+    user_id: user.id,
+    full_name: prof?.full_name || 'تلميذ',
+    phone_or_email: prof?.phone || user.email,
+    reference_number: refNum,
+    amount: 500,
+    status: 'pending'
+  });
+
+  if (error) return alert('خطأ في إرسال الطلب: ' + error.message);
+  alert('✅ تم إرسال طلب الاشتراك بنجاح! سيتم تفعيل حسابك فور مراجعة الدفع من طرف الإدارة.');
+  if (refInput) refInput.value = '';
+}
+
+// ربط ولي الأمر بالتلميذ عبر الكود (DZ-P-XXXXX)
+async function trackStudentByParentCode() {
+  const codeInput = document.getElementById('parentCodeInput');
+  const code = codeInput ? codeInput.value.trim().toUpperCase() : '';
+  const resultBox = document.getElementById('parentTrackResult');
+  if (!code) return alert('أدخل كود التلميذ مثل: DZ-P-12345');
+
+  const { data: student, error } = await db
+    .from('profiles')
+    .select('full_name, stream, xp, streak, daily_minutes')
+    .eq('parent_code', code)
+    .single();
+
+  if (error || !student) {
+    if (resultBox) resultBox.innerHTML = '<p style="color:#e11d48;">❌ لم يتم العثور على تلميذ بهذا الكود.</p>';
+    return;
+  }
+
+  if (resultBox) {
+    resultBox.innerHTML = `
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-top:10px;text-align:right;">
+        <p><strong>👤 التلميذ:</strong> ${student.full_name}</p>
+        <p><strong>📚 الشعبة:</strong> ${student.stream || 'غير محددة'}</p>
+        <p><strong>⚡ النقاط (XP):</strong> ${student.xp || 0} XP</p>
+        <p><strong>🔥 سلسلة المداومة (Streak):</strong> ${student.streak || 0} أيام</p>
+        <p><strong>⏱️ دراسة اليوم:</strong> ${student.daily_minutes || 0} دقيقة</p>
+      </div>
+    `;
+  }
+}
     async function saveProgressToDB(addedXp = 0, addedMinutes = 0) {
       const { data: { session } } = await db.auth.getSession();
       if (!session) return;
