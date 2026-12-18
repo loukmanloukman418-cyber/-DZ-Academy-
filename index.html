@@ -658,6 +658,36 @@ db.auth.getSession().then(({ data, error }) => {
         }
       });
     });
+    // 💾 دالة حفظ النقاط (XP) ودقائق الدراسة في Supabase
+    async function saveProgressToDB(addedXp = 0, addedMinutes = 0) {
+      const { data: { session } } = await db.auth.getSession();
+      if (!session) return; // إذا كان زائر، ما نحفظوش في قاعدة البيانات
+
+      const userId = session.user.id;
+      const { data: prof } = await db
+        .from('profiles')
+        .select('xp, daily_minutes')
+        .eq('id', userId)
+        .single();
+
+      const newXp = (prof?.xp || 0) + addedXp;
+      const newMinutes = (prof?.daily_minutes || 0) + addedMinutes;
+
+      const { error } = await db
+        .from('profiles')
+        .update({ xp: newXp, daily_minutes: newMinutes })
+        .eq('id', userId);
+
+      if (!error) {
+        xp = newXp;
+        if (document.getElementById('xpPill')) document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
+        if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
+        if (document.getElementById('rankXp')) document.getElementById('rankXp').textContent = `${xp} XP`;
+        console.log(`✅ تم حفظ +${addedXp} XP و +${addedMinutes} د في Supabase!`);
+      } else {
+        console.log('خطأ في الحفظ:', error.message);
+      }
+    }
      </script>
     <!-- Auth Modal (تسجيل الدخول وإنشاء حساب) -->
   <div class="modal-overlay show" id="authModal" style="z-index:200;align-items:center;">
