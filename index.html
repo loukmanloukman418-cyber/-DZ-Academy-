@@ -822,6 +822,16 @@ db.auth.getSession().then(({ data, error }) => {
       `;
       document.body.appendChild(bp);
     }
+    // إجبار التلميذ على تسجيل الدخول أو إنشاء حساب أول ما يفتح الموقع
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const { data: { session } } = await db.auth.getSession();
+        if (!session) {
+          const authModal = document.getElementById('authModal');
+          if (authModal) authModal.style.display = 'flex';
+        }
+      } catch (e) {}
+    });
      </script>
     <!-- Auth Modal (تسجيل الدخول وإنشاء حساب) -->
   <div class="modal-overlay show" id="authModal" style="z-index:200;align-items:center;">
