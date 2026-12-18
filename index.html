@@ -503,4 +503,63 @@
         </div>
       </div>
       <div class="content">
-        <div style="text-align:center; font-s
+                <div style="text-align:center; font-size:3.2rem; margin-bottom:6px;">👑</div>
+        <div class="card">
+          <h3 style="text-align:center; color:var(--blue-dark);">استمتع بكل المميزات المتقدمة</h3>
+          <ul class="prem-list">
+            <li>✅ فيديوهات شرح الدروس</li>
+            <li>✅ كتب PDF وموارد تعليمية</li>
+            <li>✅ دردشة التلاميذ</li>
+            <li>✅ مساعد ذكي متقدم</li>
+            <li>✅ اختبارات متقدمة</li>
+            <li>✅ تحميل الدروس دون إنترنت</li>
+          </ul>
+          <div class="price-box">
+            <div class="big">500 دج / شهر</div>
+            <div style="font-size:0.85rem; color:#92400e; font-weight:700;">مدة الاشتراك: 30 يوماً</div>
+          </div>
+          <button class="primary-btn">اشترك الآن</button>
+          <div style="text-align:center; margin-top:10px; font-size:0.82rem; font-weight:700; color:var(--blue-dark);">
+            طرق الدفع: BaridiMob • Binance (USDT)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط التنقل السفلي -->
+    <nav id="bottomNav" class="bottom-nav">
+      <button class="nav-btn active" onclick="go('home')"><span class="ico">🏠</span><span>الرئيسية</span></button>
+      <button class="nav-btn" onclick="go('library')"><span class="ico">📚</span><span>المكتبة</span></button>
+      <button class="nav-btn" onclick="go('schedule')"><span class="ico">📅</span><span>التقويم</span></button>
+      <button class="nav-btn" onclick="go('premium')"><span class="ico">👑</span><span>Premium</span></button>
+    </nav>
+
+  </div>
+
+  <script>
+    function go(id) {
+      var screens = document.querySelectorAll('.screen');
+      for (var i = 0; i < screens.length; i++) {
+        screens[i].style.display = 'none';
+        screens[i].classList.remove('active');
+      }
+      var target = document.getElementById(id);
+      if (target) {
+        if (id === 'splash') {
+          target.style.display = 'flex';
+        } else {
+          target.style.display = 'block';
+        }
+        target.classList.add('active');
+      }
+      var nav = document.getElementById('bottomNav');
+      if (nav) {
+        if (id === 'splash') nav.classList.remove('show');
+        else nav.classList.add('show');
+      }
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
+
