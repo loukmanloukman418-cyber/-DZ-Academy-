@@ -745,11 +745,6 @@ db.auth.getSession().then(({ data, error }) => {
       }
     }
     function openBooksPage() {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      const bp = document.getElementById('booksPage');
-      if (bp) bp.classList.add('active');
-    }
-    function openBooksPage() {
       // إخفاء كل الصفحات الأخرى
       document.querySelectorAll('.page, main').forEach(p => {
         p.classList.remove('active');
