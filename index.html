@@ -512,7 +512,7 @@
         btn.textContent = '⏸ إيقاف مؤقت';
         pomoTimer = setInterval(() => {
           if (pomoLeft > 0) { pomoLeft--; renderPomo(); }
-          else { clearInterval(pomoTimer); pomoTimer = null; xp += 10; document.getElementById('xpPill').textContent = `⭐ ${xp} XP`; document.getElementById('profileXp').textContent = xp; document.getElementById('rankXp').textContent = `${xp} XP`; resetPomodoro(); }
+          else { clearInterval(pomoTimer); pomoTimer = null; xp += 10;saveProgressToDB(10, 25); document.getElementById('xpPill').textContent = `⭐ ${xp} XP`; document.getElementById('profileXp').textContent = xp; document.getElementById('rankXp').textContent = `${xp} XP`; resetPomodoro(); }
         }, 1000);
       }
     }
