@@ -828,7 +828,10 @@ db.auth.getSession().then(({ data, error }) => {
         const { data: { session } } = await db.auth.getSession();
         if (!session) {
           const authModal = document.getElementById('authModal');
-          if (authModal) authModal.style.display = 'flex';
+         if (authModal) {
+  authModal.classList.add('show');
+  authModal.style.display = 'flex';
+}
         }
       } catch (e) {}
     });
