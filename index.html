@@ -921,24 +921,30 @@ async function trackStudentByParentCode() {
 </script>
 <script>
   function goBackHome() {
-    const els = document.querySelectorAll('button, a, div, span');
-    for (const el of els) {
-      if (el.children.length === 0 && el.textContent.trim() === 'الرئيسية') {
-        el.click();
+    // يلقى زر الرئيسية الفعلي (button أو عنصر عنده onclick) ويضغط عليه
+    const all = document.querySelectorAll('button, a, [onclick], div, span');
+    for (const el of all) {
+      if (el.textContent.trim() === 'الرئيسية') {
+        const clickable = el.closest('button, a, [onclick]') || el;
+        clickable.click();
         break;
       }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // ينشئ شريط رجوع ثابت في أعلى كل خانة (ما عدا الرئيسية)
   function ensureBackBar() {
-    // 1. نخفي الزر في الرئيسية، ونبيّنوه فقط في الخانات الأخرى
-    const isHome = Array.from(document.querySelectorAll('button, a, div, span'))
-      .some(el => el.textContent.trim() === 'الأرشيف والامتحانات' && el.offsetParent !== null);
+    // القوائم الرسمية اللي ما نحتاجوش فيها زر رجوع
+    const text = document.body.innerText;
+    const isMainTab =
+      (text.includes('مساء الخير') || text.includes('صباح الخير') || text.includes('العد التنازلي')) || // الرئيسية
+      (text.includes('ترقية إلى Premium') && text.includes('متابعة ولي الأمر')) || // حسابي
+      text.includes('متبقي 3/3 أسئلة اليوم') || // الذكاء AI
+      text.includes('أوائل التلاميذ') || // الكلاسمون
+      text.includes('خطتي الدراسية'); // خطتي
 
     let bar = document.getElementById('cleanBackBar');
-    if (isHome) {
+    if (isMainTab) {
       if (bar) bar.style.display = 'none';
       return;
     }
@@ -948,8 +954,7 @@ async function trackStudentByParentCode() {
       bar.id = 'cleanBackBar';
       bar.style.cssText = 'width:100%;max-width:460px;margin:0 auto 10px;padding:8px 12px 0;box-sizing:border-box;display:flex;justify-content:flex-start;';
       bar.innerHTML = `<button type="button" onclick="goBackHome()" style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:6px 14px;font-size:13px;font-weight:bold;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.06);">→ رجوع</button>`;
-      
-      // يحطه مباشرة تحت الهيدر (أو في بداية التطبيق) باش ما يغطّي حتى كلام
+
       const header = document.querySelector('header');
       if (header && header.parentNode) {
         header.parentNode.insertBefore(bar, header.nextSibling);
