@@ -379,6 +379,11 @@
 <!-- قسم الاشتراك Premium -->
 <div style="margin-top:15px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;">
   <h4>⭐ ترقية إلى Premium (500 دج عبر BaridiMob)</h4>
+  <div style="background:#fffbeb;border:1px dashed #f59e0b;border-radius:10px;padding:10px;margin:8px 0;text-align:center;">
+  <p style="font-size:12px;color:#92400e;margin:0 0 4px;">حول مبلغ <strong>500 دج</strong> عبر BaridiMob إلى الـ RIP التالي:</p>
+  <strong id="myRipNumber" style="font-size:14px;color:#1e293b;direction:ltr;display:inline-block;">00799999004462424096</strong>
+  <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('myRipNumber').textContent); this.textContent='تم النسخ ✅'; setTimeout(()=>this.textContent='نسخ الرقم', 1500);" style="margin-right:8px;padding:4px 10px;background:#f59e0b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">نسخ الرقم</button>
+</div>
   <input id="baridiRefInput" type="text" placeholder="أدخل رقم العملية / المرجع" style="width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid #cbd5e1;">
   <button onclick="submitPremiumRequest()" style="width:100%;padding:10px;background:#f59e0b;color:#fff;border:none;border-radius:8px;font-weight:bold;">إرسال طلب الاشتراك</button>
 <div id="premiumMsg" style="margin-top:8px;font-size:13px;font-weight:bold;text-align:center;"></div>
