@@ -20,6 +20,14 @@
       --border: #334155; --primary-light: #172554; --gold-light: #451a03; --green-light: #064e3b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+        img.emoji {
+      height: 1.15em;
+      width: 1.15em;
+      margin: 0 .08em;
+      vertical-align: -0.18em;
+      display: inline-block;
+    }
+
     body { background: #cbd5e1; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
     .app-shell { width: 100%; max-width: 430px; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 118px; box-shadow: 0 0 30px rgba(0,0,0,0.15); overflow-x: hidden; }
     .topbar { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
@@ -120,6 +128,30 @@
     .modal-box { width: 100%; max-width: 430px; background: var(--card); border-radius: 24px 24px 0 0; padding: 20px 18px 26px; }
     .pay-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; font-size: 12.5px; margin: 12px 0; line-height: 1.6; }
   </style>
+    <script>
+    function applyAppleEmojis() {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let node;
+      const emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+      const nodes = [];
+      while ((node = walker.nextNode())) {
+        if (emojiRegex.test(node.nodeValue)) nodes.push(node);
+      }
+      nodes.forEach(n => {
+        const span = document.createElement('span');
+        span.innerHTML = n.nodeValue.replace(
+          /(\p{Emoji_Presentation}|\p{Extended_Pictographic})/gu,
+          match => {
+            const code = [...match].map(c => c.codePointAt(0).toString(16)).join('-');
+            return `<img class="emoji" alt="${match}" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/${code}.png" onerror="this.replaceWith(document.createTextNode('${match}'))">`;
+          }
+        );
+        n.parentNode.replaceChild(span, n);
+      });
+    }
+    document.addEventListener('DOMContentLoaded', applyAppleEmojis);
+  </script>
+
 </head>
 <body>
   <div class="app-shell">
