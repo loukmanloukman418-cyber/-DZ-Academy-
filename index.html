@@ -728,6 +728,8 @@ function openResetModal() {
   document.getElementById('resetStepEmail').style.display = 'block';
   document.getElementById('resetStepNewPass').style.display = 'none';
   document.getElementById('resetMsg').style.display = 'none';
+  const oldBtns = document.getElementById('resetSupportBtns');
+  if (oldBtns) oldBtns.remove();
   document.getElementById('resetModal').classList.add('show');
 }
 
@@ -753,8 +755,8 @@ async function sendPasswordReset() {
       'resetMsg',
       'الحسابات المسجّلة برقم الهاتف لا تستقبل رسائل الاستعادة. يرجى التواصل مع الدعم عبر تيليغرام أو واتساب لإعادة تعيين كلمة المرور.'
     );
+    
   }
-
   if (!raw.includes('@')) {
     return showResetMsg('resetMsg', 'يرجى إدخال بريد إلكتروني صحيح.');
   }
