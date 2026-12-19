@@ -1015,18 +1015,59 @@
 
     function updateOfficialCountdown() {
      const EXAM_DATES = {
-  '1AP': '2027-03-02T08:00:00+01:00',
-  '2AP': '2027-03-02T08:00:00+01:00',
-  '3AP': '2027-03-02T08:00:00+01:00',
-  '4AP': '2027-03-02T08:00:00+01:00',
-  '5AP': '2027-03-02T08:00:00+01:00',
-  '1AM': '2027-03-01T08:00:00+01:00',
-  '2AM': '2027-03-01T08:00:00+01:00',
-  '3AM': '2027-03-01T08:00:00+01:00',
-  '4AM': '2027-05-09T08:00:00+01:00',
-  '1AS': '2027-03-01T08:00:00+01:00',
-  '2AS': '2027-03-01T08:00:00+01:00',
-  '3AS': '2027-05-09T08:00:00+01:00'
+function updateOfficialCountdown() {
+  const spec = typeof getStudentSpec === 'function'
+    ? getStudentSpec()
+    : { level: currentUserLevel || '2AS', stream: currentUserStream || 'آداب وفلسفة' };
+
+  const rawLvl = String(currentUserLevel || (spec && spec.level) || '2AS').toUpperCase().trim();
+  const stream = (spec && spec.stream) || currentUserStream || 'البرنامج العام';
+
+  const EXAM_CONFIG = {
+    '1AP': { date: '2027-03-02T08:00:00+01:00', title: 'امتحانات السنة 1 ابتدائي 2027' },
+    '2AP': { date: '2027-03-02T08:00:00+01:00', title: 'امتحانات السنة 2 ابتدائي 2027' },
+    '3AP': { date: '2027-03-02T08:00:00+01:00', title: 'امتحانات السنة 3 ابتدائي 2027' },
+    '4AP': { date: '2027-03-02T08:00:00+01:00', title: 'امتحانات السنة 4 ابتدائي 2027' },
+    '5AP': { date: '2027-03-02T08:00:00+01:00', title: 'امتحانات السنة 5 ابتدائي 2027' },
+
+    '1AM': { date: '2027-03-01T08:00:00+01:00', title: 'امتحانات السنة 1 متوسط 2027' },
+    '2AM': { date: '2027-03-01T08:00:00+01:00', title: 'امتحانات السنة 2 متوسط 2027' },
+    '3AM': { date: '2027-03-01T08:00:00+01:00', title: 'امتحانات السنة 3 متوسط 2027' },
+    '4AM': { date: '2027-05-09T08:00:00+01:00', title: 'شهادة التعليم المتوسط BEM 2027' },
+
+    '1AS': { date: '2027-03-01T08:00:00+01:00', title: 'امتحانات السنة 1 ثانوي 2027' },
+    '2AS': { date: '2027-03-01T08:00:00+01:00', title: 'امتحانات السنة 2 ثانوي 2027' },
+    '3AS': { date: '2027-05-09T08:00:00+01:00', title: 'بكالوريا الجزائر 2027' }
+  };
+
+  let cfg = EXAM_CONFIG[rawLvl];
+  if (!cfg) {
+    if (rawLvl.includes('4AM') || rawLvl.includes('BEM')) cfg = EXAM_CONFIG['4AM'];
+    else if (rawLvl.includes('3AS') || rawLvl.includes('BAC')) cfg = EXAM_CONFIG['3AS'];
+    else if (rawLvl.includes('AP') || rawLvl.includes('ابتدائي')) cfg = EXAM_CONFIG['3AP'];
+    else if (rawLvl.includes('AM') || rawLvl.includes('متوسط')) cfg = EXAM_CONFIG['2AM'];
+    else cfg = EXAM_CONFIG['2AS'];
+  }
+
+  const target = Date.parse(cfg.date);
+  const diff = Math.max(0, target - Date.now());
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+
+  const elTitle = document.getElementById('examCdTitle');
+  const elSub = document.getElementById('examCdSub');
+  const elDays = document.getElementById('cdDays');
+  const elHours = document.getElementById('cdHours');
+  const elMins = document.getElementById('cdMins');
+
+  if (elTitle) elTitle.textContent = '⏳ ' + cfg.title;
+  if (elSub) elSub.textContent = `${rawLvl} · ${stream} — توقيت رسمي`;
+  if (elDays) elDays.textContent = String(days).padStart(3, '0');
+  if (elHours) elHours.textContent = String(hours).padStart(2, '0');
+  if (elMins) elMins.textContent = String(mins).padStart(2, '0');
+}
 };
 
 function getExamTargetDate(spec) {
