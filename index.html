@@ -1500,6 +1500,245 @@ async function trackStudentByParentCode() {
 
 <script>
   const ADMIN_EMAIL = "loukmanloukman418@gmail.com";
+  <!-- 1) داخل نافذة التسجيل (#signupExtra) -->
+<select id="authLevel" class="chat-input" onchange="syncStreamSelectByLevel('authLevel', 'authStream')">
+  <option value="1AS">1AS (أولى ثانوي)</option>
+  <option value="2AS" selected>2AS (ثانية ثانوي)</option>
+  <option value="3AS">3AS (ثالثة ثانوي)</option>
+</select>
+<select id="authStream" class="chat-input"></select>
+
+<!-- 2) داخل وسم <script> الأساسي في أسفل الصفحة، بعد تعريف db وقبل DOMContentLoaded -->
+<script>
+  // --- بداية الكتلة اللي بعثتهالك ---
+  const DZ_CURRICULUM_BY_LEVEL = {
+    '1AS': {
+      'جذع مشترك آداب': {
+        core: ['اللغة العربية وآدابها', 'التاريخ والجغرافيا', 'اللغة الفرنسية'],
+        subjects: [
+          { name: 'اللغة العربية وآدابها', coeff: 4, weight: 3.1, icon: '📖', color: '#8b5cf6' },
+          { name: 'التاريخ والجغرافيا', coeff: 3, weight: 2.4, icon: '🌍', color: '#ec4899' },
+          { name: 'اللغة الفرنسية', coeff: 3, weight: 2.2, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'الرياضيات', coeff: 3, weight: 2.0, icon: '📐', color: '#ef4444' },
+          { name: 'اللغة الإنجليزية', coeff: 2, weight: 1.8, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.5, icon: '☪️', color: '#eab308' },
+          { name: 'علوم الطبيعة والحياة', coeff: 2, weight: 1.2, icon: '🧬', color: '#16a34a' },
+          { name: 'العلوم الفيزيائية', coeff: 2, weight: 1.2, icon: '⚛️', color: '#0284c7' }
+        ]
+      },
+      'جذع مشترك علوم وتكنولوجيا': {
+        core: ['الرياضيات', 'العلوم الفيزيائية', 'علوم الطبيعة والحياة'],
+        subjects: [
+          { name: 'الرياضيات', coeff: 5, weight: 3.3, icon: '📐', color: '#ef4444' },
+          { name: 'العلوم الفيزيائية', coeff: 4, weight: 2.9, icon: '⚛️', color: '#0284c7' },
+          { name: 'علوم الطبيعة والحياة', coeff: 4, weight: 2.9, icon: '🧬', color: '#16a34a' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, weight: 1.8, icon: '📖', color: '#8b5cf6' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, weight: 1.5, icon: '🌍', color: '#ec4899' },
+          { name: 'اللغة الفرنسية', coeff: 2, weight: 1.5, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة الإنجليزية', coeff: 2, weight: 1.5, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.2, icon: '☪️', color: '#eab308' }
+        ]
+      }
+    },
+    '2AS': {
+      'آداب وفلسفة': {
+        core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'],
+        subjects: [
+          { name: 'الفلسفة', coeff: 5, weight: 3.2, icon: 'Φ', color: '#16a34a' },
+          { name: 'اللغة العربية وآدابها', coeff: 5, weight: 3.2, icon: '📖', color: '#8b5cf6' },
+          { name: 'التاريخ والجغرافيا', coeff: 4, weight: 2.3, icon: '🌍', color: '#ec4899' },
+          { name: 'اللغة الفرنسية', coeff: 3, weight: 1.9, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة الإنجليزية', coeff: 3, weight: 1.9, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.4, icon: '☪️', color: '#eab308' },
+          { name: 'الرياضيات', coeff: 2, weight: 1.3, icon: '📐', color: '#ef4444' }
+        ]
+      },
+      'علوم تجريبية': {
+        core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'],
+        subjects: [
+          { name: 'علوم الطبيعة والحياة', coeff: 5, weight: 3.2, icon: '🧬', color: '#16a34a' },
+          { name: 'العلوم الفيزيائية', coeff: 5, weight: 3.0, icon: '⚛️', color: '#0284c7' },
+          { name: 'الرياضيات', coeff: 5, weight: 3.0, icon: '📐', color: '#ef4444' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, weight: 1.7, icon: '📖', color: '#8b5cf6' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, weight: 1.4, icon: '🌍', color: '#ec4899' },
+          { name: 'اللغة الفرنسية', coeff: 2, weight: 1.4, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة الإنجليزية', coeff: 2, weight: 1.4, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.2, icon: '☪️', color: '#eab308' }
+        ]
+      },
+      'تسيير واقتصاد': {
+        core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'],
+        subjects: [
+          { name: 'التسيير المحاسبي والمالي', coeff: 5, weight: 3.2, icon: '📊', color: '#0284c7' },
+          { name: 'الاقتصاد والمناجمنت', coeff: 5, weight: 3.0, icon: '💹', color: '#16a34a' },
+          { name: 'الرياضيات', coeff: 4, weight: 2.7, icon: '📐', color: '#ef4444' },
+          { name: 'التاريخ والجغرافيا', coeff: 3, weight: 2.1, icon: '🌍', color: '#ec4899' },
+          { name: 'القانون', coeff: 2, weight: 1.5, icon: '⚖️', color: '#475569' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, weight: 1.7, icon: '📖', color: '#8b5cf6' },
+          { name: 'اللغة الفرنسية', coeff: 2, weight: 1.4, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة الإنجليزية', coeff: 2, weight: 1.4, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.2, icon: '☪️', color: '#eab308' }
+        ]
+      },
+      'رياضيات': {
+        core: ['الرياضيات', 'العلوم الفيزيائية'],
+        subjects: [
+          { name: 'الرياضيات', coeff: 6, weight: 3.5, icon: '📐', color: '#ef4444' },
+          { name: 'العلوم الفيزيائية', coeff: 5, weight: 3.1, icon: '⚛️', color: '#0284c7' },
+          { name: 'علوم الطبيعة والحياة', coeff: 2, weight: 1.5, icon: '🧬', color: '#16a34a' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, weight: 1.7, icon: '📖', color: '#8b5cf6' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, weight: 1.3, icon: '🌍', color: '#ec4899' },
+          { name: 'اللغة الفرنسية', coeff: 2, weight: 1.3, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة الإنجليزية', coeff: 2, weight: 1.3, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.2, icon: '☪️', color: '#eab308' }
+        ]
+      },
+      'تقني رياضي': {
+        core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'],
+        subjects: [
+          { name: 'التكنولوجيا / الهندسة', coeff: 6, weight: 3.4, icon: '⚙️', color: '#0ea5e9' },
+          { name: 'الرياضيات', coeff: 5, weight: 3.0, icon: '📐', color: '#ef4444' },
+          { name: 'العلوم الفيزيائية', coeff: 5, weight: 3.0, icon: '⚛️', color: '#0284c7' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, weight: 1.7, icon: '📖', color: '#8b5cf6' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, weight: 1.3, icon: '🌍', color: '#ec4899' },
+          { name: 'اللغة الفرنسية', coeff: 2, weight: 1.3, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة الإنجليزية', coeff: 2, weight: 1.3, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.2, icon: '☪️', color: '#eab308' }
+        ]
+      },
+      'لغات أجنبية': {
+        core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'],
+        subjects: [
+          { name: 'اللغة الإنجليزية', coeff: 5, weight: 3.1, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'اللغة الفرنسية', coeff: 5, weight: 3.1, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة العربية وآدابها', coeff: 4, weight: 2.8, icon: '📖', color: '#8b5cf6' },
+          { name: 'اللغة الأجنبية الثالثة', coeff: 4, weight: 2.5, icon: '🌐', color: '#0ea5e9' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, weight: 1.4, icon: '🌍', color: '#ec4899' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.2, icon: '☪️', color: '#eab308' },
+          { name: 'الرياضيات', coeff: 2, weight: 1.2, icon: '🧮', color: '#ef4444' }
+        ]
+      }
+    },
+    '3AS': {
+      'آداب وفلسفة': {
+        core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'],
+        focusMode: 'BAC_REVISION',
+        subjects: [
+          { name: 'الفلسفة', coeff: 6, weight: 3.6, icon: 'Φ', color: '#16a34a' },
+          { name: 'اللغة العربية وآدابها', coeff: 6, weight: 3.6, icon: '📖', color: '#8b5cf6' },
+          { name: 'التاريخ والجغرافيا', coeff: 4, weight: 2.5, icon: '🌍', color: '#ec4899' },
+          { name: 'اللغة الفرنسية', coeff: 3, weight: 1.9, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة الإنجليزية', coeff: 3, weight: 1.9, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.5, icon: '☪️', color: '#eab308' },
+          { name: 'الرياضيات', coeff: 2, weight: 1.3, icon: '📐', color: '#ef4444' }
+        ]
+      },
+      'علوم تجريبية': {
+        core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'],
+        focusMode: 'BAC_REVISION',
+        subjects: [
+          { name: 'علوم الطبيعة والحياة', coeff: 6, weight: 3.6, icon: '🧬', color: '#16a34a' },
+          { name: 'العلوم الفيزيائية', coeff: 5, weight: 3.1, icon: '⚛️', color: '#0284c7' },
+          { name: 'الرياضيات', coeff: 5, weight: 3.1, icon: '📐', color: '#ef4444' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, weight: 1.7, icon: '📖', color: '#8b5cf6' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, weight: 1.4, icon: '🌍', color: '#ec4899' },
+          { name: 'اللغة الفرنسية', coeff: 2, weight: 1.4, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة الإنجليزية', coeff: 2, weight: 1.4, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.3, icon: '☪️', color: '#eab308' },
+          { name: 'الفلسفة', coeff: 2, weight: 1.3, icon: 'Φ', color: '#14b8a6' }
+        ]
+      },
+      'تسيير واقتصاد': {
+        core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'],
+        focusMode: 'BAC_REVISION',
+        subjects: [
+          { name: 'التسيير المحاسبي والمالي', coeff: 6, weight: 3.6, icon: '📊', color: '#0284c7' },
+          { name: 'الاقتصاد والمناجمنت', coeff: 5, weight: 3.1, icon: '💹', color: '#16a34a' },
+          { name: 'الرياضيات', coeff: 5, weight: 3.0, icon: '📐', color: '#ef4444' },
+          { name: 'التاريخ والجغرافيا', coeff: 4, weight: 2.3, icon: '🌍', color: '#ec4899' },
+          { name: 'القانون', coeff: 2, weight: 1.5, icon: '⚖️', color: '#475569' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, weight: 1.7, icon: '📖', color: '#8b5cf6' },
+          { name: 'اللغة الفرنسية', coeff: 2, weight: 1.4, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة الإنجليزية', coeff: 2, weight: 1.4, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.3, icon: '☪️', color: '#eab308' },
+          { name: 'الفلسفة', coeff: 2, weight: 1.3, icon: 'Φ', color: '#14b8a6' }
+        ]
+      },
+      'رياضيات': {
+        core: ['الرياضيات', 'العلوم الفيزيائية'],
+        focusMode: 'BAC_REVISION',
+        subjects: [
+          { name: 'الرياضيات', coeff: 7, weight: 3.8, icon: '📐', color: '#ef4444' },
+          { name: 'العلوم الفيزيائية', coeff: 6, weight: 3.4, icon: '⚛️', color: '#0284c7' },
+          { name: 'علوم الطبيعة والحياة', coeff: 2, weight: 1.5, icon: '🧬', color: '#16a34a' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, weight: 1.7, icon: '📖', color: '#8b5cf6' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, weight: 1.3, icon: '🌍', color: '#ec4899' },
+          { name: 'اللغة الفرنسية', coeff: 2, weight: 1.3, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة الإنجليزية', coeff: 2, weight: 1.3, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.3, icon: '☪️', color: '#eab308' },
+          { name: 'الفلسفة', coeff: 2, weight: 1.3, icon: 'Φ', color: '#14b8a6' }
+        ]
+      },
+      'تقني رياضي': {
+        core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'],
+        focusMode: 'BAC_REVISION',
+        subjects: [
+          { name: 'التكنولوجيا / الهندسة', coeff: 7, weight: 3.7, icon: '⚙️', color: '#0ea5e9' },
+          { name: 'الرياضيات', coeff: 6, weight: 3.3, icon: '📐', color: '#ef4444' },
+          { name: 'العلوم الفيزيائية', coeff: 6, weight: 3.3, icon: '⚛️', color: '#0284c7' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, weight: 1.7, icon: '📖', color: '#8b5cf6' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, weight: 1.3, icon: '🌍', color: '#ec4899' },
+          { name: 'اللغة الفرنسية', coeff: 2, weight: 1.3, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة الإنجليزية', coeff: 2, weight: 1.3, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.3, icon: '☪️', color: '#eab308' },
+          { name: 'الفلسفة', coeff: 2, weight: 1.3, icon: 'Φ', color: '#14b8a6' }
+        ]
+      },
+      'لغات أجنبية': {
+        core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'],
+        focusMode: 'BAC_REVISION',
+        subjects: [
+          { name: 'اللغة الإنجليزية', coeff: 5, weight: 3.2, icon: '🇬🇧', color: '#2563eb' },
+          { name: 'اللغة الفرنسية', coeff: 5, weight: 3.2, icon: '🇫🇷', color: '#6366f1' },
+          { name: 'اللغة العربية وآدابها', coeff: 5, weight: 3.2, icon: '📖', color: '#8b5cf6' },
+          { name: 'اللغة الأجنبية الثالثة', coeff: 4, weight: 2.6, icon: '🌐', color: '#0ea5e9' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, weight: 1.4, icon: '🌍', color: '#ec4899' },
+          { name: 'العلوم الإسلامية', coeff: 2, weight: 1.3, icon: '☪️', color: '#eab308' },
+          { name: 'الفلسفة', coeff: 2, weight: 1.3, icon: 'Φ', color: '#14b8a6' },
+          { name: 'الرياضيات', coeff: 2, weight: 1.2, icon: '🧮', color: '#ef4444' }
+        ]
+      }
+    }
+  };
+  function getLevelStreams(level = '2AS') { return Object.keys(DZ_CURRICULUM_BY_LEVEL[level] || DZ_CURRICULUM_BY_LEVEL['2AS']); }
+  function syncStreamSelectByLevel(levelSelectId, streamSelectId, preferredStream = '') {
+    const lvlEl = document.getElementById(levelSelectId), strEl = document.getElementById(streamSelectId);
+    if (!lvlEl || !strEl) return;
+    const streams = getLevelStreams(lvlEl.value);
+    strEl.innerHTML = streams.map(s => `<option value="${s}">${s}</option>`).join('');
+    if (preferredStream && streams.includes(preferredStream)) strEl.value = preferredStream;
+  }
+  function getCurriculumForStudent(level = '2AS', stream = 'آداب وفلسفة') {
+    const lvl = DZ_CURRICULUM_BY_LEVEL[level] || DZ_CURRICULUM_BY_LEVEL['2AS'];
+    const matchKey = Object.keys(lvl).find(k => stream.includes(k)) || Object.keys(lvl)[0];
+    return { level, stream: matchKey, ...lvl[matchKey] };
+  }
+  function buildFocusedWeeklyPlan(level, stream, days = ['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة']) {
+    const spec = getCurriculumForStudent(level, stream), pool = [];
+    spec.subjects.forEach(sub => { const repeats = spec.core.includes(sub.name) ? 3 : (sub.coeff >= 4 ? 2 : 1); for (let i = 0; i < repeats; i++) pool.push(sub); });
+    const slots = ['06:00 - 08:00', '16:00 - 18:00', '19:30 - 21:30']; let idx = 0;
+    return days.map(day => ({ day, items: slots.map(time => { const sub = pool[idx++ % pool.length], isCore = spec.core.includes(sub.name); return { time, subject: sub.name, coeff: sub.coeff, isCore, tag: isCore ? 'مادة أساسية (تركيز)' : `معامل ${sub.coeff}`, icon: sub.icon, color: sub.color, done: false }; }) }));
+  }
+  async function applyStudentOnboarding(userId, fullName, level, stream) {
+    const spec = getCurriculumForStudent(level, stream), plan = buildFocusedWeeklyPlan(spec.level, spec.stream);
+    localStorage.setItem('dz_student_spec', JSON.stringify({ fullName, level: spec.level, stream: spec.stream, core: spec.core, plan }));
+    if (userId && typeof db !== 'undefined') await db.from('profiles').update({ full_name: fullName, stream: spec.stream }).eq('id', userId);
+    return spec;
+  }
+  // --- نهاية الكتلة ---
+
+  document.addEventListener('DOMContentLoaded', () => syncStreamSelectByLevel('authLevel', 'authStream', 'آداب وفلسفة'));
+</script>
 
   // التحقق إذا كان المستخدم الحالي هو الأدمن لإظهار الزر
 async function checkAdminAccess() {
