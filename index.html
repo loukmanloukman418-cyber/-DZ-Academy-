@@ -365,7 +365,7 @@
         </div>
         <div style="margin-top:12px;text-align:right;">
           <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:4px;">
-            <span id="profXpText">0 XP</span><span>الهدف التالي: 100 XP</span>
+        <span id="profXpText">0 XP</span><span id="profNextGoal">الهدف التالي: 100 XP</span>
           </div>
           <div style="height:7px;background:rgba(255,255,255,0.25);border-radius:99px;overflow:hidden;">
             <div id="profXpBar" style="height:100%;width:0%;background:#fbbf24;border-radius:99px;"></div>
@@ -375,11 +375,11 @@
       </div>
 
       <div class="stats-row">
-        <div class="stat-box"><strong>16.25</strong><span>المعدل</span></div>
-        <div class="stat-box"><strong>3</strong><span>أيام متتالية</span></div>
-        <div class="stat-box"><strong id="profileXp">45</strong><span>XP</span></div>
-        <div class="stat-box"><strong>12</strong><span>اختبار</span></div>
-      </div>
+  <div class="stat-box"><strong id="profAvg">0</strong><span>المعدل</span></div>
+  <div class="stat-box"><strong id="profStreak">0</strong><span>أيام متتالية</span></div>
+  <div class="stat-box"><strong id="profileXp">0</strong><span>XP</span></div>
+  <div class="stat-box"><strong id="profExams">0</strong><span>اختبار</span></div>
+</div>
 <!-- قسم الاشتراك Premium -->
 <div style="margin-top:15px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;">
   <h4>⭐ ترقية إلى Premium (500 دج عبر BaridiMob)</h4>
@@ -713,6 +713,33 @@ window.supabaseClient = db;
         document.getElementById('profXpText').textContent = `${xp} XP`;
         document.getElementById('rankXp').textContent = `${xp} XP`;
       }
+      // تحديث المستوى والهدف التالي وشريط التقدم تلقائياً من XP
+const curXp = typeof prof.xp === 'number' ? prof.xp : 0;
+const lvl = Math.floor(curXp / 100) + 1;
+const titles = ['مبتدئ', 'مثابر', 'مجتهد', 'متفوق', 'نجم البكالوريا'];
+const lvlTitle = titles[Math.min(lvl - 1, titles.length - 1)];
+
+const elLevel = document.getElementById('profLevel');
+if (elLevel) elLevel.textContent = `المستوى ${lvl} — ${lvlTitle}`;
+
+const elNextGoal = document.getElementById('profNextGoal');
+if (elNextGoal) elNextGoal.textContent = `الهدف التالي: ${lvl * 100} XP`;
+
+const elBar = document.getElementById('profXpBar');
+if (elBar) elBar.style.width = `${curXp % 100}%`;
+
+// تحديث الإحصائيات الخاصة بكل حساب
+const elAvg = document.getElementById('profAvg');
+if (elAvg) elAvg.textContent = prof.average || 0;
+
+const elStreak = document.getElementById('profStreak');
+if (elStreak) elStreak.textContent = prof.streak || 0;
+
+const elExams = document.getElementById('profExams');
+if (elExams) elExams.textContent = prof.exams_count || 0;
+
+const elStudy = document.getElementById('profileTotalTime');
+if (elStudy) elStudy.textContent = `⏱️ مجموع الدراسة اليوم: ${prof.study_minutes_today || 0} د`;
       isPremium = !!prof.is_premium;
       document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
       document.getElementById('profilePlan').textContent = isPremium ? 'Premium' : 'مجاني';
