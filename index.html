@@ -674,12 +674,49 @@ if (fWrap) fWrap.style.display = mode === 'login' ? 'block' : 'none';
       el.style.color = isError ? 'var(--red)' : 'var(--green)';
       el.style.display = 'block';
     }
-    function showResetMsg(id, text, isError = true) {
+  function showResetMsg(id, text, isError = true) {
   const el = document.getElementById(id);
   if (!el) return;
   el.textContent = text;
   el.style.color = isError ? 'var(--red)' : 'var(--green)';
   el.style.display = 'block';
+  if (id === 'resetMsg') {
+    const oldBtns = document.getElementById('resetSupportBtns');
+    if (oldBtns) oldBtns.remove();
+  }
+}
+
+function showResetSupportButtons(phoneText) {
+  const msgEl = document.getElementById('resetMsg');
+  if (!msgEl) return;
+  const oldBtns = document.getElementById('resetSupportBtns');
+  if (oldBtns) oldBtns.remove();
+
+  const wrap = document.createElement('div');
+  wrap.id = 'resetSupportBtns';
+  wrap.style.cssText = 'display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 10px;';
+
+  const tgBtn = document.createElement('a');
+  tgBtn.href = 'https://t.me/Loukman28';
+  tgBtn.target = '_blank';
+  tgBtn.rel = 'noopener noreferrer';
+  tgBtn.textContent = 'تواصل عبر تيليغرام';
+  tgBtn.style.cssText = 'flex:1;min-width:130px;text-align:center;padding:10px 12px;border-radius:12px;background:#229ED9;color:#fff;font-size:12px;font-weight:700;text-decoration:none;';
+
+  const displayPhone = phoneText.replace(/@dz-academy\.app$/i, '');
+  const waMsg = encodeURIComponent(
+    `السلام عليكم، نسيت كلمة المرور لحسابي في DZ Academy.\nرقم الهاتف: ${displayPhone}`
+  );
+  const waBtn = document.createElement('a');
+  waBtn.href = `https://wa.me/213562150530?text=${waMsg}`;
+  waBtn.target = '_blank';
+  waBtn.rel = 'noopener noreferrer';
+  waBtn.textContent = 'تواصل عبر واتساب';
+  waBtn.style.cssText = 'flex:1;min-width:130px;text-align:center;padding:10px 12px;border-radius:12px;background:#25D366;color:#fff;font-size:12px;font-weight:700;text-decoration:none;';
+
+  wrap.appendChild(tgBtn);
+  wrap.appendChild(waBtn);
+  msgEl.insertAdjacentElement('afterend', wrap);
 }
 
 function openResetModal() {
