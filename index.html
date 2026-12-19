@@ -976,5 +976,119 @@ async function trackStudentByParentCode() {
     navigator.serviceWorker.register('/sw.js');
   }
 </script>
+  <!-- لوحة تحكم الأدمن السرية -->
+<div id="adminPanelModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.85); z-index:9999; padding:16px; overflow-y:auto;">
+  <div style="background:#fff; color:#0f172a; max-width:430px; margin:20px auto; border-radius:16px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
+      <h3 style="margin:0; font-size:17px;">👑 لوحة تحكم الأدمن</h3>
+      <button onclick="document.getElementById('adminPanelModal').style.display='none'" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:6px 12px; cursor:pointer; font-weight:bold;">إغلاق</button>
+    </div>
+    <div id="adminRequestsList" style="display:flex; flex-direction:column; gap:10px;">
+      <p style="text-align:center; color:#64748b;">جاري تحميل الطلبات...</p>
+    </div>
+  </div>
+</div>
+
+<!-- زر عائم يظهر للأدمن فقط -->
+<button id="adminFabBtn" onclick="openAdminPanel()" style="display:none; position:fixed; bottom:80px; left:16px; z-index:900; background:#0284c7; color:#fff; border:none; border-radius:50px; padding:10px 16px; font-weight:bold; box-shadow:0 4px 12px rgba(2,132,199,0.4); cursor:pointer;">
+  👑 الإدارة
+</button>
+
+<script>
+  const ADMIN_EMAIL = "loukmanloukman418@gmail.com";
+
+  // التحقق إذا كان المستخدم الحالي هو الأدمن لإظهار الزر
+  async function checkAdminAccess() {
+    try {
+      const client = window.supabaseClient || window.sb || window._supabase || window.supabase;
+      if (!client || !client.auth) return;
+      const { data: { user } } = await client.auth.getUser();
+      if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+        document.getElementById('adminFabBtn').style.display = 'block';
+      }
+    } catch (e) { console.log(e); }
+  }
+  setTimeout(checkAdminAccess, 2000);
+
+  async function openAdminPanel() {
+    const modal = document.getElementById('adminPanelModal');
+    const list = document.getElementById('adminRequestsList');
+    modal.style.display = 'block';
+    list.innerHTML = '<p style="text-align:center; color:#64748b;">جاري تحميل الطلبات...</p>';
+
+    const client = window.supabaseClient || window.sb || window._supabase || window.supabase;
+    const { data, error } = await client
+      .from('payment_requests')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      list.innerHTML = `<p style="color:#ef4444; text-align:center;">خطأ: ${error.message}</p>`;
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      list.innerHTML = '<p style="text-align:center; color:#64748b;">لا توجد طلبات دفع حالياً.</p>';
+      return;
+    }
+
+    list.innerHTML = data.map(req => {
+      const isPending = req.status === 'pending';
+      const statusBadge = isPending
+        ? '<span style="background:#fef3c7; color:#b45309; padding:3px 8px; border-radius:6px; font-size:12px;">⏳ قيد المراجعة</span>'
+        : req.status === 'approved'
+        ? '<span style="background:#dcfce7; color:#15803d; padding:3px 8px; border-radius:6px; font-size:12px;">✅ مقبول</span>'
+        : '<span style="background:#fee2e2; color:#b91c1c; padding:3px 8px; border-radius:6px; font-size:12px;">❌ مرفوض</span>';
+
+      return `
+        <div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong>${req.full_name || 'تلميذ'}</strong>
+            ${statusBadge}
+          </div>
+          <div style="font-size:13px; color:#475569; margin-bottom:4px;">📧 ${req.phone_or_email || '-'}</div>
+          <div style="font-size:13px; color:#0f172a; margin-bottom:4px;">🔢 رقم العملية: <strong>${req.reference_number || '-'}</strong></div>
+          <div style="font-size:13px; color:#475569; margin-bottom:10px;">💰 المبلغ: ${req.amount || 500} دج</div>
+          ${isPending ? `
+            <div style="display:flex; gap:8px;">
+              <button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✅ قبول وتفعيل</button>
+              <button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">❌ رفض</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function handlePayment(requestId, userId, newStatus) {
+    const client = window.supabaseClient || window.sb || window._supabase || window.supabase;
+    
+    // 1. تحديث حالة الطلب في payment_requests
+    const { error: reqError } = await client
+      .from('payment_requests')
+      .update({ status: newStatus })
+      .eq('id', requestId);
+
+    if (reqError) {
+      alert('خطأ في تحديث الطلب: ' + reqError.message);
+      return;
+    }
+
+    // 2. إذا تم القبول، تفعيل is_premium في profiles
+    if (newStatus === 'approved' && userId) {
+      const { error: profError } = await client
+        .from('profiles')
+        .update({ is_premium: true })
+        .eq('id', userId);
+
+      if (profError) {
+        alert('تم قبول الطلب لكن فشل تفعيل الحساب: ' + profError.message);
+        return;
+      }
+    }
+
+    openAdminPanel(); // تحديث القائمة فوراً
+  }
+</script>
 </body>
 </html>
