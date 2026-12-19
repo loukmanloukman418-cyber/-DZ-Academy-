@@ -530,13 +530,39 @@
       <div id="authMsg" style="font-size:12px;color:var(--red);text-align:center;margin-bottom:8px;display:none;"></div>
 
       <button class="btn" id="authSubmitBtn" onclick="handleAuthSubmit()">دخول</button>
+      <div id="forgotPassWrap" style="text-align:center;margin-top:10px;">
+  <button type="button" onclick="openResetModal()" style="background:none;border:none;color:var(--primary);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;">نسيت كلمة المرور؟</button>
+</div>
     </div>
   </div>
+  <!-- Reset Password Modal -->
+<div class="modal-overlay" id="resetModal" style="position:fixed;inset:0;z-index:100000;align-items:center;justify-content:center;">
+  <div class="modal-box" style="border-radius:24px;margin:16px;max-width:390px;">
+    <div id="resetStepEmail">
+      <div style="text-align:center;margin-bottom:12px;">
+        <div style="font-size:18px;font-weight:900;">استعادة كلمة المرور</div>
+        <div style="font-size:12px;color:var(--muted);">أدخل البريد الإلكتروني الذي سجّلت به ليصلك رابط إعادة التعيين</div>
+      </div>
+      <input class="chat-input" id="resetEmailInput" type="text" placeholder="البريد الإلكتروني أو رقم الهاتف" style="width:100%;margin-bottom:10px;direction:ltr;text-align:right;" />
+      <div id="resetMsg" style="font-size:12px;text-align:center;margin-bottom:8px;display:none;"></div>
+      <button class="btn" id="resetSendBtn" onclick="sendPasswordReset()" style="width:100%;margin-bottom:8px;">إرسال رابط الاستعادة</button>
+      <button class="btn outline" onclick="closeResetModal()" style="width:100%;">إلغاء</button>
+    </div>
+    <div id="resetStepNewPass" style="display:none;">
+      <div style="text-align:center;margin-bottom:12px;">
+        <div style="font-size:18px;font-weight:900;">كلمة مرور جديدة</div>
+        <div style="font-size:12px;color:var(--muted);">أدخل كلمة المرور الجديدة لحسابك (6 أحرف على الأقل)</div>
+      </div>
+      <input class="chat-input" id="newPassInput" type="password" placeholder="كلمة المرور الجديدة" style="width:100%;margin-bottom:10px;direction:ltr;text-align:right;" />
+      <div id="newPassMsg" style="font-size:12px;text-align:center;margin-bottom:8px;display:none;"></div>
+      <button class="btn" id="newPassSaveBtn" onclick="saveNewPassword()" style="width:100%;">حفظ كلمة المرور</button>
+    </div>
+  </div>
+</div>
 
   <script>
     let isPremium = false, xp = 45, aiLeft = 3, currentUserStream = 'آداب وفلسفة';
-    let studySeconds = parseInt(localStorage.getItem('dz_study_sec') || '0', 10);
-
+   let studySeconds = 0;
     function openPage(name) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       const t = document.getElementById('page-' + name);
@@ -639,6 +665,8 @@ window.supabaseClient = db;
       document.getElementById('tabSignup').className = mode === 'signup' ? 'btn' : 'btn outline';
       document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'دخول' : 'إنشاء الحساب الآن';
       document.getElementById('authMsg').style.display = 'none';
+      const fWrap = document.getElementById('forgotPassWrap');
+if (fWrap) fWrap.style.display = mode === 'login' ? 'block' : 'none';
     }
     function showAuthMsg(text, isError = true) {
       const el = document.getElementById('authMsg');
@@ -646,6 +674,118 @@ window.supabaseClient = db;
       el.style.color = isError ? 'var(--red)' : 'var(--green)';
       el.style.display = 'block';
     }
+    function showResetMsg(id, text, isError = true) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.style.color = isError ? 'var(--red)' : 'var(--green)';
+  el.style.display = 'block';
+}
+
+function openResetModal() {
+  const authEmailEl = document.getElementById('authEmail');
+  const resetInput = document.getElementById('resetEmailInput');
+  if (authEmailEl && resetInput && authEmailEl.value.trim()) {
+    resetInput.value = authEmailEl.value.trim();
+  }
+  document.getElementById('resetStepEmail').style.display = 'block';
+  document.getElementById('resetStepNewPass').style.display = 'none';
+  document.getElementById('resetMsg').style.display = 'none';
+  document.getElementById('resetModal').classList.add('show');
+}
+
+function closeResetModal() {
+  document.getElementById('resetModal').classList.remove('show');
+}
+
+function showNewPassStep() {
+  document.getElementById('resetStepEmail').style.display = 'none';
+  document.getElementById('resetStepNewPass').style.display = 'block';
+  document.getElementById('newPassMsg').style.display = 'none';
+  document.getElementById('resetModal').classList.add('show');
+}
+
+async function sendPasswordReset() {
+  const raw = document.getElementById('resetEmailInput').value.trim();
+  if (!raw) return showResetMsg('resetMsg', 'يرجى إدخال البريد الإلكتروني أو رقم الهاتف.');
+
+  const clean = raw.replace(/\s+/g, '');
+  const isPhone = /^(0|\+213|213)?[567]\d{8}$/.test(clean);
+  if (isPhone || clean.toLowerCase().endsWith('@dz-academy.app')) {
+    return showResetMsg(
+      'resetMsg',
+      'الحسابات المسجّلة برقم الهاتف لا تستقبل رسائل الاستعادة. يرجى التواصل مع الدعم عبر تيليغرام أو واتساب لإعادة تعيين كلمة المرور.'
+    );
+  }
+
+  if (!raw.includes('@')) {
+    return showResetMsg('resetMsg', 'يرجى إدخال بريد إلكتروني صحيح.');
+  }
+
+  const btn = document.getElementById('resetSendBtn');
+  btn.disabled = true;
+  btn.textContent = 'جاري الإرسال...';
+
+  try {
+    const { error } = await db.auth.resetPasswordForEmail(raw, {
+      redirectTo: 'https://dz-academy-app.vercel.app'
+    });
+    if (error) {
+      showResetMsg('resetMsg', 'تعذّر إرسال الرابط: ' + error.message);
+    } else {
+      showResetMsg(
+        'resetMsg',
+        'تم إرسال رابط الاستعادة إلى بريدك الإلكتروني. تفحّص صندوق الوارد أو الرسائل غير المرغوب فيها (Spam).',
+        false
+      );
+    }
+  } catch (e) {
+    showResetMsg('resetMsg', 'حدث خطأ في الاتصال. حاول مرة أخرى.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'إرسال رابط الاستعادة';
+  }
+}
+
+async function saveNewPassword() {
+  const newPass = document.getElementById('newPassInput').value.trim();
+  if (newPass.length < 6) {
+    return showResetMsg('newPassMsg', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل.');
+  }
+
+  const btn = document.getElementById('newPassSaveBtn');
+  btn.disabled = true;
+  btn.textContent = 'جاري الحفظ...';
+
+  try {
+    const { error } = await db.auth.updateUser({ password: newPass });
+    if (error) {
+      showResetMsg('newPassMsg', 'حدث خطأ: ' + error.message);
+    } else {
+      showResetMsg('newPassMsg', 'تم تغيير كلمة المرور بنجاح! جاري الدخول...', false);
+      history.replaceState(null, '', window.location.pathname);
+      setTimeout(() => {
+        closeResetModal();
+        location.reload();
+      }, 1500);
+    }
+  } catch (e) {
+    showResetMsg('newPassMsg', 'حدث خطأ في الاتصال. حاول مرة أخرى.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'حفظ كلمة المرور';
+  }
+}
+
+db.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    showNewPassStep();
+  }
+});
+
+if (window.location.hash && window.location.hash.includes('type=recovery')) {
+  showNewPassStep();
+}
 
   async function handleAuthSubmit() {
       const rawInput = document.getElementById('authEmail').value.trim();
