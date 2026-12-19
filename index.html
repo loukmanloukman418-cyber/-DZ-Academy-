@@ -258,47 +258,50 @@
 
       <div class="sec-title">الأقسام والمراجع <span>🔒 = للمشتركين فقط</span></div>
       <div class="grid-2">
-        <div class="tile" onclick="openPage('ai')">
-          <div class="tile-icon" style="background:#e0e7ff;">🤖</div>
-          <div class="tile-title">المساعد الذكي AI</div>
-          <div class="tile-sub">إجابة فورية على دروسك</div>
-        </div>
+        <!-- السطر 1 -->
         <div class="tile" onclick="openPage('ranking')">
           <div class="tile-icon" style="background:#fef9c3;">🏆</div>
           <div class="tile-title">الكلاسمون (الترتيب)</div>
           <div class="tile-sub">ترتيب التلاميذ الأوائل</div>
-        </div>
-        <div class="tile" onclick="openPage('flashcards')">
-          <div class="tile-icon" style="background:#eff6ff;">🗂️</div>
-          <div class="tile-title">بطاقات المراجعة</div>
-          <div class="tile-sub">أسئلة حسب سنتك وشعبتك</div>
         </div>
         <div class="tile" onclick="openPage('profile')">
           <div class="tile-icon" style="background:#ecfdf5;">📊</div>
           <div class="tile-title">إحصائياتي</div>
           <div class="tile-sub">المعدل وساعات الدراسة</div>
         </div>
+
+        <!-- السطر 2 -->
         <div class="tile" onclick="openBooksPage()">
           <div class="tile-icon" style="background:#dcfce7;">📚</div>
           <div class="tile-title">ملخصات وكتب</div>
           <div class="tile-sub">مواد وكتب سنتك فقط</div>
         </div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات سريعة ⚡', 'books')">
-          <div class="lock-badge">🔒 Premium</div>
-          <div class="tile-icon" style="background:#fef3c7;">⚡</div>
-          <div class="tile-title">دروس وملخصات سريعة ⚡</div>
-          <div class="tile-sub">مراجعة مركّزة للمشتركين</div>
-        </div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('الأسئلة والاختبارات المتكررة', 'exams')">
-          <div class="lock-badge">🔒 Premium</div>
-          <div class="tile-icon" style="background:#fee2e2;">📝</div>
-          <div class="tile-title">الاختبارات المتكررة</div>
-          <div class="tile-sub">أهم أسئلة الامتحانات</div>
-        </div>
         <div class="tile" onclick="openBooksPage()">
           <div class="tile-icon" style="background:#dcfce7;">📖</div>
           <div class="tile-title">الكتب</div>
           <div class="tile-sub">مجانية — حسب سنتك وشعبتك</div>
+        </div>
+
+        <!-- السطر 3 -->
+        <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات متقدمة ⚡', 'books')">
+          <div class="lock-badge">🔒 Premium</div>
+          <div class="tile-icon" style="background:#fef3c7;">⚡</div>
+          <div class="tile-title">دروس وملخصات متقدمة</div>
+          <div class="tile-sub">مراجعة مركّزة للمشتركين</div>
+        </div>
+        <div class="tile locked-item" onclick="handlePremiumFeature('الاختبارات المتقدمة 📝', 'exams')">
+          <div class="lock-badge">🔒 Premium</div>
+          <div class="tile-icon" style="background:#fee2e2;">📝</div>
+          <div class="tile-title">الاختبارات المتقدمة</div>
+          <div class="tile-sub">أهم أسئلة الامتحانات</div>
+        </div>
+
+        <!-- السطر 4 -->
+        <div class="tile locked-item" style="grid-column: 1 / -1;" onclick="handlePremiumFeature('فيديوهات تعليمية للدروس والاختبارات والفروض 🎬', 'videos')">
+          <div class="lock-badge">🔒 Premium</div>
+          <div class="tile-icon" style="background:#ede9fe;">🎬</div>
+          <div class="tile-title">فيديوهات تعليمية (دروس، اختبارات وفروض)</div>
+          <div class="tile-sub">شرح مصوّر وحلول مفصّلة حسب سنتك وشعبتك</div>
         </div>
       </div>
     </main>
