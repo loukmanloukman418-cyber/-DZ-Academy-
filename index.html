@@ -20,7 +20,7 @@
       --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
       --border: #334155; --primary-light: #172554; --gold-light: #451a03; --green-light: #064e3b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
     img.emoji {
       height: 1.15em; width: 1.15em; margin: 0 .08em; vertical-align: -0.18em; display: inline-block;
     }
@@ -123,6 +123,26 @@
     .modal-overlay.show { display: flex; }
     .modal-box { width: 100%; max-width: 430px; background: var(--card); border-radius: 24px 24px 0 0; padding: 20px 18px 26px; }
     .pay-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; font-size: 12.5px; margin: 12px 0; line-height: 1.6; }
+
+    /* واجهة خطتي المتطورة */
+    .dzp-wrap{display:flex;flex-direction:column;gap:12px}
+    .dzp-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);padding:6px;border-radius:14px;border:1px solid var(--border)}
+    .dzp-tab{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;padding:9px 6px;border-radius:10px;cursor:pointer}
+    .dzp-tab.active{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff}
+    .dzp-hero{background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+    .dzp-ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:conic-gradient(#22c55e var(--pct,75%),rgba(255,255,255,.22) 0);position:relative;flex-shrink:0}
+    .dzp-ring::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card)}
+    .dzp-ring span{position:relative;z-index:1;color:var(--text)}
+    .dzp-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    .dzp-day{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:6px 2px;text-align:center;font-size:10px;font-weight:800;cursor:pointer}
+    .dzp-day.active{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+    .dzp-slot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin-bottom:8px;border-right:4px solid #2563eb;background:var(--card);cursor:pointer;border-top:1px solid var(--border);border-left:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .dzp-slot.done{opacity:.62;text-decoration:line-through}
+    .dzp-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border)}
+    .dzp-row:last-child{border-bottom:none}
+    .dzp-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .dzp-chip{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer}
+    .dzp-chip.active{background:#2563eb;color:#fff;border-color:#2563eb}
   </style>
   <script>
     function applyAppleEmojis() {
@@ -134,6 +154,7 @@
         if (emojiRegex.test(node.nodeValue)) nodes.push(node);
       }
       nodes.forEach(n => {
+        if (n.parentElement && n.parentElement.closest('script, style, textarea, input, select')) return;
         const span = document.createElement('span');
         span.innerHTML = n.nodeValue.replace(
           /(\p{Emoji_Presentation}|\p{Extended_Pictographic})/gu,
@@ -148,15 +169,15 @@
     document.addEventListener('DOMContentLoaded', applyAppleEmojis);
   </script>
   <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0284c7">
+  <meta name="theme-color" content="#0284c7">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-     <div class="brand-logo" style="padding: 0; overflow: hidden; background: transparent;">
-  <img src="/Gemini_Generated_Image_bb6789c44bb1ea1c.png" alt="DZ Academy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
-</div>
+        <div class="brand-logo" style="padding: 0; overflow: hidden; background: transparent;">
+          <img src="/Gemini_Generated_Image_bb6789c44bb1ea1c.png" alt="DZ Academy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+        </div>
         <div><div class="brand-title">DZ Academy 🇩🇿</div><div class="brand-sub">منصة التفوق الجزائرية</div></div>
       </div>
       <div class="top-actions">
@@ -365,7 +386,7 @@
         </div>
         <div style="margin-top:12px;text-align:right;">
           <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:4px;">
-        <span id="profXpText">0 XP</span><span id="profNextGoal">الهدف التالي: 100 XP</span>
+            <span id="profXpText">0 XP</span><span id="profNextGoal">الهدف التالي: 100 XP</span>
           </div>
           <div style="height:7px;background:rgba(255,255,255,0.25);border-radius:99px;overflow:hidden;">
             <div id="profXpBar" style="height:100%;width:0%;background:#fbbf24;border-radius:99px;"></div>
@@ -375,56 +396,57 @@
       </div>
 
       <div class="stats-row">
-  <div class="stat-box"><strong id="profAvg">0</strong><span>المعدل</span></div>
-  <div class="stat-box"><strong id="profStreak">0</strong><span>أيام متتالية</span></div>
-  <div class="stat-box"><strong id="profileXp">0</strong><span>XP</span></div>
-  <div class="stat-box"><strong id="profExams">0</strong><span>اختبار</span></div>
-</div>
-<!-- قسم الاشتراك Premium -->
-<div style="margin-top:15px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;">
-  <h4>⭐ ترقية إلى Premium (500 دج عبر BaridiMob)</h4>
-  <div style="background:#fffbeb;border:1px dashed #f59e0b;border-radius:10px;padding:10px;margin:8px 0;text-align:center;">
-  <p style="font-size:12px;color:#92400e;margin:0 0 4px;">حول مبلغ <strong>500 دج</strong> عبر BaridiMob إلى الـ RIP التالي:</p>
-  <strong id="myRipNumber" style="font-size:14px;color:#1e293b;direction:ltr;display:inline-block;">00799999004462424096</strong>
-  <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('myRipNumber').textContent); this.textContent='تم النسخ ✅'; setTimeout(()=>this.textContent='نسخ الرقم', 1500);" style="margin-right:8px;padding:4px 10px;background:#f59e0b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">نسخ الرقم</button>
-</div>
-  <input id="baridiRefInput" type="text" placeholder="أدخل رقم العملية / المرجع" style="width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid #cbd5e1;">
-  <button onclick="submitPremiumRequest()" style="width:100%;padding:10px;background:#f59e0b;color:#fff;border:none;border-radius:8px;font-weight:bold;">إرسال طلب الاشتراك</button>
-<div id="premiumMsg" style="margin-top:8px;font-size:13px;font-weight:bold;text-align:center;"></div>
-</div>
+        <div class="stat-box"><strong id="profAvg">0</strong><span>المعدل</span></div>
+        <div class="stat-box"><strong id="profStreak">0</strong><span>أيام متتالية</span></div>
+        <div class="stat-box"><strong id="profileXp">0</strong><span>XP</span></div>
+        <div class="stat-box"><strong id="profExams">0</strong><span>اختبار</span></div>
+      </div>
 
-<!-- قسم متابعة ولي الأمر -->
-<div style="margin-top:15px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;">
-  <h4>👨‍👩‍👦 متابعة ولي الأمر</h4>
-  <input id="parentCodeInput" type="text" placeholder="أدخل كود التلميذ (مثال: DZ-P-12345)" style="width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid #cbd5e1;">
-  <button onclick="trackStudentByParentCode()" style="width:100%;padding:10px;background:#0ea5e9;color:#fff;border:none;border-radius:8px;font-weight:bold;">عرض تقدم التلميذ</button>
-  <div id="parentTrackResult"></div>
-</div>
-<!-- زر الدعم عبر تليجرام (بدون إظهار اليوزر) -->
-<a href="https://t.me/Loukman28" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin:8px 0;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;text-decoration:none;color:#0f172a;">
-  <div style="display:flex;align-items:center;gap:10px;">
-    <span style="font-size:20px;">💬</span>
-    <div style="text-align:right;">
-      <div style="font-weight:bold;font-size:14px;color:#0369a1;">الدعم والاستفسار (تليجرام)</div>
-      <div style="font-size:11px;color:#64748b;">تواصل معنا مباشرة عبر تليجرام</div>
-    </div>
-  </div>
-  <span style="color:#0284c7;font-size:14px;font-weight:bold;">←</span>
-</a>
+      <!-- قسم الاشتراك Premium -->
+      <div style="margin-top:15px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card);">
+        <h4>⭐ ترقية إلى Premium (500 دج عبر BaridiMob)</h4>
+        <div style="background:#fffbeb;border:1px dashed #f59e0b;border-radius:10px;padding:10px;margin:8px 0;text-align:center;">
+          <p style="font-size:12px;color:#92400e;margin:0 0 4px;">حول مبلغ <strong>500 دج</strong> عبر BaridiMob إلى الـ RIP التالي:</p>
+          <strong id="myRipNumber" style="font-size:14px;color:#1e293b;direction:ltr;display:inline-block;">00799999004462424096</strong>
+          <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('myRipNumber').textContent); this.textContent='تم النسخ ✅'; setTimeout(()=>this.textContent='نسخ الرقم', 1500);" style="margin-right:8px;padding:4px 10px;background:#f59e0b;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;">نسخ الرقم</button>
+        </div>
+        <input id="baridiRefInput" type="text" placeholder="أدخل رقم العملية / المرجع" style="width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);">
+        <button onclick="submitPremiumRequest()" style="width:100%;padding:10px;background:#f59e0b;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">إرسال طلب الاشتراك</button>
+        <div id="premiumMsg" style="margin-top:8px;font-size:13px;font-weight:bold;text-align:center;"></div>
+      </div>
 
-<!-- زر الدعم عبر واتساب (بدون إظهار الرقم) -->
-<a href="https://wa.me/213562150530" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin:8px 0;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;text-decoration:none;color:#0f172a;">
-  <div style="display:flex;align-items:center;gap:10px;">
-    <span style="font-size:20px;">📱</span>
-    <div style="text-align:right;">
-      <div style="font-weight:bold;font-size:14px;color:#15803d;">الدعم والاستفسار (واتساب)</div>
-      <div style="font-size:11px;color:#64748b;">تواصل معنا مباشرة عبر واتساب</div>
-    </div>
-  </div>
-  <span style="color:#16a34a;font-size:14px;font-weight:bold;">←</span>
-</a>
-<!-- زر تسجيل الخروج -->
-<button onclick="logoutUser()" style="width:100%;margin-top:15px;padding:10px;background:#ef4444;color:#fff;border:none;border-radius:8px;font-weight:bold;">تسجيل الخروج</button>
+      <!-- قسم متابعة ولي الأمر -->
+      <div style="margin-top:15px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card);">
+        <h4>👨‍👩‍👦 متابعة ولي الأمر</h4>
+        <input id="parentCodeInput" type="text" placeholder="أدخل كود التلميذ (مثال: DZ-P-12345)" style="width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);">
+        <button onclick="trackStudentByParentCode()" style="width:100%;padding:10px;background:#0ea5e9;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">عرض تقدم التلميذ</button>
+        <div id="parentTrackResult"></div>
+      </div>
+
+      <a href="https://t.me/Loukman28" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin:8px 0;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;text-decoration:none;color:#0f172a;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">💬</span>
+          <div style="text-align:right;">
+            <div style="font-weight:bold;font-size:14px;color:#0369a1;">الدعم والاستفسار (تليجرام)</div>
+            <div style="font-size:11px;color:#64748b;">تواصل معنا مباشرة عبر تليجرام</div>
+          </div>
+        </div>
+        <span style="color:#0284c7;font-size:14px;font-weight:bold;">←</span>
+      </a>
+
+      <a href="https://wa.me/213562150530" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin:8px 0;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;text-decoration:none;color:#0f172a;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:20px;">📱</span>
+          <div style="text-align:right;">
+            <div style="font-weight:bold;font-size:14px;color:#15803d;">الدعم والاستفسار (واتساب)</div>
+            <div style="font-size:11px;color:#64748b;">تواصل معنا مباشرة عبر واتساب</div>
+          </div>
+        </div>
+        <span style="color:#16a34a;font-size:14px;font-weight:bold;">←</span>
+      </a>
+
+      <button onclick="logoutUser()" style="width:100%;margin-top:15px;padding:10px;background:#ef4444;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">تسجيل الخروج</button>
+
       <div class="sec-title">🏆 أوسمتي وإنجازاتي</div>
       <div class="card" style="padding:12px;">
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;">
@@ -437,11 +459,9 @@
 
       <div class="sec-title">👑 الاشتراك والمتابعة</div>
       <div class="card">
-       <div class="list-item" onclick="openSubscriptionStatus()">
+        <div class="list-item" onclick="openSubscriptionStatus()">
           <div class="li-left"><div class="li-icon" style="background:#fef3c7;">👑</div><div><div class="li-title">حالة الاشتراك</div><div class="li-sub">500 دج/شهر · بريدي موب / USDT</div></div></div>
           <span class="li-val" id="profilePlan">مجاني</span>
-        </div>
-        <div class="list-item" onclick="toggleDemoPremium()">
         </div>
       </div>
 
@@ -464,38 +484,136 @@
           <span class="li-val" style="color:var(--red);">←</span>
         </div>
       </div>
-   
     </main>
-       <!-- صفحة خطتي الدراسية (Premium) -->
-<section class="page" id="page-plan">
-  <div class="sec-title">📅 خطتي الدراسية المخصّصة</div>
-  <div class="card" style="padding:16px;">
-    <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">
-      الشعبة الحالية: <strong id="planStreamLabel">آداب وفلسفة</strong>
-    </div>
-    <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">
-      كم ساعة عندك للمراجعة اليوم؟
-    </label>
-    <select class="chat-input" id="planHoursSelect" style="width:100%;margin-bottom:10px;">
-      <option value="2">ساعتان يومياً (120 دقيقة)</option>
-      <option value="3" selected>3 ساعات يومياً (180 دقيقة)</option>
-      <option value="4">4 ساعات يومياً (240 دقيقة)</option>
-      <option value="6">6 ساعات يومياً (360 دقيقة)</option>
-    </select>
-    <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">
-      الفترة المفضّلة للدراسة
-    </label>
-    <select class="chat-input" id="planPeriodSelect" style="width:100%;margin-bottom:12px;">
-      <option value="evening" selected>المساء (بعد الدوام)</option>
-      <option value="morning">الصباح الباكر</option>
-      <option value="mixed">موزّعة (صباح + مساء)</option>
-    </select>
-    <button type="button" class="btn" onclick="generateStudyPlan()" style="width:100%;">
-      توليد خطتي اليومية الآن
-    </button>
-  </div>
-  <div id="planOutput" style="margin-top:12px;"></div>
-</section>
+
+    <!-- صفحة خطتي الدراسية المتطورة (خارج main) -->
+    <section class="page" id="page-plan">
+      <div class="dzp-wrap">
+        <div class="dzp-tabs">
+          <button type="button" class="dzp-tab active" data-dzptab="schedule" onclick="switchDzpTab('schedule')">📅 المخطط</button>
+          <button type="button" class="dzp-tab" data-dzptab="builder" onclick="switchDzpTab('builder')">✨ برنامجي الذكي</button>
+          <button type="button" class="dzp-tab" data-dzptab="overview" onclick="switchDzpTab('overview')">📊 الإنجاز</button>
+        </div>
+
+        <!-- 1) المخطط الأسبوعي / اليومي -->
+        <div id="dzp-panel-schedule">
+          <div class="card" style="padding:12px;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div style="font-weight:900;font-size:15px;">مخططي الأسبوعي — <span id="planStreamLabel">آداب وفلسفة</span></div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="dzp-chip active" id="btnModeWeekly" onclick="setPlanMode('weekly')">أسبوعي</button>
+                <button type="button" class="dzp-chip" id="btnModeDaily" onclick="setPlanMode('daily')">يومي</button>
+              </div>
+            </div>
+            <div class="dzp-days" id="dzpDaysBar"></div>
+          </div>
+
+          <div id="dzpScheduleList"></div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+            <button type="button" class="btn outline" onclick="openManualSlotModal()">✏️ تعديل الجدول</button>
+            <button type="button" class="btn" onclick="regenerateSmartWeek()">🔄 إعادة التوليد</button>
+          </div>
+
+          <div id="dzpManualEditor" class="card" style="display:none;padding:12px;margin-top:10px;">
+            <div style="font-weight:800;margin-bottom:8px;">إضافة / تعديل حصة يدوياً</div>
+            <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+              <select id="dzpSubSelect" class="chat-input"></select>
+              <input id="dzpStartInput" type="time" class="chat-input" value="16:00">
+              <input id="dzpEndInput" type="time" class="chat-input" value="17:30">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:6px;">
+              <input id="dzpNoteInput" type="text" class="chat-input" placeholder="مثال: دروس وتمارين">
+              <button type="button" class="btn" style="width:auto;" onclick="saveManualSlot()">حفظ الحصة</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2) إنشاء برنامجي الذكي -->
+        <div id="dzp-panel-builder" style="display:none;">
+          <div class="card" style="padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div style="font-weight:900;font-size:15px;">إنشاء برنامجي الذكي</div>
+              <span style="font-size:11px;color:var(--muted);">1. الإعدادات ← 2. المواد ← 3. المراجعة</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+              <div>
+                <label style="font-size:11px;color:var(--muted);">المستوى</label>
+                <select id="dzpLevelSelect" class="chat-input" style="width:100%;" onchange="renderBuilderSubjects()">
+                  <option value="2AS" selected>2AS</option>
+                  <option value="3AS">3AS (بكالوريا)</option>
+                  <option value="1AS">1AS</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px;color:var(--muted);">الشعبة</label>
+                <select id="dzpStreamSelect" class="chat-input" style="width:100%;" onchange="syncStreamAndRebuild()">
+                  <option value="آداب وفلسفة" selected>آداب وفلسفة</option>
+                  <option value="علوم تجريبية">علوم تجريبية</option>
+                  <option value="رياضيات">رياضيات</option>
+                  <option value="تقني رياضي">تقني رياضي</option>
+                  <option value="تسيير واقتصاد">تسيير واقتصاد</option>
+                  <option value="لغات أجنبية">لغات أجنبية</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="font-weight:800;font-size:13px;margin-bottom:6px;">المواد والوقت (ساعات أسبوعية)</div>
+            <div id="dzpBuilderSubjects"></div>
+
+            <div class="dzp-row" style="margin-top:8px;">
+              <div>
+                <div style="font-weight:800;font-size:13px;">⚡ جدول تلقائي ذكي</div>
+                <div style="font-size:11px;color:var(--muted);">توليد البرنامج تلقائياً حسب المعامل</div>
+              </div>
+              <input id="dzpAutoToggle" type="checkbox" checked onchange="renderBuilderSubjects()">
+            </div>
+
+            <div style="margin-top:10px;">
+              <div style="font-size:12px;font-weight:800;">أوقاتك المفضلة</div>
+              <div class="dzp-chips" id="dzpTimeChips">
+                <button type="button" class="dzp-chip" data-slot="06:00-08:00" onclick="toggleTimeChip(this)">06:00-08:00</button>
+                <button type="button" class="dzp-chip active" data-slot="16:00-18:00" onclick="toggleTimeChip(this)">16:00-18:00</button>
+                <button type="button" class="dzp-chip active" data-slot="19:00-21:00" onclick="toggleTimeChip(this)">19:00-21:00</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn" style="width:100%;margin-top:14px;" onclick="applySmartBuilderToWeek()">✨ إنشاء برنامجي الذكي</button>
+          </div>
+        </div>
+
+        <!-- 3) الإنجاز والمهام القادمة -->
+        <div id="dzp-panel-overview" style="display:none;">
+          <div class="dzp-hero">
+            <div>
+              <div style="font-size:16px;font-weight:900;">مرحباً <span id="dzpUserName">لقمان</span> 👋</div>
+              <div id="dzpHeroSub" style="font-size:12px;opacity:.9;">2AS آداب وفلسفة</div>
+              <div style="font-size:11px;opacity:.85;margin-top:4px;">"مع التخطيط الجيد .. نصل إلى القمة"</div>
+            </div>
+            <div class="dzp-ring" id="dzpProgressRing" style="--pct:75%;">
+              <span id="dzpProgressPct">75%</span>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+            <div class="card" style="padding:12px;text-align:center;margin-bottom:0;">
+              <div style="font-size:11px;color:var(--muted);">متتالياً 🔥</div>
+              <div style="font-size:18px;font-weight:900;">6 أيام</div>
+            </div>
+            <div class="card" style="padding:12px;text-align:center;margin-bottom:0;">
+              <div style="font-size:11px;color:var(--muted);">أسبوعياً 🏆</div>
+              <div id="dzpWeeklyHours" style="font-size:18px;font-weight:900;">28h</div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:12px;margin-top:10px;">
+            <div style="font-weight:900;margin-bottom:8px;">مهام قادمة</div>
+            <div id="dzpUpcomingList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- العداد العائم للوقت المقضي في التطبيق -->
     <div class="floating-time">🔥 <span id="floatMins">0</span> د اليوم</div>
@@ -504,10 +622,10 @@
     <nav class="bottom-nav">
       <button class="nav-btn active" data-page="home" onclick="openPage('home')"><span class="ico">🏠</span>الرئيسية</button>
       <button class="nav-btn" data-page="ai" onclick="openPage('ai')"><span class="ico">🤖</span>الذكاء AI</button>
-   <button class="nav-btn" data-page="plan" onclick="handlePremiumFeature('خطتي الدراسية', 'plan')">
-  <span id="planPremiumBadge" style="position:absolute;top:-5px;left:50%;transform:translateX(-50%);background:#fef3c7;color:#b45309;font-size:9px;font-weight:800;padding:1px 5px;border-radius:6px;white-space:nowrap;">Premium</span>
-  <span class="ico">📅</span>خطتي
-</button>
+      <button class="nav-btn" data-page="plan" onclick="handlePremiumFeature('خطتي الدراسية', 'plan')">
+        <span id="planPremiumBadge" style="position:absolute;top:-5px;left:50%;transform:translateX(-50%);background:#fef3c7;color:#b45309;font-size:9px;font-weight:800;padding:1px 5px;border-radius:6px;white-space:nowrap;">Premium</span>
+        <span class="ico">📅</span>خطتي
+      </button>
       <button class="nav-btn" data-page="ranking" onclick="openPage('ranking')"><span class="ico">🏆</span>الكلاسمون</button>
       <button class="nav-btn" data-page="profile" onclick="openPage('profile')"><span class="ico">👤</span>حسابي</button>
     </nav>
@@ -520,13 +638,13 @@
       <div style="font-size:17px;font-weight:900;text-align:center;margin:6px 0;" id="modalFeatureTitle">محتوى Premium</div>
       <div style="font-size:13px;color:var(--muted);text-align:center;">اشترك في <strong>DZ Academy Premium</strong> بسعر <strong>500 دج/شهر</strong> لفتح جميع الكتب والاختبارات المتكررة.</div>
       <div class="pay-box">• <strong>بريدي موب (BaridiMob)</strong><br>• <strong>USDT (TRC20)</strong></div>
-    <button class="btn gold" style="margin-bottom:8px;" onclick="closePremiumModal(); openPage('profile'); setTimeout(() => { const el = document.getElementById('baridiRefInput'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); } }, 150);">طلب التفعيل الآن</button>
+      <button class="btn gold" style="margin-bottom:8px;" onclick="closePremiumModal(); openPage('profile'); setTimeout(() => { const el = document.getElementById('baridiRefInput'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); } }, 150);">طلب التفعيل الآن</button>
       <button class="btn outline" onclick="closePremiumModal()">إغلاق</button>
     </div>
   </div>
 
-  <!-- Auth Modal (تسجيل الدخول وإنشاء حساب) -->
-<div class="modal-overlay show" id="authModal" style="position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;background:#f1f5f9;">
+  <!-- Auth Modal -->
+  <div class="modal-overlay show" id="authModal" style="position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;background:#f1f5f9;">
     <div class="modal-box" style="border-radius:24px;margin:16px;max-width:390px;">
       <div style="text-align:center;margin-bottom:12px;">
         <div style="font-size:34px;">🎓</div>
@@ -562,89 +680,149 @@
 
       <button class="btn" id="authSubmitBtn" onclick="handleAuthSubmit()">دخول</button>
       <div id="forgotPassWrap" style="text-align:center;margin-top:10px;">
-  <button type="button" onclick="openResetModal()" style="background:none;border:none;color:var(--primary);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;">نسيت كلمة المرور؟</button>
-</div>
+        <button type="button" onclick="openResetModal()" style="background:none;border:none;color:var(--primary);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;">نسيت كلمة المرور؟</button>
+      </div>
     </div>
   </div>
+
   <!-- Reset Password Modal -->
-<div class="modal-overlay" id="resetModal" style="position:fixed;inset:0;z-index:100000;align-items:center;justify-content:center;">
-  <div class="modal-box" style="border-radius:24px;margin:16px;max-width:390px;">
-    <div id="resetStepEmail">
-      <div style="text-align:center;margin-bottom:12px;">
-        <div style="font-size:18px;font-weight:900;">استعادة كلمة المرور</div>
-        <div style="font-size:12px;color:var(--muted);">أدخل البريد الإلكتروني الذي سجّلت به ليصلك رابط إعادة التعيين</div>
+  <div class="modal-overlay" id="resetModal" style="position:fixed;inset:0;z-index:100000;align-items:center;justify-content:center;">
+    <div class="modal-box" style="border-radius:24px;margin:16px;max-width:390px;">
+      <div id="resetStepEmail">
+        <div style="text-align:center;margin-bottom:12px;">
+          <div style="font-size:18px;font-weight:900;">استعادة كلمة المرور</div>
+          <div style="font-size:12px;color:var(--muted);">أدخل البريد الإلكتروني الذي سجّلت به ليصلك رابط إعادة التعيين</div>
+        </div>
+        <input class="chat-input" id="resetEmailInput" type="text" placeholder="البريد الإلكتروني أو رقم الهاتف" style="width:100%;margin-bottom:10px;direction:ltr;text-align:right;" />
+        <div id="resetMsg" style="font-size:12px;text-align:center;margin-bottom:8px;display:none;"></div>
+        <button class="btn" id="resetSendBtn" onclick="sendPasswordReset()" style="width:100%;margin-bottom:8px;">إرسال رابط الاستعادة</button>
+        <button class="btn outline" onclick="closeResetModal()" style="width:100%;">إلغاء</button>
       </div>
-      <input class="chat-input" id="resetEmailInput" type="text" placeholder="البريد الإلكتروني أو رقم الهاتف" style="width:100%;margin-bottom:10px;direction:ltr;text-align:right;" />
-      <div id="resetMsg" style="font-size:12px;text-align:center;margin-bottom:8px;display:none;"></div>
-      <button class="btn" id="resetSendBtn" onclick="sendPasswordReset()" style="width:100%;margin-bottom:8px;">إرسال رابط الاستعادة</button>
-      <button class="btn outline" onclick="closeResetModal()" style="width:100%;">إلغاء</button>
-    </div>
-    <div id="resetStepNewPass" style="display:none;">
-      <div style="text-align:center;margin-bottom:12px;">
-        <div style="font-size:18px;font-weight:900;">كلمة مرور جديدة</div>
-        <div style="font-size:12px;color:var(--muted);">أدخل كلمة المرور الجديدة لحسابك (6 أحرف على الأقل)</div>
+      <div id="resetStepNewPass" style="display:none;">
+        <div style="text-align:center;margin-bottom:12px;">
+          <div style="font-size:18px;font-weight:900;">كلمة مرور جديدة</div>
+          <div style="font-size:12px;color:var(--muted);">أدخل كلمة المرور الجديدة لحسابك (6 أحرف على الأقل)</div>
+        </div>
+        <input class="chat-input" id="newPassInput" type="password" placeholder="كلمة المرور الجديدة" style="width:100%;margin-bottom:10px;direction:ltr;text-align:right;" />
+        <div id="newPassMsg" style="font-size:12px;text-align:center;margin-bottom:8px;display:none;"></div>
+        <button class="btn" id="newPassSaveBtn" onclick="saveNewPassword()" style="width:100%;">حفظ كلمة المرور</button>
       </div>
-      <input class="chat-input" id="newPassInput" type="password" placeholder="كلمة المرور الجديدة" style="width:100%;margin-bottom:10px;direction:ltr;text-align:right;" />
-      <div id="newPassMsg" style="font-size:12px;text-align:center;margin-bottom:8px;display:none;"></div>
-      <button class="btn" id="newPassSaveBtn" onclick="saveNewPassword()" style="width:100%;">حفظ كلمة المرور</button>
     </div>
   </div>
-</div>
+
+  <!-- بطاقة تنبيه مخصصة -->
+  <div id="customAlertModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:99999;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="background:#ffffff;border-radius:16px;padding:22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,0.2);font-family:inherit;">
+      <div style="font-size:30px;margin-bottom:8px;">ℹ️</div>
+      <p id="customAlertText" style="font-size:15px;color:#1e293b;margin:0 0 18px;line-height:1.6;font-weight:bold;"></p>
+      <button type="button" onclick="document.getElementById('customAlertModal').style.display='none'" style="background:#0284c7;color:#fff;border:none;border-radius:10px;padding:10px 28px;font-size:14px;font-weight:bold;cursor:pointer;width:100%;">حسناً</button>
+    </div>
+  </div>
+
+  <!-- لوحة تحكم الأدمن السرية -->
+  <div id="adminPanelModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.85); z-index:9999; padding:16px; overflow-y:auto;">
+    <div style="background:#fff; color:#0f172a; max-width:430px; margin:20px auto; border-radius:16px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
+        <h3 style="margin:0; font-size:17px;">👑 لوحة تحكم الأدمن</h3>
+        <button onclick="document.getElementById('adminPanelModal').style.display='none'" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:6px 12px; cursor:pointer; font-weight:bold;">إغلاق</button>
+      </div>
+      <div id="adminRequestsList" style="display:flex; flex-direction:column; gap:10px;">
+        <p style="text-align:center; color:#64748b;">جاري تحميل الطلبات...</p>
+      </div>
+    </div>
+  </div>
+
+  <button id="adminFabBtn" onclick="openAdminPanel()" style="display:none; position:fixed; bottom:80px; left:16px; z-index:900; background:#0284c7; color:#fff; border:none; border-radius:50px; padding:10px 16px; font-weight:bold; box-shadow:0 4px 12px rgba(2,132,199,0.4); cursor:pointer;">
+    👑 الإدارة
+  </button>
 
   <script>
-    let isPremium = false, xp = 45, aiLeft = 3, currentUserStream = 'آداب وفلسفة';
-   let studySeconds = 0;
+    const nativeAlert = window.alert.bind(window);
+    window.alert = function(message) {
+      const modal = document.getElementById('customAlertModal');
+      const text = document.getElementById('customAlertText');
+      if (modal && text) {
+        text.textContent = message;
+        modal.style.display = 'flex';
+      } else {
+        nativeAlert(message);
+      }
+    };
+
+    let isPremium = false, xp = 45, aiLeft = 3, currentUserStream = 'آداب وفلسفة', currentUserName = 'لقمان';
+    let studySeconds = 0;
+
     function openPage(name) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+        p.style.display = '';
+      });
       const t = document.getElementById('page-' + name);
-      if (t) t.classList.add('active');
+      if (t) {
+        t.classList.add('active');
+        if (name === 'plan') t.style.display = 'block';
+      }
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === name));
-     const planSec = document.getElementById('page-plan');
-if (planSec) {
-  planSec.classList.toggle('active', name === 'plan');
-  planSec.style.display = name === 'plan' ? 'block' : '';
-}
-if (name === 'plan' && typeof generateStudyPlan === 'function') {
-  setTimeout(generateStudyPlan, 60);
-}
+      if (name === 'plan' && typeof generateStudyPlan === 'function') {
+        setTimeout(generateStudyPlan, 60);
+      }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
+
     function toggleTheme() { document.body.classList.toggle('dark'); }
-   function handlePremiumFeature(title, pageName) {
-  const activeSub = Boolean(window.isPremium || isPremium);
-  if (activeSub) {
-    openPage(pageName);
-  } else {
-    openPremiumModal(title);
-  }
-}
-    function openPremiumModal(title) { document.getElementById('modalFeatureTitle').textContent = title + ' — مغلق'; document.getElementById('premiumModal').classList.add('show'); }
-    function closePremiumModal() { document.getElementById('premiumModal').classList.remove('show'); }
+
+    function handlePremiumFeature(title, pageName) {
+      const activeSub = Boolean(window.isPremium || isPremium);
+      if (activeSub) {
+        openPage(pageName);
+      } else {
+        openPremiumModal(title);
+      }
+    }
+
+    function openPremiumModal(title) {
+      document.getElementById('modalFeatureTitle').textContent = title + ' — مغلق';
+      document.getElementById('premiumModal').classList.add('show');
+    }
+
+    function closePremiumModal() {
+      document.getElementById('premiumModal').classList.remove('show');
+    }
+
     function toggleDemoPremium() {
-      isPremium = !isPremium; window.isPremium = isPremium;
+      isPremium = !isPremium;
+      window.isPremium = isPremium;
       document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
       document.getElementById('profilePlan').textContent = isPremium ? 'Premium' : 'مجاني';
+      const badge = document.getElementById('planPremiumBadge');
+      if (badge) badge.style.display = isPremium ? 'none' : 'inline-block';
       document.querySelectorAll('.locked-item').forEach(el => {
         el.classList.toggle('unlocked', isPremium);
         const b = el.querySelector('.lock-badge');
         if (b) b.textContent = isPremium ? '✅ مفتوح' : '🔒 Premium';
       });
     }
-function updateStudyUI() {
-  const m = Math.floor(studySeconds / 60);
-  if (document.getElementById('floatMins')) document.getElementById('floatMins').textContent = m;
-  if (document.getElementById('goalMinsText')) document.getElementById('goalMinsText').textContent = m + ' د';
-  if (document.getElementById('profileTotalTime')) document.getElementById('profileTotalTime').textContent = '⏱️ مجموع الدراسة اليوم: ' + m + ' د';
-  if (document.getElementById('goalRing')) document.getElementById('goalRing').style.background = `conic-gradient(var(--primary) ${Math.min(100,(m/60)*100)}%, var(--border) 0)`;
-}
-setInterval(() => {
-  studySeconds++;
-  if (studySeconds % 5 === 0) updateStudyUI();
-  if (studySeconds % 60 === 0 && window.saveStudyMinutes) {
-    window.saveStudyMinutes(Math.floor(studySeconds / 60));
-  }
-}, 1000);
-updateStudyUI();
+
+    function updateStudyUI() {
+      const m = Math.floor(studySeconds / 60);
+      const floatEl = document.getElementById('floatMins');
+      const goalTextEl = document.getElementById('goalMinsText');
+      const totalEl = document.getElementById('profileTotalTime');
+      const ringEl = document.getElementById('goalRing');
+      if (floatEl) floatEl.textContent = m;
+      if (goalTextEl) goalTextEl.textContent = m + ' د';
+      if (totalEl) totalEl.textContent = '⏱️ مجموع الدراسة اليوم: ' + m + ' د';
+      if (ringEl) ringEl.style.background = `conic-gradient(var(--primary) ${Math.min(100,(m/60)*100)}%, var(--border) 0)`;
+    }
+
+    setInterval(() => {
+      studySeconds++;
+      if (studySeconds % 5 === 0) updateStudyUI();
+      if (studySeconds % 60 === 0 && window.saveStudyMinutes) {
+        window.saveStudyMinutes(Math.floor(studySeconds / 60));
+      }
+    }, 1000);
+    updateStudyUI();
 
     function sendAiMsg() {
       const inp = document.getElementById('aiInput'), q = inp.value.trim();
@@ -654,13 +832,19 @@ updateStudyUI();
       box.innerHTML += `<div class="msg user">${q}</div>`;
       inp.value = '';
       if (!isPremium) { aiLeft--; document.getElementById('aiLimitTxt').textContent = `متبقي ${aiLeft}/3 أسئلة اليوم`; }
-      setTimeout(() => { box.innerHTML += `<div class="msg ai">إجابة تجريبية لسؤالك "${q}" — سيتم ربطها بالذكاء الاصطناعي الحقيقي قريباً!</div>`; box.scrollTop = box.scrollHeight; }, 350);
+      setTimeout(() => {
+        box.innerHTML += `<div class="msg ai">إجابة تجريبية لسؤالك "${q}" — سيتم ربطها بالذكاء الاصطناعي الحقيقي قريباً!</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 350);
     }
 
-    const POMO_TOTAL = 25 * 60; let pomoLeft = POMO_TOTAL, pomoTimer = null;
+    const POMO_TOTAL = 25 * 60;
+    let pomoLeft = POMO_TOTAL, pomoTimer = null;
     function renderPomo() {
-      document.getElementById('pomoDisplay').textContent = `${String(Math.floor(pomoLeft/60)).padStart(2,'0')}:${String(pomoLeft%60).padStart(2,'0')}`;
-      document.getElementById('pomoProgress').style.width = (((POMO_TOTAL-pomoLeft)/POMO_TOTAL)*100) + '%';
+      const disp = document.getElementById('pomoDisplay');
+      const prog = document.getElementById('pomoProgress');
+      if (disp) disp.textContent = `${String(Math.floor(pomoLeft/60)).padStart(2,'0')}:${String(pomoLeft%60).padStart(2,'0')}`;
+      if (prog) prog.style.width = (((POMO_TOTAL-pomoLeft)/POMO_TOTAL)*100) + '%';
     }
     function togglePomodoro() {
       const btn = document.getElementById('pomoToggleBtn');
@@ -669,11 +853,25 @@ updateStudyUI();
         btn.textContent = '⏸ إيقاف مؤقت';
         pomoTimer = setInterval(() => {
           if (pomoLeft > 0) { pomoLeft--; renderPomo(); }
-          else { clearInterval(pomoTimer); pomoTimer = null; xp += 10; saveProgressToDB(10, 25); document.getElementById('xpPill').textContent = `⭐ ${xp} XP`; document.getElementById('profileXp').textContent = xp; document.getElementById('rankXp').textContent = `${xp} XP`; resetPomodoro(); }
+          else {
+            clearInterval(pomoTimer); pomoTimer = null; xp += 10;
+            saveProgressToDB(10, 25);
+            document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
+            document.getElementById('profileXp').textContent = xp;
+            document.getElementById('rankXp').textContent = `${xp} XP`;
+            resetPomodoro();
+          }
         }, 1000);
       }
     }
-    function resetPomodoro() { if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; } pomoLeft = POMO_TOTAL; document.getElementById('pomoToggleBtn').textContent = '▶ ابدأ التركيز'; renderPomo(); }
+    function resetPomodoro() {
+      if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
+      pomoLeft = POMO_TOTAL;
+      const btn = document.getElementById('pomoToggleBtn');
+      if (btn) btn.textContent = '▶ ابدأ التركيز';
+      renderPomo();
+    }
+    renderPomo();
 
     const fcData = {
       'الفلسفة': [{q:'ما الفرق بين السؤال العلمي والفلسفي؟',a:'العلمي تجريبي، والفلسفي تأملي عقلي.'},{q:'خطوات الجدلية؟',a:'أطروحة، نقيض، تركيب.'}],
@@ -682,8 +880,14 @@ updateStudyUI();
     };
     let curSub = 'الفلسفة', cIdx = 0, flipped = false;
     function initFC() {
-      const t = document.getElementById('fcTabs'); t.innerHTML = '';
-      Object.keys(fcData).forEach(s => { const b = document.createElement('button'); b.className = 'fc-tab' + (s===curSub?' active':''); b.textContent = s; b.onclick = () => { curSub=s; cIdx=0; flipped=false; initFC(); renderFC(); }; t.appendChild(b); });
+      const t = document.getElementById('fcTabs'); if (!t) return; t.innerHTML = '';
+      Object.keys(fcData).forEach(s => {
+        const b = document.createElement('button');
+        b.className = 'fc-tab' + (s===curSub?' active':'');
+        b.textContent = s;
+        b.onclick = () => { curSub=s; cIdx=0; flipped=false; initFC(); renderFC(); };
+        t.appendChild(b);
+      });
       renderFC();
     }
     function renderFC() {
@@ -702,7 +906,8 @@ updateStudyUI();
     const SUPABASE_URL = 'https://thiixzmpocvcsabifhpe.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_k_8o3uogaDj_XLkbLBTVfg_5blqfTo4';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-window.supabaseClient = db;
+    window.supabaseClient = db;
+
     let authMode = 'login';
     function switchAuthTab(mode) {
       authMode = mode;
@@ -712,284 +917,181 @@ window.supabaseClient = db;
       document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'دخول' : 'إنشاء الحساب الآن';
       document.getElementById('authMsg').style.display = 'none';
       const fWrap = document.getElementById('forgotPassWrap');
-if (fWrap) fWrap.style.display = mode === 'login' ? 'block' : 'none';
+      if (fWrap) fWrap.style.display = mode === 'login' ? 'block' : 'none';
     }
+
     function showAuthMsg(text, isError = true) {
       const el = document.getElementById('authMsg');
       el.textContent = text;
       el.style.color = isError ? 'var(--red)' : 'var(--green)';
       el.style.display = 'block';
     }
- function showResetMsg(id, text, isError = true) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.textContent = text;
-  el.style.color = isError ? 'var(--red)' : 'var(--green)';
-  el.style.display = 'block';
-}
 
-function isDZPhone(raw) {
-  const clean = (raw || '').replace(/\s+/g, '');
-  return /^(0|\+213|213)?[567]\d{8}$/.test(clean) || clean.toLowerCase().endsWith('@dz-academy.app');
-}
+    function showResetMsg(id, text, isError = true) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = isError ? 'var(--red)' : 'var(--green)';
+      el.style.display = 'block';
+    }
 
-function getResetSendBtn() {
-  return document.getElementById('resetSendBtn') ||
-    document.querySelector('#resetStepEmail button[onclick*="sendPasswordReset"]');
-}
+    function isDZPhone(raw) {
+      const clean = (raw || '').replace(/\s+/g, '');
+      return /^(0|\+213|213)?[567]\d{8}$/.test(clean) || clean.toLowerCase().endsWith('@dz-academy.app');
+    }
 
-function updateResetModeForInput() {
-  const input = document.getElementById('resetEmailInput');
-  const sendBtn = getResetSendBtn();
-  if (!input || !sendBtn) return;
+    function getResetSendBtn() {
+      return document.getElementById('resetSendBtn') ||
+        document.querySelector('#resetStepEmail button[onclick*="sendPasswordReset"]');
+    }
 
-  let triggerBtn = document.getElementById('resetSupportTriggerBtn');
-  if (!triggerBtn) {
-    triggerBtn = document.createElement('button');
-    triggerBtn.type = 'button';
-    triggerBtn.id = 'resetSupportTriggerBtn';
-    triggerBtn.className = sendBtn.className || 'btn';
-    triggerBtn.style.cssText = 'width:100%;margin-bottom:8px;display:none;background:#16a34a;color:#fff;';
-    triggerBtn.textContent = 'التواصل مع الدعم (واتساب / تيليغرام)';
-    triggerBtn.onclick = function () {
-      openResetSupportStep(input.value.trim());
-    };
-    sendBtn.insertAdjacentElement('afterend', triggerBtn);
-  }
+    function updateResetModeForInput() {
+      const input = document.getElementById('resetEmailInput');
+      const sendBtn = getResetSendBtn();
+      if (!input || !sendBtn) return;
 
-  const raw = input.value.trim();
-if (isDZPhone(raw)) {
-  sendBtn.style.display = 'none';
-  triggerBtn.style.display = 'block';
-  showResetMsg(
-    'resetMsg',
-    'لا يمكننا إرسال رسالة استعادة إلى رقم الهاتف. تواصل مع المسؤول عبر الزر بالأسفل وسيعيد لك كلمة المرور بكل سهولة.',
-    false
-  );
-} else {
-  sendBtn.style.display = '';
-  triggerBtn.style.display = 'none';
-  const msgEl = document.getElementById('resetMsg');
-  if (msgEl && msgEl.textContent.includes('لا يمكننا إرسال رسالة استعادة')) {
-    msgEl.style.display = 'none';
-  }
-}
-  }
+      let triggerBtn = document.getElementById('resetSupportTriggerBtn');
+      if (!triggerBtn) {
+        triggerBtn = document.createElement('button');
+        triggerBtn.type = 'button';
+        triggerBtn.id = 'resetSupportTriggerBtn';
+        triggerBtn.className = sendBtn.className || 'btn';
+        triggerBtn.style.cssText = 'width:100%;margin-bottom:8px;display:none;background:#16a34a;color:#fff;';
+        triggerBtn.textContent = 'التواصل مع الدعم (واتساب / تيليغرام)';
+        triggerBtn.onclick = function () { openResetSupportStep(input.value.trim()); };
+        sendBtn.insertAdjacentElement('afterend', triggerBtn);
+      }
 
-function openResetSupportStep(rawPhone) {
-  const stepEmail = document.getElementById('resetStepEmail');
-  const stepNewPass = document.getElementById('resetStepNewPass');
-  if (!stepEmail) return;
+      const raw = input.value.trim();
+      if (isDZPhone(raw)) {
+        sendBtn.style.display = 'none';
+        triggerBtn.style.display = 'block';
+        showResetMsg('resetMsg', 'لا يمكننا إرسال رسالة استعادة إلى رقم الهاتف. تواصل مع المسؤول عبر الزر بالأسفل وسيعيد لك كلمة المرور بكل سهولة.', false);
+      } else {
+        sendBtn.style.display = '';
+        triggerBtn.style.display = 'none';
+        const msgEl = document.getElementById('resetMsg');
+        if (msgEl && msgEl.textContent.includes('لا يمكننا إرسال رسالة استعادة')) msgEl.style.display = 'none';
+      }
+    }
 
-  const clean = (rawPhone || '').replace(/\s+/g, '');
-  const displayPhone = clean.replace(/@dz-academy\.app$/i, '');
+    function openResetSupportStep(rawPhone) {
+      const stepEmail = document.getElementById('resetStepEmail');
+      const stepNewPass = document.getElementById('resetStepNewPass');
+      if (!stepEmail) return;
+      const clean = (rawPhone || '').replace(/\s+/g, '');
+      const displayPhone = clean.replace(/@dz-academy\.app$/i, '');
 
-  let stepSupport = document.getElementById('resetStepSupport');
-  if (!stepSupport) {
-    stepSupport = document.createElement('div');
-    stepSupport.id = 'resetStepSupport';
-    stepSupport.style.textAlign = 'center';
+      let stepSupport = document.getElementById('resetStepSupport');
+      if (!stepSupport) {
+        stepSupport = document.createElement('div');
+        stepSupport.id = 'resetStepSupport';
+        stepSupport.style.textAlign = 'center';
+        stepSupport.innerHTML = `
+          <div style="font-size:18px;font-weight:900;margin-bottom:6px;">اختر طريقة التواصل مع الدعم</div>
+          <div id="resetSupportPhoneNote" style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6;"></div>
+          <a id="resetSupportWaLink" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;padding:12px;border-radius:12px;background:#25D366;color:#fff;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:8px;">واتساب الدعم</a>
+          <a href="https://t.me/Loukman28" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;padding:12px;border-radius:12px;background:#229ED9;color:#fff;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:12px;">تيليغرام الدعم (@Loukman28)</a>
+          <div>
+            <button type="button" onclick="document.getElementById('resetStepSupport').style.display='none';document.getElementById('resetStepEmail').style.display='block';updateResetModeForInput();" style="background:none;border:none;color:var(--primary);font-size:13px;font-weight:700;cursor:pointer;margin:0 10px;">رجوع</button>
+            <button type="button" onclick="closeResetModal()" style="background:none;border:none;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;margin:0 10px;">إلغاء</button>
+          </div>
+        `;
+        stepEmail.insertAdjacentElement('afterend', stepSupport);
+      }
 
-    const head = document.createElement('div');
-    head.style.cssText = 'font-size:18px;font-weight:900;margin-bottom:6px;';
-    head.textContent = 'اختر طريقة التواصل مع الدعم';
+      const note = document.getElementById('resetSupportPhoneNote');
+      if (note) note.textContent = displayPhone ? `اضغط على واتساب أو تيليغرام للتواصل معنا بخصوص الرقم: ${displayPhone}` : 'اضغط على واتساب أو تيليغرام للتواصل مع الدعم:';
 
-    const sub = document.createElement('div');
-    sub.id = 'resetSupportPhoneNote';
-    sub.style.cssText = 'font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6;';
+      const waLink = document.getElementById('resetSupportWaLink');
+      if (waLink) {
+        const waMsg = encodeURIComponent(displayPhone ? `السلام عليكم، نسيت كلمة المرور لحسابي في DZ Academy.\nرقم الهاتف: ${displayPhone}` : 'السلام عليكم، نسيت كلمة المرور لحسابي في DZ Academy.');
+        waLink.href = `https://wa.me/213562150530?text=${waMsg}`;
+      }
 
-    const waBtn = document.createElement('a');
-    waBtn.id = 'resetSupportWaLink';
-    waBtn.target = '_blank';
-    waBtn.rel = 'noopener noreferrer';
-    waBtn.textContent = 'واتساب الدعم';
-    waBtn.style.cssText = 'display:block;width:100%;padding:12px;border-radius:12px;background:#25D366;color:#fff;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:8px;box-sizing:border-box;';
+      stepEmail.style.display = 'none';
+      if (stepNewPass) stepNewPass.style.display = 'none';
+      stepSupport.style.display = 'block';
+    }
 
-    const tgBtn = document.createElement('a');
-    tgBtn.id = 'resetSupportTgLink';
-    tgBtn.href = 'https://t.me/Loukman28';
-    tgBtn.target = '_blank';
-    tgBtn.rel = 'noopener noreferrer';
-    tgBtn.textContent = 'تيليغرام الدعم (@Loukman28)';
-    tgBtn.style.cssText = 'display:block;width:100%;padding:12px;border-radius:12px;background:#229ED9;color:#fff;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:12px;box-sizing:border-box;';
-
-    const backBtn = document.createElement('button');
-    backBtn.type = 'button';
-    backBtn.textContent = 'رجوع';
-    backBtn.style.cssText = 'background:none;border:none;color:var(--primary);font-size:13px;font-weight:700;cursor:pointer;margin:0 10px;';
-    backBtn.onclick = function () {
-      stepSupport.style.display = 'none';
-      stepEmail.style.display = 'block';
+    function openResetModal() {
+      const authEmailEl = document.getElementById('authEmail');
+      const resetInput = document.getElementById('resetEmailInput');
+      if (authEmailEl && resetInput && authEmailEl.value.trim()) resetInput.value = authEmailEl.value.trim();
+      ['resetStepEmail', 'resetStepNewPass', 'resetStepSupport'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = id === 'resetStepEmail' ? 'block' : 'none';
+      });
+      const msgEl = document.getElementById('resetMsg');
+      if (msgEl) msgEl.style.display = 'none';
       updateResetModeForInput();
-    };
-
-    const cancelBtn = document.createElement('button');
-    cancelBtn.type = 'button';
-    cancelBtn.textContent = 'إلغاء';
-    cancelBtn.style.cssText = 'background:none;border:none;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;margin:0 10px;';
-    cancelBtn.onclick = closeResetModal;
-
-    const actions = document.createElement('div');
-    actions.appendChild(backBtn);
-    actions.appendChild(cancelBtn);
-
-    stepSupport.appendChild(head);
-    stepSupport.appendChild(sub);
-    stepSupport.appendChild(waBtn);
-    stepSupport.appendChild(tgBtn);
-    stepSupport.appendChild(actions);
-
-    stepEmail.insertAdjacentElement('afterend', stepSupport);
-  }
-
-  const note = document.getElementById('resetSupportPhoneNote');
-  if (note) {
-    note.textContent = displayPhone
-      ? `اضغط على واتساب أو تيليغرام للتواصل معنا بخصوص الرقم: ${displayPhone}`
-      : 'اضغط على واتساب أو تيليغرام للتواصل مع الدعم:';
-  }
-
-  const waLink = document.getElementById('resetSupportWaLink');
-  if (waLink) {
-    const waMsg = encodeURIComponent(
-      displayPhone
-        ? `السلام عليكم، نسيت كلمة المرور لحسابي في DZ Academy.\nرقم الهاتف: ${displayPhone}`
-        : 'السلام عليكم، نسيت كلمة المرور لحسابي في DZ Academy.'
-    );
-    waLink.href = `https://wa.me/213562150530?text=${waMsg}`;
-  }
-
-  stepEmail.style.display = 'none';
-  if (stepNewPass) stepNewPass.style.display = 'none';
-  stepSupport.style.display = 'block';
-}
-
-function openResetModal() {
-  const authEmailEl = document.getElementById('authEmail');
-  const resetInput = document.getElementById('resetEmailInput');
-  if (authEmailEl && resetInput && authEmailEl.value.trim()) {
-    resetInput.value = authEmailEl.value.trim();
-  }
-  const stepEmail = document.getElementById('resetStepEmail');
-  const stepNewPass = document.getElementById('resetStepNewPass');
-  const stepSupport = document.getElementById('resetStepSupport');
-  if (stepEmail) stepEmail.style.display = 'block';
-  if (stepNewPass) stepNewPass.style.display = 'none';
-  if (stepSupport) stepSupport.style.display = 'none';
-  const msgEl = document.getElementById('resetMsg');
-  if (msgEl) msgEl.style.display = 'none';
-
-  updateResetModeForInput();
-  document.getElementById('resetModal').classList.add('show');
-}
-
-function closeResetModal() {
-  document.getElementById('resetModal').classList.remove('show');
-}
-
-function showNewPassStep() {
-  const stepEmail = document.getElementById('resetStepEmail');
-  const stepSupport = document.getElementById('resetStepSupport');
-  const stepNewPass = document.getElementById('resetStepNewPass');
-  if (stepEmail) stepEmail.style.display = 'none';
-  if (stepSupport) stepSupport.style.display = 'none';
-  if (stepNewPass) stepNewPass.style.display = 'block';
-  const msgEl = document.getElementById('newPassMsg');
-  if (msgEl) msgEl.style.display = 'none';
-  document.getElementById('resetModal').classList.add('show');
-}
-
-async function sendPasswordReset() {
-  const raw = document.getElementById('resetEmailInput').value.trim();
-  if (!raw) return showResetMsg('resetMsg', 'يرجى إدخال البريد الإلكتروني أو رقم الهاتف.');
-
-  const clean = raw.replace(/\s+/g, '');
-  if (isDZPhone(clean)) {
-    updateResetModeForInput();
-    openResetSupportStep(clean);
-    return;
-  }
-
-  if (!raw.includes('@')) {
-    return showResetMsg('resetMsg', 'يرجى إدخال بريد إلكتروني صحيح.');
-  }
-
-  const btn = getResetSendBtn();
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = 'جاري الإرسال...';
-  }
-
-  try {
-    const { error } = await db.auth.resetPasswordForEmail(raw, {
-      redirectTo: 'https://dz-academy-app.vercel.app'
-    });
-    if (error) {
-      showResetMsg('resetMsg', 'تعذّر إرسال الرابط: ' + error.message);
-    } else {
-      showResetMsg(
-        'resetMsg',
-        'تم إرسال رابط الاستعادة إلى بريدك الإلكتروني. تفحّص صندوق الوارد أو الرسائل غير المرغوب فيها (Spam).',
-        false
-      );
+      document.getElementById('resetModal').classList.add('show');
     }
-  } catch (e) {
-    showResetMsg('resetMsg', 'حدث خطأ في الاتصال. حاول مرة أخرى.');
-  } finally {
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = 'إرسال رابط الاستعادة';
+
+    function closeResetModal() { document.getElementById('resetModal').classList.remove('show'); }
+
+    function showNewPassStep() {
+      ['resetStepEmail', 'resetStepSupport'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      const stepNewPass = document.getElementById('resetStepNewPass');
+      if (stepNewPass) stepNewPass.style.display = 'block';
+      const msgEl = document.getElementById('newPassMsg');
+      if (msgEl) msgEl.style.display = 'none';
+      document.getElementById('resetModal').classList.add('show');
     }
-  }
-}
 
-const resetEmailEl = document.getElementById('resetEmailInput');
-if (resetEmailEl) {
-  resetEmailEl.addEventListener('input', updateResetModeForInput);
-  resetEmailEl.addEventListener('change', updateResetModeForInput);
-}
+    async function sendPasswordReset() {
+      const raw = document.getElementById('resetEmailInput').value.trim();
+      if (!raw) return showResetMsg('resetMsg', 'يرجى إدخال البريد الإلكتروني أو رقم الهاتف.');
+      const clean = raw.replace(/\s+/g, '');
+      if (isDZPhone(clean)) { updateResetModeForInput(); openResetSupportStep(clean); return; }
+      if (!raw.includes('@')) return showResetMsg('resetMsg', 'يرجى إدخال بريد إلكتروني صحيح.');
 
-async function saveNewPassword() {
-  const newPass = document.getElementById('newPassInput').value.trim();
-  if (newPass.length < 6) {
-    return showResetMsg('newPassMsg', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل.');
-  }
-
-  const btn = document.getElementById('newPassSaveBtn');
-  btn.disabled = true;
-  btn.textContent = 'جاري الحفظ...';
-
-  try {
-    const { error } = await db.auth.updateUser({ password: newPass });
-    if (error) {
-      showResetMsg('newPassMsg', 'حدث خطأ: ' + error.message);
-    } else {
-      showResetMsg('newPassMsg', 'تم تغيير كلمة المرور بنجاح! جاري الدخول...', false);
-      history.replaceState(null, '', window.location.pathname);
-      setTimeout(() => {
-        closeResetModal();
-        location.reload();
-      }, 1500);
+      const btn = getResetSendBtn();
+      if (btn) { btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
+      try {
+        const { error } = await db.auth.resetPasswordForEmail(raw, { redirectTo: 'https://dz-academy-app.vercel.app' });
+        if (error) showResetMsg('resetMsg', 'تعذّر إرسال الرابط: ' + error.message);
+        else showResetMsg('resetMsg', 'تم إرسال رابط الاستعادة إلى بريدك الإلكتروني. تفحّص صندوق الوارد أو الرسائل غير المرغوب فيها (Spam).', false);
+      } catch (e) {
+        showResetMsg('resetMsg', 'حدث خطأ في الاتصال. حاول مرة أخرى.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'إرسال رابط الاستعادة'; }
+      }
     }
-  } catch (e) {
-    showResetMsg('newPassMsg', 'حدث خطأ في الاتصال. حاول مرة أخرى.');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'حفظ كلمة المرور';
-  }
-}
 
-db.auth.onAuthStateChange((event) => {
-  if (event === 'PASSWORD_RECOVERY') {
-    showNewPassStep();
-  }
-});
+    const resetEmailEl = document.getElementById('resetEmailInput');
+    if (resetEmailEl) {
+      resetEmailEl.addEventListener('input', updateResetModeForInput);
+      resetEmailEl.addEventListener('change', updateResetModeForInput);
+    }
 
-if (window.location.hash && window.location.hash.includes('type=recovery')) {
-  showNewPassStep();
-}
+    async function saveNewPassword() {
+      const newPass = document.getElementById('newPassInput').value.trim();
+      if (newPass.length < 6) return showResetMsg('newPassMsg', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل.');
+      const btn = document.getElementById('newPassSaveBtn');
+      btn.disabled = true; btn.textContent = 'جاري الحفظ...';
+      try {
+        const { error } = await db.auth.updateUser({ password: newPass });
+        if (error) showResetMsg('newPassMsg', 'حدث خطأ: ' + error.message);
+        else {
+          showResetMsg('newPassMsg', 'تم تغيير كلمة المرور بنجاح! جاري الدخول...', false);
+          history.replaceState(null, '', window.location.pathname);
+          setTimeout(() => { closeResetModal(); location.reload(); }, 1500);
+        }
+      } catch (e) {
+        showResetMsg('newPassMsg', 'حدث خطأ في الاتصال. حاول مرة أخرى.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'حفظ كلمة المرور';
+      }
+    }
 
-  async function handleAuthSubmit() {
+    db.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') showNewPassStep(); });
+    if (window.location.hash && window.location.hash.includes('type=recovery')) showNewPassStep();
+
+    async function handleAuthSubmit() {
       const rawInput = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPass').value.trim();
       if (!rawInput || !password) return showAuthMsg('يرجى إدخال البريد الإلكتروني أو رقم الهاتف مع كلمة المرور.');
@@ -1010,15 +1112,9 @@ if (window.location.hash && window.location.hash.includes('type=recovery')) {
           if (data.user) {
             const parentCode = 'DZ-P-' + Math.floor(10000 + Math.random() * 90000);
             await db.from('profiles').insert({
-              id: data.user.id,
-              full_name: fullName,
-              role: role,
-              stream: stream,
-              phone: isPhone ? cleanPhone : null,
-              parent_code: parentCode,
-              xp: 0,
-              streak: 1,
-              is_premium: false
+              id: data.user.id, full_name: fullName, role, stream,
+              phone: isPhone ? cleanPhone : null, parent_code: parentCode,
+              xp: 0, streak: 1, is_premium: false
             });
             showAuthMsg('✅ تم إنشاء الحساب بنجاح!', false);
             setTimeout(() => { document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.user.id); }, 900);
@@ -1041,13 +1137,15 @@ if (window.location.hash && window.location.hash.includes('type=recovery')) {
       if (!prof) return;
       if (prof.stream) currentUserStream = prof.stream;
       if (prof.full_name) {
+        currentUserName = prof.full_name;
         document.getElementById('heroNameText').textContent = 'أهلاً، ' + prof.full_name + '! 👋';
         document.getElementById('heroRoleText').textContent = 'الثانية ثانوي · ' + currentUserStream;
         document.getElementById('heroAvatarText').textContent = prof.full_name.charAt(0).toUpperCase();
         document.getElementById('profName').textContent = prof.full_name;
-      
         document.getElementById('profRole').textContent = 'تلميذ · الثانية ثانوي · ' + currentUserStream;
         document.getElementById('profAvatar').textContent = prof.full_name.charAt(0).toUpperCase();
+        const dzpName = document.getElementById('dzpUserName');
+        if (dzpName) dzpName.textContent = prof.full_name;
       }
       if (typeof prof.xp === 'number') {
         xp = prof.xp;
@@ -1056,258 +1154,384 @@ if (window.location.hash && window.location.hash.includes('type=recovery')) {
         document.getElementById('profXpText').textContent = `${xp} XP`;
         document.getElementById('rankXp').textContent = `${xp} XP`;
       }
-      // تحديث المستوى والهدف التالي وشريط التقدم تلقائياً من XP
-const curXp = typeof prof.xp === 'number' ? prof.xp : 0;
-const lvl = Math.floor(curXp / 100) + 1;
-const titles = ['مبتدئ', 'مثابر', 'مجتهد', 'متفوق', 'نجم البكالوريا'];
-const lvlTitle = titles[Math.min(lvl - 1, titles.length - 1)];
 
-const elLevel = document.getElementById('profLevel');
-if (elLevel) elLevel.textContent = `المستوى ${lvl} — ${lvlTitle}`;
+      const curXp = typeof prof.xp === 'number' ? prof.xp : 0;
+      const lvl = Math.floor(curXp / 100) + 1;
+      const titles = ['مبتدئ', 'مثابر', 'مجتهد', 'متفوق', 'نجم البكالوريا'];
+      const lvlTitle = titles[Math.min(lvl - 1, titles.length - 1)];
 
-const elNextGoal = document.getElementById('profNextGoal');
-if (elNextGoal) elNextGoal.textContent = `الهدف التالي: ${lvl * 100} XP`;
+      const elLevel = document.getElementById('profLevel');
+      if (elLevel) elLevel.textContent = `المستوى ${lvl} — ${lvlTitle}`;
+      const elNextGoal = document.getElementById('profNextGoal');
+      if (elNextGoal) elNextGoal.textContent = `الهدف التالي: ${lvl * 100} XP`;
+      const elBar = document.getElementById('profXpBar');
+      if (elBar) elBar.style.width = `${curXp % 100}%`;
 
-const elBar = document.getElementById('profXpBar');
-if (elBar) elBar.style.width = `${curXp % 100}%`;
+      const elAvg = document.getElementById('profAvg');
+      if (elAvg) elAvg.textContent = prof.average || 0;
+      const elStreak = document.getElementById('profStreak');
+      if (elStreak) elStreak.textContent = prof.streak || 0;
+      const elExams = document.getElementById('profExams');
+      if (elExams) elExams.textContent = prof.exams_count || 0;
 
-// تحديث الإحصائيات الخاصة بكل حساب
-const elAvg = document.getElementById('profAvg');
-if (elAvg) elAvg.textContent = prof.average || 0;
+      const studyMins = prof.study_minutes_today || 0;
+      studySeconds = studyMins * 60;
+      localStorage.removeItem('dz_study_sec');
+      updateStudyUI();
+      window.saveStudyMinutes = async (mins) => {
+        try {
+          const { data } = await db.auth.getUser();
+          if (data && data.user) await db.from('profiles').update({ study_minutes_today: mins }).eq('id', data.user.id);
+        } catch (e) {}
+      };
 
-const elStreak = document.getElementById('profStreak');
-if (elStreak) elStreak.textContent = prof.streak || 0;
+      let premiumDaysLeft = 0;
+      const premiumUntilDate = prof.premium_until ? new Date(prof.premium_until) : null;
+      if (prof.is_premium && premiumUntilDate && !isNaN(premiumUntilDate.getTime())) {
+        const diffMs = premiumUntilDate.getTime() - Date.now();
+        if (diffMs > 0) { isPremium = true; premiumDaysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24)); }
+        else { isPremium = false; premiumDaysLeft = 0; }
+      } else {
+        isPremium = !!prof.is_premium;
+        premiumDaysLeft = isPremium ? 30 : 0;
+      }
 
-const elExams = document.getElementById('profExams');
-if (elExams) elExams.textContent = prof.exams_count || 0;
+      window.isPremium = isPremium;
+      window.premiumDaysLeft = premiumDaysLeft;
+      window.premiumUntilDate = premiumUntilDate;
 
-const studyMins = prof.study_minutes_today || 0;
-studySeconds = studyMins * 60;
-localStorage.removeItem('dz_study_sec');
-if (typeof updateStudyUI === 'function') updateStudyUI();
-window.saveStudyMinutes = async (mins) => {
-  try {
-    const { data } = await db.auth.getUser();
-    if (data && data.user) {
-      await db.from('profiles').update({ study_minutes_today: mins }).eq('id', data.user.id);
+      document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🔒 حساب مجاني';
+      const profPlanEl = document.getElementById('profilePlan');
+      if (profPlanEl) profPlanEl.textContent = isPremium ? `Premium (${premiumDaysLeft} يوم متبقي)` : 'مجاني';
+
+      const planBadge = document.getElementById('planPremiumBadge');
+      if (planBadge) planBadge.style.display = isPremium ? 'none' : 'inline-block';
+
+      const planStreamLabel = document.getElementById('planStreamLabel');
+      if (planStreamLabel) planStreamLabel.textContent = currentUserStream || 'آداب وفلسفة';
+
+      document.querySelectorAll('.locked-item').forEach(el => {
+        el.classList.toggle('unlocked', isPremium);
+        const b = el.querySelector('.lock-badge');
+        if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium';
+      });
+
+      if (typeof generateStudyPlan === 'function') generateStudyPlan();
     }
-  } catch (e) {}
-};
-    let premiumDaysLeft = 0;
-let premiumUntilDate = prof.premium_until ? new Date(prof.premium_until) : null;
 
-if (prof.is_premium && premiumUntilDate && !isNaN(premiumUntilDate.getTime())) {
-  const diffMs = premiumUntilDate.getTime() - Date.now();
-  if (diffMs > 0) {
-    isPremium = true;
-    premiumDaysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-  } else {
-    isPremium = false;
-    premiumDaysLeft = 0;
-  }
-} else {
-  isPremium = !!prof.is_premium;
-  premiumDaysLeft = isPremium ? 30 : 0;
-}
-
-window.isPremium = isPremium;
-window.premiumDaysLeft = premiumDaysLeft;
-window.premiumUntilDate = premiumUntilDate;
-
-document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🔒 حساب مجاني';
-const profPlanEl = document.getElementById('profilePlan');
-if (profPlanEl) {
-  profPlanEl.textContent = isPremium
-    ? `Premium (${premiumDaysLeft} يوم متبقي)`
-    : 'مجاني';
-}
-
-const planBadge = document.getElementById('planPremiumBadge');
-if (planBadge) {
-  planBadge.style.display = isPremium ? 'none' : 'inline-block';
-}
-
-const planStreamLabel = document.getElementById('planStreamLabel');
-if (planStreamLabel) {
-  planStreamLabel.textContent = currentUserStream || 'آداب وفلسفة';
-}
-
-document.querySelectorAll('.locked-item').forEach(el => {
-  el.classList.toggle('unlocked', isPremium);
-  const b = el.querySelector('.lock-badge');
-  if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium';
-});
-
-if (typeof generateStudyPlan === 'function') generateStudyPlan();
+    function openSubscriptionStatus() {
+      if (!window.isPremium) { openPremiumModal('الاشتراك في Premium — مغلق'); return; }
+      const days = window.premiumDaysLeft || 0;
+      const endText = window.premiumUntilDate ? window.premiumUntilDate.toLocaleDateString('ar-DZ') : 'غير محدد';
+      let modal = document.getElementById('subTimerModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'subTimerModal';
+        modal.className = 'modal-overlay';
+        modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('show'); };
+        modal.innerHTML = `
+          <div class="modal-box" style="text-align:center;">
+            <div style="font-size:34px;margin-bottom:6px;">👑</div>
+            <div style="font-size:18px;font-weight:900;margin-bottom:8px;">اشتراكك في Premium نشط</div>
+            <div id="subTimerDays" style="font-size:28px;font-weight:900;color:var(--primary);margin:10px 0;"></div>
+            <div id="subTimerEnd" style="font-size:12px;color:var(--muted);margin-bottom:16px;"></div>
+            <button type="button" class="btn" onclick="document.getElementById('subTimerModal').classList.remove('show')" style="width:100%;">إغلاق</button>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+      document.getElementById('subTimerDays').textContent = `متبقي ${days} يوم`;
+      document.getElementById('subTimerEnd').textContent = `تاريخ انتهاء الاشتراك: ${endText}`;
+      modal.classList.add('show');
     }
-function openSubscriptionStatus() {
-  if (!window.isPremium) {
-    openPremiumModal('الاشتراك في Premium — مغلق');
-    return;
-  }
-  const days = window.premiumDaysLeft || 0;
-  const endText = window.premiumUntilDate
-    ? window.premiumUntilDate.toLocaleDateString('ar-DZ')
-    : 'غير محدد';
 
-  let modal = document.getElementById('subTimerModal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'subTimerModal';
-    modal.className = 'modal-overlay';
-    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('show'); };
-    modal.innerHTML = `
-      <div class="modal-box" style="text-align:center;">
-        <div style="font-size:34px;margin-bottom:6px;">👑</div>
-        <div style="font-size:18px;font-weight:900;margin-bottom:8px;">اشتراكك في Premium نشط</div>
-        <div id="subTimerDays" style="font-size:28px;font-weight:900;color:var(--primary);margin:10px 0;"></div>
-        <div id="subTimerEnd" style="font-size:12px;color:var(--muted);margin-bottom:16px;"></div>
-        <button type="button" class="btn" onclick="document.getElementById('subTimerModal').classList.remove('show')" style="width:100%;">إغلاق</button>
-      </div>
-    `;
-    document.body.appendChild(modal);
-  }
-  document.getElementById('subTimerDays').textContent = `متبقي ${days} يوم`;
-  document.getElementById('subTimerEnd').textContent = `تاريخ انتهاء الاشتراك: ${endText}`;
-  modal.classList.add('show');
-}
+    /* نظام خطتي المتطور */
+    const DZP_KEY = 'dz_academy_planner_v2';
+    const DZP_DAYS = [
+      { key: 'sat', label: 'السبت', date: '20/12' },
+      { key: 'sun', label: 'الأحد', date: '21/12' },
+      { key: 'mon', label: 'الإثنين', date: '22/12' },
+      { key: 'tue', label: 'الثلاثاء', date: '23/12' },
+      { key: 'wed', label: 'الأربعاء', date: '24/12' },
+      { key: 'thu', label: 'الخميس', date: '25/12' },
+      { key: 'fri', label: 'الجمعة', date: '26/12' }
+    ];
+    const DZP_CURRICULUM = {
+      'آداب وفلسفة': [
+        { name: 'العربية', coeff: 2, hours: 4, note: 'قراءة ونصوص', color: '#8b5cf6' },
+        { name: 'الفرنسية', coeff: 2, hours: 3, note: 'نصوص وقواعد', color: '#6366f1' },
+        { name: 'الإنجليزية', coeff: 1, hours: 3, note: 'قواعد + مفردات', color: '#10b981' },
+        { name: 'الفلسفة', coeff: 2, hours: 3, note: 'مفاهيم أساسية', color: '#f59e0b' },
+        { name: 'التاريخ والجغرافيا', coeff: 2, hours: 3, note: 'دروس وتمارين', color: '#ec4899' },
+        { name: 'الرياضيات', coeff: 1, hours: 2, note: 'تمارين تطبيقية', color: '#ef4444' }
+      ],
+      'علوم تجريبية': [
+        { name: 'علوم الطبيعة والحياة', coeff: 6, hours: 5, note: 'تركيب ومراجعة', color: '#10b981' },
+        { name: 'الفيزياء', coeff: 5, hours: 4, note: 'مسائل وتمارين', color: '#3b82f6' },
+        { name: 'الرياضيات', coeff: 5, hours: 4, note: 'دوال ومتتاليات', color: '#ef4444' },
+        { name: 'العربية', coeff: 2, hours: 2, note: 'بناء فكري', color: '#8b5cf6' }
+      ],
+      'تقني رياضي': [
+        { name: 'التكنولوجيا', coeff: 7, hours: 5, note: 'دراسة حالة', color: '#0ea5e9' },
+        { name: 'الرياضيات', coeff: 6, hours: 5, note: 'تمارين شاملة', color: '#ef4444' },
+        { name: 'الفيزياء', coeff: 6, hours: 4, note: 'دارات وميكانيك', color: '#f59e0b' }
+      ]
+    };
 
-const STREAM_SUBJECTS = {
-  'آداب وفلسفة': ['الفلسفة', 'اللغة العربية', 'التاريخ والجغرافيا', 'اللغة الإنجليزية', 'اللغة الفرنسية', 'الرياضيات'],
-  'علوم تجريبية': ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات', 'اللغة العربية', 'الفلسفة', 'التاريخ والجغرافيا'],
-  'رياضيات': ['الرياضيات', 'العلوم الفيزيائية', 'علوم الطبيعة والحياة', 'اللغة العربية', 'التاريخ والجغرافيا', 'الفلسفة'],
-  'تقني رياضي': ['التكنولوجيا', 'الرياضيات', 'العلوم الفيزيائية', 'اللغة العربية', 'التاريخ والجغرافيا', 'الفلسفة'],
-  'تسيير واقتصاد': ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات', 'التاريخ والجغرافيا', 'اللغة العربية', 'الفلسفة'],
-  'لغات أجنبية': ['اللغة العربية', 'اللغة الفرنسية', 'اللغة الإنجليزية', 'اللغة الأجنبية الثالثة', 'التاريخ والجغرافيا', 'الفلسفة']
-};
+    let dzpState = { activeDay: 'sat', mode: 'weekly', level: '2AS', stream: 'آداب وفلسفة', hoursMap: {}, weekSlots: {} };
 
-function generateStudyPlan() {
-  const out = document.getElementById('planOutput');
-  if (!out) return;
-  const hours = parseInt((document.getElementById('planHoursSelect') || {}).value || '3', 10);
-  const period = (document.getElementById('planPeriodSelect') || {}).value || 'evening';
-  const stream = currentUserStream || 'آداب وفلسفة';
-  const subjects = STREAM_SUBJECTS[stream] || STREAM_SUBJECTS['آداب وفلسفة'];
+    function loadDzpState() {
+      try {
+        const raw = localStorage.getItem(DZP_KEY);
+        if (raw) dzpState = { ...dzpState, ...JSON.parse(raw) };
+      } catch (_) {}
+      if (currentUserStream && DZP_CURRICULUM[currentUserStream]) dzpState.stream = currentUserStream;
+      const sel = document.getElementById('dzpStreamSelect');
+      if (sel && DZP_CURRICULUM[dzpState.stream]) sel.value = dzpState.stream;
+      const lbl = document.getElementById('planStreamLabel');
+      if (lbl) lbl.textContent = dzpState.stream;
+      if (!Object.keys(dzpState.weekSlots || {}).length) regenerateSmartWeek(false);
+    }
 
-  const totalMins = hours * 60;
-  const slots = hours >= 4 ? 4 : 3;
-  const slotMins = Math.floor((totalMins - (slots - 1) * 10) / slots);
+    function saveDzpState() {
+      try { localStorage.setItem(DZP_KEY, JSON.stringify(dzpState)); } catch (_) {}
+    }
 
-  const startTimes = {
-    morning: ['08:00', '09:10', '10:20', '11:30'],
-    evening: ['17:30', '18:40', '19:50', '21:00'],
-    mixed: ['09:00', '10:15', '17:30', '18:45']
-  };
-  const times = startTimes[period] || startTimes.evening;
+    function switchDzpTab(tab) {
+      document.querySelectorAll('.dzp-tab').forEach(b => b.classList.toggle('active', b.dataset.dzptab === tab));
+      ['schedule', 'builder', 'overview'].forEach(p => {
+        const el = document.getElementById('dzp-panel-' + p);
+        if (el) el.style.display = p === tab ? 'block' : 'none';
+      });
+      if (tab === 'builder') renderBuilderSubjects();
+      if (tab === 'overview') renderDzpOverview();
+    }
 
-  let html = '';
-  for (let i = 0; i < slots; i++) {
-    const subj = subjects[i % subjects.length];
-    html += `
-      <div class="card" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
-        <div>
-          <div style="font-size:14px;font-weight:800;">${subj}</div>
-          <div style="font-size:12px;color:var(--muted);">مراجعة + حل تمرينين (${slotMins} دقيقة)</div>
+    function setPlanMode(mode) {
+      dzpState.mode = mode;
+      document.getElementById('btnModeWeekly')?.classList.toggle('active', mode === 'weekly');
+      document.getElementById('btnModeDaily')?.classList.toggle('active', mode === 'daily');
+      renderDzpSchedule();
+    }
+
+    function getSelectedTimeSlots() {
+      const active = [...document.querySelectorAll('#dzpTimeChips .dzp-chip.active')].map(b => b.dataset.slot);
+      return active.length ? active : ['16:00-18:00', '19:00-21:00'];
+    }
+
+    function toggleTimeChip(btn) { btn.classList.toggle('active'); }
+
+    function syncStreamAndRebuild() {
+      dzpState.stream = document.getElementById('dzpStreamSelect')?.value || 'آداب وفلسفة';
+      dzpState.hoursMap = {};
+      const lbl = document.getElementById('planStreamLabel');
+      if (lbl) lbl.textContent = dzpState.stream;
+      renderBuilderSubjects();
+    }
+
+    function renderBuilderSubjects() {
+      const list = DZP_CURRICULUM[dzpState.stream] || DZP_CURRICULUM['آداب وفلسفة'];
+      const auto = document.getElementById('dzpAutoToggle')?.checked ?? true;
+      const box = document.getElementById('dzpBuilderSubjects');
+      if (!box) return;
+      box.innerHTML = list.map(item => {
+        const val = dzpState.hoursMap[item.name] ?? item.hours;
+        return `
+          <div class="dzp-row">
+            <div>
+              <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${item.color};margin-left:6px;"></span>
+              <strong>${item.name}</strong> <span style="font-size:11px;color:var(--muted);">(معامل ${item.coeff})</span>
+            </div>
+            <input type="number" min="1" max="12" value="${val}" ${auto ? 'disabled' : ''}
+              onchange="dzpState.hoursMap['${item.name}']=Number(this.value||1);saveDzpState();"
+              style="width:64px;padding:4px 6px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);text-align:center;">
+          </div>
+        `;
+      }).join('');
+    }
+
+    function regenerateSmartWeek(shouldSave = true) {
+      const list = DZP_CURRICULUM[dzpState.stream] || DZP_CURRICULUM['آداب وفلسفة'];
+      const preferred = getSelectedTimeSlots();
+      dzpState.weekSlots = {};
+      DZP_DAYS.forEach((d, idx) => {
+        const s1 = list[idx % list.length];
+        const s2 = list[(idx + 1) % list.length];
+        const s3 = list[(idx + 2) % list.length];
+        const p1 = preferred[0] || '16:00-18:00';
+        const p2 = preferred[1] || '19:00-21:00';
+        dzpState.weekSlots[d.key] = [
+          { id: d.key + '_1', subject: s1.name, note: s1.note, start: '06:00', end: '07:00', color: s1.color, done: false },
+          { id: d.key + '_2', subject: 'المراجعة العامة', note: 'ملخصات سريعة', start: '07:00', end: '08:00', color: '#14b8a6', done: false },
+          { id: d.key + '_3', subject: 'دراسة في المدرسة', note: 'حضور الدروس', start: '08:00', end: '12:00', color: '#f97316', done: false },
+          { id: d.key + '_4', subject: s2.name, note: s2.note, start: p1.split('-')[0], end: p1.split('-')[1], color: s2.color, done: false },
+          { id: d.key + '_5', subject: s3.name, note: s3.note, start: p2.split('-')[0], end: p2.split('-')[1], color: s3.color, done: false }
+        ];
+      });
+      if (shouldSave) saveDzpState();
+      renderDzpSchedule();
+    }
+
+    function applySmartBuilderToWeek() {
+      dzpState.level = document.getElementById('dzpLevelSelect')?.value || '2AS';
+      dzpState.stream = document.getElementById('dzpStreamSelect')?.value || 'آداب وفلسفة';
+      const lbl = document.getElementById('planStreamLabel');
+      if (lbl) lbl.textContent = dzpState.stream;
+      regenerateSmartWeek(true);
+      switchDzpTab('schedule');
+    }
+
+    function openManualSlotModal() {
+      const ed = document.getElementById('dzpManualEditor');
+      const sel = document.getElementById('dzpSubSelect');
+      const list = DZP_CURRICULUM[dzpState.stream] || DZP_CURRICULUM['آداب وفلسفة'];
+      if (sel) sel.innerHTML = list.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+      if (ed) ed.style.display = ed.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function saveManualSlot() {
+      const subName = document.getElementById('dzpSubSelect')?.value || 'العربية';
+      const start = document.getElementById('dzpStartInput')?.value || '16:00';
+      const end = document.getElementById('dzpEndInput')?.value || '17:30';
+      const note = document.getElementById('dzpNoteInput')?.value.trim() || 'مراجعة يدوية';
+      const meta = (DZP_CURRICULUM[dzpState.stream] || []).find(x => x.name === subName) || { color: '#2563eb' };
+      const slots = dzpState.weekSlots[dzpState.activeDay] || [];
+      slots.push({ id: 'm_' + Date.now(), subject: subName, note, start, end, color: meta.color, done: false });
+      slots.sort((a, b) => a.start.localeCompare(b.start));
+      dzpState.weekSlots[dzpState.activeDay] = slots;
+      saveDzpState();
+      renderDzpSchedule();
+    }
+
+    function toggleDzpSlotDone(slotId) {
+      const slots = dzpState.weekSlots[dzpState.activeDay] || [];
+      dzpState.weekSlots[dzpState.activeDay] = slots.map(s => s.id === slotId ? { ...s, done: !s.done } : s);
+      saveDzpState();
+      renderDzpSchedule();
+      renderDzpOverview();
+    }
+
+    function renderDzpSchedule() {
+      const daysBar = document.getElementById('dzpDaysBar');
+      if (daysBar) {
+        daysBar.innerHTML = DZP_DAYS.map(d => `
+          <button type="button" class="dzp-day ${dzpState.activeDay === d.key ? 'active' : ''}"
+            onclick="dzpState.activeDay='${d.key}';saveDzpState();renderDzpSchedule();">
+            <div>${d.label}</div>
+            <div style="opacity:.8;">${d.date}</div>
+          </button>
+        `).join('');
+      }
+      const listEl = document.getElementById('dzpScheduleList');
+      if (!listEl) return;
+      const slots = dzpState.weekSlots[dzpState.activeDay] || [];
+      listEl.innerHTML = slots.map(s => `
+        <div class="dzp-slot ${s.done ? 'done' : ''}" style="border-right-color:${s.color};" onclick="toggleDzpSlotDone('${s.id}')">
+          <div>
+            <div style="font-weight:900;font-size:14px;">${s.subject}</div>
+            <div style="font-size:11px;color:var(--muted);">${s.note}</div>
+          </div>
+          <div style="font-size:12px;font-weight:800;color:var(--primary);white-space:nowrap;">${s.start}-${s.end}</div>
         </div>
-        <div style="font-size:12px;font-weight:800;color:var(--primary);">${times[i] || ''}</div>
-      </div>
-    `;
-  }
-  out.innerHTML = html;
-}
-  async function logoutUser() {
-  await db.auth.signOut();
-  document.getElementById('authModal').classList.add('show');
-  location.reload();
-}
-// إرسال طلب الاشتراك Premium (BaridiMob / 500 دج)
+      `).join('');
+    }
+
+    function renderDzpOverview() {
+      const slots = dzpState.weekSlots[dzpState.activeDay] || [];
+      const doneCount = slots.filter(s => s.done).length;
+      const pct = slots.length ? Math.round((doneCount / slots.length) * 100) : 0;
+      const ring = document.getElementById('dzpProgressRing');
+      const pctEl = document.getElementById('dzpProgressPct');
+      const subEl = document.getElementById('dzpHeroSub');
+      const nameEl = document.getElementById('dzpUserName');
+      if (ring) ring.style.setProperty('--pct', `${pct}%`);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (subEl) subEl.textContent = `${dzpState.level} ${dzpState.stream}`;
+      if (nameEl) nameEl.textContent = currentUserName;
+
+      const upEl = document.getElementById('dzpUpcomingList');
+      if (upEl) {
+        upEl.innerHTML = slots.slice(0, 3).map(s => `
+          <div class="dzp-row" onclick="toggleDzpSlotDone('${s.id}')" style="cursor:pointer;">
+            <div><strong>${s.subject}</strong> <span style="font-size:11px;color:var(--muted);">(${s.note})</span></div>
+            <span style="font-size:11px;font-weight:800;">${s.start}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function generateStudyPlan() {
+      loadDzpState();
+      renderBuilderSubjects();
+      renderDzpSchedule();
+      renderDzpOverview();
+    }
+
+    async function logoutUser() {
+      await db.auth.signOut();
+      document.getElementById('authModal').classList.add('show');
+      location.reload();
+    }
 
     async function submitPremiumRequest() {
-  const refInput = document.getElementById('baridiRefInput');
-  const msgBox = document.getElementById('premiumMsg');
-  const showMsg = (text, isError = false) => {
-    if (!msgBox) return;
-    msgBox.innerHTML = `<div style="padding:10px;border-radius:8px;background:${isError ? '#fee2e2' : '#dcfce7'};color:${isError ? '#b91c1c' : '#15803d'};border:1px solid ${isError ? '#fca5a5' : '#86efac'};">${text}</div>`;
-  };
+      const refInput = document.getElementById('baridiRefInput');
+      const msgBox = document.getElementById('premiumMsg');
+      const showMsg = (text, isError = false) => {
+        if (!msgBox) return;
+        msgBox.innerHTML = `<div style="padding:10px;border-radius:8px;background:${isError ? '#fee2e2' : '#dcfce7'};color:${isError ? '#b91c1c' : '#15803d'};border:1px solid ${isError ? '#fca5a5' : '#86efac'};">${text}</div>`;
+      };
+      const refNum = refInput ? refInput.value.trim() : '';
+      if (!refNum) return showMsg('⚠️ يرجى إدخال رقم العملية / المرجع الخاص بـ BaridiMob.', true);
+      const { data: { user } } = await db.auth.getUser();
+      if (!user) return showMsg('⚠️ يرجى تسجيل الدخول أولاً.', true);
+      const { data: prof } = await db.from('profiles').select('full_name, phone').eq('id', user.id).single();
+      const { error } = await db.from('payment_requests').insert({
+        user_id: user.id, full_name: prof?.full_name || 'تلميذ',
+        phone_or_email: prof?.phone || user.email, reference_number: refNum, amount: 500, status: 'pending'
+      });
+      if (error) return showMsg('❌ خطأ في إرسال الطلب: ' + error.message, true);
+      showMsg('✅ تم إرسال طلب الاشتراك بنجاح! سيتم تفعيل حسابك فور مراجعة الدفع من طرف الإدارة.', false);
+      if (refInput) refInput.value = '';
+    }
 
-  const refNum = refInput ? refInput.value.trim() : '';
-  if (!refNum) return showMsg('⚠️ يرجى إدخال رقم العملية / المرجع الخاص بـ BaridiMob.', true);
+    async function trackStudentByParentCode() {
+      const codeInput = document.getElementById('parentCodeInput');
+      const code = codeInput ? codeInput.value.trim().toUpperCase() : '';
+      const resultBox = document.getElementById('parentTrackResult');
+      if (!code) return alert('أدخل كود التلميذ مثل: DZ-P-12345');
+      const { data: student, error } = await db.from('profiles').select('full_name, stream, xp, streak, daily_minutes').eq('parent_code', code).single();
+      if (error || !student) {
+        if (resultBox) resultBox.innerHTML = '<p style="color:#e11d48;">❌ لم يتم العثور على تلميذ بهذا الكود.</p>';
+        return;
+      }
+      if (resultBox) {
+        resultBox.innerHTML = `
+          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-top:10px;text-align:right;color:#0f172a;">
+            <p><strong>👤 التلميذ:</strong> ${student.full_name}</p>
+            <p><strong>📚 الشعبة:</strong> ${student.stream || 'غير محددة'}</p>
+            <p><strong>⚡ النقاط (XP):</strong> ${student.xp || 0} XP</p>
+            <p><strong>🔥 سلسلة المداومة (Streak):</strong> ${student.streak || 0} أيام</p>
+            <p><strong>⏱️ دراسة اليوم:</strong> ${student.daily_minutes || 0} دقيقة</p>
+          </div>
+        `;
+      }
+    }
 
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) return showMsg('⚠️ يرجى تسجيل الدخول أولاً.', true);
-
-  const { data: prof } = await db.from('profiles').select('full_name, phone').eq('id', user.id).single();
-
-  const { error } = await db.from('payment_requests').insert({
-    user_id: user.id,
-    full_name: prof?.full_name || 'تلميذ',
-    phone_or_email: prof?.phone || user.email,
-    reference_number: refNum,
-    amount: 500,
-    status: 'pending'
-  });
-
-  if (error) return showMsg('❌ خطأ في إرسال الطلب: ' + error.message, true);
-  showMsg('✅ تم إرسال طلب الاشتراك بنجاح! سيتم تفعيل حسابك فور مراجعة الدفع من طرف الإدارة.', false);
-  if (refInput) refInput.value = '';
-}
-
-// ربط ولي الأمر بالتلميذ عبر الكود (DZ-P-XXXXX)
-async function trackStudentByParentCode() {
-  const codeInput = document.getElementById('parentCodeInput');
-  const code = codeInput ? codeInput.value.trim().toUpperCase() : '';
-  const resultBox = document.getElementById('parentTrackResult');
-  if (!code) return alert('أدخل كود التلميذ مثل: DZ-P-12345');
-
-  const { data: student, error } = await db
-    .from('profiles')
-    .select('full_name, stream, xp, streak, daily_minutes')
-    .eq('parent_code', code)
-    .single();
-
-  if (error || !student) {
-    if (resultBox) resultBox.innerHTML = '<p style="color:#e11d48;">❌ لم يتم العثور على تلميذ بهذا الكود.</p>';
-    return;
-  }
-
-  if (resultBox) {
-    resultBox.innerHTML = `
-      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-top:10px;text-align:right;">
-        <p><strong>👤 التلميذ:</strong> ${student.full_name}</p>
-        <p><strong>📚 الشعبة:</strong> ${student.stream || 'غير محددة'}</p>
-        <p><strong>⚡ النقاط (XP):</strong> ${student.xp || 0} XP</p>
-        <p><strong>🔥 سلسلة المداومة (Streak):</strong> ${student.streak || 0} أيام</p>
-        <p><strong>⏱️ دراسة اليوم:</strong> ${student.daily_minutes || 0} دقيقة</p>
-      </div>
-    `;
-  }
-}
-   async function saveProgressToDB(addedXp = 0, addedMinutes = 0) {
-  if (!addedXp && !addedMinutes) return;
-  const { data: { session } } = await db.auth.getSession();
-  if (!session) return;
-
-  const userId = session.user.id;
-  const { data: prof } = await db
-    .from('profiles')
-    .select('xp, daily_minutes')
-    .eq('id', userId)
-    .single();
-
-  const newXp = (prof?.xp || 0) + addedXp;
-  const newMinutes = (prof?.daily_minutes || 0) + addedMinutes;
-  const { error } = await db
-    .from('profiles')
-    .update({ xp: newXp, daily_minutes: newMinutes })
-    .eq('id', userId);
-
-  if (!error) {
-    xp = newXp;
-    window.xp = newXp;
-    const pill = document.getElementById('vpPill');
-    if (pill) pill.textContent = `${newXp} XP`;
-  }
-}
+    async function saveProgressToDB(addedXp = 0, addedMinutes = 0) {
+      if (!addedXp && !addedMinutes) return;
+      const { data: { session } } = await db.auth.getSession();
+      if (!session) return;
+      const userId = session.user.id;
+      const { data: prof } = await db.from('profiles').select('xp, daily_minutes').eq('id', userId).single();
+      const newXp = (prof?.xp || 0) + addedXp;
+      const newMinutes = (prof?.daily_minutes || 0) + addedMinutes;
+      const { error } = await db.from('profiles').update({ xp: newXp, daily_minutes: newMinutes }).eq('id', userId);
+      if (!error) {
+        xp = newXp; window.xp = newXp;
+        const pill = document.getElementById('vpPill');
+        if (pill) pill.textContent = `${newXp} XP`;
+      }
+    }
 
     async function openBooksPage() {
       let userStream = currentUserStream || 'آداب وفلسفة';
@@ -1393,222 +1617,110 @@ async function trackStudentByParentCode() {
       document.body.appendChild(bp);
     }
 
-    // التحقق من الجلسة أول ما يفتح الموقع
+    function goBackHome() {
+      openPage('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function ensureBackBar() {
+      const activePage = document.querySelector('.page.active');
+      const activeId = activePage ? activePage.id : 'page-home';
+      const isMainTab = ['page-home', 'page-ai', 'page-plan', 'page-ranking', 'page-profile'].includes(activeId);
+      let bar = document.getElementById('cleanBackBar');
+      if (isMainTab) {
+        if (bar) bar.style.display = 'none';
+        return;
+      }
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'cleanBackBar';
+        bar.style.cssText = 'width:100%;max-width:460px;margin:0 auto 10px;padding:8px 12px 0;box-sizing:border-box;display:flex;justify-content:flex-start;';
+        bar.innerHTML = `<button type="button" onclick="goBackHome()" style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:6px 14px;font-size:13px;font-weight:bold;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.06);">→ رجوع</button>`;
+        const header = document.querySelector('header');
+        if (header && header.parentNode) header.parentNode.insertBefore(bar, header.nextSibling);
+        else document.body.insertBefore(bar, document.body.firstChild);
+      }
+      bar.style.display = 'flex';
+    }
+
+    setInterval(ensureBackBar, 400);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    const ADMIN_EMAIL = "loukmanloukman418@gmail.com";
+    async function checkAdminAccess() {
+      try {
+        const { data: { user } } = await db.auth.getUser();
+        const fab = document.getElementById('adminFabBtn');
+        if (fab && user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+          fab.style.display = 'block';
+        }
+      } catch (e) {}
+    }
+
+    async function openAdminPanel() {
+      const modal = document.getElementById('adminPanelModal');
+      const list = document.getElementById('adminRequestsList');
+      modal.style.display = 'block';
+      list.innerHTML = '<p style="text-align:center; color:#64748b;">جاري تحميل الطلبات...</p>';
+      try {
+        const { data, error } = await db.from('payment_requests').select('*').order('created_at', { ascending: false });
+        if (error) { list.innerHTML = `<p style="color:#ef4444; text-align:center;">خطأ Supabase: ${error.message}</p>`; return; }
+        if (!data || data.length === 0) { list.innerHTML = '<p style="color:#d97706; text-align:center;">لا توجد طلبات حالياً.</p>'; return; }
+        list.innerHTML = data.map(req => {
+          const isPending = req.status === 'pending';
+          const statusBadge = isPending
+            ? '<span style="background:#fef3c7; color:#b45309; padding:3px 8px; border-radius:6px; font-size:12px;">⏳ قيد المراجعة</span>'
+            : req.status === 'approved'
+            ? '<span style="background:#dcfce7; color:#15803d; padding:3px 8px; border-radius:6px; font-size:12px;">✅ مقبول</span>'
+            : '<span style="background:#fee2e2; color:#b91c1c; padding:3px 8px; border-radius:6px; font-size:12px;">❌ مرفوض</span>';
+          return `
+            <div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong>${req.full_name || 'تلميذ'}</strong>${statusBadge}
+              </div>
+              <div style="font-size:13px; color:#475569; margin-bottom:4px;">📧 ${req.phone_or_email || '-'}</div>
+              <div style="font-size:13px; color:#0f172a; margin-bottom:4px;">🔢 رقم العملية: <strong>${req.reference_number || '-'}</strong></div>
+              <div style="font-size:13px; color:#475569; margin-bottom:10px;">💰 المبلغ: ${req.amount || 500} دج</div>
+              ${isPending ? `
+                <div style="display:flex; gap:8px;">
+                  <button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✅ قبول وتفعيل</button>
+                  <button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">❌ رفض</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        list.innerHTML = `<p style="color:#ef4444; text-align:center;">خطأ برمجي: ${err.message}</p>`;
+      }
+    }
+
+    async function handlePayment(requestId, userId, newStatus) {
+      const { error: reqError } = await db.from('payment_requests').update({ status: newStatus }).eq('id', requestId);
+      if (reqError) { alert('خطأ في تحديث الطلب: ' + reqError.message); return; }
+      if (newStatus === 'approved' && userId) {
+        const { error: profError } = await db.from('profiles').update({ is_premium: true }).eq('id', userId);
+        if (profError) { alert('تم قبول الطلب لكن فشل تفعيل الحساب: ' + profError.message); return; }
+      }
+      openAdminPanel();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      generateStudyPlan();
+      checkAdminAccess();
       db.auth.getSession().then(({ data }) => {
         if (data.session) {
           document.getElementById('authModal').classList.remove('show');
           loadUserProfile(data.session.user.id);
+          checkAdminAccess();
         } else {
           document.getElementById('authModal').classList.add('show');
         }
       });
     });
   </script>
-  <!-- بطاقة تنبيه مخصصة بديلة لـ alert المتصفح -->
-<div id="customAlertModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:99999;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
-  <div style="background:#ffffff;border-radius:16px;padding:22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,0.2);font-family:inherit;">
-    <div style="font-size:30px;margin-bottom:8px;">ℹ️</div>
-    <p id="customAlertText" style="font-size:15px;color:#1e293b;margin:0 0 18px;line-height:1.6;font-weight:bold;"></p>
-    <button type="button" onclick="document.getElementById('customAlertModal').style.display='none'" style="background:#0284c7;color:#fff;border:none;border-radius:10px;padding:10px 28px;font-size:14px;font-weight:bold;cursor:pointer;width:100%;">حسناً</button>
-  </div>
-</div>
-
-<script>
-  window.alert = function(message) {
-    const modal = document.getElementById('customAlertModal');
-    const text = document.getElementById('customAlertText');
-    if (modal && text) {
-      text.textContent = message;
-      modal.style.display = 'flex';
-    }
-  };
-</script>
-<script>
-  function goBackHome() {
-
-
-    
-    // يلقى زر الرئيسية الفعلي (button أو عنصر عنده onclick) ويضغط عليه
-    const all = document.querySelectorAll('button, a, [onclick], div, span');
-    for (const el of all) {
-      if (el.textContent.trim() === 'الرئيسية') {
-        const clickable = el.closest('button, a, [onclick]') || el;
-        clickable.click();
-        break;
-      }
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function ensureBackBar() {
-    // القوائم الرسمية اللي ما نحتاجوش فيها زر رجوع
-    const text = document.body.innerText;
-    const isMainTab =
-      (text.includes('مساء الخير') || text.includes('صباح الخير') || text.includes('العد التنازلي')) || // الرئيسية
-      (text.includes('ترقية إلى Premium') && text.includes('متابعة ولي الأمر')) || // حسابي
-      text.includes('متبقي 3/3 أسئلة اليوم') || // الذكاء AI
-      text.includes('أوائل التلاميذ') || // الكلاسمون
-      text.includes('خطتي الدراسية'); // خطتي
-
-    let bar = document.getElementById('cleanBackBar');
-    if (isMainTab) {
-      if (bar) bar.style.display = 'none';
-      return;
-    }
-
-    if (!bar) {
-      bar = document.createElement('div');
-      bar.id = 'cleanBackBar';
-      bar.style.cssText = 'width:100%;max-width:460px;margin:0 auto 10px;padding:8px 12px 0;box-sizing:border-box;display:flex;justify-content:flex-start;';
-      bar.innerHTML = `<button type="button" onclick="goBackHome()" style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:6px 14px;font-size:13px;font-weight:bold;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.06);">→ رجوع</button>`;
-
-      const header = document.querySelector('header');
-      if (header && header.parentNode) {
-        header.parentNode.insertBefore(bar, header.nextSibling);
-      } else {
-        document.body.insertBefore(bar, document.body.firstChild);
-      }
-    }
-    bar.style.display = 'flex';
-  }
-
-  setInterval(ensureBackBar, 250);
-</script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js');
-  }
-</script>
-  <!-- لوحة تحكم الأدمن السرية -->
-<div id="adminPanelModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.85); z-index:9999; padding:16px; overflow-y:auto;">
-  <div style="background:#fff; color:#0f172a; max-width:430px; margin:20px auto; border-radius:16px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
-      <h3 style="margin:0; font-size:17px;">👑 لوحة تحكم الأدمن</h3>
-      <button onclick="document.getElementById('adminPanelModal').style.display='none'" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:6px 12px; cursor:pointer; font-weight:bold;">إغلاق</button>
-    </div>
-    <div id="adminRequestsList" style="display:flex; flex-direction:column; gap:10px;">
-      <p style="text-align:center; color:#64748b;">جاري تحميل الطلبات...</p>
-    </div>
-  </div>
-</div>
-
-<!-- زر عائم يظهر للأدمن فقط -->
-<button id="adminFabBtn" onclick="openAdminPanel()" style="display:none; position:fixed; bottom:80px; left:16px; z-index:900; background:#0284c7; color:#fff; border:none; border-radius:50px; padding:10px 16px; font-weight:bold; box-shadow:0 4px 12px rgba(2,132,199,0.4); cursor:pointer;">
-  👑 الإدارة
-</button>
-
-<script>
-  const ADMIN_EMAIL = "loukmanloukman418@gmail.com";
-
-  // التحقق إذا كان المستخدم الحالي هو الأدمن لإظهار الزر
-async function checkAdminAccess() {
-    try {
-      const client = window.supabaseClient || window.sb || window._supabase || window.supabase;
-      if (client && client.auth) {
-        const { data: { user } } = await client.auth.getUser();
-        if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-          document.getElementById('adminFabBtn').style.display = 'block';
-          return;
-        }
-      }
-      // حل احتياطي يقرأ إيميل المستخدم من localStorage مباشرة
-      for (let i = 0; i < localStorage.length; i++) {
-        const val = localStorage.getItem(localStorage.key(i));
-        if (val && val.toLowerCase().includes(ADMIN_EMAIL.toLowerCase())) {
-          document.getElementById('adminFabBtn').style.display = 'block';
-          return;
-        }
-      }
-    } catch (e) { console.log(e); }
-  }
-  setInterval(checkAdminAccess, 2500);
-  async function openAdminPanel() {
-  const modal = document.getElementById('adminPanelModal');
-  const list = document.getElementById('adminRequestsList');
-  modal.style.display = 'block';
-  list.innerHTML = '<p style="text-align:center; color:#64748b;">جاري تحميل الطلبات...</p>';
-
-  try {
-    const client = (typeof db !== 'undefined' && db) ? db : window.supabaseClient;
-    if (!client) {
-      list.innerHTML = '<p style="color:#ef4444; text-align:center;">الخطأ: المتغير db غير موجود!</p>';
-      return;
-    }
-    const { data, error } = await client
-      .from('payment_requests')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      list.innerHTML = `<p style="color:#ef4444; text-align:center;">خطأ Supabase: ${error.message}</p>`;
-      return;
-    }
-    if (!data || data.length === 0) {
-      list.innerHTML = '<p style="color:#d97706; text-align:center;">الجدول فارغ أو سياسة RLS تمنع عرض الطلبات.</p>';
-      return;
-    }
-
-    list.innerHTML = data.map(req => {
-      const isPending = req.status === 'pending';
-      const statusBadge = isPending
-        ? '<span style="background:#fef3c7; color:#b45309; padding:3px 8px; border-radius:6px; font-size:12px;">⏳ قيد المراجعة</span>'
-        : req.status === 'approved'
-        ? '<span style="background:#dcfce7; color:#15803d; padding:3px 8px; border-radius:6px; font-size:12px;">✅ مقبول</span>'
-        : '<span style="background:#fee2e2; color:#b91c1c; padding:3px 8px; border-radius:6px; font-size:12px;">❌ مرفوض</span>';
-      return `
-        <div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong>${req.full_name || 'تلميذ'}</strong>
-            ${statusBadge}
-          </div>
-          <div style="font-size:13px; color:#475569; margin-bottom:4px;">📧 ${req.phone_or_email || '-'}</div>
-          <div style="font-size:13px; color:#0f172a; margin-bottom:4px;">🔢 رقم العملية: <strong>${req.reference_number || '-'}</strong></div>
-          <div style="font-size:13px; color:#475569; margin-bottom:10px;">💰 المبلغ: ${req.amount || 500} دج</div>
-          ${isPending ? `
-            <div style="display:flex; gap:8px;">
-              <button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✅ قبول وتفعيل</button>
-              <button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">❌ رفض</button>
-            </div>
-          ` : ''}
-        </div>
-      `;
-    }).join('');
-  } catch (err) {
-    list.innerHTML = `<p style="color:#ef4444; text-align:center;">خطأ برمجي: ${err.message}</p>`;
-  }
-}
- 
-
-  async function handlePayment(requestId, userId, newStatus) {
-    const client = window.supabaseClient || window.sb || window._supabase || window.supabase;
-    
-    // 1. تحديث حالة الطلب في payment_requests
-    const { error: reqError } = await client
-      .from('payment_requests')
-      .update({ status: newStatus })
-      .eq('id', requestId);
-
-    if (reqError) {
-      alert('خطأ في تحديث الطلب: ' + reqError.message);
-      return;
-    }
-
-    // 2. إذا تم القبول، تفعيل is_premium في profiles
-    if (newStatus === 'approved' && userId) {
-      const { error: profError } = await client
-        .from('profiles')
-        .update({ is_premium: true })
-        .eq('id', userId);
-
-      if (profError) {
-        alert('تم قبول الطلب لكن فشل تفعيل الحساب: ' + profError.message);
-        return;
-      }
-    }
-
-    openAdminPanel(); // تحديث القائمة فوراً
-  }
-</script>
 </body>
 </html>
