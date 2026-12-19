@@ -723,10 +723,11 @@ window.supabaseClient = db;
       });
     }
 
-    async function logoutUser() {
-      await db.auth.signOut();
-      document.getElementById('authModal').classList.add('show');
-    }
+  async function logoutUser() {
+  await db.auth.signOut();
+  document.getElementById('authModal').classList.add('show');
+  location.reload();
+}
 // إرسال طلب الاشتراك Premium (BaridiMob / 500 دج)
 
     async function submitPremiumRequest() {
