@@ -1281,21 +1281,32 @@ async function trackStudentByParentCode() {
     `;
   }
 }
-    async function saveProgressToDB(addedXp = 0, addedMinutes = 0) {
-      const { data: { session } } = await db.auth.getSession();
-      if (!session) return;
-      const userId = session.user.id;
-      const { data: prof } = await db.from('profiles').select('xp, daily_minutes').eq('id', userId).single();
-      const newXp = (prof?.xp || 0) + addedXp;
-      const newMinutes = (prof?.daily_minutes || 0) + addedMinutes;
-      const { error } = await db.from('profiles').update({ xp: newXp, daily_minutes: newMinutes }).eq('id', userId);
-      if (!error) {
-        xp = newXp;
-        document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
-        document.getElementById('profileXp').textContent = xp;
-        document.getElementById('rankXp').textContent = `${xp} XP`;
-      }
-    }
+   async function saveProgressToDB(addedXp = 0, addedMinutes = 0) {
+  if (!addedXp && !addedMinutes) return;
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) return;
+
+  const userId = session.user.id;
+  const { data: prof } = await db
+    .from('profiles')
+    .select('xp, daily_minutes')
+    .eq('id', userId)
+    .single();
+
+  const newXp = (prof?.xp || 0) + addedXp;
+  const newMinutes = (prof?.daily_minutes || 0) + addedMinutes;
+  const { error } = await db
+    .from('profiles')
+    .update({ xp: newXp, daily_minutes: newMinutes })
+    .eq('id', userId);
+
+  if (!error) {
+    xp = newXp;
+    window.xp = newXp;
+    const pill = document.getElementById('vpPill');
+    if (pill) pill.textContent = `${newXp} XP`;
+  }
+}
 
     async function openBooksPage() {
       let userStream = currentUserStream || 'آداب وفلسفة';
