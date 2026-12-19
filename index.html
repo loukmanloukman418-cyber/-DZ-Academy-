@@ -1088,7 +1088,7 @@ function updateOfficialCountdown() {
   if (document.getElementById('cdMins')) document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
   if (document.getElementById('cdSecs')) document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
 }
-    }
+    
     setInterval(updateOfficialCountdown, 30000);
     updateOfficialCountdown();
 
