@@ -737,8 +737,18 @@ if (elStreak) elStreak.textContent = prof.streak || 0;
 const elExams = document.getElementById('profExams');
 if (elExams) elExams.textContent = prof.exams_count || 0;
 
-const elStudy = document.getElementById('profileTotalTime');
-if (elStudy) elStudy.textContent = `⏱️ مجموع الدراسة اليوم: ${prof.study_minutes_today || 0} د`;
+const studyMins = prof.study_minutes_today || 0;
+studySeconds = studyMins * 60;
+localStorage.removeItem('dz_study_sec');
+if (typeof updateStudyUI === 'function') updateStudyUI();
+window.saveStudyMinutes = async (mins) => {
+  try {
+    const { data } = await db.auth.getUser();
+    if (data && data.user) {
+      await db.from('profiles').update({ study_minutes_today: mins }).eq('id', data.user.id);
+    }
+  } catch (e) {}
+};
       isPremium = !!prof.is_premium;
       document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
       document.getElementById('profilePlan').textContent = isPremium ? 'Premium' : 'مجاني';
