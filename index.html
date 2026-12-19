@@ -674,49 +674,148 @@ if (fWrap) fWrap.style.display = mode === 'login' ? 'block' : 'none';
       el.style.color = isError ? 'var(--red)' : 'var(--green)';
       el.style.display = 'block';
     }
-  function showResetMsg(id, text, isError = true) {
+ function showResetMsg(id, text, isError = true) {
   const el = document.getElementById(id);
   if (!el) return;
   el.textContent = text;
   el.style.color = isError ? 'var(--red)' : 'var(--green)';
   el.style.display = 'block';
-  if (id === 'resetMsg') {
-    const oldBtns = document.getElementById('resetSupportBtns');
-    if (oldBtns) oldBtns.remove();
+}
+
+function isDZPhone(raw) {
+  const clean = (raw || '').replace(/\s+/g, '');
+  return /^(0|\+213|213)?[567]\d{8}$/.test(clean) || clean.toLowerCase().endsWith('@dz-academy.app');
+}
+
+function getResetSendBtn() {
+  return document.getElementById('resetSendBtn') ||
+    document.querySelector('#resetStepEmail button[onclick*="sendPasswordReset"]');
+}
+
+function updateResetModeForInput() {
+  const input = document.getElementById('resetEmailInput');
+  const sendBtn = getResetSendBtn();
+  if (!input || !sendBtn) return;
+
+  let triggerBtn = document.getElementById('resetSupportTriggerBtn');
+  if (!triggerBtn) {
+    triggerBtn = document.createElement('button');
+    triggerBtn.type = 'button';
+    triggerBtn.id = 'resetSupportTriggerBtn';
+    triggerBtn.className = sendBtn.className || 'btn';
+    triggerBtn.style.cssText = 'width:100%;margin-bottom:8px;display:none;background:#16a34a;color:#fff;';
+    triggerBtn.textContent = 'التواصل مع الدعم (واتساب / تيليغرام)';
+    triggerBtn.onclick = function () {
+      openResetSupportStep(input.value.trim());
+    };
+    sendBtn.insertAdjacentElement('afterend', triggerBtn);
+  }
+
+  const raw = input.value.trim();
+  if (isDZPhone(raw)) {
+    sendBtn.style.display = 'none';
+    triggerBtn.style.display = 'block';
+    showResetMsg(
+      'resetMsg',
+      'الحساب مسجّل برقم الهاتف. اضغط بالأسفل لاختيار واتساب أو تيليغرام والتواصل مع الدعم.',
+      false
+    );
+  } else {
+    sendBtn.style.display = '';
+    triggerBtn.style.display = 'none';
+    const msgEl = document.getElementById('resetMsg');
+    if (msgEl && msgEl.textContent.includes('الحساب مسجّل برقم الهاتف')) {
+      msgEl.style.display = 'none';
+    }
   }
 }
 
-function showResetSupportButtons(phoneText) {
-  const msgEl = document.getElementById('resetMsg');
-  if (!msgEl) return;
-  const oldBtns = document.getElementById('resetSupportBtns');
-  if (oldBtns) oldBtns.remove();
+function openResetSupportStep(rawPhone) {
+  const stepEmail = document.getElementById('resetStepEmail');
+  const stepNewPass = document.getElementById('resetStepNewPass');
+  if (!stepEmail) return;
 
-  const wrap = document.createElement('div');
-  wrap.id = 'resetSupportBtns';
-  wrap.style.cssText = 'display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 10px;';
+  const clean = (rawPhone || '').replace(/\s+/g, '');
+  const displayPhone = clean.replace(/@dz-academy\.app$/i, '');
 
-  const tgBtn = document.createElement('a');
-  tgBtn.href = 'https://t.me/Loukman28';
-  tgBtn.target = '_blank';
-  tgBtn.rel = 'noopener noreferrer';
-  tgBtn.textContent = 'تواصل عبر تيليغرام';
-  tgBtn.style.cssText = 'flex:1;min-width:130px;text-align:center;padding:10px 12px;border-radius:12px;background:#229ED9;color:#fff;font-size:12px;font-weight:700;text-decoration:none;';
+  let stepSupport = document.getElementById('resetStepSupport');
+  if (!stepSupport) {
+    stepSupport = document.createElement('div');
+    stepSupport.id = 'resetStepSupport';
+    stepSupport.style.textAlign = 'center';
 
-  const displayPhone = phoneText.replace(/@dz-academy\.app$/i, '');
-  const waMsg = encodeURIComponent(
-    `السلام عليكم، نسيت كلمة المرور لحسابي في DZ Academy.\nرقم الهاتف: ${displayPhone}`
-  );
-  const waBtn = document.createElement('a');
-  waBtn.href = `https://wa.me/213562150530?text=${waMsg}`;
-  waBtn.target = '_blank';
-  waBtn.rel = 'noopener noreferrer';
-  waBtn.textContent = 'تواصل عبر واتساب';
-  waBtn.style.cssText = 'flex:1;min-width:130px;text-align:center;padding:10px 12px;border-radius:12px;background:#25D366;color:#fff;font-size:12px;font-weight:700;text-decoration:none;';
+    const head = document.createElement('div');
+    head.style.cssText = 'font-size:18px;font-weight:900;margin-bottom:6px;';
+    head.textContent = 'اختر طريقة التواصل مع الدعم';
 
-  wrap.appendChild(tgBtn);
-  wrap.appendChild(waBtn);
-  msgEl.insertAdjacentElement('afterend', wrap);
+    const sub = document.createElement('div');
+    sub.id = 'resetSupportPhoneNote';
+    sub.style.cssText = 'font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6;';
+
+    const waBtn = document.createElement('a');
+    waBtn.id = 'resetSupportWaLink';
+    waBtn.target = '_blank';
+    waBtn.rel = 'noopener noreferrer';
+    waBtn.textContent = 'واتساب الدعم';
+    waBtn.style.cssText = 'display:block;width:100%;padding:12px;border-radius:12px;background:#25D366;color:#fff;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:8px;box-sizing:border-box;';
+
+    const tgBtn = document.createElement('a');
+    tgBtn.id = 'resetSupportTgLink';
+    tgBtn.href = 'https://t.me/Loukman28';
+    tgBtn.target = '_blank';
+    tgBtn.rel = 'noopener noreferrer';
+    tgBtn.textContent = 'تيليغرام الدعم (@Loukman28)';
+    tgBtn.style.cssText = 'display:block;width:100%;padding:12px;border-radius:12px;background:#229ED9;color:#fff;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:12px;box-sizing:border-box;';
+
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.textContent = 'رجوع';
+    backBtn.style.cssText = 'background:none;border:none;color:var(--primary);font-size:13px;font-weight:700;cursor:pointer;margin:0 10px;';
+    backBtn.onclick = function () {
+      stepSupport.style.display = 'none';
+      stepEmail.style.display = 'block';
+      updateResetModeForInput();
+    };
+
+    const cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.textContent = 'إلغاء';
+    cancelBtn.style.cssText = 'background:none;border:none;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;margin:0 10px;';
+    cancelBtn.onclick = closeResetModal;
+
+    const actions = document.createElement('div');
+    actions.appendChild(backBtn);
+    actions.appendChild(cancelBtn);
+
+    stepSupport.appendChild(head);
+    stepSupport.appendChild(sub);
+    stepSupport.appendChild(waBtn);
+    stepSupport.appendChild(tgBtn);
+    stepSupport.appendChild(actions);
+
+    stepEmail.insertAdjacentElement('afterend', stepSupport);
+  }
+
+  const note = document.getElementById('resetSupportPhoneNote');
+  if (note) {
+    note.textContent = displayPhone
+      ? `اضغط على واتساب أو تيليغرام للتواصل معنا بخصوص الرقم: ${displayPhone}`
+      : 'اضغط على واتساب أو تيليغرام للتواصل مع الدعم:';
+  }
+
+  const waLink = document.getElementById('resetSupportWaLink');
+  if (waLink) {
+    const waMsg = encodeURIComponent(
+      displayPhone
+        ? `السلام عليكم، نسيت كلمة المرور لحسابي في DZ Academy.\nرقم الهاتف: ${displayPhone}`
+        : 'السلام عليكم، نسيت كلمة المرور لحسابي في DZ Academy.'
+    );
+    waLink.href = `https://wa.me/213562150530?text=${waMsg}`;
+  }
+
+  stepEmail.style.display = 'none';
+  if (stepNewPass) stepNewPass.style.display = 'none';
+  stepSupport.style.display = 'block';
 }
 
 function openResetModal() {
@@ -725,11 +824,16 @@ function openResetModal() {
   if (authEmailEl && resetInput && authEmailEl.value.trim()) {
     resetInput.value = authEmailEl.value.trim();
   }
-  document.getElementById('resetStepEmail').style.display = 'block';
-  document.getElementById('resetStepNewPass').style.display = 'none';
-  document.getElementById('resetMsg').style.display = 'none';
-  const oldBtns = document.getElementById('resetSupportBtns');
-  if (oldBtns) oldBtns.remove();
+  const stepEmail = document.getElementById('resetStepEmail');
+  const stepNewPass = document.getElementById('resetStepNewPass');
+  const stepSupport = document.getElementById('resetStepSupport');
+  if (stepEmail) stepEmail.style.display = 'block';
+  if (stepNewPass) stepNewPass.style.display = 'none';
+  if (stepSupport) stepSupport.style.display = 'none';
+  const msgEl = document.getElementById('resetMsg');
+  if (msgEl) msgEl.style.display = 'none';
+
+  updateResetModeForInput();
   document.getElementById('resetModal').classList.add('show');
 }
 
@@ -738,9 +842,14 @@ function closeResetModal() {
 }
 
 function showNewPassStep() {
-  document.getElementById('resetStepEmail').style.display = 'none';
-  document.getElementById('resetStepNewPass').style.display = 'block';
-  document.getElementById('newPassMsg').style.display = 'none';
+  const stepEmail = document.getElementById('resetStepEmail');
+  const stepSupport = document.getElementById('resetStepSupport');
+  const stepNewPass = document.getElementById('resetStepNewPass');
+  if (stepEmail) stepEmail.style.display = 'none';
+  if (stepSupport) stepSupport.style.display = 'none';
+  if (stepNewPass) stepNewPass.style.display = 'block';
+  const msgEl = document.getElementById('newPassMsg');
+  if (msgEl) msgEl.style.display = 'none';
   document.getElementById('resetModal').classList.add('show');
 }
 
@@ -749,21 +858,21 @@ async function sendPasswordReset() {
   if (!raw) return showResetMsg('resetMsg', 'يرجى إدخال البريد الإلكتروني أو رقم الهاتف.');
 
   const clean = raw.replace(/\s+/g, '');
-  const isPhone = /^(0|\+213|213)?[567]\d{8}$/.test(clean);
-  if (isPhone || clean.toLowerCase().endsWith('@dz-academy.app')) {
-    return showResetMsg(
-      'resetMsg',
-      'الحسابات المسجّلة برقم الهاتف لا تستقبل رسائل الاستعادة. يرجى التواصل مع الدعم عبر تيليغرام أو واتساب لإعادة تعيين كلمة المرور.'
-    );
-    
+  if (isDZPhone(clean)) {
+    updateResetModeForInput();
+    openResetSupportStep(clean);
+    return;
   }
+
   if (!raw.includes('@')) {
     return showResetMsg('resetMsg', 'يرجى إدخال بريد إلكتروني صحيح.');
   }
 
-  const btn = document.getElementById('resetSendBtn');
-  btn.disabled = true;
-  btn.textContent = 'جاري الإرسال...';
+  const btn = getResetSendBtn();
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'جاري الإرسال...';
+  }
 
   try {
     const { error } = await db.auth.resetPasswordForEmail(raw, {
@@ -781,9 +890,17 @@ async function sendPasswordReset() {
   } catch (e) {
     showResetMsg('resetMsg', 'حدث خطأ في الاتصال. حاول مرة أخرى.');
   } finally {
-    btn.disabled = false;
-    btn.textContent = 'إرسال رابط الاستعادة';
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'إرسال رابط الاستعادة';
+    }
   }
+}
+
+const resetEmailEl = document.getElementById('resetEmailInput');
+if (resetEmailEl) {
+  resetEmailEl.addEventListener('input', updateResetModeForInput);
+  resetEmailEl.addEventListener('change', updateResetModeForInput);
 }
 
 async function saveNewPassword() {
