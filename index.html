@@ -1013,9 +1013,7 @@
       if (preferred && streams.includes(preferred)) strEl.value = preferred;
     }
 
-    function updateOfficialCountdown() {
-     const EXAM_DATES = {
-function updateOfficialCountdown() {
+   function updateOfficialCountdown() {
   const spec = typeof getStudentSpec === 'function'
     ? getStudentSpec()
     : { level: currentUserLevel || '2AS', stream: currentUserStream || 'آداب وفلسفة' };
@@ -1029,12 +1027,10 @@ function updateOfficialCountdown() {
     '3AP': { date: '2027-03-02T08:00:00+01:00', title: 'امتحانات السنة 3 ابتدائي 2027' },
     '4AP': { date: '2027-03-02T08:00:00+01:00', title: 'امتحانات السنة 4 ابتدائي 2027' },
     '5AP': { date: '2027-03-02T08:00:00+01:00', title: 'امتحانات السنة 5 ابتدائي 2027' },
-
     '1AM': { date: '2027-03-01T08:00:00+01:00', title: 'امتحانات السنة 1 متوسط 2027' },
     '2AM': { date: '2027-03-01T08:00:00+01:00', title: 'امتحانات السنة 2 متوسط 2027' },
     '3AM': { date: '2027-03-01T08:00:00+01:00', title: 'امتحانات السنة 3 متوسط 2027' },
     '4AM': { date: '2027-05-09T08:00:00+01:00', title: 'شهادة التعليم المتوسط BEM 2027' },
-
     '1AS': { date: '2027-03-01T08:00:00+01:00', title: 'امتحانات السنة 1 ثانوي 2027' },
     '2AS': { date: '2027-03-01T08:00:00+01:00', title: 'امتحانات السنة 2 ثانوي 2027' },
     '3AS': { date: '2027-05-09T08:00:00+01:00', title: 'بكالوريا الجزائر 2027' }
@@ -1049,9 +1045,7 @@ function updateOfficialCountdown() {
     else cfg = EXAM_CONFIG['2AS'];
   }
 
-  const target = Date.parse(cfg.date);
-  const diff = Math.max(0, target - Date.now());
-
+  const diff = Math.max(0, Date.parse(cfg.date) - Date.now());
   const days = Math.floor(diff / 86400000);
   const hours = Math.floor((diff % 86400000) / 3600000);
   const mins = Math.floor((diff % 3600000) / 60000);
@@ -1068,7 +1062,6 @@ function updateOfficialCountdown() {
   if (elHours) elHours.textContent = String(hours).padStart(2, '0');
   if (elMins) elMins.textContent = String(mins).padStart(2, '0');
 }
-};
 
 function getExamTargetDate(spec) {
   const lvl = String((spec && spec.level) || currentUserLevel || '2AS').toUpperCase();
