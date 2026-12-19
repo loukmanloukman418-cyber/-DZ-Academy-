@@ -998,18 +998,27 @@ async function trackStudentByParentCode() {
   const ADMIN_EMAIL = "loukmanloukman418@gmail.com";
 
   // التحقق إذا كان المستخدم الحالي هو الأدمن لإظهار الزر
-  async function checkAdminAccess() {
+async function checkAdminAccess() {
     try {
       const client = window.supabaseClient || window.sb || window._supabase || window.supabase;
-      if (!client || !client.auth) return;
-      const { data: { user } } = await client.auth.getUser();
-      if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-        document.getElementById('adminFabBtn').style.display = 'block';
+      if (client && client.auth) {
+        const { data: { user } } = await client.auth.getUser();
+        if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+          document.getElementById('adminFabBtn').style.display = 'block';
+          return;
+        }
+      }
+      // حل احتياطي يقرأ إيميل المستخدم من localStorage مباشرة
+      for (let i = 0; i < localStorage.length; i++) {
+        const val = localStorage.getItem(localStorage.key(i));
+        if (val && val.toLowerCase().includes(ADMIN_EMAIL.toLowerCase())) {
+          document.getElementById('adminFabBtn').style.display = 'block';
+          return;
+        }
       }
     } catch (e) { console.log(e); }
   }
-  setTimeout(checkAdminAccess, 2000);
-
+  setInterval(checkAdminAccess, 2500);
   async function openAdminPanel() {
     const modal = document.getElementById('adminPanelModal');
     const list = document.getElementById('adminRequestsList');
