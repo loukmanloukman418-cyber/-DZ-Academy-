@@ -1019,6 +1019,61 @@ async function checkAdminAccess() {
     } catch (e) { console.log(e); }
   }
   setInterval(checkAdminAccess, 2500);
+  async function openAdminPanel() {
+  const modal = document.getElementById('adminPanelModal');
+  const list = document.getElementById('adminRequestsList');
+  modal.style.display = 'block';
+  list.innerHTML = '<p style="text-align:center; color:#64748b;">جاري تحميل الطلبات...</p>';
+
+  try {
+    const client = (typeof db !== 'undefined' && db) ? db : window.supabaseClient;
+    if (!client) {
+      list.innerHTML = '<p style="color:#ef4444; text-align:center;">الخطأ: المتغير db غير موجود!</p>';
+      return;
+    }
+    const { data, error } = await client
+      .from('payment_requests')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      list.innerHTML = `<p style="color:#ef4444; text-align:center;">خطأ Supabase: ${error.message}</p>`;
+      return;
+    }
+    if (!data || data.length === 0) {
+      list.innerHTML = '<p style="color:#d97706; text-align:center;">الجدول فارغ أو سياسة RLS تمنع عرض الطلبات.</p>';
+      return;
+    }
+
+    list.innerHTML = data.map(req => {
+      const isPending = req.status === 'pending';
+      const statusBadge = isPending
+        ? '<span style="background:#fef3c7; color:#b45309; padding:3px 8px; border-radius:6px; font-size:12px;">⏳ قيد المراجعة</span>'
+        : req.status === 'approved'
+        ? '<span style="background:#dcfce7; color:#15803d; padding:3px 8px; border-radius:6px; font-size:12px;">✅ مقبول</span>'
+        : '<span style="background:#fee2e2; color:#b91c1c; padding:3px 8px; border-radius:6px; font-size:12px;">❌ مرفوض</span>';
+      return `
+        <div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong>${req.full_name || 'تلميذ'}</strong>
+            ${statusBadge}
+          </div>
+          <div style="font-size:13px; color:#475569; margin-bottom:4px;">📧 ${req.phone_or_email || '-'}</div>
+          <div style="font-size:13px; color:#0f172a; margin-bottom:4px;">🔢 رقم العملية: <strong>${req.reference_number || '-'}</strong></div>
+          <div style="font-size:13px; color:#475569; margin-bottom:10px;">💰 المبلغ: ${req.amount || 500} دج</div>
+          ${isPending ? `
+            <div style="display:flex; gap:8px;">
+              <button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✅ قبول وتفعيل</button>
+              <button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">❌ رفض</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+  } catch (err) {
+    list.innerHTML = `<p style="color:#ef4444; text-align:center;">خطأ برمجي: ${err.message}</p>`;
+  }
+}
  
 
   async function handlePayment(requestId, userId, newStatus) {
