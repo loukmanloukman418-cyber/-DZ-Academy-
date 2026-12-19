@@ -1026,7 +1026,7 @@ async function checkAdminAccess() {
     list.innerHTML = '<p style="text-align:center; color:#64748b;">جاري تحميل الطلبات...</p>';
 
     const client = window.supabaseClient || window.sb || window._supabase || window.supabase;
-    const { data, error } = await client
+ const client = db;
       .from('payment_requests')
       .select('*')
       .order('created_at', { ascending: false });
