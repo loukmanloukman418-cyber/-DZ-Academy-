@@ -437,7 +437,7 @@
 
       <div class="sec-title">👑 الاشتراك والمتابعة</div>
       <div class="card">
-        <div class="list-item" onclick="openPremiumModal('الاشتراك في Premium')">
+       <div class="list-item" onclick="openSubscriptionStatus()">
           <div class="li-left"><div class="li-icon" style="background:#fef3c7;">👑</div><div><div class="li-title">حالة الاشتراك</div><div class="li-sub">500 دج/شهر · بريدي موب / USDT</div></div></div>
           <span class="li-val" id="profilePlan">مجاني</span>
         </div>
@@ -464,6 +464,36 @@
           <span class="li-val" style="color:var(--red);">←</span>
         </div>
       </div>
+      <!-- صفحة خطتي الدراسية (Premium) -->
+<section class="page" id="page-plan">
+  <div class="sec-title">📅 خطتي الدراسية المخصّصة</div>
+  <div class="card" style="padding:16px;">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+      الشعبة الحالية: <strong id="planStreamLabel">آداب وفلسفة</strong>
+    </div>
+    <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">
+      كم ساعة عندك للمراجعة اليوم؟
+    </label>
+    <select class="chat-input" id="planHoursSelect" style="width:100%;margin-bottom:10px;">
+      <option value="2">ساعتان يومياً (120 دقيقة)</option>
+      <option value="3" selected>3 ساعات يومياً (180 دقيقة)</option>
+      <option value="4">4 ساعات يومياً (240 دقيقة)</option>
+      <option value="6">6 ساعات يومياً (360 دقيقة)</option>
+    </select>
+    <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">
+      الفترة المفضّلة للدراسة
+    </label>
+    <select class="chat-input" id="planPeriodSelect" style="width:100%;margin-bottom:12px;">
+      <option value="evening" selected>المساء (بعد الدوام)</option>
+      <option value="morning">الصباح الباكر</option>
+      <option value="mixed">موزّعة (صباح + مساء)</option>
+    </select>
+    <button type="button" class="btn" onclick="generateStudyPlan()" style="width:100%;">
+      توليد خطتي اليومية الآن
+    </button>
+  </div>
+  <div id="planOutput" style="margin-top:12px;"></div>
+</section>
     </main>
 
     <!-- العداد العائم للوقت المقضي في التطبيق -->
@@ -473,10 +503,10 @@
     <nav class="bottom-nav">
       <button class="nav-btn active" data-page="home" onclick="openPage('home')"><span class="ico">🏠</span>الرئيسية</button>
       <button class="nav-btn" data-page="ai" onclick="openPage('ai')"><span class="ico">🤖</span>الذكاء AI</button>
-      <button class="nav-btn" onclick="handlePremiumFeature('خطتي الدراسية', 'home')">
-        <span style="position:absolute;top:-5px;left:50%;transform:translateX(-50%);background:#fef3c7;color:#b45309;font-size:7px;font-weight:800;padding:1px 4px;border-radius:5px;white-space:nowrap;border:1px solid #f59e0b;">🔒 Premium</span>
-        <span class="ico">📅</span>خطتي
-      </button>
+   <button class="nav-btn" data-page="plan" onclick="handlePremiumFeature('خطتي الدراسية', 'plan')">
+  <span id="planPremiumBadge" style="position:absolute;top:-5px;left:50%;transform:translateX(-50%);background:#fef3c7;color:#b45309;font-size:9px;font-weight:800;padding:1px 5px;border-radius:6px;white-space:nowrap;">Premium</span>
+  <span class="ico">📅</span>خطتي
+</button>
       <button class="nav-btn" data-page="ranking" onclick="openPage('ranking')"><span class="ico">🏆</span>الكلاسمون</button>
       <button class="nav-btn" data-page="profile" onclick="openPage('profile')"><span class="ico">👤</span>حسابي</button>
     </nav>
@@ -1047,16 +1077,128 @@ window.saveStudyMinutes = async (mins) => {
     }
   } catch (e) {}
 };
-      isPremium = !!prof.is_premium;
-      document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
-      document.getElementById('profilePlan').textContent = isPremium ? 'Premium' : 'مجاني';
-      document.querySelectorAll('.locked-item').forEach(el => {
-        el.classList.toggle('unlocked', isPremium);
-        const b = el.querySelector('.lock-badge');
-        if (b) b.textContent = isPremium ? '✅ مفتوح' : '🔒 Premium';
-      });
-    }
+    let premiumDaysLeft = 0;
+let premiumUntilDate = prof.premium_until ? new Date(prof.premium_until) : null;
 
+if (prof.is_premium && premiumUntilDate && !isNaN(premiumUntilDate.getTime())) {
+  const diffMs = premiumUntilDate.getTime() - Date.now();
+  if (diffMs > 0) {
+    isPremium = true;
+    premiumDaysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  } else {
+    isPremium = false;
+    premiumDaysLeft = 0;
+  }
+} else {
+  isPremium = !!prof.is_premium;
+  premiumDaysLeft = isPremium ? 30 : 0;
+}
+
+window.isPremium = isPremium;
+window.premiumDaysLeft = premiumDaysLeft;
+window.premiumUntilDate = premiumUntilDate;
+
+document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🔒 حساب مجاني';
+const profPlanEl = document.getElementById('profilePlan');
+if (profPlanEl) {
+  profPlanEl.textContent = isPremium
+    ? `Premium (${premiumDaysLeft} يوم متبقي)`
+    : 'مجاني';
+}
+
+const planBadge = document.getElementById('planPremiumBadge');
+if (planBadge) {
+  planBadge.style.display = isPremium ? 'none' : 'inline-block';
+}
+
+const planStreamLabel = document.getElementById('planStreamLabel');
+if (planStreamLabel) {
+  planStreamLabel.textContent = currentUserStream || 'آداب وفلسفة';
+}
+
+document.querySelectorAll('.locked-item').forEach(el => {
+  el.classList.toggle('unlocked', isPremium);
+  const b = el.querySelector('.lock-badge');
+  if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium';
+});
+
+if (typeof generateStudyPlan === 'function') generateStudyPlan();
+    }
+function openSubscriptionStatus() {
+  if (!window.isPremium) {
+    openPremiumModal('الاشتراك في Premium — مغلق');
+    return;
+  }
+  const days = window.premiumDaysLeft || 0;
+  const endText = window.premiumUntilDate
+    ? window.premiumUntilDate.toLocaleDateString('ar-DZ')
+    : 'غير محدد';
+
+  let modal = document.getElementById('subTimerModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'subTimerModal';
+    modal.className = 'modal-overlay';
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('show'); };
+    modal.innerHTML = `
+      <div class="modal-box" style="text-align:center;">
+        <div style="font-size:34px;margin-bottom:6px;">👑</div>
+        <div style="font-size:18px;font-weight:900;margin-bottom:8px;">اشتراكك في Premium نشط</div>
+        <div id="subTimerDays" style="font-size:28px;font-weight:900;color:var(--primary);margin:10px 0;"></div>
+        <div id="subTimerEnd" style="font-size:12px;color:var(--muted);margin-bottom:16px;"></div>
+        <button type="button" class="btn" onclick="document.getElementById('subTimerModal').classList.remove('show')" style="width:100%;">إغلاق</button>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+  document.getElementById('subTimerDays').textContent = `متبقي ${days} يوم`;
+  document.getElementById('subTimerEnd').textContent = `تاريخ انتهاء الاشتراك: ${endText}`;
+  modal.classList.add('show');
+}
+
+const STREAM_SUBJECTS = {
+  'آداب وفلسفة': ['الفلسفة', 'اللغة العربية', 'التاريخ والجغرافيا', 'اللغة الإنجليزية', 'اللغة الفرنسية', 'الرياضيات'],
+  'علوم تجريبية': ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات', 'اللغة العربية', 'الفلسفة', 'التاريخ والجغرافيا'],
+  'رياضيات': ['الرياضيات', 'العلوم الفيزيائية', 'علوم الطبيعة والحياة', 'اللغة العربية', 'التاريخ والجغرافيا', 'الفلسفة'],
+  'تقني رياضي': ['التكنولوجيا', 'الرياضيات', 'العلوم الفيزيائية', 'اللغة العربية', 'التاريخ والجغرافيا', 'الفلسفة'],
+  'تسيير واقتصاد': ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات', 'التاريخ والجغرافيا', 'اللغة العربية', 'الفلسفة'],
+  'لغات أجنبية': ['اللغة العربية', 'اللغة الفرنسية', 'اللغة الإنجليزية', 'اللغة الأجنبية الثالثة', 'التاريخ والجغرافيا', 'الفلسفة']
+};
+
+function generateStudyPlan() {
+  const out = document.getElementById('planOutput');
+  if (!out) return;
+  const hours = parseInt((document.getElementById('planHoursSelect') || {}).value || '3', 10);
+  const period = (document.getElementById('planPeriodSelect') || {}).value || 'evening';
+  const stream = currentUserStream || 'آداب وفلسفة';
+  const subjects = STREAM_SUBJECTS[stream] || STREAM_SUBJECTS['آداب وفلسفة'];
+
+  const totalMins = hours * 60;
+  const slots = hours >= 4 ? 4 : 3;
+  const slotMins = Math.floor((totalMins - (slots - 1) * 10) / slots);
+
+  const startTimes = {
+    morning: ['08:00', '09:10', '10:20', '11:30'],
+    evening: ['17:30', '18:40', '19:50', '21:00'],
+    mixed: ['09:00', '10:15', '17:30', '18:45']
+  };
+  const times = startTimes[period] || startTimes.evening;
+
+  let html = '';
+  for (let i = 0; i < slots; i++) {
+    const subj = subjects[i % subjects.length];
+    html += `
+      <div class="card" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:14px;font-weight:800;">${subj}</div>
+          <div style="font-size:12px;color:var(--muted);">مراجعة + حل تمرينين (${slotMins} دقيقة)</div>
+        </div>
+        <div style="font-size:12px;font-weight:800;color:var(--primary);">${times[i] || ''}</div>
+      </div>
+    `;
+  }
+  out.innerHTML = html;
+}
   async function logoutUser() {
   await db.auth.signOut();
   document.getElementById('authModal').classList.add('show');
@@ -1257,6 +1399,9 @@ async function trackStudentByParentCode() {
 </script>
 <script>
   function goBackHome() {
+
+
+    
     // يلقى زر الرئيسية الفعلي (button أو عنصر عنده onclick) ويضغط عليه
     const all = document.querySelectorAll('button, a, [onclick], div, span');
     for (const el of all) {
