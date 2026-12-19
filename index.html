@@ -598,14 +598,29 @@
       const t = document.getElementById('page-' + name);
       if (t) t.classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+     const planSec = document.getElementById('page-plan');
+if (planSec) {
+  planSec.classList.toggle('active', name === 'plan');
+  planSec.style.display = name === 'plan' ? 'block' : '';
+}
+if (name === 'plan' && typeof generateStudyPlan === 'function') {
+  setTimeout(generateStudyPlan, 60);
+}
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function toggleTheme() { document.body.classList.toggle('dark'); }
-    function handlePremiumFeature(title, pageName) { isPremium ? openPage(pageName) : openPremiumModal(title); }
+   function handlePremiumFeature(title, pageName) {
+  const activeSub = Boolean(window.isPremium || isPremium);
+  if (activeSub) {
+    openPage(pageName);
+  } else {
+    openPremiumModal(title);
+  }
+}
     function openPremiumModal(title) { document.getElementById('modalFeatureTitle').textContent = title + ' — مغلق'; document.getElementById('premiumModal').classList.add('show'); }
     function closePremiumModal() { document.getElementById('premiumModal').classList.remove('show'); }
     function toggleDemoPremium() {
-      isPremium = !isPremium;
+      isPremium = !isPremium; window.isPremium = isPremium;
       document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
       document.getElementById('profilePlan').textContent = isPremium ? 'Premium' : 'مجاني';
       document.querySelectorAll('.locked-item').forEach(el => {
