@@ -712,21 +712,20 @@ function updateResetModeForInput() {
   }
 
   const raw = input.value.trim();
-  if (isDZPhone(raw)) {
-    sendBtn.style.display = 'none';
-    triggerBtn.style.display = 'block';
-    showResetMsg(
-      'resetMsg',
-      'لا يمكننا إرسال رسالة استعادة إلى رقم الهاتف تواصل مع المسؤول عبر الزر بالأسفل وسيعيد لك كلمة المرور بكل سهولة.'
-      false
-    );
-  } else {
-    sendBtn.style.display = '';
-    triggerBtn.style.display = 'none';
-    const msgEl = document.getElementById('resetMsg');
-    if (msgEl && msgEl.textContent.includes('الحساب مسجّل برقم الهاتف')) {
-      msgEl.style.display = 'none';
-    }
+if (isDZPhone(raw)) {
+  sendBtn.style.display = 'none';
+  triggerBtn.style.display = 'block';
+  showResetMsg(
+    'resetMsg',
+    'لا يمكننا إرسال رسالة استعادة إلى رقم الهاتف. تواصل مع المسؤول عبر الزر بالأسفل وسيعيد لك كلمة المرور بكل سهولة.',
+    false
+  );
+} else {
+  sendBtn.style.display = '';
+  triggerBtn.style.display = 'none';
+  const msgEl = document.getElementById('resetMsg');
+  if (msgEl && msgEl.textContent.includes('لا يمكننا إرسال رسالة استعادة')) {
+    msgEl.style.display = 'none';
   }
 }
 
