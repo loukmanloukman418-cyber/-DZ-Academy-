@@ -558,19 +558,21 @@
         if (b) b.textContent = isPremium ? '✅ مفتوح' : '🔒 Premium';
       });
     }
-
-   const studyMins = prof.study_minutes_today || 0;
-studySeconds = studyMins * 60;
-localStorage.removeItem('dz_study_sec');
-if (typeof updateStudyUI === 'function') updateStudyUI();
-window.saveStudyMinutes = async (mins) => {
-  try {
-    const { data } = await db.auth.getUser();
-    if (data && data.user) {
-      await db.from('profiles').update({ study_minutes_today: mins }).eq('id', data.user.id);
-    }
-  } catch (e) {}
-};
+function updateStudyUI() {
+  const m = Math.floor(studySeconds / 60);
+  if (document.getElementById('floatMins')) document.getElementById('floatMins').textContent = m;
+  if (document.getElementById('goalMinsText')) document.getElementById('goalMinsText').textContent = m + ' د';
+  if (document.getElementById('profileTotalTime')) document.getElementById('profileTotalTime').textContent = '⏱️ مجموع الدراسة اليوم: ' + m + ' د';
+  if (document.getElementById('goalRing')) document.getElementById('goalRing').style.background = `conic-gradient(var(--primary) ${Math.min(100,(m/60)*100)}%, var(--border) 0)`;
+}
+setInterval(() => {
+  studySeconds++;
+  if (studySeconds % 5 === 0) updateStudyUI();
+  if (studySeconds % 60 === 0 && window.saveStudyMinutes) {
+    window.saveStudyMinutes(Math.floor(studySeconds / 60));
+  }
+}, 1000);
+updateStudyUI();
 
     function sendAiMsg() {
       const inp = document.getElementById('aiInput'), q = inp.value.trim();
