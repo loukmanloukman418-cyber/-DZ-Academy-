@@ -714,6 +714,35 @@
 
   <script>
     const DZ_CURRICULUM_BY_LEVEL = {
+      function openExamsPage() {
+  const { level, stream, subjects } = getStudentCurriculum();
+
+  const modal = document.getElementById('examsModal') || document.getElementById('booksModal');
+  const titleEl = document.getElementById('examsModalTitle') || document.getElementById('booksModalTitle');
+  const listEl = document.getElementById('examsList') || document.getElementById('booksList');
+  if (!modal || !listEl) return;
+
+  const label =
+    level === '3AS' ? 'مواضيع الباك' :
+    level === '4AM' ? 'مواضيع BEM' :
+    'سوجيات الاختبارات';
+
+  if (titleEl) {
+    titleEl.textContent = `${label} — ${level}${stream ? ' · ' + stream : ''}`;
+  }
+
+  listEl.innerHTML = subjects.length
+    ? subjects.map(s => `
+        <div class="exam-item" data-subject="${s.name}" onclick="openSubjectExams('${s.name.replace(/'/g, "\\'")}')">
+          <strong>${s.name}</strong>
+          <span>معامل ${s.coeff}</span>
+        </div>
+      `).join('')
+    : '<p>لا توجد مواد مسجلة لهذا المستوى أو الشعبة.</p>';
+
+  modal.classList.remove('hidden');
+  modal.style.display = 'flex';
+}
       '1AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 1 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [
         { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 1 ابتدائي' },
         { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 1 ابتدائي' },
