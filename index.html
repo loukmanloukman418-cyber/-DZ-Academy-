@@ -1238,7 +1238,25 @@ currentProfile.study_minutes_today = row.out_study_minutes_today ?? row.study_mi
     await renderLeaderboard();
   }
 }
+async function awardStudyMinutesXp(minutesDelta = 0) {
+  const mins = Number(minutesDelta) || 0;
+  if (mins <= 0) return;
 
+  const prevMins = Number(window.currentProfile?.study_minutes_today || 0);
+  const newMins = prevMins + mins;
+  const earnedHours = Math.floor(newMins / 60) - Math.floor(prevMins / 60);
+  const xpDelta = earnedHours > 0 ? earnedHours * 5 : 0;
+
+  await awardXpAndMinutes(xpDelta, mins);
+}
+
+async function awardPlanTaskXp() {
+  await awardXpAndMinutes(1, 0);
+}
+
+async function awardQuizAnswerXp() {
+  await awardXpAndMinutes(1, 0);
+}
     // ===== الصلوات الخمس + 58 ولاية + أذان القصاص =====
     const ADHAN_SOURCES = ['./MzkQR4_QiZY.mp3', '/MzkQR4_QiZY.mp3', 'https://download.quranicaudio.com/adhan/adhan_makkah.mp3'];
     let adhanSourceIdx = 0;
