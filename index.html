@@ -171,9 +171,190 @@
       font-variant-emoji: emoji;
     }
 
+
+    /* ===== شاشة الاشتراك المستقلة (نفس الستيل الداكن الفاخر) ===== */
+    .premium-full-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 130000;
+      background: radial-gradient(circle at top center, #1f1b13 0%, #0d0f14 48%, #090b0f 100%);
+      color: #f8fafc;
+      display: none;
+      overflow-y: auto;
+      padding: 18px 16px 32px;
+      direction: rtl;
+    }
+    .premium-full-overlay.show { display: block; }
+    .prem-wrap {
+      max-width: 410px;
+      margin: 0 auto;
+    }
+    .prem-crown {
+      font-size: 46px;
+      text-align: center;
+      margin: 6px 0 8px;
+      filter: drop-shadow(0 6px 18px rgba(245,158,11,0.45));
+    }
+    .prem-title {
+      font-size: 23px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.35;
+      background: linear-gradient(90deg, #fcd34d, #f59e0b, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .prem-sub {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .prem-card {
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .prem-card-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .prem-ico-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(245,158,11,0.16);
+      border: 1px solid rgba(245,158,11,0.35);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .prem-card-title { font-size: 14px; font-weight: 800; color: #f8fafc; }
+    .prem-card-desc { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+    .prem-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(245,158,11,0.2);
+      color: #fbbf24;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .prem-sec-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin: 18px 2px 10px;
+    }
+    .prem-pay-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .prem-pay-val {
+      direction: ltr;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-top: 3px;
+      word-break: break-all;
+    }
+    .prem-copy-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .prem-upload-box {
+      display: block;
+      border: 1.5px dashed rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.035);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      margin: 12px 0;
+    }
+    .prem-input {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .prem-submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #111827;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b);
+      box-shadow: 0 8px 22px rgba(245,158,11,0.32);
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .prem-back-btn {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 11px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
   </style>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0284c7">
+  <style id="dz-apple-emoji-style">
+    img.dz-emoji {
+      width: 1.18em;
+      height: 1.18em;
+      vertical-align: -0.18em;
+      margin: 0 0.08em;
+      display: inline-block;
+      pointer-events: none;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -669,15 +850,106 @@
     </div>
   </div>
 
-  <!-- Premium Modal -->
-  <div class="modal-overlay" id="premiumModal" onclick="if(event.target===this) closePremiumModal()">
-    <div class="modal-box">
-      <div style="font-size:36px;text-align:center;">👑</div>
-      <div style="font-size:17px;font-weight:900;text-align:center;margin:6px 0;" id="modalFeatureTitle">محتوى Premium</div>
-      <div style="font-size:13px;color:var(--muted);text-align:center;">اشترك في <strong>DZ Academy Premium</strong> بسعر <strong>500 دج/شهر</strong> لفتح جميع الكتب والاختبارات المتكررة.</div>
-      <div class="pay-box">• <strong>بريدي موب (BaridiMob)</strong><br>• <strong>USDT (TRC20)</strong></div>
-      <button class="btn gold" style="margin-bottom:8px;" onclick="closePremiumModal(); openPage('profile'); setTimeout(() => { const el = document.getElementById('baridiRefInput'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); } }, 150);">طلب التفعيل الآن</button>
-      <button class="btn outline" onclick="closePremiumModal()">إغلاق</button>
+  <!-- شاشة الاشتراك المستقلة DZ Academy Premium -->
+  <div class="premium-full-overlay" id="premiumModal">
+    <div class="prem-wrap">
+      <div class="prem-crown">👑</div>
+      <div class="prem-title" id="modalFeatureTitle">اشترك في DZ Academy Premium</div>
+      <div class="prem-sub">
+        بسعر <strong>500 دج / (50 ألف)</strong> للشهر | <strong>DZ Academy</strong> تقبل الدفع بـ <strong>$</strong> المبلغ <strong>3$</strong>
+      </div>
+
+      <div class="prem-card">
+        <div class="prem-card-right">
+          <div class="prem-ico-box">📚</div>
+          <div>
+            <div class="prem-card-title">جميع الملخصات المتقدمة</div>
+            <div class="prem-card-desc">محتوى حصري وشامل لجميع المواد</div>
+          </div>
+        </div>
+        <div class="prem-check">✓</div>
+      </div>
+
+      <div class="prem-card">
+        <div class="prem-card-right">
+          <div class="prem-ico-box">📝</div>
+          <div>
+            <div class="prem-card-title">الأسئلة المتكررة لكل المواد</div>
+            <div class="prem-card-desc">أسئلة محلولة ونماذج امتحانات نموذجية</div>
+          </div>
+        </div>
+        <div class="prem-check">✓</div>
+      </div>
+
+      <div class="prem-card">
+        <div class="prem-card-right">
+          <div class="prem-ico-box">🎬</div>
+          <div>
+            <div class="prem-card-title">الفيديوهات التعليمية</div>
+            <div class="prem-card-desc">شرح مصوّر تفصيلي بالفيديو للدروس</div>
+          </div>
+        </div>
+        <div class="prem-check">✓</div>
+      </div>
+
+      <div class="prem-card">
+        <div class="prem-card-right">
+          <div class="prem-ico-box">🤖</div>
+          <div>
+            <div class="prem-card-title">المساعد الذكي AI</div>
+            <div class="prem-card-desc">إجابات فورية ذكية لأسئلتك على مدار الساعة</div>
+          </div>
+        </div>
+        <div class="prem-check">✓</div>
+      </div>
+
+      <div class="prem-card">
+        <div class="prem-card-right">
+          <div class="prem-ico-box">📅</div>
+          <div>
+            <div class="prem-card-title">خطة دراسة وتنظيم وقتك مدعم بمساعد AI</div>
+            <div class="prem-card-desc">جدول يومي مخصص لمستواك وشعبتك</div>
+          </div>
+        </div>
+        <div class="prem-check">✓</div>
+      </div>
+
+      <div class="prem-sec-label">طرق الدفع المتاحة</div>
+
+      <div class="prem-pay-card">
+        <div style="min-width:0;">
+          <div style="font-size:13px;font-weight:800;color:#e2e8f0;">ريب بريدي موب (BaridiMob)</div>
+          <div class="prem-pay-val" id="premRipVal">00799999004462424096</div>
+        </div>
+        <button type="button" class="prem-copy-btn" onclick="copyTextWithBtn('00799999004462424096', this)">نسخ</button>
+      </div>
+
+      <div class="prem-pay-card">
+        <div style="min-width:0;">
+          <div style="font-size:13px;font-weight:800;color:#e2e8f0;">معرف بينانس (Binance ID)</div>
+          <div class="prem-pay-val" id="premBinanceVal">1129115668</div>
+        </div>
+        <button type="button" class="prem-copy-btn" onclick="copyTextWithBtn('1129115668', this)">نسخ</button>
+      </div>
+
+      <div class="prem-sec-label">تأكيد الدفع وإرسال الطلب</div>
+      <input type="text" id="premRefInput" class="prem-input" placeholder="رقم العملية / المرجع (اختياري إذا أرفقت صورة)" />
+
+      <label for="premProofInput" class="prem-upload-box">
+        <div style="font-size:26px;margin-bottom:4px;">📷</div>
+        <div style="font-size:13.5px;font-weight:800;color:#f8fafc;">إرفاق صورة إثبات الدفع (كابتور)</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:3px;">اضغط هنا لرفع لقطة الشاشة للتحقق</div>
+        <input type="file" id="premProofInput" accept="image/*" style="display:none;" onchange="handleProofFileSelect(event)" />
+        <div id="premProofPreview" style="margin-top:10px;display:none;">
+          <img id="premProofImg" src="" alt="معاينة الإثبات" style="max-width:100%;max-height:180px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);" />
+          <div style="font-size:11px;color:#4ade80;font-weight:800;margin-top:4px;">تم إرفاق الصورة بنجاح ✓</div>
+        </div>
+      </label>
+
+      <div id="premSubmitMsg" style="font-size:13px;font-weight:800;text-align:center;margin:8px 0;"></div>
+
+      <button type="button" class="prem-submit-btn" id="premSubmitBtn" onclick="submitFullPremiumRequest()">إرسال طلب الاشتراك</button>
+      <button type="button" class="prem-back-btn" onclick="closePremiumModal()">رجوع</button>
     </div>
   </div>
 
@@ -1567,8 +1839,129 @@ async function awardQuizAnswerXp() {
 
     function toggleTheme() { document.body.classList.toggle('dark'); }
     function handlePremiumFeature(title, pageName) { if (Boolean(window.isPremium || isPremium)) openPage(pageName); else openPremiumModal(title); }
-    function openPremiumModal(title) { document.getElementById('modalFeatureTitle').textContent = title + ' — مغلق'; document.getElementById('premiumModal').classList.add('show'); }
+    function openPremiumModal(title) { const el = document.getElementById('modalFeatureTitle'); if (el) el.textContent = 'اشترك في DZ Academy Premium'; document.getElementById('premiumModal').classList.add('show'); applyAppleStyleEmojis(document.getElementById('premiumModal')); }
     function closePremiumModal() { document.getElementById('premiumModal').classList.remove('show'); }
+
+    // ===== تطبيق إيموجي آيفون/موحد على أندرويد وويندوز =====
+    function applyAppleStyleEmojis(root = document.body) {
+      if (!window.twemoji || !root) return;
+      try {
+        window.twemoji.parse(root, {
+          folder: 'svg',
+          ext: '.svg',
+          className: 'dz-emoji'
+        });
+      } catch (_) {}
+    }
+
+    function copyTextWithBtn(text, btn) {
+      navigator.clipboard.writeText(text).catch(() => {});
+      if (!btn) return;
+      const old = btn.textContent;
+      btn.textContent = 'تم النسخ ✓';
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    }
+
+    let currentProofDataUrl = '';
+    let currentProofFile = null;
+    function compressProofImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = () => resolve(String(reader.result || ''));
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleProofFileSelect(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) return alert('يرجى اختيار صورة صحيحة.');
+      currentProofFile = file;
+      currentProofDataUrl = await compressProofImage(file);
+      const wrap = document.getElementById('premProofPreview');
+      const img = document.getElementById('premProofImg');
+      if (img) img.src = currentProofDataUrl;
+      if (wrap) wrap.style.display = 'block';
+    }
+
+    async function submitFullPremiumRequest() {
+      const refInput = document.getElementById('premRefInput');
+      const msgBox = document.getElementById('premSubmitMsg');
+      const btn = document.getElementById('premSubmitBtn');
+      const showMsg = (t, isErr = false) => {
+        if (msgBox) msgBox.innerHTML = `<div style="padding:10px;border-radius:10px;background:${isErr ? 'rgba(239,68,68,0.2)' : 'rgba(16,185,129,0.2)'};color:${isErr ? '#fca5a5' : '#6ee7b7'};">${t}</div>`;
+      };
+      const refNum = (refInput?.value || '').trim();
+      if (!refNum && !currentProofDataUrl) {
+        return showMsg('⚠️ يرجى إرفاق صورة إثبات الدفع (كابتور) أو إدخال رقم العملية.', true);
+      }
+      btn.disabled = true;
+      btn.textContent = 'جاري إرسال الطلب...';
+      try {
+        const { data: { user } } = await db.auth.getUser();
+        if (!user) return showMsg('⚠️ يرجى تسجيل الدخول أولاً.', true);
+        const { data: prof } = await db.from('profiles').select('full_name, phone').eq('id', user.id).maybeSingle();
+
+        let proofUrl = currentProofDataUrl;
+        if (currentProofFile) {
+          try {
+            const path = `proofs/${user.id}_${Date.now()}.jpg`;
+            const up = await db.storage.from('payment-proofs').upload(path, currentProofFile, { upsert: true });
+            if (!up.error) {
+              const { data: pub } = db.storage.from('payment-proofs').getPublicUrl(path);
+              if (pub?.publicUrl) proofUrl = pub.publicUrl;
+            }
+          } catch (_) {}
+        }
+
+        const payload = {
+          user_id: user.id,
+          full_name: prof?.full_name || 'تلميذ',
+          phone_or_email: prof?.phone || user.email,
+          reference_number: refNum || 'مرفق بصورة',
+          amount: 500,
+          status: 'pending',
+          proof_url: proofUrl || null
+        };
+        let { error } = await db.from('payment_requests').insert(payload);
+        if (error && String(error.message || '').includes('proof_url')) {
+          delete payload.proof_url;
+          const retry = await db.from('payment_requests').insert(payload);
+          error = retry.error;
+        }
+        if (error) {
+          // Fallback local queue so admin still sees requests immediately if RLS blocks
+          const localReqs = JSON.parse(localStorage.getItem('dz_local_payment_requests') || '[]');
+          localReqs.unshift(Object.assign({}, payload, { id: 'local_' + Date.now(), proof_url: proofUrl, created_at: new Date().toISOString() }));
+          localStorage.setItem('dz_local_payment_requests', JSON.stringify(localReqs));
+          return showMsg('⚠️ تعذّر الحفظ في Supabase: ' + error.message, true);
+        }
+
+        showMsg('✔️ تم إرسال طلب الاشتراك وإثبات الدفع بنجاح! سيتم التحقق وتفعيل حسابك قريباً.', false);
+        if (refInput) refInput.value = '';
+        currentProofDataUrl = '';
+        currentProofFile = null;
+        const wrap = document.getElementById('premProofPreview');
+        if (wrap) wrap.style.display = 'none';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'إرسال طلب الاشتراك';
+      }
+    }
+
 
     function updateStudyUI() {
       const m = Math.floor(studySeconds / 60);
@@ -2194,6 +2587,7 @@ async function awardQuizAnswerXp() {
       if (saved) { const sel = document.getElementById('prayerWilayaSelect'); if (sel) sel.value = `${saved.lat},${saved.lon},${saved.label}`; fetchPrayerTimingsByCoords(saved.lat, saved.lon, saved.label).catch(() => {}); }
       else fetchPrayerTimingsByCoords(36.7538, 3.0588, '16 - الجزائر').catch(() => {});
       requestPrayerLocation(false);
+      applyAppleStyleEmojis(document.body);
       const adhanToggle = document.getElementById('adhanAlarmToggle'); if (adhanToggle) adhanToggle.checked = adhanEnabled;
       const platToggle = document.getElementById('notifPlatformToggle'); if (platToggle) platToggle.checked = platformNotifEnabled;
       db.auth.getSession().then(({ data }) => {
@@ -2231,7 +2625,12 @@ async function awardQuizAnswerXp() {
       const { data, error } = await db.from('payment_requests').select('*').order('created_at', { ascending: false });
       if (error) return list.innerHTML = `<p style="color:#ef4444; text-align:center;">${error.message}</p>`;
       if (!data?.length) return list.innerHTML = '<p style="color:#d97706; text-align:center;">لا توجد طلبات حالياً.</p>';
-      list.innerHTML = data.map(req => `<div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>${req.full_name || 'تلميذ'}</strong><span>${req.status}</span></div><div style="font-size:13px; color:#475569;">📞 ${req.phone_or_email || '-'}</div><div style="font-size:13px; color:#0f172a;">🧾 المرجع: <strong>${req.reference_number || '-'}</strong></div>${req.status === 'pending' ? `<div style="display:flex; gap:8px; margin-top:8px;"><button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✓ قبول</button><button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✕ رفض</button></div>` : ''}</div>`).join('');
+      list.innerHTML = data.map(req => {
+        const proofHtml = req.proof_url
+          ? `<div style="margin:8px 0;"><a href="${req.proof_url}" target="_blank" rel="noopener noreferrer"><img src="${req.proof_url}" alt="إثبات الدفع" style="width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;background:#fff;" /></a></div>`
+          : '';
+        return `<div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>${req.full_name || 'تلميذ'}</strong><span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:${req.status==='approved'?'#dcfce7':req.status==='rejected'?'#fee2e2':'#fef3c7'};color:${req.status==='approved'?'#15803d':req.status==='rejected'?'#b91c1c':'#92400e'};">${req.status}</span></div><div style="font-size:13px; color:#475569;">📞 ${req.phone_or_email || '-'}</div><div style="font-size:13px; color:#0f172a;">🧾 المرجع: <strong>${req.reference_number || '-'}</strong></div>${proofHtml}${req.status === 'pending' ? `<div style="display:flex; gap:8px; margin-top:8px;"><button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✓ قبول</button><button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✕ رفض</button></div>` : ''}</div>`;
+      }).join('');
     }
     async function handlePayment(requestId, userId, newStatus) {
       await db.from('payment_requests').update({ status: newStatus }).eq('id', requestId);
