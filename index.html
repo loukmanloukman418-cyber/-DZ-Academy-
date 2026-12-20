@@ -145,6 +145,7 @@
     .ref-item-card { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:9px 11px; margin-top:6px; }
     .ref-item-title { font-size:12.5px; font-weight:800; color:var(--primary); }
     .ref-item-desc { font-size:11.5px; color:var(--text); line-height:1.55; margin-top:3px; }
+    .ref-box-empty { min-height: 44px; border: 1px dashed var(--border); border-radius: 10px; background: var(--card); }
     .parent-monitor-card { margin-top:10px; padding:12px; border-radius:12px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; text-align:right; }
     .pay-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; font-size: 12.5px; margin: 12px 0; line-height: 1.6; }
     .focus-screen { position: fixed; inset: 0; z-index: 120000; background: #0f172a; color: #f8fafc; display: none; flex-direction: column; justify-content: space-between; padding: 24px 20px; }
@@ -1124,30 +1125,16 @@
 
     // ===== المصطلحات والشخصيات (محتوى رسمي جاهز من المسؤول — بدون رفع ملفات للتلميذ) =====
     const REF_ELIGIBLE_LEVELS = new Set(['4AM', '1AS', '2AS', '3AS']);
-    const ADMIN_REFERENCE_BANK = {
-      terms: {
-        social_terms: [
-          { title: 'الحركة الاستعمارية', desc: 'حركة توسعية أوروبية ظهرت أواخر القرن 15م وازدادت في القرن 19م للسيطرة على المستعمرات.' },
-          { title: 'الاستعمار الاستيطاني', desc: 'أخطر أشكال الاستعمار يقوم على إحلال السكان الأجانب محل السكان الأصليين (مثل الجزائر).' },
-          { title: 'السياسة الاستعمارية', desc: 'مجموعة الأساليب والإجراءات (إدارية، اقتصادية، ثقافية) التي تفرضها القوة المحتلة لإخضاع الشعوب.' }
-        ],
-        bio_terms: [
-          { title: 'التركيب الضوئي', desc: 'عملية حيوية تحوّل فيها النباتات اليخضورية الطاقة الضوئية إلى طاقة كيميائية مخزّنة.' },
-          { title: 'التنفس الخلوي', desc: 'هدم كلي للمادة العضوية في وجود الأكسجين لإنتاج الطاقة (ATP).' }
-        ],
-        phys_terms: [
-          { title: 'الناقلية الكهربائية', desc: 'قدرة المحلول الشاردي على نقل التيار الكهربائي وتقاس بالسيمنس (S).' },
-          { title: 'المعايرة اللونية', desc: 'تقنية لتحديد تركيز محلول مجهول باستعمال محلول معاير بدقة.' }
-        ]
-      },
-      figures: {
-        social_figures: [
-          { title: 'الأمير عبد القادر', desc: 'مؤسس الدولة الجزائرية الحديثة وقائد المقاومة الشعبية ضد الاحتلال الفرنسي (1832–1847م).' },
-          { title: 'الشيخ المقراني', desc: 'قائد ثورة 1871م في منطقة القبائل والهضاب العليا بمشاركة الحاج الحداد.' },
-          { title: 'مصالي الحاج', desc: 'رائد الاتجاه الاستقلالي في الحركة الوطنية الجزائرية ومؤسس نجم شمال إفريقيا.' }
-        ]
-      }
-    };
+   const ADMIN_REFERENCE_BANK = {
+  terms: {
+    social_terms: [],
+    bio_terms: [],
+    phys_terms: []
+  },
+  figures: {
+    social_figures: []
+  }
+};
 
     let activeRefType = 'terms';
 
@@ -1164,38 +1151,38 @@
       if (figuresTile) figuresTile.style.display = allowed ? '' : 'none';
     }
 
-    function renderReferenceModalBody() {
-      const bodyEl = document.getElementById('refModalBody');
-      const q = (document.getElementById('refSearchInput')?.value || '').trim().toLowerCase();
-      if (!bodyEl) return;
+   function renderReferenceModalBody() {
+  const bodyEl = document.getElementById('refModalBody');
+  const q = (document.getElementById('refSearchInput')?.value || '').trim().toLowerCase();
+  if (!bodyEl) return;
 
-      const sections = activeRefType === 'terms'
-        ? [
-            { id: 'social_terms', label: 'اجتماعيات' },
-            { id: 'bio_terms', label: 'العلوم الطبيعية' },
-            { id: 'phys_terms', label: 'الفيزياء' }
-          ]
-        : [{ id: 'social_figures', label: 'شخصيات الاجتماعيات' }];
+  const sections = activeRefType === 'terms'
+    ? [
+        { id: 'social_terms', label: 'اجتماعيات' },
+        { id: 'bio_terms', label: 'العلوم الطبيعية' },
+        { id: 'phys_terms', label: 'الفيزياء' }
+      ]
+    : [{ id: 'social_figures', label: 'شخصيات الاجتماعيات' }];
 
-      const bank = ADMIN_REFERENCE_BANK[activeRefType] || {};
-      bodyEl.innerHTML = sections.map(sec => {
-        const items = (bank[sec.id] || []).filter(it =>
-          !q || it.title.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q)
-        );
-        const cards = items.length
-          ? items.map(it => `<div class="ref-item-card"><div class="ref-item-title">${it.title}</div><div class="ref-item-desc">${it.desc}</div></div>`).join('')
-          : '<div class="li-sub">محتوى رسمي قيد التحديث من طرف الإدارة.</div>';
-        return `
-          <div class="ref-box-card">
-            <div class="ref-box-head">
-              <strong style="font-size:13.5px;">${sec.label}</strong>
-              <span style="font-size:11px;color:var(--muted);">${items.length} بطاقة جاهزة</span>
-            </div>
-            ${cards}
-          </div>
-        `;
-      }).join('');
-    }
+  const bank = ADMIN_REFERENCE_BANK[activeRefType] || {};
+  bodyEl.innerHTML = sections.map(sec => {
+    const items = (bank[sec.id] || []).filter(it =>
+      !q || String(it.title || '').toLowerCase().includes(q) || String(it.desc || '').toLowerCase().includes(q)
+    );
+    const cards = items.length
+      ? items.map(it => `<div class="ref-item-card"><div class="ref-item-title">${it.title}</div><div class="ref-item-desc">${it.desc}</div></div>`).join('')
+      : '<div class="ref-box-empty"></div>';
+    return `
+      <div class="ref-box-card">
+        <div class="ref-box-head">
+          <strong style="font-size:13.5px;">${sec.label}</strong>
+          <span style="font-size:11px;color:var(--muted);">${items.length}</span>
+        </div>
+        ${cards}
+      </div>
+    `;
+  }).join('');
+}
 
     function openReferenceModal(type) {
       if (!isRefEligibleLevel()) {
