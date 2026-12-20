@@ -20,11 +20,14 @@
       --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
       --border: #334155; --primary-light: #172554; --gold-light: #451a03; --green-light: #064e3b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after {
+      box-sizing: border-box; margin: 0; padding: 0;
+      font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent;
+    }
     img.emoji {
       height: 1.15em; width: 1.15em; margin: 0 .08em; vertical-align: -0.18em; display: inline-block;
     }
-    body { background: #cbd5e1; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
+    body { background: #cbd5e1; color: var(--text); display: flex; justify-content: center; min-height: 100vh; overflow-x: hidden; }
     .app-shell { width: 100%; max-width: 430px; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 125px; box-shadow: 0 0 30px rgba(0,0,0,0.15); overflow-x: hidden; }
     .topbar { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: 8px; }
@@ -74,9 +77,9 @@
     .premium-banner p { font-size: 11.5px; font-weight: 600; }
     .sec-title { font-size: 14px; font-weight: 800; margin: 12px 2px 8px; display: flex; align-items: center; justify-content: space-between; }
     .sec-title span { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
-    .tile { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px 10px; text-align: center; cursor: pointer; position: relative; box-shadow: var(--shadow); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+    .tile { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px 10px; text-align: center; cursor: pointer; position: relative; box-shadow: var(--shadow); min-width: 0; width: 100%; writing-mode: horizontal-tb !important; }
     .tile-icon { width: 42px; height: 42px; border-radius: 12px; margin: 0 auto 7px; display: grid; place-items: center; font-size: 20px; }
     .tile-title { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
     .tile-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
@@ -88,16 +91,31 @@
     .flashcard { background: linear-gradient(135deg, var(--primary-light), var(--card)); border: 2px dashed var(--primary); border-radius: 20px; min-height: 170px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; margin-bottom: 12px; }
     .flashcard.flipped { background: linear-gradient(135deg, var(--green-light), var(--card)); border-style: solid; border-color: var(--green); }
     .fc-text { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 8px 0; }
+    .quiz-opt-btn { display: block; width: 100%; text-align: right; padding: 10px 12px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-feedback { margin-top: 10px; padding: 12px 13px; border-radius: 14px; border: 1.5px solid transparent; font-size: 12.5px; font-weight: 700; line-height: 1.6; }
+    .quiz-feedback.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .quiz-feedback.err { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .activity-status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; margin-top: 8px; }
+    .activity-status-badge.danger { background: #fee2e2; color: #991b1b; }
+    .activity-status-badge.warning { background: #fef3c7; color: #92400e; }
+    .activity-status-badge.success { background: #dcfce7; color: #166534; }
+    .badge-tile { background: var(--bg); padding: 8px 4px; border-radius: 12px; border: 1px solid var(--border); position: relative; }
+    .badge-tile.locked { opacity: 0.48; filter: grayscale(0.6); }
+    .badge-tile.unlocked-badge { border-color: var(--green); background: var(--green-light); }
+    .sub-meta-stack { display: flex; flex-direction: column; gap: 2px; text-align: right; }
     .btn { background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 10px 14px; font-weight: 800; font-size: 13px; cursor: pointer; width: 100%; }
     .btn.outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .btn.gold { background: var(--gold); color: #1e293b; }
     .list-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
     .list-item:last-child { border-bottom: none; }
-    .li-left { display: flex; align-items: center; gap: 10px; }
+    .li-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .li-icon { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 17px; flex-shrink: 0; }
     .li-title { font-size: 13px; font-weight: 800; }
-    .li-sub { font-size: 11px; color: var(--muted); }
-    .li-val { font-size: 12px; font-weight: 800; color: var(--primary); }
+    .li-sub { font-size: 11px; color: var(--muted); line-height: 1.45; }
+    .li-val { font-size: 12px; font-weight: 800; color: var(--primary); flex-shrink: 0; }
     .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
     .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 4px; text-align: center; }
     .stat-box strong { display: block; font-size: 15px; font-weight: 900; color: var(--primary); }
@@ -148,6 +166,7 @@
         if (emojiRegex.test(node.nodeValue)) nodes.push(node);
       }
       nodes.forEach(n => {
+        if (!n.parentNode) return;
         const span = document.createElement('span');
         span.innerHTML = n.nodeValue.replace(
           /(\p{Emoji_Presentation}|\p{Extended_Pictographic})/gu,
@@ -197,12 +216,13 @@
           <div>
             <div class="hero-name" id="heroNameText">مساء الخير، لقمان! 👋</div>
             <div class="hero-role" id="heroRoleText">2AS · آداب وفلسفة</div>
+            <div id="homeActivityBadge" class="activity-status-badge warning">⚡ تقييم النشاط: متوسط</div>
           </div>
           <div class="hero-avatar" id="heroAvatarText">L</div>
         </div>
         <div class="hero-pills">
           <div class="pill" id="accountPill">🆓 حساب مجاني</div>
-          <div class="pill">🔥 3 أيام متتالية</div>
+          <div class="pill" id="streakPill">🔥 3 أيام متتالية</div>
           <div class="pill" id="xpPill">⭐ 45 XP</div>
         </div>
       </div>
@@ -237,19 +257,13 @@
         <div><div style="font-size:14px;font-weight:800;">هدفك اليومي: 60 دقيقة</div><div style="font-size:12px;color:var(--muted);" id="goalRemainText">كل دقيقة تقضيها داخل التطبيق تُحسب تلقائياً!</div></div>
       </div>
 
-     <div class="sec-title">الأرشيف والامتحانات <span>نماذج رسمية مع الحل</span></div>
+      <div class="sec-title">الأرشيف والامتحانات <span>نماذج رسمية مع الحل</span></div>
       <div class="grid-2" style="margin-bottom:14px;">
         <div class="tile" id="archiveTile" onclick="openExamsPage()">
           <div class="tile-icon" style="background:#dbeafe;">🎓</div>
           <div class="tile-title" id="archiveTileTitle">مواضيع الباك / BEM</div>
           <div class="tile-sub" id="archiveTileSub">حسب طورك مع الحل</div>
         </div>
-        <div class="tile" onclick="openPage('flashcards')">
-          <div class="tile-icon" style="background:#fce7f3;">📝</div>
-          <div class="tile-title">أسئلة وبطاقات</div>
-          <div class="tile-sub">مخصّصة لسنتك وشعبتك</div>
-        </div>
-      </div>
         <div class="tile" onclick="openPage('flashcards')">
           <div class="tile-icon" style="background:#fce7f3;">📝</div>
           <div class="tile-title">أسئلة وبطاقات</div>
@@ -337,10 +351,27 @@
       </div>
     </main>
 
-    <!-- FLASHCARDS -->
+    <!-- FLASHCARDS & MCQ QUIZ -->
     <main id="page-flashcards" class="page">
       <div class="sec-title" style="margin-top:0;">🗂️ بطاقات المراجعة والأسئلة <span id="fcScopeLabel">2AS · آداب وفلسفة</span></div>
       <div class="fc-tabs" id="fcTabs"></div>
+
+      <!-- اختبار تفاعلي بالخيارات + بطاقة خضراء/حمراء -->
+      <div class="card" id="mcqQuizCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <div style="font-size:13px;font-weight:900;">🎯 سؤال تفاعلي بالخيارات</div>
+          <div id="quizMeta" style="font-size:11px;font-weight:800;color:var(--primary);">السؤال 1 / 1 · نقاطك: 0</div>
+        </div>
+        <div id="quizQuestion" style="font-size:14px;font-weight:800;line-height:1.6;margin-bottom:10px;"></div>
+        <div id="quizOptions"></div>
+        <div id="quizFeedback" class="quiz-feedback" style="display:none;"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="button" class="btn" onclick="nextQuizQuestion()">السؤال التالي ←</button>
+          <button type="button" class="btn outline" style="width:auto;white-space:nowrap;" onclick="startStudentQuiz(true)">خلط الأسئلة 🔀</button>
+        </div>
+      </div>
+
+      <!-- بطاقة قلب تقليدية -->
       <div class="flashcard" id="flashcardBox" onclick="flipCard()">
         <div style="font-size:11px;font-weight:800;color:var(--primary);" id="fcLabel">السؤال</div>
         <div class="fc-text" id="fcText">...</div>
@@ -391,6 +422,9 @@
         <div class="hero-role" id="profRole">تلميذ · 2AS · آداب وفلسفة</div>
         <div id="profLevel" style="margin-top:8px;display:inline-block;background:rgba(255,255,255,0.2);padding:3px 12px;border-radius:99px;font-size:11px;font-weight:800;">
           🏅 المستوى 3 — مجتهد
+        </div>
+        <div style="margin-top:8px;">
+          <span id="profActivityBadge" class="activity-status-badge warning">⚡ تقييم النشاط: متوسط</span>
         </div>
         <div style="margin-top:12px;text-align:right;">
           <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:4px;">
@@ -454,20 +488,27 @@
 
       <button onclick="logoutUser()" style="width:100%;margin-top:15px;padding:10px;background:#ef4444;color:#fff;border:none;border-radius:8px;font-weight:bold;">تسجيل الخروج</button>
 
-      <div class="sec-title">🏆 أوسمتي وإنجازاتي</div>
+      <div class="sec-title">🏆 أوسمتي وإنجازاتي <span id="achievementsHint">تُحدّث تلقائياً</span></div>
       <div class="card" style="padding:12px;">
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;">
-          <div style="background:var(--bg);padding:8px 4px;border-radius:12px;"><div style="font-size:20px;">🔥</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">3 أيام التزام</div></div>
-          <div style="background:var(--bg);padding:8px 4px;border-radius:12px;"><div style="font-size:20px;">⏱️</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">بطل التركيز</div></div>
-          <div style="background:var(--bg);padding:8px 4px;border-radius:12px;"><div style="font-size:20px;">🗂️</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">مراجع ذكي</div></div>
-          <div style="background:var(--bg);padding:8px 4px;border-radius:12px;opacity:0.45;"><div style="font-size:20px;">👑</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">المتصدر</div></div>
+        <div id="achievementsGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;">
+          <div class="badge-tile" id="badge-streak"><div style="font-size:20px;">🔥</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">3 أيام التزام</div></div>
+          <div class="badge-tile locked" id="badge-focus"><div style="font-size:20px;">⏱️</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">بطل التركيز</div></div>
+          <div class="badge-tile locked" id="badge-review"><div style="font-size:20px;">🗂️</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">مراجع ذكي</div></div>
+          <div class="badge-tile locked" id="badge-leader"><div style="font-size:20px;">👑</div><div style="font-size:9.5px;font-weight:800;margin-top:2px;">المتصدر</div></div>
         </div>
       </div>
 
       <div class="sec-title">👑 الاشتراك والمتابعة</div>
       <div class="card">
         <div class="list-item" onclick="openSubscriptionStatus()">
-          <div class="li-left"><div class="li-icon" style="background:#fef3c7;">👑</div><div><div class="li-title">حالة الاشتراك</div><div class="li-sub">500 دج/شهر · بريدي موب / USDT</div></div></div>
+          <div class="li-left">
+            <div class="li-icon" style="background:#fef3c7;">👑</div>
+            <div class="sub-meta-stack">
+              <div class="li-title">حالة الاشتراك</div>
+              <div class="li-sub">500 دج/شهر</div>
+              <div class="li-sub">بريدي موب / USDT</div>
+            </div>
+          </div>
           <span class="li-val" id="profilePlan">مجاني</span>
         </div>
       </div>
@@ -673,313 +714,157 @@
 
   <script>
     const DZ_CURRICULUM_BY_LEVEL = {
-      '1AP': {
-        'البرنامج العام': {
-          stage: 'primary',
-          examTitle: 'امتحانات السنة 1 ابتدائي 2027',
-          examDate: '2027-03-02T08:00:00+01:00',
-          core: ['اللغة العربية', 'الرياضيات'],
-          subjects: [
-            { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 1 ابتدائي' },
-            { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 1 ابتدائي' },
-            { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — السنة 1 ابتدائي' },
-            { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'كتاب التربية العلمية — السنة 1 ابتدائي' }
-          ]
-        }
-      },
-      '2AP': {
-        'البرنامج العام': {
-          stage: 'primary',
-          examTitle: 'امتحانات السنة 2 ابتدائي 2027',
-          examDate: '2027-03-02T08:00:00+01:00',
-          core: ['اللغة العربية', 'الرياضيات'],
-          subjects: [
-            { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 2 ابتدائي' },
-            { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 2 ابتدائي' },
-            { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — السنة 2 ابتدائي' },
-            { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'كتاب التربية العلمية — السنة 2 ابتدائي' }
-          ]
-        }
-      },
-      '3AP': {
-        'البرنامج العام': {
-          stage: 'primary',
-          examTitle: 'امتحانات السنة 3 ابتدائي 2027',
-          examDate: '2027-03-02T08:00:00+01:00',
-          core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'],
-          subjects: [
-            { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 3 ابتدائي' },
-            { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 3 ابتدائي' },
-            { name: 'اللغة الفرنسية', coeff: 2, book: 'Le livre de Français — 3AP' },
-            { name: 'التاريخ والجغرافيا', coeff: 1, book: 'كتاب التاريخ والجغرافيا — 3AP' },
-            { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — 3AP' }
-          ]
-        }
-      },
-      '4AP': {
-        'البرنامج العام': {
-          stage: 'primary',
-          examTitle: 'امتحانات السنة 4 ابتدائي 2027',
-          examDate: '2027-03-02T08:00:00+01:00',
-          core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'],
-          subjects: [
-            { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 4 ابتدائي' },
-            { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 4 ابتدائي' },
-            { name: 'اللغة الفرنسية', coeff: 2, book: 'Le livre de Français — 4AP' },
-            { name: 'اللغة الإنجليزية', coeff: 1, book: 'My Book of English — 4AP' },
-            { name: 'التاريخ والجغرافيا', coeff: 1, book: 'كتاب التاريخ والجغرافيا — 4AP' }
-          ]
-        }
-      },
-      '5AP': {
-        'البرنامج العام': {
-          stage: 'primary',
-          examTitle: 'امتحانات السنة 5 ابتدائي 2027',
-          examDate: '2027-03-02T08:00:00+01:00',
-          core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'],
-          subjects: [
-            { name: 'اللغة العربية', coeff: 4, book: 'الكتاب المدرسي للغة العربية — السنة 5 ابتدائي' },
-            { name: 'الرياضيات', coeff: 4, book: 'الكتاب المدرسي للرياضيات — السنة 5 ابتدائي' },
-            { name: 'اللغة الفرنسية', coeff: 2, book: 'Le livre de Français — 5AP' },
-            { name: 'اللغة الإنجليزية', coeff: 2, book: 'My Book of English — 5AP' },
-            { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 5AP' }
-          ]
-        }
-      },
-      '1AM': {
-        'البرنامج العام': {
-          stage: 'middle',
-          examTitle: 'امتحانات السنة 1 متوسط 2027',
-          examDate: '2027-03-01T08:00:00+01:00',
-          core: ['اللغة العربية', 'الرياضيات', 'العلوم الطبيعية'],
-          subjects: [
-            { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — 1 متوسط' },
-            { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — 1 متوسط' },
-            { name: 'العلوم الطبيعية', coeff: 2, book: 'كتاب علوم الطبيعة والحياة — 1 متوسط' },
-            { name: 'الفيزياء', coeff: 2, book: 'كتاب العلوم الفيزيائية — 1 متوسط' },
-            { name: 'الفرنسية', coeff: 2, book: 'Français — 1AM' },
-            { name: 'الإنجليزية', coeff: 1, book: 'English — 1AM' }
-          ]
-        }
-      },
-      '2AM': {
-        'البرنامج العام': {
-          stage: 'middle',
-          examTitle: 'امتحانات السنة 2 متوسط 2027',
-          examDate: '2027-03-01T08:00:00+01:00',
-          core: ['اللغة العربية', 'الرياضيات', 'الفيزياء'],
-          subjects: [
-            { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — 2 متوسط' },
-            { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — 2 متوسط' },
-            { name: 'الفيزياء', coeff: 2, book: 'كتاب العلوم الفيزيائية — 2 متوسط' },
-            { name: 'العلوم الطبيعية', coeff: 2, book: 'كتاب علوم الطبيعة والحياة — 2 متوسط' },
-            { name: 'الفرنسية', coeff: 2, book: 'Français — 2AM' },
-            { name: 'الإنجليزية', coeff: 2, book: 'English — 2AM' }
-          ]
-        }
-      },
-      '3AM': {
-        'البرنامج العام': {
-          stage: 'middle',
-          examTitle: 'امتحانات السنة 3 متوسط 2027',
-          examDate: '2027-03-01T08:00:00+01:00',
-          core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'],
-          subjects: [
-            { name: 'الرياضيات', coeff: 4, book: 'الكتاب المدرسي للرياضيات — 3 متوسط' },
-            { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — 3 متوسط' },
-            { name: 'الفيزياء', coeff: 3, book: 'كتاب العلوم الفيزيائية — 3 متوسط' },
-            { name: 'العلوم الطبيعية', coeff: 2, book: 'كتاب علوم الطبيعة والحياة — 3 متوسط' },
-            { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 3 متوسط' },
-            { name: 'الفرنسية', coeff: 2, book: 'Français — 3AM' },
-            { name: 'الإنجليزية', coeff: 2, book: 'English — 3AM' }
-          ]
-        }
-      },
-      '4AM': {
-        'البرنامج العام': {
-          stage: 'middle',
-          examTitle: 'شهادة التعليم المتوسط BEM 2027',
-          examDate: '2027-05-09T08:00:00+01:00',
-          core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'],
-          subjects: [
-            { name: 'الرياضيات', coeff: 5, book: 'الكتاب المدرسي للرياضيات — BEM' },
-            { name: 'اللغة العربية', coeff: 5, book: 'الكتاب المدرسي للغة العربية — BEM' },
-            { name: 'الفيزياء', coeff: 3, book: 'كتاب العلوم الفيزيائية — BEM' },
-            { name: 'العلوم الطبيعية', coeff: 3, book: 'كتاب علوم الطبيعة والحياة — BEM' },
-            { name: 'التاريخ والجغرافيا', coeff: 3, book: 'كتاب التاريخ والجغرافيا — BEM' },
-            { name: 'الفرنسية', coeff: 2, book: 'Français — BEM' },
-            { name: 'الإنجليزية', coeff: 2, book: 'English — BEM' }
-          ]
-        }
-      },
+      '1AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 1 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 1 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 1 ابتدائي' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — السنة 1 ابتدائي' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'كتاب التربية العلمية — السنة 1 ابتدائي' }
+      ]}},
+      '2AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 2 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 2 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 2 ابتدائي' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — السنة 2 ابتدائي' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'كتاب التربية العلمية — السنة 2 ابتدائي' }
+      ]}},
+      '3AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 3 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 3 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 3 ابتدائي' },
+        { name: 'اللغة الفرنسية', coeff: 2, book: 'Le livre de Français — 3AP' },
+        { name: 'التاريخ والجغرافيا', coeff: 1, book: 'كتاب التاريخ والجغرافيا — 3AP' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — 3AP' }
+      ]}},
+      '4AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 4 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 4 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 4 ابتدائي' },
+        { name: 'اللغة الفرنسية', coeff: 2, book: 'Le livre de Français — 4AP' },
+        { name: 'اللغة الإنجليزية', coeff: 1, book: 'My Book of English — 4AP' },
+        { name: 'التاريخ والجغرافيا', coeff: 1, book: 'كتاب التاريخ والجغرافيا — 4AP' }
+      ]}},
+      '5AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 5 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'], subjects: [
+        { name: 'اللغة العربية', coeff: 4, book: 'الكتاب المدرسي للغة العربية — السنة 5 ابتدائي' },
+        { name: 'الرياضيات', coeff: 4, book: 'الكتاب المدرسي للرياضيات — السنة 5 ابتدائي' },
+        { name: 'اللغة الفرنسية', coeff: 2, book: 'Le livre de Français — 5AP' },
+        { name: 'اللغة الإنجليزية', coeff: 2, book: 'My Book of English — 5AP' },
+        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 5AP' }
+      ]}},
+      '1AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 1 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'العلوم الطبيعية'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — 1 متوسط' },
+        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — 1 متوسط' },
+        { name: 'العلوم الطبيعية', coeff: 2, book: 'كتاب علوم الطبيعة والحياة — 1 متوسط' },
+        { name: 'الفيزياء', coeff: 2, book: 'كتاب العلوم الفيزيائية — 1 متوسط' },
+        { name: 'الفرنسية', coeff: 2, book: 'Français — 1AM' },
+        { name: 'الإنجليزية', coeff: 1, book: 'English — 1AM' }
+      ]}},
+      '2AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 2 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'الفيزياء'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — 2 متوسط' },
+        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — 2 متوسط' },
+        { name: 'الفيزياء', coeff: 2, book: 'كتاب العلوم الفيزيائية — 2 متوسط' },
+        { name: 'العلوم الطبيعية', coeff: 2, book: 'كتاب علوم الطبيعة والحياة — 2 متوسط' },
+        { name: 'الفرنسية', coeff: 2, book: 'Français — 2AM' },
+        { name: 'الإنجليزية', coeff: 2, book: 'English — 2AM' }
+      ]}},
+      '3AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 3 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'], subjects: [
+        { name: 'الرياضيات', coeff: 4, book: 'الكتاب المدرسي للرياضيات — 3 متوسط' },
+        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — 3 متوسط' },
+        { name: 'الفيزياء', coeff: 3, book: 'كتاب العلوم الفيزيائية — 3 متوسط' },
+        { name: 'العلوم الطبيعية', coeff: 2, book: 'كتاب علوم الطبيعة والحياة — 3 متوسط' },
+        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 3 متوسط' },
+        { name: 'الفرنسية', coeff: 2, book: 'Français — 3AM' },
+        { name: 'الإنجليزية', coeff: 2, book: 'English — 3AM' }
+      ]}},
+      '4AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'شهادة التعليم المتوسط BEM 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'], subjects: [
+        { name: 'الرياضيات', coeff: 5, book: 'الكتاب المدرسي للرياضيات — BEM' },
+        { name: 'اللغة العربية', coeff: 5, book: 'الكتاب المدرسي للغة العربية — BEM' },
+        { name: 'الفيزياء', coeff: 3, book: 'كتاب العلوم الفيزيائية — BEM' },
+        { name: 'العلوم الطبيعية', coeff: 3, book: 'كتاب علوم الطبيعة والحياة — BEM' },
+        { name: 'التاريخ والجغرافيا', coeff: 3, book: 'كتاب التاريخ والجغرافيا — BEM' },
+        { name: 'الفرنسية', coeff: 2, book: 'Français — BEM' },
+        { name: 'الإنجليزية', coeff: 2, book: 'English — BEM' }
+      ]}},
       '1AS': {
-        'جذع مشترك آداب': {
-          stage: 'high',
-          examTitle: 'امتحانات السنة 1 ثانوي 2027',
-          examDate: '2027-03-01T08:00:00+01:00',
-          core: ['اللغة العربية وآدابها', 'التاريخ والجغرافيا', 'اللغة الفرنسية'],
-          subjects: [
-            { name: 'اللغة العربية وآدابها', coeff: 4, book: 'كتاب الأدب العربي — 1 ثانوي آداب' },
-            { name: 'التاريخ والجغرافيا', coeff: 3, book: 'كتاب التاريخ والجغرافيا — 1 ثانوي' },
-            { name: 'اللغة الفرنسية', coeff: 3, book: 'Français — 1AS Lettres' },
-            { name: 'الرياضيات', coeff: 3, book: 'كتاب الرياضيات — 1 ثانوي آداب' },
-            { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — 1AS' },
-            { name: 'العلوم الإسلامية', coeff: 2, book: 'كتاب العلوم الإسلامية — 1 ثانوي' }
-          ]
-        },
-        'جذع مشترك علوم وتكنولوجيا': {
-          stage: 'high',
-          examTitle: 'امتحانات السنة 1 ثانوي 2027',
-          examDate: '2027-03-01T08:00:00+01:00',
-          core: ['الرياضيات', 'العلوم الفيزيائية', 'علوم الطبيعة والحياة'],
-          subjects: [
-            { name: 'الرياضيات', coeff: 5, book: 'كتاب الرياضيات — 1 ثانوي علوم' },
-            { name: 'العلوم الفيزيائية', coeff: 4, book: 'كتاب الفيزياء — 1 ثانوي علوم' },
-            { name: 'علوم الطبيعة والحياة', coeff: 4, book: 'كتاب العلوم الطبيعية — 1 ثانوي علوم' },
-            { name: 'اللغة العربية وآدابها', coeff: 3, book: 'كتاب الأدب العربي — 1 ثانوي' },
-            { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 1 ثانوي' }
-          ]
-        }
+        'جذع مشترك آداب': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية وآدابها', 'التاريخ والجغرافيا', 'اللغة الفرنسية'], subjects: [
+          { name: 'اللغة العربية وآدابها', coeff: 4, book: 'كتاب الأدب العربي — 1 ثانوي آداب' },
+          { name: 'التاريخ والجغرافيا', coeff: 3, book: 'كتاب التاريخ والجغرافيا — 1 ثانوي' },
+          { name: 'اللغة الفرنسية', coeff: 3, book: 'Français — 1AS Lettres' },
+          { name: 'الرياضيات', coeff: 3, book: 'كتاب الرياضيات — 1 ثانوي آداب' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — 1AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'كتاب العلوم الإسلامية — 1 ثانوي' }
+        ]},
+        'جذع مشترك علوم وتكنولوجيا': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية', 'علوم الطبيعة والحياة'], subjects: [
+          { name: 'الرياضيات', coeff: 5, book: 'كتاب الرياضيات — 1 ثانوي علوم' },
+          { name: 'العلوم الفيزيائية', coeff: 4, book: 'كتاب الفيزياء — 1 ثانوي علوم' },
+          { name: 'علوم الطبيعة والحياة', coeff: 4, book: 'كتاب العلوم الطبيعية — 1 ثانوي علوم' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'كتاب الأدب العربي — 1 ثانوي' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 1 ثانوي' }
+        ]}
       },
       '2AS': {
-        'آداب وفلسفة': {
-          stage: 'high',
-          examTitle: 'امتحانات السنة 2 ثانوي 2027',
-          examDate: '2027-03-01T08:00:00+01:00',
-          core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'],
-          subjects: [
-            { name: 'الفلسفة', coeff: 5, book: 'كتاب الفلسفة — 2 ثانوي آداب وفلسفة' },
-            { name: 'اللغة العربية وآدابها', coeff: 5, book: 'كتاب الأدب العربي — 2 ثانوي' },
-            { name: 'التاريخ والجغرافيا', coeff: 4, book: 'كتاب التاريخ والجغرافيا — 2 ثانوي' },
-            { name: 'اللغة الفرنسية', coeff: 3, book: 'Français — 2AS' },
-            { name: 'اللغة الإنجليزية', coeff: 3, book: 'English — 2AS' },
-            { name: 'الرياضيات', coeff: 2, book: 'كتاب الرياضيات — 2 ثانوي' }
-          ]
-        },
-        'علوم تجريبية': {
-          stage: 'high',
-          examTitle: 'امتحانات السنة 2 ثانوي 2027',
-          examDate: '2027-03-01T08:00:00+01:00',
-          core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'],
-          subjects: [
-            { name: 'علوم الطبيعة والحياة', coeff: 5, book: 'كتاب العلوم الطبيعية — 2AS علوم' },
-            { name: 'العلوم الفيزيائية', coeff: 5, book: 'كتاب الفيزياء — 2AS علوم' },
-            { name: 'الرياضيات', coeff: 5, book: 'كتاب الرياضيات — 2AS علوم' },
-            { name: 'اللغة العربية وآدابها', coeff: 3, book: 'كتاب الأدب العربي — 2AS' }
-          ]
-        },
-        'تسيير واقتصاد': {
-          stage: 'high',
-          examTitle: 'امتحانات السنة 2 ثانوي 2027',
-          examDate: '2027-03-01T08:00:00+01:00',
-          core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'],
-          subjects: [
-            { name: 'التسيير المحاسبي والمالي', coeff: 5, book: 'كتاب التسيير المحاسبي — 2AS' },
-            { name: 'الاقتصاد والمناجمنت', coeff: 5, book: 'كتاب الاقتصاد والمناجمنت — 2AS' },
-            { name: 'الرياضيات', coeff: 4, book: 'كتاب الرياضيات — 2AS تسيير' }
-          ]
-        },
-        'رياضيات': {
-          stage: 'high',
-          examTitle: 'امتحانات السنة 2 ثانوي 2027',
-          examDate: '2027-03-01T08:00:00+01:00',
-          core: ['الرياضيات', 'العلوم الفيزيائية'],
-          subjects: [
-            { name: 'الرياضيات', coeff: 6, book: 'كتاب الرياضيات — 2AS رياضيات' },
-            { name: 'العلوم الفيزيائية', coeff: 5, book: 'كتاب الفيزياء — 2AS رياضيات' },
-            { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'كتاب العلوم الطبيعية — 2AS' }
-          ]
-        },
-        'تقني رياضي': {
-          stage: 'high',
-          examTitle: 'امتحانات السنة 2 ثانوي 2027',
-          examDate: '2027-03-01T08:00:00+01:00',
-          core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'],
-          subjects: [
-            { name: 'التكنولوجيا / الهندسة', coeff: 6, book: 'كتاب الهندسة — 2AS تقني رياضي' },
-            { name: 'الرياضيات', coeff: 5, book: 'كتاب الرياضيات — 2AS تقني رياضي' },
-            { name: 'العلوم الفيزيائية', coeff: 5, book: 'كتاب الفيزياء — 2AS تقني رياضي' }
-          ]
-        },
-        'لغات أجنبية': {
-          stage: 'high',
-          examTitle: 'امتحانات السنة 2 ثانوي 2027',
-          examDate: '2027-03-01T08:00:00+01:00',
-          core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'],
-          subjects: [
-            { name: 'اللغة الإنجليزية', coeff: 5, book: 'English — 2AS Languages' },
-            { name: 'اللغة الفرنسية', coeff: 5, book: 'Français — 2AS Languages' },
-            { name: 'اللغة العربية وآدابها', coeff: 4, book: 'كتاب الأدب العربي — 2AS' }
-          ]
-        }
+        'آداب وفلسفة': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [
+          { name: 'الفلسفة', coeff: 5, book: 'كتاب الفلسفة — 2 ثانوي آداب وفلسفة' },
+          { name: 'اللغة العربية وآدابها', coeff: 5, book: 'كتاب الأدب العربي — 2 ثانوي' },
+          { name: 'التاريخ والجغرافيا', coeff: 4, book: 'كتاب التاريخ والجغرافيا — 2 ثانوي' },
+          { name: 'اللغة الفرنسية', coeff: 3, book: 'Français — 2AS' },
+          { name: 'اللغة الإنجليزية', coeff: 3, book: 'English — 2AS' },
+          { name: 'الرياضيات', coeff: 2, book: 'كتاب الرياضيات — 2 ثانوي' }
+        ]},
+        'علوم تجريبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [
+          { name: 'علوم الطبيعة والحياة', coeff: 5, book: 'كتاب العلوم الطبيعية — 2AS علوم' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'كتاب الفيزياء — 2AS علوم' },
+          { name: 'الرياضيات', coeff: 5, book: 'كتاب الرياضيات — 2AS علوم' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'كتاب الأدب العربي — 2AS' }
+        ]},
+        'تسيير واقتصاد': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
+          { name: 'التسيير المحاسبي والمالي', coeff: 5, book: 'كتاب التسيير المحاسبي — 2AS' },
+          { name: 'الاقتصاد والمناجمنت', coeff: 5, book: 'كتاب الاقتصاد والمناجمنت — 2AS' },
+          { name: 'الرياضيات', coeff: 4, book: 'كتاب الرياضيات — 2AS تسيير' }
+        ]},
+        'رياضيات': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
+          { name: 'الرياضيات', coeff: 6, book: 'كتاب الرياضيات — 2AS رياضيات' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'كتاب الفيزياء — 2AS رياضيات' },
+          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'كتاب العلوم الطبيعية — 2AS' }
+        ]},
+        'تقني رياضي': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
+          { name: 'التكنولوجيا / الهندسة', coeff: 6, book: 'كتاب الهندسة — 2AS تقني رياضي' },
+          { name: 'الرياضيات', coeff: 5, book: 'كتاب الرياضيات — 2AS تقني رياضي' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'كتاب الفيزياء — 2AS تقني رياضي' }
+        ]},
+        'لغات أجنبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
+          { name: 'اللغة الإنجليزية', coeff: 5, book: 'English — 2AS Languages' },
+          { name: 'اللغة الفرنسية', coeff: 5, book: 'Français — 2AS Languages' },
+          { name: 'اللغة العربية وآدابها', coeff: 4, book: 'كتاب الأدب العربي — 2AS' }
+        ]}
       },
       '3AS': {
-        'آداب وفلسفة': {
-          stage: 'bac',
-          examTitle: 'بكالوريا الجزائر 2027',
-          examDate: '2027-05-09T08:00:00+01:00',
-          core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'],
-          subjects: [
-            { name: 'الفلسفة', coeff: 6, book: 'مقالات وملخصات الفلسفة — BAC' },
-            { name: 'اللغة العربية وآدابها', coeff: 6, book: 'الأدب العربي والبلاغة — BAC' },
-            { name: 'التاريخ والجغرافيا', coeff: 4, book: 'التاريخ والجغرافيا — BAC' },
-            { name: 'اللغة الفرنسية', coeff: 3, book: 'Français — BAC' },
-            { name: 'اللغة الإنجليزية', coeff: 3, book: 'English — BAC' }
-          ]
-        },
-        'علوم تجريبية': {
-          stage: 'bac',
-          examTitle: 'بكالوريا الجزائر 2027',
-          examDate: '2027-05-09T08:00:00+01:00',
-          core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'],
-          subjects: [
-            { name: 'علوم الطبيعة والحياة', coeff: 6, book: 'علوم الطبيعة والحياة — BAC' },
-            { name: 'العلوم الفيزيائية', coeff: 5, book: 'العلوم الفيزيائية — BAC' },
-            { name: 'الرياضيات', coeff: 5, book: 'الرياضيات — BAC' }
-          ]
-        },
-        'تسيير واقتصاد': {
-          stage: 'bac',
-          examTitle: 'بكالوريا الجزائر 2027',
-          examDate: '2027-05-09T08:00:00+01:00',
-          core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'],
-          subjects: [
-            { name: 'التسيير المحاسبي والمالي', coeff: 6, book: 'التسيير المحاسبي — BAC' },
-            { name: 'الاقتصاد والمناجمنت', coeff: 5, book: 'الاقتصاد والمناجمنت — BAC' },
-            { name: 'الرياضيات', coeff: 5, book: 'الرياضيات — BAC' }
-          ]
-        },
-        'رياضيات': {
-          stage: 'bac',
-          examTitle: 'بكالوريا الجزائر 2027',
-          examDate: '2027-05-09T08:00:00+01:00',
-          core: ['الرياضيات', 'العلوم الفيزيائية'],
-          subjects: [
-            { name: 'الرياضيات', coeff: 7, book: 'الرياضيات — BAC رياضيات' },
-            { name: 'العلوم الفيزيائية', coeff: 6, book: 'الفيزياء — BAC رياضيات' }
-          ]
-        },
-        'تقني رياضي': {
-          stage: 'bac',
-          examTitle: 'بكالوريا الجزائر 2027',
-          examDate: '2027-05-09T08:00:00+01:00',
-          core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'],
-          subjects: [
-            { name: 'التكنولوجيا / الهندسة', coeff: 7, book: 'الهندسة — BAC تقني رياضي' },
-            { name: 'الرياضيات', coeff: 6, book: 'الرياضيات — BAC تقني رياضي' }
-          ]
-        },
-        'لغات أجنبية': {
-          stage: 'bac',
-          examTitle: 'بكالوريا الجزائر 2027',
-          examDate: '2027-05-09T08:00:00+01:00',
-          core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'],
-          subjects: [
-            { name: 'اللغة الإنجليزية', coeff: 5, book: 'English — BAC Languages' },
-            { name: 'اللغة الفرنسية', coeff: 5, book: 'Français — BAC Languages' },
-            { name: 'اللغة العربية وآدابها', coeff: 5, book: 'الأدب العربي — BAC Languages' }
-          ]
-        }
+        'آداب وفلسفة': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [
+          { name: 'الفلسفة', coeff: 6, book: 'مقالات وملخصات الفلسفة — BAC' },
+          { name: 'اللغة العربية وآدابها', coeff: 6, book: 'الأدب العربي والبلاغة — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 4, book: 'التاريخ والجغرافيا — BAC' },
+          { name: 'اللغة الفرنسية', coeff: 3, book: 'Français — BAC' },
+          { name: 'اللغة الإنجليزية', coeff: 3, book: 'English — BAC' }
+        ]},
+        'علوم تجريبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [
+          { name: 'علوم الطبيعة والحياة', coeff: 6, book: 'علوم الطبيعة والحياة — BAC' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'العلوم الفيزيائية — BAC' },
+          { name: 'الرياضيات', coeff: 5, book: 'الرياضيات — BAC' }
+        ]},
+        'تسيير واقتصاد': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
+          { name: 'التسيير المحاسبي والمالي', coeff: 6, book: 'التسيير المحاسبي — BAC' },
+          { name: 'الاقتصاد والمناجمنت', coeff: 5, book: 'الاقتصاد والمناجمنت — BAC' },
+          { name: 'الرياضيات', coeff: 5, book: 'الرياضيات — BAC' }
+        ]},
+        'رياضيات': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
+          { name: 'الرياضيات', coeff: 7, book: 'الرياضيات — BAC رياضيات' },
+          { name: 'العلوم الفيزيائية', coeff: 6, book: 'الفيزياء — BAC رياضيات' }
+        ]},
+        'تقني رياضي': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
+          { name: 'التكنولوجيا / الهندسة', coeff: 7, book: 'الهندسة — BAC تقني رياضي' },
+          { name: 'الرياضيات', coeff: 6, book: 'الرياضيات — BAC تقني رياضي' }
+        ]},
+        'لغات أجنبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
+          { name: 'اللغة الإنجليزية', coeff: 5, book: 'English — BAC Languages' },
+          { name: 'اللغة الفرنسية', coeff: 5, book: 'Français — BAC Languages' },
+          { name: 'اللغة العربية وآدابها', coeff: 5, book: 'الأدب العربي — BAC Languages' }
+        ]}
       }
     };
 
@@ -1017,6 +902,29 @@
       }
     };
 
+    const MCQ_BANK = {
+      '2AS|آداب وفلسفة': [
+        { subject: 'الفلسفة', q: 'ما الفرق الجوهري بين الإشكالية والمشكلة في الفلسفة؟', opts: ['الإشكالية أوسع وتحتمل تعدد المواقف، والمشكلة مسألة محددة', 'لا فرق بينهما نهائياً', 'المشكلة لا تُحل إلا بالمخبر'], ans: 0, why: 'الإشكالية تتضمن تساؤلاً عميقاً متعدد الأبعاد.' },
+        { subject: 'الفلسفة', q: 'ما هو عنصر «التركيب» في المنهج الجدلي؟', opts: ['تجاوز الصراع بين الأطروحة ونقيضها بصياغة جامعة', 'تكرار الموقف الأول فقط', 'حذف الخاتمة'], ans: 0, why: 'التركيب يجمع أو يوفّق بين الموقفين المتعارضين.' },
+        { subject: 'اللغة العربية وآدابها', q: 'من أبرز رواد المدرسة الكلاسيكية في الشعر الحديث؟', opts: ['محمود سامي البارودي', 'أدونيس', 'نازك الملائكة'], ans: 0, why: 'البارودي رائد الإحياء والبعث.' },
+        { subject: 'اللغة العربية وآدابها', q: 'ما نوع الصورة البيانية في: «تبسّم الصبح»؟', opts: ['استعارة مكنية', 'تشبيه بليغ', 'كناية عن نسبة'], ans: 0, why: 'شُبّه الصبح بإنسان يبتسم وحُذف المشبّه به.' },
+        { subject: 'التاريخ والجغرافيا', q: 'في أي سنة انعقد مؤتمر باندونغ؟', opts: ['1955', '1945', '1962'], ans: 0, why: 'مؤتمر باندونغ انعقد سنة 1955 بإندونيسيا.' }
+      ],
+      '2AS|علوم تجريبية': [
+        { subject: 'علوم الطبيعة والحياة', q: 'أين تتم عملية التركيب الضوئي في الخلية النباتية؟', opts: ['الصانعات الخضراء', 'الميتوكوندريا', 'الريبوزومات'], ans: 0, why: 'تحدث في الصانعات الخضراء.' },
+        { subject: 'العلوم الفيزيائية', q: 'ما وحدة قياس الطاقة في النظام الدولي؟', opts: ['الجول (J)', 'الواط (W)', 'الأوم (Ω)'], ans: 0, why: 'الجول هو وحدة الطاقة والعمل.' },
+        { subject: 'الرياضيات', q: 'مشتقة الدالة f(x) = x² هي:', opts: ['2x', 'x', '2'], ans: 0, why: 'نُنزّل الأس وننقص منه واحداً.' }
+      ],
+      '4AM|البرنامج العام': [
+        { subject: 'الرياضيات', q: 'ما حل المعادلة 2x + 6 = 14؟', opts: ['x = 4', 'x = 10', 'x = 3'], ans: 0, why: '2x = 8 إذن x = 4.' },
+        { subject: 'اللغة العربية', q: 'ما إعراب «يكتبُ» في: «يكتبُ التلميذُ»؟', opts: ['فعل مضارع مرفوع', 'فعل ماضٍ', 'فعل أمر'], ans: 0, why: 'مسبوق بحرف مضارعة ولم يسبقه ناصب ولا جازم.' }
+      ],
+      '3AS|آداب وفلسفة': [
+        { subject: 'التاريخ والجغرافيا', q: 'متى اندلعت الثورة التحريرية الجزائرية؟', opts: ['1 نوفمبر 1954', '5 جويلية 1962', '20 أوت 1955'], ans: 0, why: 'انطلقت ليلة الفاتح من نوفمبر 1954.' },
+        { subject: 'الفلسفة', q: 'ما المقصود بالمنهج الاستقصائي؟', opts: ['الدفاع عن رأي واحد وتثبيته بالحجج', 'المقارنة بين رأيين فقط', 'رفض جميع الأدلة'], ans: 0, why: 'الاستقصاء يعتمد على إثبات قضية أو إبطالها.' }
+      ]
+    };
+
     const EXAM_CONFIG = {
       '1AP': { date: '2027-03-02T08:00:00+01:00', title: 'امتحانات السنة 1 ابتدائي 2027' },
       '2AP': { date: '2027-03-02T08:00:00+01:00', title: 'امتحانات السنة 2 ابتدائي 2027' },
@@ -1036,12 +944,65 @@
     let currentUserLevel = localStorage.getItem('dz_student_level') || '2AS';
     let currentUserStream = localStorage.getItem('dz_student_stream') || 'آداب وفلسفة';
     let studySeconds = 0;
+    let focusCompletedMinutes = Number(localStorage.getItem('dz_focus_mins') || 0);
+    let cardsReviewedCount = Number(localStorage.getItem('dz_cards_reviewed') || 0);
+    let currentStreakDays = 3;
+    let currentRank = 12;
     let selectedPlanDay = 'السبت';
 
     function getStudentSpec(level = currentUserLevel, stream = currentUserStream) {
       const lvlMap = DZ_CURRICULUM_BY_LEVEL[level] || DZ_CURRICULUM_BY_LEVEL['2AS'];
       const key = Object.keys(lvlMap).find(k => k === stream || (stream && stream.includes(k))) || Object.keys(lvlMap)[0];
       return { level: DZ_CURRICULUM_BY_LEVEL[level] ? level : '2AS', stream: key, ...lvlMap[key] };
+    }
+
+    function computeStudentAchievements() {
+      const days = Number(currentStreakDays || 0);
+      const focusMin = Math.max(focusCompletedMinutes, Math.floor(studySeconds / 60));
+      const cards = Number(cardsReviewedCount || 0);
+      const rank = Number(currentRank || 999);
+
+      let activityStatus = { code: 'danger', label: 'ضعيف (قليل الدخول والمراجعة)', tone: 'danger' };
+      if (days >= 5 && focusMin >= 180 && cards >= 25) {
+        activityStatus = { code: 'strong', label: 'ممتاز ومواظب', tone: 'success' };
+      } else if (days >= 2 || focusMin >= 45 || cards >= 8) {
+        activityStatus = { code: 'medium', label: 'متوسط', tone: 'warning' };
+      }
+
+      return {
+        activityStatus,
+        badges: {
+          streak: days >= 3,
+          focusMaster: focusMin >= 120,
+          smartReviewer: cards >= 20,
+          topLeader: rank <= 10
+        }
+      };
+    }
+
+    function renderStudentAchievements() {
+      const res = computeStudentAchievements();
+      const st = res.activityStatus;
+
+      const setBadgeEl = (id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const map = { 'badge-streak': 'streak', 'badge-focus': 'focusMaster', 'badge-review': 'smartReviewer', 'badge-leader': 'topLeader' };
+        const ok = Boolean(res.badges[map[id]]);
+        el.classList.toggle('locked', !ok);
+        el.classList.toggle('unlocked-badge', ok);
+      };
+      ['badge-streak', 'badge-focus', 'badge-review', 'badge-leader'].forEach(setBadgeEl);
+
+      ['homeActivityBadge', 'profActivityBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = `activity-status-badge ${st.tone}`;
+        el.textContent = `⚡ تقييم النشاط: ${st.label}`;
+      });
+
+      const hint = document.getElementById('achievementsHint');
+      if (hint) hint.textContent = `مراجعة: ${cardsReviewedCount} · تركيز: ${Math.max(focusCompletedMinutes, Math.floor(studySeconds / 60))} د`;
     }
 
     function syncAuthStreams(preferred = '') {
@@ -1090,9 +1051,10 @@
         planSec.style.display = name === 'plan' ? 'block' : '';
       }
       if (name === 'plan') generateStudyPlan();
-      if (name === 'flashcards') initFC();
+      if (name === 'flashcards') { initFC(); startStudentQuiz(false); }
       if (name === 'books') renderBooksPageList();
       if (name === 'exams') renderExamsPageList();
+      if (name === 'profile') renderStudentAchievements();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -1111,6 +1073,7 @@
       if (document.getElementById('goalMinsText')) document.getElementById('goalMinsText').textContent = m + ' د';
       if (document.getElementById('profileTotalTime')) document.getElementById('profileTotalTime').textContent = '⏱️ مجموع الدراسة اليوم: ' + m + ' د';
       if (document.getElementById('goalRing')) document.getElementById('goalRing').style.background = `conic-gradient(var(--primary) ${Math.min(100,(m/60)*100)}%, var(--border) 0)`;
+      renderStudentAchievements();
     }
     setInterval(() => {
       studySeconds++;
@@ -1149,10 +1112,14 @@
         pomoTimer = setInterval(() => {
           if (pomoLeft > 0) { pomoLeft--; renderPomo(); }
           else {
-            clearInterval(pomoTimer); pomoTimer = null; xp += 10; saveProgressToDB(10, 25);
+            clearInterval(pomoTimer); pomoTimer = null; xp += 10;
+            focusCompletedMinutes += 25;
+            localStorage.setItem('dz_focus_mins', String(focusCompletedMinutes));
+            saveProgressToDB(10, 25);
             document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
             document.getElementById('profileXp').textContent = xp;
             document.getElementById('rankXp').textContent = `${xp} XP`;
+            renderStudentAchievements();
             resetPomodoro();
           }
         }, 1000);
@@ -1167,6 +1134,103 @@
       document.getElementById('focusScreen').classList.add('show');
     }
     function closeFocusScreen() { document.getElementById('focusScreen').classList.remove('show'); }
+
+    // ===== MCQ QUIZ SYSTEM (خيارات + بطاقة خضراء / حمراء) =====
+    let quizState = { pool: [], idx: 0, answered: false, score: 0 };
+    function buildStudentQuizPool() {
+      const spec = getStudentSpec();
+      const key = `${spec.level}|${spec.stream}`;
+      const base = [...(MCQ_BANK[key] || [])];
+      const lvlFallback = Object.keys(MCQ_BANK).filter(k => k.startsWith(spec.level + '|') && k !== key);
+      lvlFallback.forEach(k => base.push(...(MCQ_BANK[k] || [])));
+
+      (spec.subjects || []).forEach((s) => {
+        const c = s.coeff || 1;
+        base.push({
+          subject: s.name,
+          q: `ما معامل مادة «${s.name}» في مستوى ${spec.level}؟`,
+          opts: [`${c}`, `${c + 1}`, `${Math.max(1, c - 1)}`],
+          ans: 0,
+          why: `معامل ${s.name} في ${spec.level} هو ${c}.`
+        });
+        base.push({
+          subject: s.name,
+          q: `ما المنهجية الأفضل لمراجعة «${s.name}» قبل الامتحان؟`,
+          opts: ['حل مواضيع سابقة مع التصحيح النموذجي', 'قراءة العناوين فقط دون تطبيق', 'تأجيلها لليلة الامتحان'],
+          ans: 0,
+          why: 'التطبيق على السوجيات يرسّخ الفهم والمنهجية.'
+        });
+      });
+
+      return base.length ? base : MCQ_BANK['2AS|آداب وفلسفة'];
+    }
+    function startStudentQuiz(shuffle = false) {
+      const pool = buildStudentQuizPool();
+      if (shuffle) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      }
+      quizState = { pool, idx: 0, answered: false, score: quizState.score || 0 };
+      renderQuizQuestion();
+    }
+    function renderQuizQuestion() {
+      const item = quizState.pool[quizState.idx % quizState.pool.length];
+      if (!item) return;
+      quizState.answered = false;
+      const metaEl = document.getElementById('quizMeta');
+      const qEl = document.getElementById('quizQuestion');
+      const optsEl = document.getElementById('quizOptions');
+      const fbEl = document.getElementById('quizFeedback');
+      if (metaEl) metaEl.textContent = `${item.subject} · سؤال ${(quizState.idx % quizState.pool.length) + 1}/${quizState.pool.length} · نقاطك: ${quizState.score}`;
+      if (qEl) qEl.textContent = item.q;
+      if (fbEl) { fbEl.style.display = 'none'; fbEl.className = 'quiz-feedback'; fbEl.innerHTML = ''; }
+      if (optsEl) {
+        optsEl.innerHTML = item.opts.map((opt, i) =>
+          `<button type="button" class="quiz-opt-btn" onclick="submitQuizAnswer(${i})">${opt}</button>`
+        ).join('');
+      }
+    }
+    function submitQuizAnswer(choiceIdx) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      const item = quizState.pool[quizState.idx % quizState.pool.length];
+      const isRight = choiceIdx === item.ans;
+      const optsEl = document.getElementById('quizOptions');
+      const fbEl = document.getElementById('quizFeedback');
+
+      cardsReviewedCount += 1;
+      localStorage.setItem('dz_cards_reviewed', String(cardsReviewedCount));
+      renderStudentAchievements();
+
+      if (optsEl) {
+        [...optsEl.children].forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === item.ans) btn.classList.add('correct');
+          else if (i === choiceIdx && !isRight) btn.classList.add('wrong');
+        });
+      }
+      if (fbEl) {
+        fbEl.style.display = 'block';
+        if (isRight) {
+          quizState.score += 1;
+          xp += 2;
+          if (document.getElementById('xpPill')) document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
+          if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
+          if (document.getElementById('rankXp')) document.getElementById('rankXp').textContent = `${xp} XP`;
+          fbEl.className = 'quiz-feedback ok';
+          fbEl.innerHTML = `✅ <strong>جواب صح!</strong> بطاقة خضراء (+2 XP) — ${item.why || 'إجابة موفقة.'}`;
+        } else {
+          fbEl.className = 'quiz-feedback err';
+          fbEl.innerHTML = `❌ <strong>جواب غلط!</strong> بطاقة حمراء — الإجابة الصحيحة: <strong>${item.opts[item.ans]}</strong>${item.why ? `<br>التوضيح: ${item.why}` : ''}`;
+        }
+      }
+    }
+    function nextQuizQuestion() {
+      quizState.idx += 1;
+      renderQuizQuestion();
+    }
 
     function getCustomCardsKey() { return `dz_custom_fc_${currentUserLevel}_${currentUserStream}`; }
     function getMergedFlashcards() {
@@ -1204,16 +1268,25 @@
         t.appendChild(b);
       });
       renderFC();
+      if (!quizState.pool.length) startStudentQuiz(false);
     }
     function renderFC() {
       const list = fcData[curSub] || [{ q: 'لا توجد بطاقات بعد', a: 'أضف سؤالاً بالأسفل.' }];
       const it = list[cIdx % list.length];
       document.getElementById('flashcardBox').classList.toggle('flipped', flipped);
       document.getElementById('fcLabel').textContent = flipped ? '✅ الإجابة' : '❓ السؤال';
-      document.getElementById('fcText').textContent = it.q && flipped ? it.a : it.q;
+      document.getElementById('fcText').textContent = flipped ? it.a : it.q;
       document.getElementById('fcCounter').textContent = `${(cIdx % list.length) + 1} / ${list.length}`;
     }
-    function flipCard() { flipped = !flipped; renderFC(); }
+    function flipCard() {
+      flipped = !flipped;
+      if (flipped) {
+        cardsReviewedCount += 1;
+        localStorage.setItem('dz_cards_reviewed', String(cardsReviewedCount));
+        renderStudentAchievements();
+      }
+      renderFC();
+    }
     function nextCard() { const list = fcData[curSub] || [1]; cIdx = (cIdx + 1) % list.length; flipped = false; renderFC(); }
     function prevCard() { const list = fcData[curSub] || [1]; cIdx = (cIdx - 1 + list.length) % list.length; flipped = false; renderFC(); }
     function addCustomFlashcard() {
@@ -1427,6 +1500,7 @@
             localStorage.setItem('dz_student_level', level);
             localStorage.setItem('dz_student_stream', stream);
             updateOfficialCountdown();
+            syncArchiveTileByLevel();
             showAuthMsg('✅ تم إنشاء الحساب بنجاح!', false);
             setTimeout(() => { document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.user.id); }, 900);
           }
@@ -1464,7 +1538,11 @@
       }
       const curXp = typeof prof.xp === 'number' ? prof.xp : 0;
       xp = curXp;
+      currentStreakDays = Number(prof.streak || 0);
+      focusCompletedMinutes = Math.max(focusCompletedMinutes, Number(prof.study_minutes_today || 0));
+
       document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
+      if (document.getElementById('streakPill')) document.getElementById('streakPill').textContent = `🔥 ${currentStreakDays} أيام متتالية`;
       document.getElementById('profileXp').textContent = xp;
       document.getElementById('profXpText').textContent = `${xp} XP`;
       document.getElementById('rankXp').textContent = `${xp} XP`;
@@ -1475,7 +1553,7 @@
       if (document.getElementById('profNextGoal')) document.getElementById('profNextGoal').textContent = `الهدف التالي: ${lvl * 100} XP`;
       if (document.getElementById('profXpBar')) document.getElementById('profXpBar').style.width = `${curXp % 100}%`;
       if (document.getElementById('profAvg')) document.getElementById('profAvg').textContent = prof.average || 0;
-      if (document.getElementById('profStreak')) document.getElementById('profStreak').textContent = prof.streak || 0;
+      if (document.getElementById('profStreak')) document.getElementById('profStreak').textContent = currentStreakDays;
       if (document.getElementById('profExams')) document.getElementById('profExams').textContent = prof.exams_count || 0;
 
       studySeconds = (prof.study_minutes_today || 0) * 60;
@@ -1508,8 +1586,11 @@
       });
 
       updateOfficialCountdown();
+      syncArchiveTileByLevel();
+      renderStudentAchievements();
       generateStudyPlan();
       initFC();
+      startStudentQuiz(false);
     }
 
     function openSubscriptionStatus() {
@@ -1572,14 +1653,12 @@
       const period = (document.getElementById('planPeriodSelect') || {}).value || 'evening';
       const totalMins = hours * 60;
 
-      // ترتيب كل المواد حسب الأهمية (الأساسية أولاً ثم المعامل الأعلى)
       const ordered = [...spec.subjects].sort((a, b) => {
         const coreDiff = (spec.core.includes(b.name) ? 1 : 0) - (spec.core.includes(a.name) ? 1 : 0);
         if (coreDiff !== 0) return coreDiff;
         return (b.coeff || 1) - (a.coeff || 1);
       });
 
-      // تدوير خفيف حسب اليوم حتى تتغير المواد بين الأيام لكن جميع المواد حاضرة
       const days = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
       const dayShift = Math.max(0, days.indexOf(selectedPlanDay));
       const rotated = ordered.map((_, i) => ordered[(i + dayShift) % ordered.length]);
@@ -1721,8 +1800,11 @@
     window.addEventListener('DOMContentLoaded', () => {
       syncAuthStreams('آداب وفلسفة');
       initFC();
+      startStudentQuiz(false);
       generateStudyPlan();
       updateOfficialCountdown();
+      syncArchiveTileByLevel();
+      renderStudentAchievements();
       db.auth.getSession().then(({ data }) => {
         if (data.session) {
           document.getElementById('authModal').classList.remove('show');
