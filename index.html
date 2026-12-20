@@ -24,9 +24,6 @@
       box-sizing: border-box; margin: 0; padding: 0;
       font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent;
     }
-    img.emoji {
-      height: 1.15em; width: 1.15em; margin: 0 .08em; vertical-align: -0.18em; display: inline-block;
-    }
     body { background: #cbd5e1; color: var(--text); display: flex; justify-content: center; min-height: 100vh; overflow-x: hidden; }
     .app-shell { width: 100%; max-width: 430px; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 125px; box-shadow: 0 0 30px rgba(0,0,0,0.15); overflow-x: hidden; }
     .topbar { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
@@ -83,7 +80,7 @@
     .sec-title { font-size: 14px; font-weight: 800; margin: 12px 2px 8px; display: flex; align-items: center; justify-content: space-between; }
     .sec-title span { font-size: 11px; color: var(--muted); font-weight: 700; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; align-items: stretch; }
-    .tile { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px 10px; text-align: center; cursor: pointer; position: relative; box-shadow: var(--shadow); min-width: 0; width: 100%; writing-mode: horizontal-tb !important; }
+    .tile { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px 10px; text-align: center; cursor: pointer; position: relative; box-shadow: var(--shadow); min-width: 0; width: 100%; }
     .tile-icon { width: 42px; height: 42px; border-radius: 12px; margin: 0 auto 7px; display: grid; place-items: center; font-size: 20px; }
     .tile-title { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
     .tile-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
@@ -92,9 +89,8 @@
     .fc-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
     .fc-tab { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
     .fc-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .quiz-opt-btn { display: block; width: 100%; text-align: right; padding: 10px 12px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .quiz-opt-btn { display: block; width: 100%; text-align: right; padding: 10px 12px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .quiz-opt-btn.ltr-opt { direction: ltr; text-align: left; }
-    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
     .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
     .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
     .quiz-feedback { margin-top: 10px; padding: 12px 13px; border-radius: 14px; border: 1.5px solid transparent; font-size: 12.5px; font-weight: 700; line-height: 1.6; }
@@ -104,7 +100,7 @@
     .activity-status-badge.danger { background: #fee2e2; color: #991b1b; }
     .activity-status-badge.warning { background: #fef3c7; color: #92400e; }
     .activity-status-badge.success { background: #dcfce7; color: #166534; }
-    .badge-tile { background: var(--bg); padding: 8px 4px; border-radius: 12px; border: 1px solid var(--border); position: relative; }
+    .badge-tile { background: var(--bg); padding: 8px 4px; border-radius: 12px; border: 1px solid var(--border); }
     .badge-tile.locked { opacity: 0.48; filter: grayscale(0.6); }
     .badge-tile.unlocked-badge { border-color: var(--green); background: var(--green-light); }
     .sub-meta-stack { display: flex; flex-direction: column; gap: 2px; text-align: right; }
@@ -146,9 +142,10 @@
     .modal-close-btn { background:#ef4444; color:#fff; border:none; border-radius:9px; padding:6px 12px; font-weight:800; cursor:pointer; white-space:nowrap; flex-shrink:0; }
     .ref-box-card { border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:10px; background:var(--bg); }
     .ref-box-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
-    .ref-upload-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-    .ref-files-list { margin-top:8px; display:flex; flex-direction:column; gap:6px; }
-    .ref-file-chip { display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:6px 10px; font-size:11.5px; }
+    .ref-item-card { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:9px 11px; margin-top:6px; }
+    .ref-item-title { font-size:12.5px; font-weight:800; color:var(--primary); }
+    .ref-item-desc { font-size:11.5px; color:var(--text); line-height:1.55; margin-top:3px; }
+    .parent-monitor-card { margin-top:10px; padding:12px; border-radius:12px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; text-align:right; }
     .pay-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; font-size: 12.5px; margin: 12px 0; line-height: 1.6; }
     .focus-screen { position: fixed; inset: 0; z-index: 120000; background: #0f172a; color: #f8fafc; display: none; flex-direction: column; justify-content: space-between; padding: 24px 20px; }
     .focus-screen.show { display: flex; }
@@ -267,7 +264,7 @@
         <div class="tile" onclick="openPage('flashcards')">
           <div class="tile-icon" style="background:#fce7f3;">🎯</div>
           <div class="tile-title">أسئلة تفاعلية</div>
-          <div class="tile-sub">دروس الفصل الثاني · +25 سؤال/مادة</div>
+          <div class="tile-sub">دروس الفصل الثاني + اختبارات الوحدات</div>
         </div>
       </div>
 
@@ -301,12 +298,12 @@
         <div class="tile" id="termsTile" onclick="openReferenceModal('terms')">
           <div class="tile-icon" style="background:#e0f2fe;">📘</div>
           <div class="tile-title">المصطلحات</div>
-          <div class="tile-sub">اجتماعيات · علوم · فيزياء</div>
+          <div class="tile-sub">جاهزة من الإدارة · اجتماعيات · علوم · فيزياء</div>
         </div>
         <div class="tile" id="figuresTile" onclick="openReferenceModal('figures')">
           <div class="tile-icon" style="background:#fae8ff;">🧑🏽‍🏫</div>
           <div class="tile-title">الشخصيات</div>
-          <div class="tile-sub">شخصيات الاجتماعيات</div>
+          <div class="tile-sub">جاهزة من الإدارة · شخصيات الاجتماعيات</div>
         </div>
         <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات متقدمة ✨', 'books')">
           <div class="lock-badge">🔒 Premium</div>
@@ -351,14 +348,14 @@
       </div>
     </main>
 
-    <!-- INTERACTIVE TERM 2 QUIZ -->
+    <!-- INTERACTIVE TERM 2 & EXAM QUIZ -->
     <main id="page-flashcards" class="page">
-      <div class="sec-title" style="margin-top:0;">🎯 سؤال تفاعلي — دروس الفصل الثاني <span id="fcScopeLabel">2AS · آداب وفلسفة</span></div>
+      <div class="sec-title" style="margin-top:0;">🎯 سؤال تفاعلي — دروس واختبارات <span id="fcScopeLabel">2AS · آداب وفلسفة</span></div>
       <div class="fc-tabs" id="fcTabs"></div>
 
       <div class="card" id="mcqQuizCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <div style="font-size:13px;font-weight:900;">📝 أسئلة وتعريفات المنهاج (الفصل الثاني)</div>
+          <div style="font-size:13px;font-weight:900;">📝 أسئلة اختبارات ووحدات كاملة</div>
           <div id="quizMeta" style="font-size:11px;font-weight:800;color:var(--primary);">0 سؤال</div>
         </div>
         <div id="quizQuestion" style="font-size:14px;font-weight:800;line-height:1.6;margin-bottom:10px;"></div>
@@ -373,7 +370,7 @@
       <div class="card">
         <div style="font-size:13px;font-weight:800;margin-bottom:8px;">➕ إضافة سؤال تفاعلي جديد للمادة الحالية</div>
         <select class="chat-input" id="customMcqSubject" style="width:100%;margin-bottom:8px;"></select>
-        <input class="chat-input" id="customFcQ" placeholder="نص السؤال أو التعريف (الفصل الثاني)..." style="width:100%;margin-bottom:8px;" />
+        <input class="chat-input" id="customFcQ" placeholder="نص السؤال أو التعريف..." style="width:100%;margin-bottom:8px;" />
         <input class="chat-input" id="customOpt0" placeholder="الخيار 1" style="width:100%;margin-bottom:6px;" />
         <input class="chat-input" id="customOpt1" placeholder="الخيار 2" style="width:100%;margin-bottom:6px;" />
         <input class="chat-input" id="customOpt2" placeholder="الخيار 3" style="width:100%;margin-bottom:6px;" />
@@ -464,12 +461,32 @@
         <div id="premiumMsg" style="margin-top:8px;font-size:13px;font-weight:bold;text-align:center;"></div>
       </div>
 
-      <div style="margin-top:15px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--card);">
-        <h4>👨‍👩‍👧 متابعة ولي الأمر</h4>
-        <div id="myParentCodeBox" style="font-size:12px;color:var(--muted);margin:6px 0;">كود التلميذ الخاص بك: <strong id="myParentCodeText">DZ-P-00000</strong></div>
-        <input id="parentCodeInput" type="text" placeholder="أدخل كود التلميذ (مثال: DZ-P-12345)" style="width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid #cbd5e1;">
-        <button onclick="trackStudentByParentCode()" style="width:100%;padding:10px;background:#0ea5e9;color:#fff;border:none;border-radius:8px;font-weight:bold;">عرض تقدم التلميذ</button>
-        <div id="parentTrackResult"></div>
+      <!-- متابعة ولي الأمر (منفصلة حسب الدور: student / parent) -->
+      <div id="parentTrackingCard" style="margin-top:15px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--card);">
+        <h4 id="parentSectionTitle">👨‍👩‍👧 متابعة ولي الأمر</h4>
+
+        <!-- واجهة التلميذ -->
+        <div id="studentParentCodeSection">
+          <div id="myParentCodeBox" style="font-size:12.5px;color:var(--muted);margin:8px 0;">
+            كود التلميذ للولي الخاص بك: <strong id="myParentCodeText" style="color:var(--primary);letter-spacing:0.5px;">DZA00000</strong>
+          </div>
+          <button type="button" onclick="revealAndCopyParentCode()" style="width:100%;padding:10px;background:#0ea5e9;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">
+            عرض كود الخاص بوالديك
+          </button>
+          <div id="studentCodeCopyMsg" style="margin-top:6px;font-size:12px;font-weight:700;color:#0284c7;text-align:center;"></div>
+        </div>
+
+        <!-- واجهة ولي الأمر -->
+        <div id="parentMonitorSection" style="display:none;">
+          <div style="font-size:12.5px;color:var(--muted);margin:8px 0;">
+            كود إبنك التلميذ: <span style="font-size:11px;">(الصق الكود لمراقبة التزامه وتقدمه)</span>
+          </div>
+          <input id="parentCodeInput" type="text" placeholder="أدخل كود إبنك التلميذ (مثال: DZA12345)" style="width:100%;padding:8px;margin:6px 0 8px;border-radius:8px;border:1px solid #cbd5e1;text-transform:uppercase;">
+          <button type="button" onclick="trackStudentByParentCode()" style="width:100%;padding:10px;background:#0ea5e9;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">
+            عرض تقدم التلميذ
+          </button>
+          <div id="parentTrackResult"></div>
+        </div>
       </div>
 
       <a href="https://t.me/Loukman28" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin:8px 0;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;text-decoration:none;color:#0f172a;">
@@ -595,13 +612,14 @@
     </div>
   </div>
 
-  <!-- Reference Modal (المصطلحات / الشخصيات) -->
+  <!-- Reference Modal (المصطلحات / الشخصيات — جاهزة من المسؤول) -->
   <div class="modal-overlay" id="refModal" onclick="if(event.target===this) closeReferenceModal()">
     <div class="modal-box" style="max-height:82vh;overflow-y:auto;">
       <div class="modal-header-row">
         <div id="refModalTitle" style="font-size:15px;font-weight:900;line-height:1.35;">المراجع</div>
         <button type="button" class="modal-close-btn" onclick="closeReferenceModal()">إغلاق ✕</button>
       </div>
+      <input id="refSearchInput" class="chat-input" placeholder="ابحث في المصطلحات أو الشخصيات..." style="width:100%;margin-bottom:10px;" oninput="renderReferenceModalBody()" />
       <div id="refModalBody"></div>
     </div>
   </div>
@@ -978,7 +996,6 @@
       }
     };
 
-    // ===== 58 ولاية جزائرية =====
     const ALGERIA_58_WILAYAS = [
       ['01', 'أدرار', 27.8743, -0.2939], ['02', 'الشلف', 36.1653, 1.3345], ['03', 'الأغواط', 33.8000, 2.8651],
       ['04', 'أم البواقي', 35.8754, 7.1135], ['05', 'باتنة', 35.5559, 6.1741], ['06', 'بجاية', 36.7509, 5.0567],
@@ -1001,6 +1018,48 @@
       ['55', 'تقرت', 33.1075, 6.0639], ['56', 'جانت', 24.5542, 9.4847], ['57', 'المغير', 33.9500, 5.9167],
       ['58', 'المنيعة', 30.5792, 2.8792]
     ];
+
+    // ===== كود ولي الأمر بصيغة DZA + 5 أرقام مختلطة =====
+    function generateParentCode() {
+      const n = Math.floor(10000 + Math.random() * 90000);
+      return `DZA${n}`;
+    }
+    function normalizeParentCode(raw) {
+      return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').trim();
+    }
+
+    let currentUserRole = localStorage.getItem('dz_user_role') || 'student';
+    function applyRoleToParentUI(role = currentUserRole) {
+      currentUserRole = role === 'parent' ? 'parent' : 'student';
+      localStorage.setItem('dz_user_role', currentUserRole);
+      const titleEl = document.getElementById('parentSectionTitle');
+      const studentSec = document.getElementById('studentParentCodeSection');
+      const parentSec = document.getElementById('parentMonitorSection');
+      if (currentUserRole === 'parent') {
+        if (titleEl) titleEl.textContent = '👨‍👩‍👧 متابعة والحرص على تلميذك';
+        if (studentSec) studentSec.style.display = 'none';
+        if (parentSec) parentSec.style.display = 'block';
+        const savedCode = localStorage.getItem('dz_linked_parent_code');
+        const inp = document.getElementById('parentCodeInput');
+        if (savedCode && inp && !inp.value) {
+          inp.value = savedCode;
+          trackStudentByParentCode(true);
+        }
+      } else {
+        if (titleEl) titleEl.textContent = '👨‍👩‍👧 متابعة ولي الأمر';
+        if (studentSec) studentSec.style.display = 'block';
+        if (parentSec) parentSec.style.display = 'none';
+      }
+    }
+
+    async function revealAndCopyParentCode() {
+      const codeEl = document.getElementById('myParentCodeText');
+      const msgEl = document.getElementById('studentCodeCopyMsg');
+      const code = normalizeParentCode(codeEl?.textContent || '') || generateParentCode();
+      if (codeEl) codeEl.textContent = code;
+      try { await navigator.clipboard.writeText(code); } catch (_) {}
+      if (msgEl) msgEl.textContent = `تم عرض ونسخ الكود (${code}) — أرسله لوالديك للمتابعة.`;
+    }
 
     function populateAlgeria58Wilayas() {
       const sel = document.getElementById('prayerWilayaSelect');
@@ -1040,8 +1099,7 @@
     function closeExamsModal() {
       const modal = document.getElementById('examsModal');
       if (!modal) return;
-      modal.classList.remove('show');
-      modal.style.display = 'none';
+      modal.classList.remove('show'); modal.style.display = 'none';
     }
 
     function openSubjectExams(subjectName) {
@@ -1061,20 +1119,37 @@
       listEl.innerHTML = subjects.length
         ? subjects.map(s => `<div class="exam-item" data-subject="${s.name}" onclick="openSubjectExams('${s.name.replace(/'/g, "\\'")}')"><strong>${s.name}</strong><span>معامل ${s.coeff}</span></div>`).join('')
         : '<p>لا توجد مواد مسجلة لهذا المستوى أو الشعبة.</p>';
-      modal.classList.add('show');
-      modal.style.display = 'flex';
+      modal.classList.add('show'); modal.style.display = 'flex';
     }
 
-    // ===== المصطلحات والشخصيات (4AM -> 3AS فقط، خانات فارغة لرفع صور/PDF) =====
+    // ===== المصطلحات والشخصيات (محتوى رسمي جاهز من المسؤول — بدون رفع ملفات للتلميذ) =====
     const REF_ELIGIBLE_LEVELS = new Set(['4AM', '1AS', '2AS', '3AS']);
-    const TERMS_BOXES = [
-      { id: 'social_terms', label: 'اجتماعيات' },
-      { id: 'bio_terms', label: 'العلوم الطبيعية' },
-      { id: 'phys_terms', label: 'الفيزياء' }
-    ];
-    const FIGURES_BOXES = [
-      { id: 'social_figures', label: 'شخصيات الاجتماعيات' }
-    ];
+    const ADMIN_REFERENCE_BANK = {
+      terms: {
+        social_terms: [
+          { title: 'الحركة الاستعمارية', desc: 'حركة توسعية أوروبية ظهرت أواخر القرن 15م وازدادت في القرن 19م للسيطرة على المستعمرات.' },
+          { title: 'الاستعمار الاستيطاني', desc: 'أخطر أشكال الاستعمار يقوم على إحلال السكان الأجانب محل السكان الأصليين (مثل الجزائر).' },
+          { title: 'السياسة الاستعمارية', desc: 'مجموعة الأساليب والإجراءات (إدارية، اقتصادية، ثقافية) التي تفرضها القوة المحتلة لإخضاع الشعوب.' }
+        ],
+        bio_terms: [
+          { title: 'التركيب الضوئي', desc: 'عملية حيوية تحوّل فيها النباتات اليخضورية الطاقة الضوئية إلى طاقة كيميائية مخزّنة.' },
+          { title: 'التنفس الخلوي', desc: 'هدم كلي للمادة العضوية في وجود الأكسجين لإنتاج الطاقة (ATP).' }
+        ],
+        phys_terms: [
+          { title: 'الناقلية الكهربائية', desc: 'قدرة المحلول الشاردي على نقل التيار الكهربائي وتقاس بالسيمنس (S).' },
+          { title: 'المعايرة اللونية', desc: 'تقنية لتحديد تركيز محلول مجهول باستعمال محلول معاير بدقة.' }
+        ]
+      },
+      figures: {
+        social_figures: [
+          { title: 'الأمير عبد القادر', desc: 'مؤسس الدولة الجزائرية الحديثة وقائد المقاومة الشعبية ضد الاحتلال الفرنسي (1832–1847م).' },
+          { title: 'الشيخ المقراني', desc: 'قائد ثورة 1871م في منطقة القبائل والهضاب العليا بمشاركة الحاج الحداد.' },
+          { title: 'مصالي الحاج', desc: 'رائد الاتجاه الاستقلالي في الحركة الوطنية الجزائرية ومؤسس نجم شمال إفريقيا.' }
+        ]
+      }
+    };
+
+    let activeRefType = 'terms';
 
     function isRefEligibleLevel() {
       const spec = getStudentSpec();
@@ -1089,130 +1164,65 @@
       if (figuresTile) figuresTile.style.display = allowed ? '' : 'none';
     }
 
-    function getRefStorageKey(type) {
-      const spec = getStudentSpec();
-      return `dz_ref_files_${type}_${spec.level}_${spec.stream}`;
-    }
+    function renderReferenceModalBody() {
+      const bodyEl = document.getElementById('refModalBody');
+      const q = (document.getElementById('refSearchInput')?.value || '').trim().toLowerCase();
+      if (!bodyEl) return;
 
-    function loadRefFiles(type) {
-      try { return JSON.parse(localStorage.getItem(getRefStorageKey(type)) || '{}'); }
-      catch (_) { return {}; }
-    }
+      const sections = activeRefType === 'terms'
+        ? [
+            { id: 'social_terms', label: 'اجتماعيات' },
+            { id: 'bio_terms', label: 'العلوم الطبيعية' },
+            { id: 'phys_terms', label: 'الفيزياء' }
+          ]
+        : [{ id: 'social_figures', label: 'شخصيات الاجتماعيات' }];
 
-    function saveRefFiles(type, data) {
-      try {
-        localStorage.setItem(getRefStorageKey(type), JSON.stringify(data));
-        return true;
-      } catch (_) {
-        alert('مساحة التخزين المحلية ممتلئة. احذف بعض الملفات أو استخدم ملفاً أصغر حجماً.');
-        return false;
-      }
-    }
-
-    function handleRefUpload(type, boxId, fileList) {
-      if (!fileList || !fileList.length) return;
-      const store = loadRefFiles(type);
-      store[boxId] = store[boxId] || [];
-      const files = Array.from(fileList);
-      let processed = 0;
-
-      files.forEach(file => {
-        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-        const isImg = file.type.startsWith('image/');
-        if (!isPdf && !isImg) {
-          processed++;
-          if (processed === files.length) openReferenceModal(type);
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          store[boxId].unshift({
-            id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-            name: file.name,
-            kind: isPdf ? 'pdf' : 'image',
-            dataUrl: reader.result
-          });
-          processed++;
-          if (processed === files.length) {
-            if (saveRefFiles(type, store)) openReferenceModal(type);
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function deleteRefFile(type, boxId, fileId) {
-      const store = loadRefFiles(type);
-      store[boxId] = (store[boxId] || []).filter(f => f.id !== fileId);
-      saveRefFiles(type, store);
-      openReferenceModal(type);
+      const bank = ADMIN_REFERENCE_BANK[activeRefType] || {};
+      bodyEl.innerHTML = sections.map(sec => {
+        const items = (bank[sec.id] || []).filter(it =>
+          !q || it.title.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q)
+        );
+        const cards = items.length
+          ? items.map(it => `<div class="ref-item-card"><div class="ref-item-title">${it.title}</div><div class="ref-item-desc">${it.desc}</div></div>`).join('')
+          : '<div class="li-sub">محتوى رسمي قيد التحديث من طرف الإدارة.</div>';
+        return `
+          <div class="ref-box-card">
+            <div class="ref-box-head">
+              <strong style="font-size:13.5px;">${sec.label}</strong>
+              <span style="font-size:11px;color:var(--muted);">${items.length} بطاقة جاهزة</span>
+            </div>
+            ${cards}
+          </div>
+        `;
+      }).join('');
     }
 
     function openReferenceModal(type) {
       if (!isRefEligibleLevel()) {
         return alert('المصطلحات والشخصيات متاحة فقط من السنة 4 متوسط إلى 3 ثانوي.');
       }
+      activeRefType = type === 'figures' ? 'figures' : 'terms';
       const spec = getStudentSpec();
       const modal = document.getElementById('refModal');
       const titleEl = document.getElementById('refModalTitle');
-      const bodyEl = document.getElementById('refModalBody');
-      if (!modal || !titleEl || !bodyEl) return;
-
-      const isTerms = type === 'terms';
-      const boxes = isTerms ? TERMS_BOXES : FIGURES_BOXES;
-      const store = loadRefFiles(type);
-
-      titleEl.textContent = isTerms
-        ? `📘 المصطلحات — ${spec.level} · ${spec.stream}`
-        : `🧑🏽‍🏫 الشخصيات — ${spec.level} · ${spec.stream}`;
-
-      bodyEl.innerHTML = boxes.map(box => {
-        const files = store[box.id] || [];
-        const chips = files.length
-          ? files.map(f => `
-              <div class="ref-file-chip">
-                <a href="${f.dataUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:800;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-                  ${f.kind === 'pdf' ? '📄' : '🖼️'} ${f.name}
-                </a>
-                <button type="button" class="mini-btn" style="color:#dc2626;" onclick="deleteRefFile('${type}','${box.id}','${f.id}')">حذف</button>
-              </div>
-            `).join('')
-          : '<div class="li-sub">خانة فارغة — أضف صوراً أو ملفات PDF الخاصة بك.</div>';
-
-        return `
-          <div class="ref-box-card">
-            <div class="ref-box-head">
-              <strong style="font-size:13.5px;">${box.label}</strong>
-              <span style="font-size:11px;color:var(--muted);">${files.length} ملف</span>
-            </div>
-            <div class="ref-upload-row">
-              <label class="mini-btn focus" style="cursor:pointer;">
-                ➕ إضافة صور / PDF
-                <input type="file" accept="image/*,application/pdf" multiple style="display:none;" onchange="handleRefUpload('${type}','${box.id}',this.files)">
-              </label>
-            </div>
-            <div class="ref-files-list">${chips}</div>
-          </div>
-        `;
-      }).join('');
-
-      modal.classList.add('show');
-      modal.style.display = 'flex';
+      const searchEl = document.getElementById('refSearchInput');
+      if (!modal || !titleEl) return;
+      if (searchEl) searchEl.value = '';
+      titleEl.textContent = activeRefType === 'terms'
+        ? `📘 المصطلحات (محتوى رسمي) — ${spec.level} · ${spec.stream}`
+        : `🧑🏽‍🏫 الشخصيات (محتوى رسمي) — ${spec.level} · ${spec.stream}`;
+      renderReferenceModalBody();
+      modal.classList.add('show'); modal.style.display = 'flex';
     }
 
     function closeReferenceModal() {
       const modal = document.getElementById('refModal');
       if (!modal) return;
-      modal.classList.remove('show');
-      modal.style.display = 'none';
+      modal.classList.remove('show'); modal.style.display = 'none';
     }
 
     // ===== الصلوات الخمس + 58 ولاية + أذان القصاص =====
-    const ADHAN_SOURCES = [
-      './MzkQR4_QiZY.mp3',
-      '/MzkQR4_QiZY.mp3',
-      'https://download.quranicaudio.com/adhan/adhan_makkah.mp3'
-    ];
+    const ADHAN_SOURCES = ['./MzkQR4_QiZY.mp3', '/MzkQR4_QiZY.mp3', 'https://download.quranicaudio.com/adhan/adhan_makkah.mp3'];
     let adhanSourceIdx = 0;
     const adhanAudio = new Audio(ADHAN_SOURCES[0]);
     adhanAudio.preload = 'auto';
@@ -1222,257 +1232,152 @@
     let currentPrayerTimings = null;
     let firedPrayersToday = new Set();
     let lastPrayerDay = '';
-
     const PRAYER_LABELS_AR = { Fajr: 'الفجر', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' };
 
     function unlockAdhanAudioOnce() {
       if (audioUnlocked) return;
       audioUnlocked = true;
       adhanAudio.muted = true;
-      adhanAudio.play().then(() => {
-        adhanAudio.pause(); adhanAudio.currentTime = 0; adhanAudio.muted = false;
-      }).catch(() => { adhanAudio.muted = false; });
+      adhanAudio.play().then(() => { adhanAudio.pause(); adhanAudio.currentTime = 0; adhanAudio.muted = false; }).catch(() => { adhanAudio.muted = false; });
     }
     document.addEventListener('pointerdown', unlockAdhanAudioOnce, { once: true });
     document.addEventListener('keydown', unlockAdhanAudioOnce, { once: true });
 
-    function saveAdhanSetting(enabled) {
-      adhanEnabled = Boolean(enabled);
-      localStorage.setItem('dz_adhan_enabled', String(adhanEnabled));
-      if (!adhanEnabled) stopAdhanQassas();
-    }
-
-    function togglePlatformNotifications(enabled) {
-      platformNotifEnabled = Boolean(enabled);
-      localStorage.setItem('dz_platform_notif', String(platformNotifEnabled));
-      if (platformNotifEnabled) enablePrayerNotifications();
-    }
-
+    function saveAdhanSetting(enabled) { adhanEnabled = Boolean(enabled); localStorage.setItem('dz_adhan_enabled', String(adhanEnabled)); if (!adhanEnabled) stopAdhanQassas(); }
+    function togglePlatformNotifications(enabled) { platformNotifEnabled = Boolean(enabled); localStorage.setItem('dz_platform_notif', String(platformNotifEnabled)); if (platformNotifEnabled) enablePrayerNotifications(); }
     function showAdhanBanner(prayerAr, extraMsg = '') {
       const banner = document.getElementById('adhanBanner');
-      const title = document.getElementById('adhanBannerTitle');
-      const sub = document.getElementById('adhanBannerSub');
-      if (title) title.textContent = `🕌 حان وقت صلاة ${prayerAr}`;
-      if (sub) sub.textContent = extraMsg || 'الأذان بصوت الشيخ محمد مروان القصاص';
+      if (document.getElementById('adhanBannerTitle')) document.getElementById('adhanBannerTitle').textContent = `🕌 حان وقت صلاة ${prayerAr}`;
+      if (document.getElementById('adhanBannerSub')) document.getElementById('adhanBannerSub').textContent = extraMsg || 'الأذان بصوت الشيخ محمد مروان القصاص';
       if (banner) banner.classList.add('show');
     }
-
     function tryAdhanSource(index, prayerName) {
-      if (index >= ADHAN_SOURCES.length) {
-        showAdhanBanner(prayerName, 'تعذّر تشغيل الصوت — تأكد من رفع MzkQR4_QiZY.mp3 أو السماح بالصوت في المتصفح');
-        return;
-      }
-      adhanAudio.pause();
-      adhanAudio.currentTime = 0;
-      adhanAudio.muted = false;
-      adhanAudio.src = ADHAN_SOURCES[index];
+      if (index >= ADHAN_SOURCES.length) return showAdhanBanner(prayerName, 'تعذّر تشغيل الصوت — تأكد من رفع MzkQR4_QiZY.mp3');
+      adhanAudio.pause(); adhanAudio.currentTime = 0; adhanAudio.muted = false; adhanAudio.src = ADHAN_SOURCES[index];
       adhanAudio.play().catch(() => tryAdhanSource(index + 1, prayerName));
     }
-
-    function playAdhanQassas(prayerName = 'الصلاة') {
-      showAdhanBanner(prayerName, 'جاري تشغيل الأذان...');
-      tryAdhanSource(adhanSourceIdx % ADHAN_SOURCES.length, prayerName);
-    }
-
-    function stopAdhanQassas() {
-      adhanAudio.pause();
-      adhanAudio.currentTime = 0;
-      const banner = document.getElementById('adhanBanner');
-      if (banner) banner.classList.remove('show');
-    }
-
+    function playAdhanQassas(prayerName = 'الصلاة') { showAdhanBanner(prayerName, 'جاري تشغيل الأذان...'); tryAdhanSource(adhanSourceIdx % ADHAN_SOURCES.length, prayerName); }
+    function stopAdhanQassas() { adhanAudio.pause(); adhanAudio.currentTime = 0; document.getElementById('adhanBanner')?.classList.remove('show'); }
     async function enablePrayerNotifications() {
       if (!('Notification' in window)) return alert('المتصفح لا يدعم الإشعارات.');
       if (Notification.permission === 'granted') return alert('الإشعارات مفعّلة بالفعل ✅');
       const perm = await Notification.requestPermission();
       alert(perm === 'granted' ? 'تم تفعيل الإشعارات بنجاح ✅' : 'لم يتم منح إذن الإشعارات.');
     }
-
     function triggerPrayerAdhanAlert(prayerAr) {
-      const title = `حان وقت صلاة ${prayerAr}`;
-      const body = 'الأذان بصوت الشيخ محمد مروان القصاص — DZ Academy';
       if (platformNotifEnabled && 'Notification' in window && Notification.permission === 'granted') {
-        try { new Notification(title, { body }); } catch (_) {}
+        try { new Notification(`حان وقت صلاة ${prayerAr}`, { body: 'الأذان بصوت الشيخ محمد مروان القصاص — DZ Academy' }); } catch (_) {}
       }
       if (adhanEnabled) playAdhanQassas(prayerAr);
       else showAdhanBanner(prayerAr, 'منبّه الأذان متوقف في الإعدادات');
     }
-
-    function parseTimeToMinutes(hm) {
-      const match = String(hm || '').match(/(\d{1,2}):(\d{2})/);
-      if (!match) return null;
-      return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
-    }
-
+    function parseTimeToMinutes(hm) { const m = String(hm || '').match(/(\d{1,2}):(\d{2})/); return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null; }
     function renderPrayerTimesUI(timings, locationLabel = '16 - الجزائر') {
       currentPrayerTimings = timings;
-      const grid = document.getElementById('prayerTimesGrid');
-      const locEl = document.getElementById('prayerLocationLabel');
-      const nextEl = document.getElementById('prayerNextLabel');
-      if (locEl) locEl.textContent = locationLabel;
-
-      const now = new Date();
-      const nowMins = now.getHours() * 60 + now.getMinutes();
+      if (document.getElementById('prayerLocationLabel')) document.getElementById('prayerLocationLabel').textContent = locationLabel;
+      const nowMins = new Date().getHours() * 60 + new Date().getMinutes();
       const keys = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-      let nextKey = 'Fajr';
-      let nextTimeStr = (timings.Fajr || '--:--').slice(0, 5);
-      let foundNext = false;
-
+      let nextKey = 'Fajr', nextTimeStr = (timings.Fajr || '--:--').slice(0, 5), found = false;
       for (const k of keys) {
         const clean = (timings[k] || '--:--').slice(0, 5);
         const mins = parseTimeToMinutes(clean);
-        if (!foundNext && mins !== null && mins > nowMins) {
-          nextKey = k; nextTimeStr = clean; foundNext = true;
-        }
+        if (!found && mins !== null && mins > nowMins) { nextKey = k; nextTimeStr = clean; found = true; }
       }
-
-      if (nextEl) nextEl.textContent = `🕌 الصلاة القادمة: ${PRAYER_LABELS_AR[nextKey]} ${nextTimeStr}`;
-      if (grid) {
-        grid.innerHTML = keys.map(k => {
-          const clean = (timings[k] || '--:--').slice(0, 5);
-          return `<div class="prayer-item ${k === nextKey ? 'next' : ''}" data-prayer="${k}">${PRAYER_LABELS_AR[k]}<span>${clean}</span></div>`;
-        }).join('');
-      }
+      if (document.getElementById('prayerNextLabel')) document.getElementById('prayerNextLabel').textContent = `🕌 الصلاة القادمة: ${PRAYER_LABELS_AR[nextKey]} ${nextTimeStr}`;
+      const grid = document.getElementById('prayerTimesGrid');
+      if (grid) grid.innerHTML = keys.map(k => `<div class="prayer-item ${k === nextKey ? 'next' : ''}" data-prayer="${k}">${PRAYER_LABELS_AR[k]}<span>${(timings[k] || '--:--').slice(0, 5)}</span></div>`).join('');
     }
-
     async function fetchPrayerTimingsByCoords(lat, lon, label = '16 - الجزائر') {
       const todayKey = new Date().toISOString().slice(0, 10);
       const cacheKey = `dz_timings_${todayKey}_${Number(lat).toFixed(2)}_${Number(lon).toFixed(2)}`;
       const cached = localStorage.getItem(cacheKey);
-      if (cached) {
-        try {
-          const parsed = JSON.parse(cached);
-          renderPrayerTimesUI(parsed.timings, parsed.label || label);
-          return;
-        } catch (_) {}
-      }
-      const url = `https://api.aladhan.com/v1/timings?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&method=19`;
-      const res = await fetch(url);
-      const json = await res.json();
-      const timings = json?.data?.timings;
-      if (timings) {
-        localStorage.setItem(cacheKey, JSON.stringify({ timings, label }));
-        renderPrayerTimesUI(timings, label);
-      }
+      if (cached) { try { const p = JSON.parse(cached); renderPrayerTimesUI(p.timings, p.label || label); return; } catch (_) {} }
+      const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&method=19`);
+      const timings = (await res.json())?.data?.timings;
+      if (timings) { localStorage.setItem(cacheKey, JSON.stringify({ timings, label })); renderPrayerTimesUI(timings, label); }
     }
-
     function findNearestAlgeriaWilaya(lat, lon) {
-      let best = ALGERIA_58_WILAYAS[15];
-      let bestDist = Infinity;
-      for (const w of ALGERIA_58_WILAYAS) {
-        const d = Math.hypot(w[2] - lat, w[3] - lon);
-        if (d < bestDist) { bestDist = d; best = w; }
-      }
+      let best = ALGERIA_58_WILAYAS[15], bestDist = Infinity;
+      for (const w of ALGERIA_58_WILAYAS) { const d = Math.hypot(w[2] - lat, w[3] - lon); if (d < bestDist) { bestDist = d; best = w; } }
       return best;
     }
-
     function selectAlgeriaWilaya(val) {
       if (!val) return;
       const [lat, lon, name] = val.split(',');
       localStorage.setItem('dz_last_geo', JSON.stringify({ lat: Number(lat), lon: Number(lon), label: name }));
       fetchPrayerTimingsByCoords(Number(lat), Number(lon), name).catch(() => {});
     }
-
     function requestPrayerLocation(forceAlert = false) {
       const saved = JSON.parse(localStorage.getItem('dz_last_geo') || 'null');
       if (!('geolocation' in navigator)) {
-        const fallback = saved || { lat: 36.7538, lon: 3.0588, label: '16 - الجزائر' };
-        fetchPrayerTimingsByCoords(fallback.lat, fallback.lon, fallback.label).catch(() => {});
+        const fb = saved || { lat: 36.7538, lon: 3.0588, label: '16 - الجزائر' };
+        fetchPrayerTimingsByCoords(fb.lat, fb.lon, fb.label).catch(() => {});
         if (forceAlert) alert('اختر ولايتك من القائمة (58 ولاية) لتحديث المواقيت.');
         return;
       }
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const lat = pos.coords.latitude;
-          const lon = pos.coords.longitude;
-          const w = findNearestAlgeriaWilaya(lat, lon);
+          const w = findNearestAlgeriaWilaya(pos.coords.latitude, pos.coords.longitude);
           const label = `${w[0]} - ${w[1]}`;
-          localStorage.setItem('dz_last_geo', JSON.stringify({ lat, lon, label }));
+          localStorage.setItem('dz_last_geo', JSON.stringify({ lat: pos.coords.latitude, lon: pos.coords.longitude, label }));
           const sel = document.getElementById('prayerWilayaSelect');
           if (sel) sel.value = `${w[2]},${w[3]},${label}`;
-          fetchPrayerTimingsByCoords(lat, lon, label).catch(() => {});
+          fetchPrayerTimingsByCoords(pos.coords.latitude, pos.coords.longitude, label).catch(() => {});
           if (forceAlert) alert(`تم تحديد موقعك: ${label} ✅`);
         },
         () => {
-          const fallback = saved || { lat: 36.7538, lon: 3.0588, label: '16 - الجزائر' };
-          fetchPrayerTimingsByCoords(fallback.lat, fallback.lon, fallback.label).catch(() => {});
-          if (forceAlert) alert('تعذّر GPS — تم الإبقاء على الولاية المحددة أو اختر ولايتك من القائمة.');
+          const fb = saved || { lat: 36.7538, lon: 3.0588, label: '16 - الجزائر' };
+          fetchPrayerTimingsByCoords(fb.lat, fb.lon, fb.label).catch(() => {});
+          if (forceAlert) alert('تعذّر GPS — اختر ولايتك من القائمة.');
         },
         { enableHighAccuracy: true, timeout: 9000, maximumAge: 300000 }
       );
     }
-
     setInterval(() => {
       if (!currentPrayerTimings) return;
-      const now = new Date();
-      const dayKey = now.toISOString().slice(0, 10);
+      const now = new Date(), dayKey = now.toISOString().slice(0, 10);
       if (dayKey !== lastPrayerDay) { lastPrayerDay = dayKey; firedPrayersToday.clear(); }
       const hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       Object.entries(PRAYER_LABELS_AR).forEach(([key, ar]) => {
-        const pTime = (currentPrayerTimings[key] || '').slice(0, 5);
         const fireId = `${dayKey}_${key}`;
-        if (pTime === hm && !firedPrayersToday.has(fireId)) {
-          firedPrayersToday.add(fireId);
-          triggerPrayerAdhanAlert(ar);
+        if ((currentPrayerTimings[key] || '').slice(0, 5) === hm && !firedPrayersToday.has(fireId)) {
+          firedPrayersToday.add(fireId); triggerPrayerAdhanAlert(ar);
         }
       });
     }, 15000);
 
-    // ===== أسئلة دروس الفصل الثاني =====
+    // ===== أسئلة دروس الفصل الثاني + اختبارات الوحدات (الاجتماعيات 2AS آداب وفلسفة) =====
     const LESSON_QUIZ_CONTENT = {
+      'التاريخ والجغرافيا': [
+        ['اختبار الوحدة 1 — عرّف الاستعمار في التاريخ:', ['حركة توسعية أوروبية للسيطرة على الشعوب واستغلال خيراتها', 'تبادل تجاري حر بين الدول', 'تحالف عسكري دفاعي'], 0, 'في اختبارات الاجتماعيات: الاستعمار سيطرة واستغلال شامل للمستعمرات.'],
+        ['اختبار الوحدة 1 — ما أبرز أنواع الاستعمار؟', ['الاستعمار الاستيطاني، الحماية، والانتداب', 'الاستعمار التجاري فقط', 'الاحتلال المؤقت فقط'], 0, 'أنواع الاستعمار: استيطاني (إحلالي)، حماية، وانتداب.'],
+        ['اختبار الوحدة 1 — ما أهم أهداف الحركة الاستعمارية؟', ['اقتصادية (نهب المواد الأولية)، استراتيجية، وثقافية', 'نشر التعليم المجاني فقط', 'توحيد العملات'], 0, 'من أهداف الاستعمار: البحث عن الأسواق والمواد الأولية وتأمين الطرق البحرية.'],
+        ['وضعية اختبارية — ما المقصود بالحرب الباردة؟', ['صراع إيديولوجي وسياسي دون مواجهة مباشرة', 'حرب نووية شاملة', 'اتفاق اقتصادي أوروبي'], 0, 'الحرب الباردة صراع بين المعسكرين الشرقي والغربي.']
+      ],
       'الفلسفة': [
         ['ما المقصود بالجدلية في الفصل الثاني؟', ['تقابل قضية ونقيضها للوصول إلى تركيب', 'حفظ النصوص دون مقارنة', 'رفض العقل نهائياً'], 0, 'الجدلية تقوم على القضية ونقيضها والتركيب.'],
-        ['عرّف اللاشعور عند فرويد:', ['مخزون نفسي يضم الرغبات المكبوتة', 'إدراك مباشر للواقع اليومي', 'حساب منطقي مجرد'], 0, 'اللاشعور عند فرويد يضم المكبوتات المؤثرة في السلوك.'],
-        ['ما الفرق الجوهري بين الشعور واللاشعور؟', ['الشعور وعي مباشر واللاشعور خفي', 'لا فرق بينهما', 'اللاشعور حسي فقط'], 0, 'الشعور حضور مباشر للذات واللاشعور مستوى خفي.']
-      ],
-      'التاريخ والجغرافيا': [
-        ['ما المقصود بالحرب الباردة؟', ['صراع إيديولوجي وسياسي دون مواجهة مباشرة', 'حرب نووية شاملة', 'اتفاق اقتصادي أوروبي'], 0, 'الحرب الباردة صراع بين المعسكرين الشرقي والغربي.'],
-        ['ما المقصود بالقطبية الثنائية؟', ['هيمنة قوتين عظميين على النظام الدولي', 'انفراد دولة واحدة بالعالم', 'غياب الدول الكبرى'], 0, 'القطبية الثنائية تميّزت بالولايات المتحدة والاتحاد السوفياتي.'],
-        ['ما معنى التنمية المستدامة؟', ['تلبية حاجات الحاضر دون الإضرار بالأجيال القادمة', 'استنزاف الموارد فوراً', 'إيقاف الصناعة'], 0, 'التنمية المستدامة توازن بين النمو والبيئة.']
+        ['عرّف اللاشعور عند فرويد:', ['مخزون نفسي يضم الرغبات المكبوتة', 'إدراك مباشر للواقع اليومي', 'حساب منطقي مجرد'], 0, 'اللاشعور عند فرويد يضم المكبوتات المؤثرة في السلوك.']
       ],
       'العلوم الإسلامية': [
-        ['عرّف الميراث شرعاً:', ['انتقال مال المتوفى وحقوقه إلى ورثته', 'هبة تطوعية في الحياة', 'ضريبة سنوية'], 0, 'الميراث انتقال الحقوق والأموال بعد الوفاة.'],
-        ['ما المقصود بالوقف؟', ['تحبيس الأصل وتسبيل المنفعة', 'بيع العقار بالتقسيط', 'قرض بفائدة'], 0, 'الوقف حبس الأصل وصرف منفعته.']
-      ],
-      'الفرنسية': [
-        ['What is "le discours rapporté"?', ['Rapporter les paroles sans guillemets avec un verbe introducteur', 'Écrire un poème', 'Conjuguer au futur simple'], 0, 'شرح مبسّط: نقل الكلام بأفعال القول وتغيير الضمائر والأزمنة.']
-      ],
-      'اللغة الفرنسية': [
-        ['What is "le discours rapporté"?', ['Rapporter les paroles sans guillemets avec un verbe introducteur', 'Écrire un poème', 'Conjuguer au futur simple'], 0, 'شرح مبسّط: نقل الكلام بأفعال القول وتغيير الضمائر والأزمنة.']
-      ],
-      'الإنجليزية': [
-        ['What is the passive voice used for in Term 2?', ['Focusing on the action or receiver rather than the doer', 'Asking yes/no questions only', 'Listing irregular plurals'], 0, 'شرح مبسّط: التركيز على الحدث أو المفعول به.']
-      ],
-      'اللغة الإنجليزية': [
-        ['What is the passive voice used for in Term 2?', ['Focusing on the action or receiver rather than the doer', 'Asking yes/no questions only', 'Listing irregular plurals'], 0, 'شرح مبسّط: التركيز على الحدث أو المفعول به.']
+        ['عرّف الميراث شرعاً:', ['انتقال مال المتوفى وحقوقه إلى ورثته', 'هبة تطوعية في الحياة', 'ضريبة سنوية'], 0, 'الميراث انتقال الحقوق والأموال بعد الوفاة.']
       ]
     };
 
-    function isForeignLanguageSubject(sub) {
-      return /فرنسي|انجليز|إنجليز|french|english/i.test(sub || '');
-    }
-
+    function isForeignLanguageSubject(sub) { return /فرنسي|انجليز|إنجليز|french|english/i.test(sub || ''); }
     function buildTerm2QuestionsForSubject(level, stream, subjectName) {
       const base = LESSON_QUIZ_CONTENT[subjectName] || [
-        [`عرّف مفهوماً أساسياً في درس الفصل الثاني لمادة ${subjectName} (${level}):`, [`تعريف منهجي مرتبط بمحاور ${subjectName}`, 'تعريف غير مرتبط بالمنهاج', 'حكم عام بلا دليل'], 0, `يركّز الفصل الثاني في ${subjectName} على ضبط التعريفات الأساسية.`],
-        [`ما الهدف من دراسة محاور الفصل الثاني في ${subjectName}؟`, ['تطبيق القواعد والمفاهيم في الوضعيات', 'حفظ العناوين فقط', 'تجاوز التعليل'], 0, `توظيف المفاهيم في ${subjectName} هو أساس الفروض والاختبارات.`]
+        [`سؤال اختباري — عرّف مفهوماً أساسياً في ${subjectName} (${level}):`, [`تعريف منهجي مرتبط بمحاور ${subjectName}`, 'تعريف غير مرتبط بالمنهاج', 'حكم عام بلا دليل'], 0, `يركّز الاختبار في ${subjectName} على ضبط التعريفات الأساسية.`]
       ];
       return Array.from({ length: 25 }, (_, i) => {
         const item = base[i % base.length];
-        return { subject: subjectName, term: 'الفصل الثاني', isForeign: isForeignLanguageSubject(subjectName), q: item[0], opts: item[1], ans: item[2], why: item[3] };
+        return { subject: subjectName, term: 'اختبار ووحدة', isForeign: isForeignLanguageSubject(subjectName), q: item[0], opts: item[1], ans: item[2], why: item[3] };
       });
     }
-
     function getCustomMcqKey() { return `dz_custom_mcq_${currentUserLevel}_${currentUserStream}`; }
-
     function getAllTerm2QuizBank() {
-      const spec = getStudentSpec();
-      const bank = {};
+      const spec = getStudentSpec(), bank = {};
       spec.subjects.forEach(s => { bank[s.name] = buildTerm2QuestionsForSubject(spec.level, spec.stream, s.name); });
-      try {
-        const custom = JSON.parse(localStorage.getItem(getCustomMcqKey()) || '{}');
-        Object.keys(custom).forEach(sub => { bank[sub] = [...(custom[sub] || []), ...(bank[sub] || [])]; });
-      } catch (_) {}
+      try { const custom = JSON.parse(localStorage.getItem(getCustomMcqKey()) || '{}'); Object.keys(custom).forEach(sub => { bank[sub] = [...(custom[sub] || []), ...(bank[sub] || [])]; }); } catch (_) {}
       return bank;
     }
 
@@ -1494,14 +1399,10 @@
     let isPremium = false, xp = 45, aiLeft = 3;
     let currentUserLevel = localStorage.getItem('dz_student_level') || '2AS';
     let currentUserStream = localStorage.getItem('dz_student_stream') || 'آداب وفلسفة';
-    let studySeconds = 0;
-    let focusCompletedMinutes = Number(localStorage.getItem('dz_focus_mins') || 0);
+    let studySeconds = 0, focusCompletedMinutes = Number(localStorage.getItem('dz_focus_mins') || 0);
     let cardsReviewedCount = Number(localStorage.getItem('dz_cards_reviewed') || 0);
-    let currentStreakDays = 3;
-    let currentRank = 12;
-    let selectedPlanDay = 'السبت';
-    let activeFocusSubject = '';
-    let activeFocusElapsedSecs = 0;
+    let currentStreakDays = 3, currentRank = 12, selectedPlanDay = 'السبت';
+    let activeFocusSubject = '', activeFocusElapsedSecs = 0;
 
     function getStudentSpec(level = currentUserLevel, stream = currentUserStream) {
       const lvlMap = DZ_CURRICULUM_BY_LEVEL[level] || DZ_CURRICULUM_BY_LEVEL['2AS'];
@@ -1510,10 +1411,8 @@
     }
 
     function computeStudentAchievements() {
-      const days = Number(currentStreakDays || 0);
-      const focusMin = Math.max(focusCompletedMinutes, Math.floor(studySeconds / 60));
-      const cards = Number(cardsReviewedCount || 0);
-      const rank = Number(currentRank || 999);
+      const days = Number(currentStreakDays || 0), focusMin = Math.max(focusCompletedMinutes, Math.floor(studySeconds / 60));
+      const cards = Number(cardsReviewedCount || 0), rank = Number(currentRank || 999);
       let activityStatus = { code: 'danger', label: 'ضعيف (قليل الدخول والمراجعة)', tone: 'danger' };
       if (days >= 5 && focusMin >= 180 && cards >= 25) activityStatus = { code: 'strong', label: 'ممتاز ومواظب', tone: 'success' };
       else if (days >= 2 || focusMin >= 45 || cards >= 8) activityStatus = { code: 'medium', label: 'متوسط', tone: 'warning' };
@@ -1521,29 +1420,23 @@
     }
 
     function renderStudentAchievements() {
-      const res = computeStudentAchievements();
-      const st = res.activityStatus;
+      const res = computeStudentAchievements(), st = res.activityStatus;
       ['badge-streak', 'badge-focus', 'badge-review', 'badge-leader'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
+        const el = document.getElementById(id); if (!el) return;
         const map = { 'badge-streak': 'streak', 'badge-focus': 'focusMaster', 'badge-review': 'smartReviewer', 'badge-leader': 'topLeader' };
         const ok = Boolean(res.badges[map[id]]);
-        el.classList.toggle('locked', !ok);
-        el.classList.toggle('unlocked-badge', ok);
+        el.classList.toggle('locked', !ok); el.classList.toggle('unlocked-badge', ok);
       });
       ['homeActivityBadge', 'profActivityBadge'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.className = `activity-status-badge ${st.tone}`;
-        el.textContent = `⚡ تقييم النشاط: ${st.label}`;
+        const el = document.getElementById(id); if (!el) return;
+        el.className = `activity-status-badge ${st.tone}`; el.textContent = `⚡ تقييم النشاط: ${st.label}`;
       });
       const hint = document.getElementById('achievementsHint');
       if (hint) hint.textContent = `مراجعة: ${cardsReviewedCount} · تركيز: ${Math.max(focusCompletedMinutes, Math.floor(studySeconds / 60))} د`;
     }
 
     function syncAuthStreams(preferred = '') {
-      const lvlEl = document.getElementById('authLevel');
-      const strEl = document.getElementById('authStream');
+      const lvlEl = document.getElementById('authLevel'), strEl = document.getElementById('authStream');
       if (!lvlEl || !strEl) return;
       const streams = Object.keys(DZ_CURRICULUM_BY_LEVEL[lvlEl.value] || DZ_CURRICULUM_BY_LEVEL['2AS']);
       strEl.innerHTML = streams.map(s => `<option value="${s}">${s}</option>`).join('');
@@ -1552,25 +1445,19 @@
 
     function updateOfficialCountdown() {
       const spec = getStudentSpec(currentUserLevel, currentUserStream);
-      const rawLvl = String(spec.level || '2AS').toUpperCase().trim();
-      const cfg = EXAM_CONFIG[rawLvl] || EXAM_CONFIG['2AS'];
+      const cfg = EXAM_CONFIG[String(spec.level || '2AS').toUpperCase().trim()] || EXAM_CONFIG['2AS'];
       const diff = Math.max(0, Date.parse(cfg.date) - Date.now());
-      const days = Math.floor(diff / 86400000);
-      const hours = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
       if (document.getElementById('examCdTitle')) document.getElementById('examCdTitle').textContent = '⏳ ' + cfg.title;
       if (document.getElementById('examCdSub')) document.getElementById('examCdSub').textContent = `${spec.level} · ${spec.stream} — توقيت رسمي`;
-      if (document.getElementById('cdDays')) document.getElementById('cdDays').textContent = String(days).padStart(3, '0');
-      if (document.getElementById('cdHours')) document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-      if (document.getElementById('cdMins')) document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      if (document.getElementById('cdDays')) document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(3, '0');
+      if (document.getElementById('cdHours')) document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      if (document.getElementById('cdMins')) document.getElementById('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
     }
-    setInterval(updateOfficialCountdown, 1000);
-    updateOfficialCountdown();
+    setInterval(updateOfficialCountdown, 1000); updateOfficialCountdown();
 
     function openPage(name) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      const t = document.getElementById('page-' + name);
-      if (t) t.classList.add('active');
+      const t = document.getElementById('page-' + name); if (t) t.classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === name));
       const planSec = document.getElementById('page-plan');
       if (planSec) { planSec.classList.toggle('active', name === 'plan'); planSec.style.display = name === 'plan' ? 'block' : ''; }
@@ -1579,16 +1466,12 @@
       if (name === 'books') renderBooksPageList();
       if (name === 'exams') renderExamsPageList();
       if (name === 'ranking') loadRankingLeaderboard();
-      if (name === 'profile') renderStudentAchievements();
+      if (name === 'profile') { renderStudentAchievements(); applyRoleToParentUI(currentUserRole); }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function toggleTheme() { document.body.classList.toggle('dark'); }
-    function handlePremiumFeature(title, pageName) {
-      const activeSub = Boolean(window.isPremium || isPremium);
-      if (activeSub) openPage(pageName);
-      else openPremiumModal(title);
-    }
+    function handlePremiumFeature(title, pageName) { if (Boolean(window.isPremium || isPremium)) openPage(pageName); else openPremiumModal(title); }
     function openPremiumModal(title) { document.getElementById('modalFeatureTitle').textContent = title + ' — مغلق'; document.getElementById('premiumModal').classList.add('show'); }
     function closePremiumModal() { document.getElementById('premiumModal').classList.remove('show'); }
 
@@ -1612,67 +1495,36 @@
       if (!q) return;
       if (!isPremium && aiLeft <= 0) { openPremiumModal('الأسئلة غير المحدودة في AI'); return; }
       const box = document.getElementById('chatBox');
-      box.innerHTML += `<div class="msg user">${q}</div>`;
-      inp.value = '';
+      box.innerHTML += `<div class="msg user">${q}</div>`; inp.value = '';
       if (!isPremium) { aiLeft--; document.getElementById('aiLimitTxt').textContent = `متبقي ${aiLeft}/3 أسئلة اليوم`; }
       const spec = getStudentSpec();
-      setTimeout(() => {
-        box.innerHTML += `<div class="msg ai">إجابة مخصّصة لـ (${spec.level} · ${spec.stream}) حول "${q}".</div>`;
-        box.scrollTop = box.scrollHeight;
-      }, 350);
+      setTimeout(() => { box.innerHTML += `<div class="msg ai">إجابة مخصّصة لـ (${spec.level} · ${spec.stream}) حول "${q}".</div>`; box.scrollTop = box.scrollHeight; }, 350);
     }
 
-    // ===== الكلاسمون (ترتيب حقيقي من Supabase) =====
     async function loadRankingLeaderboard() {
-      const box = document.getElementById('rankingListBox');
-      if (!box) return;
+      const box = document.getElementById('rankingListBox'); if (!box) return;
       box.innerHTML = '<div class="li-sub">جاري تحميل الترتيب...</div>';
       try {
         const { data: { user } } = await db.auth.getUser();
-        const { data, error } = await db
-          .from('profiles')
-          .select('id, full_name, level, stream, xp, study_minutes_today')
-          .order('xp', { ascending: false })
-          .limit(25);
+        const { data, error } = await db.from('profiles').select('id, full_name, level, stream, xp, study_minutes_today').order('xp', { ascending: false }).limit(25);
         if (error) throw error;
-        if (!data || !data.length) {
-          box.innerHTML = '<div class="li-sub">لا توجد بيانات ترتيب متاحة حالياً.</div>';
-          return;
-        }
+        if (!data || !data.length) return box.innerHTML = '<div class="li-sub">لا توجد بيانات ترتيب متاحة حالياً.</div>';
         const medals = ['🥇', '🥈', '🥉'];
         const myIdx = user ? data.findIndex(r => r.id === user.id) : -1;
         currentRank = myIdx >= 0 ? myIdx + 1 : data.length + 1;
         renderStudentAchievements();
-
         box.innerHTML = data.map((row, idx) => {
           const isMe = user && row.id === user.id;
-          const icon = medals[idx] || `#${idx + 1}`;
-          const hours = ((row.study_minutes_today || 0) / 60).toFixed(1);
-          return `
-            <div class="list-item" style="${isMe ? 'background:var(--primary-light);border-radius:12px;padding:10px;' : ''}">
-              <div class="li-left">
-                <div class="li-icon" style="background:${idx < 3 ? '#fef08a' : 'var(--bg)'};">${icon}</div>
-                <div>
-                  <div class="li-title">${idx + 1}. ${row.full_name || 'تلميذ'} ${isMe ? '(أنت)' : ''}</div>
-                  <div class="li-sub">${row.level || ''} ${row.stream ? '· ' + row.stream : ''} · ${hours} ساعة</div>
-                </div>
-              </div>
-              <span class="li-val">${row.xp || 0} XP</span>
-            </div>
-          `;
+          return `<div class="list-item" style="${isMe ? 'background:var(--primary-light);border-radius:12px;padding:10px;' : ''}"><div class="li-left"><div class="li-icon" style="background:${idx < 3 ? '#fef08a' : 'var(--bg)'};">${medals[idx] || '#' + (idx + 1)}</div><div><div class="li-title">${idx + 1}. ${row.full_name || 'تلميذ'} ${isMe ? '(أنت)' : ''}</div><div class="li-sub">${row.level || ''} ${row.stream ? '· ' + row.stream : ''} · ${((row.study_minutes_today || 0) / 60).toFixed(1)} ساعة</div></div></div><span class="li-val">${row.xp || 0} XP</span></div>`;
         }).join('');
-      } catch (e) {
-        box.innerHTML = `<div class="li-sub" style="color:var(--red);">تعذّر تحميل الكلاسمون: ${e.message || 'تحقق من الاتصال'}.</div>`;
-      }
+      } catch (e) { box.innerHTML = `<div class="li-sub" style="color:var(--red);">تعذّر تحميل الكلاسمون: ${e.message || 'تحقق من الاتصال'}.</div>`; }
     }
 
-    // ===== المؤقت وشاشة التركيز =====
     const POMO_TOTAL = 25 * 60; let pomoLeft = POMO_TOTAL, pomoTimer = null;
     function syncFocusButtonsLabel() {
-      const btn = document.getElementById('pomoToggleBtn');
-      const focusBtn = document.getElementById('focusToggleBtn');
-      if (btn) btn.textContent = pomoTimer ? '⏸ إيقاف مؤقت' : (pomoLeft < POMO_TOTAL ? '▶ متابعة' : '▶ تشغيل');
-      if (focusBtn) focusBtn.textContent = pomoTimer ? '⏸ إيقاف مؤقت' : (pomoLeft < POMO_TOTAL ? '▶ متابعة' : '▶ تشغيل');
+      const lbl = pomoTimer ? '⏸ إيقاف مؤقت' : (pomoLeft < POMO_TOTAL ? '▶ متابعة' : '▶ تشغيل');
+      if (document.getElementById('pomoToggleBtn')) document.getElementById('pomoToggleBtn').textContent = lbl;
+      if (document.getElementById('focusToggleBtn')) document.getElementById('focusToggleBtn').textContent = lbl;
     }
     function renderPomo() {
       const txt = `${String(Math.floor(pomoLeft/60)).padStart(2,'0')}:${String(pomoLeft%60).padStart(2,'0')}`;
@@ -1683,33 +1535,20 @@
     function togglePomodoro() {
       if (pomoTimer) {
         clearInterval(pomoTimer); pomoTimer = null;
-        if (activeFocusSubject && activeFocusElapsedSecs >= 60) {
-          const minsEarned = Math.floor(activeFocusElapsedSecs / 60);
-          addSubjectStudiedMinutes(activeFocusSubject, minsEarned);
-          activeFocusElapsedSecs = activeFocusElapsedSecs % 60;
-        }
+        if (activeFocusSubject && activeFocusElapsedSecs >= 60) { addSubjectStudiedMinutes(activeFocusSubject, Math.floor(activeFocusElapsedSecs / 60)); activeFocusElapsedSecs %= 60; }
         syncFocusButtonsLabel();
       } else {
         syncFocusButtonsLabel();
         pomoTimer = setInterval(() => {
-          if (pomoLeft > 0) {
-            pomoLeft--;
-            if (activeFocusSubject) activeFocusElapsedSecs++;
-            renderPomo();
-          } else {
+          if (pomoLeft > 0) { pomoLeft--; if (activeFocusSubject) activeFocusElapsedSecs++; renderPomo(); }
+          else {
             clearInterval(pomoTimer); pomoTimer = null;
-            if (activeFocusSubject) {
-              addSubjectStudiedMinutes(activeFocusSubject, 25);
-              activeFocusElapsedSecs = 0;
-            }
-            xp += 10; focusCompletedMinutes += 25;
-            localStorage.setItem('dz_focus_mins', String(focusCompletedMinutes));
+            if (activeFocusSubject) { addSubjectStudiedMinutes(activeFocusSubject, 25); activeFocusElapsedSecs = 0; }
+            xp += 10; focusCompletedMinutes += 25; localStorage.setItem('dz_focus_mins', String(focusCompletedMinutes));
             saveProgressToDB(10, 25);
             document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
             document.getElementById('profileXp').textContent = xp;
-            document.getElementById('rankXp').textContent = `${xp} XP`;
-            renderStudentAchievements();
-            resetPomodoro();
+            renderStudentAchievements(); resetPomodoro();
           }
         }, 1000);
         syncFocusButtonsLabel();
@@ -1717,174 +1556,95 @@
     }
     function resetPomodoro() {
       if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
-      if (activeFocusSubject && activeFocusElapsedSecs >= 60) {
-        addSubjectStudiedMinutes(activeFocusSubject, Math.floor(activeFocusElapsedSecs / 60));
-      }
-      activeFocusElapsedSecs = 0;
-      pomoLeft = POMO_TOTAL;
-      renderPomo();
-      syncFocusButtonsLabel();
+      if (activeFocusSubject && activeFocusElapsedSecs >= 60) addSubjectStudiedMinutes(activeFocusSubject, Math.floor(activeFocusElapsedSecs / 60));
+      activeFocusElapsedSecs = 0; pomoLeft = POMO_TOTAL; renderPomo(); syncFocusButtonsLabel();
     }
     function openFocusScreen(subjectName = '') {
-      const spec = getStudentSpec();
-      activeFocusSubject = subjectName || spec.core[0] || '';
-      activeFocusElapsedSecs = 0;
+      const spec = getStudentSpec(); activeFocusSubject = subjectName || spec.core[0] || ''; activeFocusElapsedSecs = 0;
       if (document.getElementById('focusSubjectLabel')) document.getElementById('focusSubjectLabel').textContent = `${spec.level} · ${activeFocusSubject || spec.stream}`;
-      document.getElementById('focusScreen').classList.add('show');
-      syncFocusButtonsLabel();
+      document.getElementById('focusScreen').classList.add('show'); syncFocusButtonsLabel();
     }
     function closeFocusScreen() {
-      if (activeFocusSubject && activeFocusElapsedSecs >= 60) {
-        addSubjectStudiedMinutes(activeFocusSubject, Math.floor(activeFocusElapsedSecs / 60));
-        activeFocusElapsedSecs = 0;
-      }
+      if (activeFocusSubject && activeFocusElapsedSecs >= 60) { addSubjectStudiedMinutes(activeFocusSubject, Math.floor(activeFocusElapsedSecs / 60)); activeFocusElapsedSecs = 0; }
       document.getElementById('focusScreen').classList.remove('show');
     }
 
-    // ===== نظام الأسئلة التفاعلية للفصل الثاني =====
-    let selectedQuizSubject = 'الكل';
-    let quizState = { pool: [], idx: 0, answered: false, score: 0 };
-
+    let selectedQuizSubject = 'الكل', quizState = { pool: [], idx: 0, answered: false, score: 0 };
     function initFC() {
       const spec = getStudentSpec();
       if (document.getElementById('fcScopeLabel')) document.getElementById('fcScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
-      const bank = getAllTerm2QuizBank();
-      const subjects = Object.keys(bank);
+      const bank = getAllTerm2QuizBank(), subjects = Object.keys(bank);
       if (selectedQuizSubject !== 'الكل' && !subjects.includes(selectedQuizSubject)) selectedQuizSubject = 'الكل';
       const tabsEl = document.getElementById('fcTabs');
       if (tabsEl) {
-        const allTabs = ['الكل', ...subjects];
-        tabsEl.innerHTML = allTabs.map(sub => {
+        tabsEl.innerHTML = ['الكل', ...subjects].map(sub => {
           const count = sub === 'الكل' ? subjects.reduce((sum, k) => sum + (bank[k] || []).length, 0) : (bank[sub] || []).length;
           return `<button type="button" class="fc-tab ${sub === selectedQuizSubject ? 'active' : ''}" onclick="selectQuizSubject('${sub.replace(/'/g, "\\'")}')">${sub} (${count})</button>`;
         }).join('');
       }
       const subSelect = document.getElementById('customMcqSubject');
-      if (subSelect) {
-        subSelect.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join('');
-        if (selectedQuizSubject !== 'الكل') subSelect.value = selectedQuizSubject;
-      }
+      if (subSelect) { subSelect.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join(''); if (selectedQuizSubject !== 'الكل') subSelect.value = selectedQuizSubject; }
     }
-
     function selectQuizSubject(sub) { selectedQuizSubject = sub; initFC(); startStudentQuiz(false); }
-    function buildStudentQuizPool() {
-      const bank = getAllTerm2QuizBank();
-      return selectedQuizSubject === 'الكل' ? Object.values(bank).flat() : (bank[selectedQuizSubject] || []);
-    }
+    function buildStudentQuizPool() { const bank = getAllTerm2QuizBank(); return selectedQuizSubject === 'الكل' ? Object.values(bank).flat() : (bank[selectedQuizSubject] || []); }
     function startStudentQuiz(shuffle = false) {
       const pool = [...buildStudentQuizPool()];
-      if (shuffle) {
-        for (let i = pool.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
-        }
-      }
-      quizState = { pool, idx: 0, answered: false, score: quizState.score || 0 };
-      renderQuizQuestion();
+      if (shuffle) for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      quizState = { pool, idx: 0, answered: false, score: quizState.score || 0 }; renderQuizQuestion();
     }
     function renderQuizQuestion() {
-      const metaEl = document.getElementById('quizMeta');
-      const qEl = document.getElementById('quizQuestion');
-      const optsEl = document.getElementById('quizOptions');
-      const fbEl = document.getElementById('quizFeedback');
-      if (!quizState.pool.length) {
-        if (metaEl) metaEl.textContent = '0 سؤال';
-        if (qEl) qEl.textContent = 'لا توجد أسئلة متاحة لهذه المادة.';
-        if (optsEl) optsEl.innerHTML = '';
-        return;
-      }
+      const metaEl = document.getElementById('quizMeta'), qEl = document.getElementById('quizQuestion'), optsEl = document.getElementById('quizOptions'), fbEl = document.getElementById('quizFeedback');
+      if (!quizState.pool.length) return;
       const item = quizState.pool[quizState.idx % quizState.pool.length];
       quizState.answered = false;
       if (metaEl) metaEl.textContent = `${item.subject} · ${(quizState.idx % quizState.pool.length) + 1}/${quizState.pool.length} · نقاطك: ${quizState.score}`;
-      if (qEl) {
-        qEl.style.direction = item.isForeign ? 'ltr' : 'rtl';
-        qEl.style.textAlign = item.isForeign ? 'left' : 'right';
-        qEl.textContent = item.q;
-      }
-      if (fbEl) { fbEl.style.display = 'none'; fbEl.className = 'quiz-feedback'; fbEl.innerHTML = ''; }
-      if (optsEl) {
-        optsEl.innerHTML = item.opts.map((opt, i) =>
-          `<button type="button" class="quiz-opt-btn ${item.isForeign ? 'ltr-opt' : ''}" onclick="submitQuizAnswer(${i})">${opt}</button>`
-        ).join('');
-      }
+      if (qEl) { qEl.style.direction = item.isForeign ? 'ltr' : 'rtl'; qEl.style.textAlign = item.isForeign ? 'left' : 'right'; qEl.textContent = item.q; }
+      if (fbEl) { fbEl.style.display = 'none'; fbEl.innerHTML = ''; }
+      if (optsEl) optsEl.innerHTML = item.opts.map((opt, i) => `<button type="button" class="quiz-opt-btn ${item.isForeign ? 'ltr-opt' : ''}" onclick="submitQuizAnswer(${i})">${opt}</button>`).join('');
     }
     function submitQuizAnswer(choiceIdx) {
       if (quizState.answered) return;
       quizState.answered = true;
-      const item = quizState.pool[quizState.idx % quizState.pool.length];
-      const isRight = choiceIdx === item.ans;
-      const optsEl = document.getElementById('quizOptions');
-      const fbEl = document.getElementById('quizFeedback');
-      cardsReviewedCount += 1;
-      localStorage.setItem('dz_cards_reviewed', String(cardsReviewedCount));
-      renderStudentAchievements();
-      if (optsEl) {
-        [...optsEl.children].forEach((btn, i) => {
-          btn.disabled = true;
-          if (i === item.ans) btn.classList.add('correct');
-          else if (i === choiceIdx && !isRight) btn.classList.add('wrong');
-        });
-      }
+      const item = quizState.pool[quizState.idx % quizState.pool.length], isRight = choiceIdx === item.ans;
+      const optsEl = document.getElementById('quizOptions'), fbEl = document.getElementById('quizFeedback');
+      cardsReviewedCount += 1; localStorage.setItem('dz_cards_reviewed', String(cardsReviewedCount)); renderStudentAchievements();
+      if (optsEl) [...optsEl.children].forEach((btn, i) => { btn.disabled = true; if (i === item.ans) btn.classList.add('correct'); else if (i === choiceIdx && !isRight) btn.classList.add('wrong'); });
       if (fbEl) {
         fbEl.style.display = 'block';
-        if (isRight) {
-          quizState.score += 1; xp += 2;
-          if (document.getElementById('xpPill')) document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
-          if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
-          if (document.getElementById('rankXp')) document.getElementById('rankXp').textContent = `${xp} XP`;
-          fbEl.className = 'quiz-feedback ok';
-          fbEl.innerHTML = `✅ <strong>جواب صح!</strong> (+2 XP) — ${item.why || ''}`;
-        } else {
-          fbEl.className = 'quiz-feedback err';
-          fbEl.innerHTML = `❌ <strong>جواب غلط!</strong> الإجابة الصحيحة: <strong>${item.opts[item.ans]}</strong>${item.why ? `<br>${item.why}` : ''}`;
-        }
+        if (isRight) { quizState.score += 1; xp += 2; document.getElementById('xpPill').textContent = `⭐ ${xp} XP`; document.getElementById('profileXp').textContent = xp; fbEl.className = 'quiz-feedback ok'; fbEl.innerHTML = `✅ <strong>جواب صح!</strong> (+2 XP) — ${item.why || ''}`; }
+        else { fbEl.className = 'quiz-feedback err'; fbEl.innerHTML = `❌ <strong>جواب غلط!</strong> الإجابة الصحيحة: <strong>${item.opts[item.ans]}</strong>${item.why ? `<br>${item.why}` : ''}`; }
       }
     }
     function nextQuizQuestion() { if (!quizState.pool.length) return; quizState.idx += 1; renderQuizQuestion(); }
     function addCustomFlashcard() {
-      const sub = (document.getElementById('customMcqSubject')?.value || '').trim();
-      const q = (document.getElementById('customFcQ')?.value || '').trim();
-      const o0 = (document.getElementById('customOpt0')?.value || '').trim();
-      const o1 = (document.getElementById('customOpt1')?.value || '').trim();
-      const o2 = (document.getElementById('customOpt2')?.value || '').trim();
-      const ans = parseInt(document.getElementById('customAnsIdx')?.value || '0', 10);
-      const why = (document.getElementById('customFcA')?.value || '').trim() || 'سؤال مضاف من طرف التلميذ.';
+      const sub = (document.getElementById('customMcqSubject')?.value || '').trim(), q = (document.getElementById('customFcQ')?.value || '').trim();
+      const o0 = (document.getElementById('customOpt0')?.value || '').trim(), o1 = (document.getElementById('customOpt1')?.value || '').trim(), o2 = (document.getElementById('customOpt2')?.value || '').trim();
+      const ans = parseInt(document.getElementById('customAnsIdx')?.value || '0', 10), why = (document.getElementById('customFcA')?.value || '').trim() || 'سؤال مضاف من طرف التلميذ.';
       if (!sub || !q || !o0 || !o1 || !o2) return alert('يرجى إدخال المادة والسؤال والخيارات الثلاثة.');
-      const key = getCustomMcqKey();
-      const stored = JSON.parse(localStorage.getItem(key) || '{}');
-      stored[sub] = stored[sub] || [];
-      stored[sub].unshift({ subject: sub, term: 'الفصل الثاني', isForeign: isForeignLanguageSubject(sub), q, opts: [o0, o1, o2], ans: [0, 1, 2].includes(ans) ? ans : 0, why });
+      const key = getCustomMcqKey(), stored = JSON.parse(localStorage.getItem(key) || '{}');
+      stored[sub] = stored[sub] || []; stored[sub].unshift({ subject: sub, term: 'اختبار ووحدة', isForeign: isForeignLanguageSubject(sub), q, opts: [o0, o1, o2], ans, why });
       localStorage.setItem(key, JSON.stringify(stored));
       ['customFcQ', 'customOpt0', 'customOpt1', 'customOpt2', 'customFcA'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-      selectedQuizSubject = sub; initFC(); startStudentQuiz(false);
-      alert('تمت إضافة السؤال التفاعلي بنجاح ✅');
+      selectedQuizSubject = sub; initFC(); startStudentQuiz(false); alert('تمت إضافة السؤال التفاعلي بنجاح ✅');
     }
 
     function renderBooksPageList() {
       const spec = getStudentSpec();
       if (document.getElementById('booksScopeLabel')) document.getElementById('booksScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
       const el = document.getElementById('booksPageList');
-      if (!el) return;
-      el.innerHTML = spec.subjects.map(s => `<div class="list-item" onclick="alert('${s.book} — قريباً!')"><div class="li-left"><div class="li-icon" style="background:#dcfce7;">📖</div><div><div class="li-title">${s.name}</div><div class="li-sub">${s.book}</div></div></div><span class="li-val">معامل ${s.coeff}</span></div>`).join('');
+      if (el) el.innerHTML = spec.subjects.map(s => `<div class="list-item" onclick="alert('${s.book} — قريباً!')"><div class="li-left"><div class="li-icon" style="background:#dcfce7;">📖</div><div><div class="li-title">${s.name}</div><div class="li-sub">${s.book}</div></div></div><span class="li-val">معامل ${s.coeff}</span></div>`).join('');
     }
-
     function syncArchiveTileByLevel() {
-      const spec = getStudentSpec();
-      const lvl = String(spec.level || currentUserLevel || '2AS').toUpperCase().trim();
-      const isOfficialExamYear = lvl === '4AM' || lvl === '3AS';
-      if (document.getElementById('archiveTileTitle')) document.getElementById('archiveTileTitle').textContent = isOfficialExamYear ? 'مواضيع الباك / BEM' : 'سوجيات الاختبارات';
-      if (document.getElementById('archiveTileSub')) document.getElementById('archiveTileSub').textContent = isOfficialExamYear ? (lvl === '3AS' ? 'مواضيع البكالوريا مع الحل' : 'مواضيع BEM مع الحل') : `اختبارات ${lvl} مع الحل`;
-      if (document.getElementById('examsScopeLabel')) document.getElementById('examsScopeLabel').textContent = isOfficialExamYear ? `${lvl} · مواضيع رسمية` : `${lvl} · سوجيات الاختبارات`;
+      const spec = getStudentSpec(), lvl = String(spec.level || currentUserLevel || '2AS').toUpperCase().trim(), isOff = lvl === '4AM' || lvl === '3AS';
+      if (document.getElementById('archiveTileTitle')) document.getElementById('archiveTileTitle').textContent = isOff ? 'مواضيع الباك / BEM' : 'سوجيات الاختبارات';
+      if (document.getElementById('archiveTileSub')) document.getElementById('archiveTileSub').textContent = isOff ? (lvl === '3AS' ? 'مواضيع البكالوريا مع الحل' : 'مواضيع BEM مع الحل') : `اختبارات ${lvl} مع الحل`;
+      if (document.getElementById('examsScopeLabel')) document.getElementById('examsScopeLabel').textContent = isOff ? `${lvl} · مواضيع رسمية` : `${lvl} · سوجيات الاختبارات`;
       syncTermsAndFiguresVisibility();
     }
-
     function renderExamsPageList() {
-      const spec = getStudentSpec();
-      syncArchiveTileByLevel();
-      if (document.getElementById('examsScopeLabel')) document.getElementById('examsScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
+      const spec = getStudentSpec(); syncArchiveTileByLevel();
       const el = document.getElementById('examsPageList');
-      if (!el) return;
-      el.innerHTML = spec.subjects.map(s => `<div class="list-item" onclick="alert('نماذج اختبارات ${s.name} (${spec.level}) مع الحل — قريباً!')"><div class="li-left"><div class="li-icon" style="background:#fee2e2;">📝</div><div><div class="li-title">اختبارات ${s.name}</div><div class="li-sub">${spec.examTitle}</div></div></div><span class="li-val">فتح ‹</span></div>`).join('');
+      if (el) el.innerHTML = spec.subjects.map(s => `<div class="list-item" onclick="alert('نماذج اختبارات ${s.name} (${spec.level}) مع الحل — قريباً!')"><div class="li-left"><div class="li-icon" style="background:#fee2e2;">📝</div><div><div class="li-title">اختبارات ${s.name}</div><div class="li-sub">${spec.examTitle}</div></div></div><span class="li-val">فتح ‹</span></div>`).join('');
     }
 
     const SUPABASE_URL = 'https://thiixzmpocvcsabifhpe.supabase.co';
@@ -1901,15 +1661,14 @@
       document.getElementById('tabSignup').className = mode === 'signup' ? 'btn' : 'btn outline';
       document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'دخول' : 'إنشاء الحساب الآن';
       document.getElementById('authMsg').style.display = 'none';
-      const fWrap = document.getElementById('forgotPassWrap');
-      if (fWrap) fWrap.style.display = mode === 'login' ? 'block' : 'none';
+      const fWrap = document.getElementById('forgotPassWrap'); if (fWrap) fWrap.style.display = mode === 'login' ? 'block' : 'none';
     }
     function showAuthMsg(text, isError = true) { const el = document.getElementById('authMsg'); el.textContent = text; el.style.color = isError ? 'var(--red)' : 'var(--green)'; el.style.display = 'block'; }
     function showResetMsg(id, text, isError = true) { const el = document.getElementById(id); if (!el) return; el.textContent = text; el.style.color = isError ? 'var(--red)' : 'var(--green)'; el.style.display = 'block'; }
     function isDZPhone(raw) { const clean = (raw || '').replace(/\s+/g, ''); return /^(0|\+213|213)?[567]\d{8}$/.test(clean) || clean.toLowerCase().endsWith('@dz-academy.app'); }
     function getResetSendBtn() { return document.getElementById('resetSendBtn') || document.querySelector('#resetStepEmail button[onclick*="sendPasswordReset"]'); }
     function updateResetModeForInput() {
-      const input = document.getElementById('resetEmailInput'); const sendBtn = getResetSendBtn();
+      const input = document.getElementById('resetEmailInput'), sendBtn = getResetSendBtn();
       if (!input || !sendBtn) return;
       let triggerBtn = document.getElementById('resetSupportTriggerBtn');
       if (!triggerBtn) {
@@ -1922,8 +1681,8 @@
       else { sendBtn.style.display = ''; triggerBtn.style.display = 'none'; }
     }
     function openResetSupportStep(rawPhone) {
-      const stepEmail = document.getElementById('resetStepEmail'); const stepNewPass = document.getElementById('resetStepNewPass');
-      const clean = (rawPhone || '').replace(/\s+/g, ''); const displayPhone = clean.replace(/@dz-academy\.app$/i, '');
+      const stepEmail = document.getElementById('resetStepEmail'), stepNewPass = document.getElementById('resetStepNewPass');
+      const clean = (rawPhone || '').replace(/\s+/g, ''), displayPhone = clean.replace(/@dz-academy\.app$/i, '');
       let stepSupport = document.getElementById('resetStepSupport');
       if (!stepSupport) {
         stepSupport = document.createElement('div'); stepSupport.id = 'resetStepSupport'; stepSupport.style.textAlign = 'center';
@@ -1935,10 +1694,10 @@
       stepEmail.style.display = 'none'; if (stepNewPass) stepNewPass.style.display = 'none'; stepSupport.style.display = 'block';
     }
     function openResetModal() {
-      const authEmailEl = document.getElementById('authEmail'); const resetInput = document.getElementById('resetEmailInput');
+      const authEmailEl = document.getElementById('authEmail'), resetInput = document.getElementById('resetEmailInput');
       if (authEmailEl && resetInput && authEmailEl.value.trim()) resetInput.value = authEmailEl.value.trim();
       document.getElementById('resetStepEmail').style.display = 'block'; document.getElementById('resetStepNewPass').style.display = 'none';
-      const sup = document.getElementById('resetStepSupport'); if (sup) sup.style.display = 'none';
+      document.getElementById('resetStepSupport')?.style.setProperty('display', 'none');
       updateResetModeForInput(); document.getElementById('resetModal').classList.add('show');
     }
     function closeResetModal() { document.getElementById('resetModal').classList.remove('show'); }
@@ -1961,21 +1720,21 @@
     if (window.location.hash && window.location.hash.includes('type=recovery')) showNewPassStep();
 
     async function handleAuthSubmit() {
-      const rawInput = document.getElementById('authEmail').value.trim(); const password = document.getElementById('authPass').value.trim();
+      const rawInput = document.getElementById('authEmail').value.trim(), password = document.getElementById('authPass').value.trim();
       if (!rawInput || !password) return showAuthMsg('يرجى إدخال البريد الإلكتروني أو رقم الهاتف مع كلمة المرور.');
-      const isPhone = /^(0|\+213|213)?[567]\d{8}$/.test(rawInput.replace(/\s+/g, ''));
-      const cleanPhone = rawInput.replace(/\s+/g, '');
+      const isPhone = /^(0|\+213|213)?[567]\d{8}$/.test(rawInput.replace(/\s+/g, '')), cleanPhone = rawInput.replace(/\s+/g, '');
       const email = isPhone ? `${cleanPhone}@dz-academy.app` : rawInput;
       const btn = document.getElementById('authSubmitBtn'); btn.disabled = true; btn.textContent = 'جاري المعالجة...';
       try {
         if (authMode === 'signup') {
           const fullName = document.getElementById('authName').value.trim() || 'تلميذ';
-          const role = document.getElementById('authRole').value; const level = document.getElementById('authLevel').value; const stream = document.getElementById('authStream').value;
+          const role = document.getElementById('authRole').value, level = document.getElementById('authLevel').value, stream = document.getElementById('authStream').value;
           const { data, error } = await db.auth.signUp({ email, password });
           if (error) throw error;
           if (data.user) {
-            const parentCode = 'DZ-P-' + Math.floor(10000 + Math.random() * 90000);
+            const parentCode = generateParentCode();
             await db.from('profiles').insert({ id: data.user.id, full_name: fullName, role, level, stream, phone: isPhone ? cleanPhone : null, parent_code: parentCode, xp: 0, streak: 1, is_premium: false });
+            localStorage.setItem('dz_user_role', role);
             saveStudentTrack(level, stream); currentUserLevel = level; currentUserStream = stream;
             updateOfficialCountdown(); syncArchiveTileByLevel();
             showAuthMsg('✅ تم إنشاء الحساب بنجاح!', false);
@@ -1984,8 +1743,7 @@
         } else {
           const { data, error } = await db.auth.signInWithPassword({ email, password });
           if (error) throw error;
-          document.getElementById('authModal').classList.remove('show');
-          loadUserProfile(data.user.id);
+          document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.user.id);
         }
       } catch (err) { showAuthMsg('خطأ: ' + err.message); }
       finally { btn.disabled = false; btn.textContent = authMode === 'login' ? 'دخول' : 'إنشاء الحساب الآن'; }
@@ -1999,9 +1757,12 @@
       const spec = getStudentSpec(currentUserLevel, currentUserStream);
       currentUserLevel = spec.level; currentUserStream = spec.stream; saveStudentTrack(currentUserLevel, currentUserStream);
 
-      let parentCode = prof.parent_code;
+      const role = prof.role === 'parent' ? 'parent' : 'student';
+      applyRoleToParentUI(role);
+
+      let parentCode = normalizeParentCode(prof.parent_code);
       if (!parentCode) {
-        parentCode = 'DZ-P-' + Math.floor(10000 + Math.random() * 90000);
+        parentCode = generateParentCode();
         try { await db.from('profiles').update({ parent_code: parentCode }).eq('id', userId); } catch (_) {}
       }
       if (document.getElementById('myParentCodeText')) document.getElementById('myParentCodeText').textContent = parentCode;
@@ -2011,7 +1772,7 @@
         document.getElementById('heroRoleText').textContent = `${spec.level} · ${spec.stream}`;
         document.getElementById('heroAvatarText').textContent = prof.full_name.charAt(0).toUpperCase();
         document.getElementById('profName').textContent = prof.full_name;
-        document.getElementById('profRole').textContent = `تلميذ · ${spec.level} · ${spec.stream}`;
+        document.getElementById('profRole').textContent = `${role === 'parent' ? 'ولي أمر' : 'تلميذ'} · ${spec.level} · ${spec.stream}`;
         document.getElementById('profAvatar').textContent = prof.full_name.charAt(0).toUpperCase();
       }
       xp = typeof prof.xp === 'number' ? prof.xp : 0;
@@ -2021,9 +1782,7 @@
       if (document.getElementById('streakPill')) document.getElementById('streakPill').textContent = `🔥 ${currentStreakDays} أيام متتالية`;
       document.getElementById('profileXp').textContent = xp;
       document.getElementById('profXpText').textContent = `${xp} XP`;
-      document.getElementById('rankXp').textContent = `${xp} XP`;
-      const lvl = Math.floor(xp / 100) + 1;
-      const titles = ['مبتدئ', 'مثابر', 'مجتهد', 'متفوق', 'نجم البكالوريا'];
+      const lvl = Math.floor(xp / 100) + 1, titles = ['مبتدئ', 'مثابر', 'مجتهد', 'متفوق', 'نجم البكالوريا'];
       if (document.getElementById('profLevel')) document.getElementById('profLevel').textContent = `المستوى ${lvl} — ${titles[Math.min(lvl - 1, titles.length - 1)]}`;
       if (document.getElementById('profNextGoal')) document.getElementById('profNextGoal').textContent = `الهدف التالي: ${lvl * 100} XP`;
       if (document.getElementById('profXpBar')) document.getElementById('profXpBar').style.width = `${xp % 100}%`;
@@ -2032,12 +1791,9 @@
       if (document.getElementById('profExams')) document.getElementById('profExams').textContent = prof.exams_count || 0;
       studySeconds = (prof.study_minutes_today || 0) * 60; updateStudyUI();
       window.saveStudyMinutes = async (mins) => { try { const { data } = await db.auth.getUser(); if (data?.user) await db.from('profiles').update({ study_minutes_today: mins }).eq('id', data.user.id); } catch (e) {} };
-      let premiumDaysLeft = 0;
-      const premiumUntilDate = prof.premium_until ? new Date(prof.premium_until) : null;
-      if (prof.is_premium && premiumUntilDate && !isNaN(premiumUntilDate.getTime())) {
-        const diffMs = premiumUntilDate.getTime() - Date.now();
-        isPremium = diffMs > 0; premiumDaysLeft = isPremium ? Math.ceil(diffMs / 86400000) : 0;
-      } else { isPremium = !!prof.is_premium; premiumDaysLeft = isPremium ? 30 : 0; }
+      let premiumDaysLeft = 0; const premiumUntilDate = prof.premium_until ? new Date(prof.premium_until) : null;
+      if (prof.is_premium && premiumUntilDate && !isNaN(premiumUntilDate.getTime())) { const diffMs = premiumUntilDate.getTime() - Date.now(); isPremium = diffMs > 0; premiumDaysLeft = isPremium ? Math.ceil(diffMs / 86400000) : 0; }
+      else { isPremium = !!prof.is_premium; premiumDaysLeft = isPremium ? 30 : 0; }
       window.isPremium = isPremium; window.premiumDaysLeft = premiumDaysLeft; window.premiumUntilDate = premiumUntilDate;
       document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
       if (document.getElementById('profilePlan')) document.getElementById('profilePlan').textContent = isPremium ? `Premium (${premiumDaysLeft} يوم متبقي)` : 'مجاني';
@@ -2048,8 +1804,7 @@
 
     function openSubscriptionStatus() {
       if (!window.isPremium) return openPremiumModal('الاشتراك في Premium — مغلق');
-      const days = window.premiumDaysLeft || 0;
-      const endText = window.premiumUntilDate ? window.premiumUntilDate.toLocaleDateString('ar-DZ') : 'غير محدد';
+      const days = window.premiumDaysLeft || 0, endText = window.premiumUntilDate ? window.premiumUntilDate.toLocaleDateString('ar-DZ') : 'غير محدد';
       let modal = document.getElementById('subTimerModal');
       if (!modal) {
         modal = document.createElement('div'); modal.id = 'subTimerModal'; modal.className = 'modal-overlay';
@@ -2057,86 +1812,52 @@
         modal.innerHTML = `<div class="modal-box" style="text-align:center;"><div style="font-size:34px;margin-bottom:6px;">👑</div><div style="font-size:18px;font-weight:900;margin-bottom:8px;">اشتراكك في Premium نشط</div><div id="subTimerDays" style="font-size:28px;font-weight:900;color:var(--primary);margin:10px 0;"></div><div id="subTimerEnd" style="font-size:12px;color:var(--muted);margin-bottom:16px;"></div><button type="button" class="btn" onclick="document.getElementById('subTimerModal').classList.remove('show')">إغلاق</button></div>`;
         document.body.appendChild(modal);
       }
-      document.getElementById('subTimerDays').textContent = `متبقي ${days} يوم`;
-      document.getElementById('subTimerEnd').textContent = `تاريخ انتهاء الاشتراك: ${endText}`;
-      modal.classList.add('show');
+      document.getElementById('subTimerDays').textContent = `متبقي ${days} يوم`; document.getElementById('subTimerEnd').textContent = `تاريخ انتهاء الاشتراك: ${endText}`; modal.classList.add('show');
     }
 
-    // ===== خطتي: تتبع وقت المادة + اشتراط الإنجاز =====
     function getPlanChecksKey(spec) { return `dz_plan_done_${spec.level}_${spec.stream}_${selectedPlanDay}`; }
     function loadPlanChecks(spec) { try { return JSON.parse(localStorage.getItem(getPlanChecksKey(spec)) || '{}'); } catch (e) { return {}; } }
     function getSubjectMinsKey(spec, subjectName) { return `dz_sub_mins_${spec.level}_${spec.stream}_${selectedPlanDay}_${subjectName}`; }
     function getSubjectStudiedMinutes(spec, subjectName) { return Number(localStorage.getItem(getSubjectMinsKey(spec, subjectName)) || 0); }
     function addSubjectStudiedMinutes(subjectName, mins) {
-      if (!subjectName || mins <= 0) return;
-      const spec = getStudentSpec();
-      const next = getSubjectStudiedMinutes(spec, subjectName) + mins;
-      localStorage.setItem(getSubjectMinsKey(spec, subjectName), String(next));
+      if (!subjectName || mins <= 0) return; const spec = getStudentSpec();
+      localStorage.setItem(getSubjectMinsKey(spec, subjectName), String(getSubjectStudiedMinutes(spec, subjectName) + mins));
       if (document.getElementById('page-plan')?.classList.contains('active')) generateStudyPlan();
     }
-
     function togglePlanSlot(idx, requiredMins = 20, subjectName = '') {
-      const spec = getStudentSpec();
-      const done = loadPlanChecks(spec);
-      if (done[idx]) {
-        done[idx] = false;
-        localStorage.setItem(getPlanChecksKey(spec), JSON.stringify(done));
-        generateStudyPlan();
-        return;
-      }
+      const spec = getStudentSpec(), done = loadPlanChecks(spec);
+      if (done[idx]) { done[idx] = false; localStorage.setItem(getPlanChecksKey(spec), JSON.stringify(done)); return generateStudyPlan(); }
       const studied = getSubjectStudiedMinutes(spec, subjectName);
-      if (studied < requiredMins) {
-        return alert(`أكمل وقت مراجعة ${subjectName} أولاً (${studied}/${requiredMins} د) لتفعيل علامة ✓.`);
-      }
-      done[idx] = true;
-      localStorage.setItem(getPlanChecksKey(spec), JSON.stringify(done));
-      generateStudyPlan();
+      if (studied < requiredMins) return alert(`أكمل وقت مراجعة ${subjectName} أولاً (${studied}/${requiredMins} د) لتفعيل علامة ✓.`);
+      done[idx] = true; localStorage.setItem(getPlanChecksKey(spec), JSON.stringify(done)); generateStudyPlan();
     }
-
-    function resetDayPlanChecks() { const spec = getStudentSpec(); localStorage.removeItem(getPlanChecksKey(spec)); generateStudyPlan(); }
+    function resetDayPlanChecks() { localStorage.removeItem(getPlanChecksKey(getStudentSpec())); generateStudyPlan(); }
     function renderPlanDayChips() {
       const wrap = document.getElementById('planDaysRow'); if (!wrap) return;
       const days = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
       wrap.innerHTML = days.map(d => `<button type="button" class="chip-btn ${d === selectedPlanDay ? 'active' : ''}" onclick="selectedPlanDay='${d}';renderPlanDayChips();generateStudyPlan();">${d}</button>`).join('');
     }
-    function formatMinutesToTime(totalMins) { const h = Math.floor(totalMins / 60) % 24; const m = totalMins % 60; return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; }
+    function formatMinutesToTime(totalMins) { return `${String(Math.floor(totalMins / 60) % 24).padStart(2, '0')}:${String(totalMins % 60).padStart(2, '0')}`; }
     function generateStudyPlan() {
       renderPlanDayChips(); const out = document.getElementById('planOutput'); if (!out) return;
       const spec = getStudentSpec();
       if (document.getElementById('planStreamLabel')) document.getElementById('planStreamLabel').textContent = `${spec.level} · ${spec.stream}`;
-      const hours = parseInt((document.getElementById('planHoursSelect') || {}).value || '3', 10);
-      const period = (document.getElementById('planPeriodSelect') || {}).value || 'evening';
+      const hours = parseInt((document.getElementById('planHoursSelect') || {}).value || '3', 10), period = (document.getElementById('planPeriodSelect') || {}).value || 'evening';
       const ordered = [...spec.subjects].sort((a, b) => (spec.core.includes(b.name) ? 1 : 0) - (spec.core.includes(a.name) ? 1 : 0) || (b.coeff || 1) - (a.coeff || 1));
       const days = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
       const rotated = ordered.map((_, i) => ordered[(i + Math.max(0, days.indexOf(selectedPlanDay))) % ordered.length]);
       const slots = Math.max(rotated.length, hours >= 4 ? 4 : 3);
       const totalCoeff = Array.from({ length: slots }, (_, i) => rotated[i % rotated.length].coeff || 1).reduce((a, b) => a + b, 0);
       const usableMins = Math.max(slots * 20, hours * 60 - (slots - 1) * 10);
-      let cursor = period === 'morning' ? 8 * 60 : period === 'mixed' ? 9 * 60 : 17 * 60 + 30;
+      let cursor = period === 'morning' ? 480 : period === 'mixed' ? 540 : 1050;
       const doneMap = loadPlanChecks(spec); let doneCount = 0;
-
       out.innerHTML = Array.from({ length: slots }, (_, i) => {
-        const sub = rotated[i % rotated.length]; const isCore = spec.core.includes(sub.name);
-        const slotMins = Math.max(20, Math.round(((sub.coeff || 1) / totalCoeff) * usableMins));
-        const startStr = formatMinutesToTime(cursor); const endStr = formatMinutesToTime(cursor + slotMins);
-        cursor += slotMins + 10; if (period === 'mixed' && i === Math.floor(slots / 2) - 1) cursor = 17 * 60 + 30;
+        const sub = rotated[i % rotated.length], isCore = spec.core.includes(sub.name), slotMins = Math.max(20, Math.round(((sub.coeff || 1) / totalCoeff) * usableMins));
+        const startStr = formatMinutesToTime(cursor), endStr = formatMinutesToTime(cursor + slotMins);
+        cursor += slotMins + 10; if (period === 'mixed' && i === Math.floor(slots / 2) - 1) cursor = 1050;
         const isDone = Boolean(doneMap[i]); if (isDone) doneCount++;
-        const studiedMins = getSubjectStudiedMinutes(spec, sub.name);
-        const ready = isDone || studiedMins >= slotMins;
-        const safeSub = sub.name.replace(/'/g, "\\'");
-
-        return `
-          <div class="plan-slot ${isDone ? 'done' : ''}">
-            <div style="min-width:0;">
-              <div style="font-size:13.5px;font-weight:800;">${sub.name} ${isCore ? '⭐' : ''}</div>
-              <div style="font-size:11px;color:var(--muted);">${selectedPlanDay} · معامل ${sub.coeff} · ${studiedMins}/${slotMins} د (${startStr} – ${endStr})</div>
-            </div>
-            <div class="plan-slot-actions">
-              <button type="button" class="mini-btn focus" onclick="openFocusScreen('${safeSub}')">🎯</button>
-              <button type="button" class="mini-btn ${isDone ? 'ok' : ''}" style="${!ready ? 'opacity:0.6;' : ''}" onclick="togglePlanSlot(${i}, ${slotMins}, '${safeSub}')">${isDone ? '✓ تم' : 'إنجاز'}</button>
-            </div>
-          </div>
-        `;
+        const studiedMins = getSubjectStudiedMinutes(spec, sub.name), ready = isDone || studiedMins >= slotMins, safeSub = sub.name.replace(/'/g, "\\'");
+        return `<div class="plan-slot ${isDone ? 'done' : ''}"><div style="min-width:0;"><div style="font-size:13.5px;font-weight:800;">${sub.name} ${isCore ? '⭐' : ''}</div><div style="font-size:11px;color:var(--muted);">${selectedPlanDay} · معامل ${sub.coeff} · ${studiedMins}/${slotMins} د (${startStr} – ${endStr})</div></div><div class="plan-slot-actions"><button type="button" class="mini-btn focus" onclick="openFocusScreen('${safeSub}')">🎯</button><button type="button" class="mini-btn ${isDone ? 'ok' : ''}" style="${!ready ? 'opacity:0.6;' : ''}" onclick="togglePlanSlot(${i}, ${slotMins}, '${safeSub}')">${isDone ? '✓ تم' : 'إنجاز'}</button></div></div>`;
       }).join('');
       const pct = slots ? Math.round((doneCount / slots) * 100) : 0;
       if (document.getElementById('planProgressBar')) document.getElementById('planProgressBar').style.width = `${pct}%`;
@@ -2144,9 +1865,9 @@
       if (document.getElementById('planStatsHint')) document.getElementById('planStatsHint').textContent = `تم توظيف ${spec.subjects.length} مادة كاملة · ${doneCount}/${slots} حصص مكتملة اليوم`;
     }
 
-    async function logoutUser() { await db.auth.signOut(); location.reload(); }
+    async function logoutUser() { localStorage.removeItem('dz_user_role'); await db.auth.signOut(); location.reload(); }
     async function submitPremiumRequest() {
-      const refInput = document.getElementById('baridiRefInput'); const msgBox = document.getElementById('premiumMsg');
+      const refInput = document.getElementById('baridiRefInput'), msgBox = document.getElementById('premiumMsg');
       const showMsg = (text, isError = false) => { if (msgBox) msgBox.innerHTML = `<div style="padding:10px;border-radius:8px;background:${isError ? '#fee2e2' : '#dcfce7'};color:${isError ? '#b91c1c' : '#15803d'};">${text}</div>`; };
       const refNum = refInput ? refInput.value.trim() : '';
       if (!refNum) return showMsg('⚠️ يرجى إدخال رقم العملية / المرجع.', true);
@@ -2157,19 +1878,42 @@
       if (error) return showMsg('❌ خطأ: ' + error.message, true);
       showMsg('✅ تم إرسال طلب الاشتراك بنجاح!', false); if (refInput) refInput.value = '';
     }
-    async function trackStudentByParentCode() {
-      const code = (document.getElementById('parentCodeInput')?.value || '').trim().toUpperCase();
+
+    async function trackStudentByParentCode(silent = false) {
+      const normalized = normalizeParentCode(document.getElementById('parentCodeInput')?.value || '');
       const resultBox = document.getElementById('parentTrackResult');
-      if (!code) return alert('أدخل كود التلميذ مثل: DZ-P-12345');
-      const { data: student, error } = await db.from('profiles').select('full_name, level, stream, xp, streak, study_minutes_today').eq('parent_code', code).maybeSingle();
-      if (error || !student) { if (resultBox) resultBox.innerHTML = '<p style="color:#e11d48;margin-top:8px;">❌ لم يتم العثور على تلميذ بهذا الكود.</p>'; return; }
-      if (resultBox) resultBox.innerHTML = `<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-top:10px;text-align:right;color:#0f172a;"><p><strong>👤 التلميذ:</strong> ${student.full_name}</p><p><strong>🎓 المستوى:</strong> ${student.level || '2AS'} · ${student.stream || ''}</p><p><strong>⭐ النقاط:</strong> ${student.xp || 0} XP</p><p><strong>🔥 المداومة:</strong> ${student.streak || 0} أيام</p><p><strong>⏱️ دراسة اليوم:</strong> ${student.study_minutes_today || 0} دقيقة</p></div>`;
+      if (!normalized) { if (!silent) alert('أدخل كود التلميذ مثل: DZA12345'); return; }
+      const { data: student, error } = await db.from('profiles').select('full_name, level, stream, xp, streak, study_minutes_today, parent_code').eq('parent_code', normalized).maybeSingle();
+      if (error || !student) {
+        if (resultBox) resultBox.innerHTML = '<p style="color:#e11d48;margin-top:8px;">❌ لم يتم العثور على تلميذ بهذا الكود.</p>';
+        return;
+      }
+      localStorage.setItem('dz_linked_parent_code', normalized);
+      const mins = Number(student.study_minutes_today || 0);
+      const alertInfo = mins >= 60
+        ? { label: 'ملتزم جداً اليوم ✅', color: '#15803d', bg: '#dcfce7' }
+        : mins >= 15
+          ? { label: 'مراجعة متوسطة — شجّعه لإكمال 60 د ⚡', color: '#92400e', bg: '#fef3c7' }
+          : { label: 'تنبيه حرص: لم يكمل وقت الدراسة اليوم ⚠️', color: '#b91c1c', bg: '#fee2e2' };
+      if (resultBox) {
+        resultBox.innerHTML = `
+          <div class="parent-monitor-card">
+            <div style="display:inline-block;padding:4px 10px;border-radius:99px;background:${alertInfo.bg};color:${alertInfo.color};font-size:11.5px;font-weight:800;margin-bottom:8px;">${alertInfo.label}</div>
+            <p><strong>👤 التلميذ:</strong> ${student.full_name || 'تلميذ'}</p>
+            <p><strong>🎓 المستوى:</strong> ${student.level || '2AS'} · ${student.stream || ''}</p>
+            <p><strong>⭐ النقاط:</strong> ${student.xp || 0} XP</p>
+            <p><strong>🔥 المداومة:</strong> ${student.streak || 0} أيام</p>
+            <p><strong>⏱️ دراسة اليوم:</strong> ${mins} دقيقة</p>
+          </div>
+        `;
+      }
     }
+
     async function saveProgressToDB(addedXp = 0, addedMinutes = 0) {
       if (!addedXp && !addedMinutes) return;
       const { data: { session } } = await db.auth.getSession(); if (!session) return;
       const { data: prof } = await db.from('profiles').select('xp, study_minutes_today').eq('id', session.user.id).maybeSingle();
-      const newXp = (prof?.xp || 0) + addedXp; const newMinutes = (prof?.study_minutes_today || 0) + addedMinutes;
+      const newXp = (prof?.xp || 0) + addedXp, newMinutes = (prof?.study_minutes_today || 0) + addedMinutes;
       await db.from('profiles').update({ xp: newXp, study_minutes_today: newMinutes }).eq('id', session.user.id);
       xp = newXp; window.xp = newXp;
     }
@@ -2182,18 +1926,11 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      populateAlgeria58Wilayas();
-      syncAuthStreams('آداب وفلسفة');
-      syncTermsAndFiguresVisibility();
+      populateAlgeria58Wilayas(); syncAuthStreams('آداب وفلسفة'); syncTermsAndFiguresVisibility(); applyRoleToParentUI(currentUserRole);
       initFC(); startStudentQuiz(false); generateStudyPlan(); updateOfficialCountdown(); syncArchiveTileByLevel(); renderStudentAchievements();
       const saved = JSON.parse(localStorage.getItem('dz_last_geo') || 'null');
-      if (saved) {
-        const sel = document.getElementById('prayerWilayaSelect');
-        if (sel) sel.value = `${saved.lat},${saved.lon},${saved.label}`;
-        fetchPrayerTimingsByCoords(saved.lat, saved.lon, saved.label).catch(() => {});
-      } else {
-        fetchPrayerTimingsByCoords(36.7538, 3.0588, '16 - الجزائر').catch(() => {});
-      }
+      if (saved) { const sel = document.getElementById('prayerWilayaSelect'); if (sel) sel.value = `${saved.lat},${saved.lon},${saved.label}`; fetchPrayerTimingsByCoords(saved.lat, saved.lon, saved.label).catch(() => {}); }
+      else fetchPrayerTimingsByCoords(36.7538, 3.0588, '16 - الجزائر').catch(() => {});
       requestPrayerLocation(false);
       const adhanToggle = document.getElementById('adhanAlarmToggle'); if (adhanToggle) adhanToggle.checked = adhanEnabled;
       const platToggle = document.getElementById('notifPlatformToggle'); if (platToggle) platToggle.checked = platformNotifEnabled;
@@ -2203,10 +1940,10 @@
       });
     });
 
-    window.alert = function(message) { const modal = document.getElementById('customAlertModal'); const text = document.getElementById('customAlertText'); if (modal && text) { text.textContent = message; modal.style.display = 'flex'; } };
+    window.alert = function(message) { const modal = document.getElementById('customAlertModal'), text = document.getElementById('customAlertText'); if (modal && text) { text.textContent = message; modal.style.display = 'flex'; } };
     function goBackHome() { openPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function ensureBackBar() {
-      const activePage = document.querySelector('.page.active'); const id = activePage ? activePage.id : 'page-home';
+      const activePage = document.querySelector('.page.active'), id = activePage ? activePage.id : 'page-home';
       const isMainTab = ['page-home', 'page-ai', 'page-plan', 'page-ranking', 'page-profile'].includes(id);
       let bar = document.getElementById('cleanBackBar');
       if (isMainTab) { if (bar) bar.style.display = 'none'; return; }
@@ -2227,7 +1964,7 @@
     }
     setInterval(checkAdminAccess, 2500);
     async function openAdminPanel() {
-      const modal = document.getElementById('adminPanelModal'); const list = document.getElementById('adminRequestsList'); modal.style.display = 'block';
+      const modal = document.getElementById('adminPanelModal'), list = document.getElementById('adminRequestsList'); modal.style.display = 'block';
       list.innerHTML = '<p style="text-align:center; color:#64748b;">جاري تحميل الطلبات...</p>';
       const { data, error } = await db.from('payment_requests').select('*').order('created_at', { ascending: false });
       if (error) return list.innerHTML = `<p style="color:#ef4444; text-align:center;">${error.message}</p>`;
