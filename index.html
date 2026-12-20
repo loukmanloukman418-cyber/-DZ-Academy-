@@ -344,6 +344,11 @@
     <!-- RANKING -->
     <main id="page-ranking" class="page">
       <div class="sec-title" style="margin-top:0;">🏆 الكلاسمون (ترتيب التلاميذ) <button type="button" class="mini-btn" onclick="loadRankingLeaderboard()">تحديث</button></div>
+     <select id="lbScopeSelect" onchange="loadRankingLeaderboard()" style="margin-bottom:8px;">
+  <option value="same_level_stream">نفس السنة والشعبة</option>
+  <option value="same_level">نفس السنة الدراسية</option>
+  <option value="all">كل التلاميذ</option>
+</select>
       <div class="card" id="rankingListBox">
         <button type="button" class="mini-btn" onclick="awardXpAndMinutes(15, 5)">تجربة +15 XP</button>
         <div class="li-sub">جاري تحميل الترتيب...</div>
@@ -1515,24 +1520,67 @@ currentProfile.study_minutes_today = row.out_study_minutes_today ?? row.study_mi
     }
 
     async function loadRankingLeaderboard() {
-      const box = document.getElementById('rankingListBox'); if (!box) return;
-      box.innerHTML = '<div class="li-sub">جاري تحميل الترتيب...</div>';
-      try {
-        const { data: { user } } = await db.auth.getUser();
-        const { data, error } = await db.from('profiles').select('id, full_name, level, stream, xp, study_minutes_today').order('xp', { ascending: false }).limit(25);
-        if (error) throw error;
-        if (!data || !data.length) return box.innerHTML = '<div class="li-sub">لا توجد بيانات ترتيب متاحة حالياً.</div>';
-        const medals = ['🥇', '🥈', '🥉'];
-        const myIdx = user ? data.findIndex(r => r.id === user.id) : -1;
-        currentRank = myIdx >= 0 ? myIdx + 1 : data.length + 1;
-        renderStudentAchievements();
-        box.innerHTML = data.map((row, idx) => {
-          const isMe = user && row.id === user.id;
-          return `<div class="list-item" style="${isMe ? 'background:var(--primary-light);border-radius:12px;padding:10px;' : ''}"><div class="li-left"><div class="li-icon" style="background:${idx < 3 ? '#fef08a' : 'var(--bg)'};">${medals[idx] || '#' + (idx + 1)}</div><div><div class="li-title">${idx + 1}. ${row.full_name || 'تلميذ'} ${isMe ? '(أنت)' : ''}</div><div class="li-sub">${row.level || ''} ${row.stream ? '· ' + row.stream : ''} · ${((row.study_minutes_today || 0) / 60).toFixed(1)} ساعة</div></div></div><span class="li-val">${row.xp || 0} XP</span></div>`;
-        }).join('');
-      } catch (e) { box.innerHTML = `<div class="li-sub" style="color:var(--red);">تعذّر تحميل الكلاسمون: ${e.message || 'تحقق من الاتصال'}.</div>`; }
+  const box = document.getElementById('rankingListBox');
+  if (!box) return;
+  box.innerHTML = '<div class="li-sub">جاري تحميل الترتيب...</div>';
+
+  try {
+    const { data: { user } } = await db.auth.getUser();
+
+    let myProfile = null;
+    if (user) {
+      const { data: me } = await db
+        .from('profiles')
+        .select('id, level, stream')
+        .eq('id', user.id)
+        .maybeSingle();
+      myProfile = me || null;
     }
 
+    const scope = document.getElementById('lbScopeSelect')?.value || 'same_level_stream';
+    const myLevel = (myProfile?.level || window.currentProfile?.level || '').trim();
+    const myStream = (myProfile?.stream || window.currentProfile?.stream || '').trim();
+
+    const { data, error } = await db.rpc('get_leaderboard', {
+      p_level: scope === 'all' ? 'ALL' : (myLevel || 'ALL'),
+      p_stream: scope === 'same_level_stream' ? (myStream || 'ALL') : 'ALL'
+    });
+    if (error) throw error;
+
+    const rows = Array.isArray(data) ? data : [];
+    if (!rows.length) {
+      box.innerHTML = '<div class="li-sub">لا توجد بيانات ترتيب حالياً.</div>';
+      return;
+    }
+
+    const medals = ['🥇', '🥈', '🥉'];
+    const myIdx = user ? rows.findIndex(r => r.id === user.id) : -1;
+    const currentRank = myIdx >= 0 ? myIdx + 1 : rows.length + 1;
+    if (typeof renderStudentAchievements === 'function') {
+      renderStudentAchievements();
+    }
+
+    box.innerHTML = rows.map((row, idx) => {
+      const isMe = user && row.id === user.id;
+      const hrs = (Number(row.study_minutes_today || 0) / 60).toFixed(1);
+      const badge = medals[idx] || `#${idx + 1}`;
+      return `
+        <div class="list-item" style="${isMe ? 'background:var(--primary-light);border-radius:12px;padding:10px;' : 'padding:10px;border-bottom:1px solid var(--border);'}display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <strong>${idx + 1}. ${row.full_name || 'تلميذ'}${isMe ? ' (أنت)' : ''}</strong>
+            <div class="li-sub">${row.level || ''} · ${row.stream || ''} · ${hrs} ساعة</div>
+          </div>
+          <div style="text-align:left;">
+            <div style="font-weight:800;">XP ${Number(row.xp || 0)}</div>
+            <div class="li-sub">${badge}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  } catch (e) {
+    box.innerHTML = `<div class="li-sub" style="color:var(--red);">تعذّر تحميل الكلاسمون: ${e.message || 'خطأ في الاتصال'}</div>`;
+  }
+}
     const POMO_TOTAL = 25 * 60; let pomoLeft = POMO_TOTAL, pomoTimer = null;
     function syncFocusButtonsLabel() {
       const lbl = pomoTimer ? '⏸ إيقاف مؤقت' : (pomoLeft < POMO_TOTAL ? '▶ متابعة' : '▶ تشغيل');
