@@ -1268,6 +1268,7 @@
     }
     function renderExamsPageList() {
       const spec = getStudentSpec();
+      syncArchiveTileByLevel();
       if (document.getElementById('examsScopeLabel')) document.getElementById('examsScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
       const el = document.getElementById('examsPageList');
       if (!el) return;
