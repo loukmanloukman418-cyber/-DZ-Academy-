@@ -1866,35 +1866,58 @@
       showMsg('✅ تم إرسال طلب الاشتراك بنجاح!', false); if (refInput) refInput.value = '';
     }
 
-    async function trackStudentByParentCode(silent = false) {
-      const normalized = normalizeParentCode(document.getElementById('parentCodeInput')?.value || '');
-      const resultBox = document.getElementById('parentTrackResult');
-      if (!normalized) { if (!silent) alert('أدخل كود التلميذ مثل: DZA12345'); return; }
-      const { data: student, error } = await db.from('profiles').select('full_name, level, stream, xp, streak, study_minutes_today, parent_code').eq('parent_code', normalized).maybeSingle();
-      if (error || !student) {
-        if (resultBox) resultBox.innerHTML = '<p style="color:#e11d48;margin-top:8px;">❌ لم يتم العثور على تلميذ بهذا الكود.</p>';
-        return;
-      }
-      localStorage.setItem('dz_linked_parent_code', normalized);
-      const mins = Number(student.study_minutes_today || 0);
-      const alertInfo = mins >= 60
-        ? { label: 'ملتزم جداً اليوم ✅', color: '#15803d', bg: '#dcfce7' }
-        : mins >= 15
-          ? { label: 'مراجعة متوسطة — شجّعه لإكمال 60 د ⚡', color: '#92400e', bg: '#fef3c7' }
-          : { label: 'تنبيه حرص: لم يكمل وقت الدراسة اليوم ⚠️', color: '#b91c1c', bg: '#fee2e2' };
-      if (resultBox) {
-        resultBox.innerHTML = `
-          <div class="parent-monitor-card">
-            <div style="display:inline-block;padding:4px 10px;border-radius:99px;background:${alertInfo.bg};color:${alertInfo.color};font-size:11.5px;font-weight:800;margin-bottom:8px;">${alertInfo.label}</div>
-            <p><strong>👤 التلميذ:</strong> ${student.full_name || 'تلميذ'}</p>
-            <p><strong>🎓 المستوى:</strong> ${student.level || '2AS'} · ${student.stream || ''}</p>
-            <p><strong>⭐ النقاط:</strong> ${student.xp || 0} XP</p>
-            <p><strong>🔥 المداومة:</strong> ${student.streak || 0} أيام</p>
-            <p><strong>⏱️ دراسة اليوم:</strong> ${mins} دقيقة</p>
-          </div>
-        `;
-      }
-    }
+  async function trackStudentByParentCode(silent = false) {
+  const rawInput = (document.getElementById('parentCodeInput')?.value || '').trim();
+  const normalized = typeof normalizeParentCode === 'function'
+    ? normalizeParentCode(rawInput)
+    : rawInput.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const resultBox = document.getElementById('parentTrackResult');
+
+  if (!normalized) {
+    if (!silent) alert('أدخل كود التلميذ مثل: DZA12345');
+    return;
+  }
+
+  let student = null;
+  let error = null;
+
+  const rpcRes = await db.rpc('get_student_by_parent_code', { p_code: normalized });
+  if (!rpcRes.error && Array.isArray(rpcRes.data) && rpcRes.data.length) {
+    student = rpcRes.data[0];
+  } else {
+    error = rpcRes.error;
+  }
+
+  if (error) {
+    if (resultBox) resultBox.innerHTML = `<p style="color:#e11d48;margin-top:8px;">⚠️ تعذّر التحقق من الكود: ${error.message}</p>`;
+    return;
+  }
+  if (!student) {
+    if (resultBox) resultBox.innerHTML = '<p style="color:#e11d48;margin-top:8px;">❌ لم يتم العثور على تلميذ بهذا الكود.</p>';
+    return;
+  }
+
+  localStorage.setItem('dz_linked_parent_code', student.parent_code || normalized);
+  const mins = Number(student.study_minutes_today || 0);
+  const alertInfo = mins >= 60
+    ? { label: 'ملتزم جداً اليوم ✅', color: '#15803d', bg: '#dcfce7' }
+    : mins >= 15
+      ? { label: 'مراجعة متوسطة — شجّعه لإكمال 60 د ⚡', color: '#92400e', bg: '#fef3c7' }
+      : { label: 'تنبيه حرص: لم يكمل وقت الدراسة اليوم ⚠️', color: '#b91c1c', bg: '#fee2e2' };
+
+  if (resultBox) {
+    resultBox.innerHTML = `
+      <div class="parent-monitor-card">
+        <div style="display:inline-block;padding:4px 10px;border-radius:99px;background:${alertInfo.bg};color:${alertInfo.color};font-size:11.5px;font-weight:800;margin-bottom:8px;">${alertInfo.label}</div>
+        <p><strong>👤 التلميذ:</strong> ${student.full_name || 'تلميذ'}</p>
+        <p><strong>🎓 المستوى:</strong> ${student.level || '2AS'} · ${student.stream || ''}</p>
+        <p><strong>⭐ النقاط:</strong> ${student.xp || 0} XP</p>
+        <p><strong>🔥 المداومة:</strong> ${student.streak || 0} أيام</p>
+        <p><strong>⏱️ دراسة اليوم:</strong> ${mins} دقيقة</p>
+      </div>
+    `;
+  }
+}
 
     async function saveProgressToDB(addedXp = 0, addedMinutes = 0) {
       if (!addedXp && !addedMinutes) return;
