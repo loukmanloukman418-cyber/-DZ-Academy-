@@ -237,13 +237,19 @@
         <div><div style="font-size:14px;font-weight:800;">هدفك اليومي: 60 دقيقة</div><div style="font-size:12px;color:var(--muted);" id="goalRemainText">كل دقيقة تقضيها داخل التطبيق تُحسب تلقائياً!</div></div>
       </div>
 
-      <div class="sec-title">الأرشيف والامتحانات <span>نماذج رسمية مع الحل</span></div>
+     <div class="sec-title">الأرشيف والامتحانات <span>نماذج رسمية مع الحل</span></div>
       <div class="grid-2" style="margin-bottom:14px;">
-        <div class="tile" onclick="openExamsPage()">
+        <div class="tile" id="archiveTile" onclick="openExamsPage()">
           <div class="tile-icon" style="background:#dbeafe;">🎓</div>
-          <div class="tile-title">مواضيع الباك / BEM</div>
-          <div class="tile-sub">حسب طورك مع الحل</div>
+          <div class="tile-title" id="archiveTileTitle">مواضيع الباك / BEM</div>
+          <div class="tile-sub" id="archiveTileSub">حسب طورك مع الحل</div>
         </div>
+        <div class="tile" onclick="openPage('flashcards')">
+          <div class="tile-icon" style="background:#fce7f3;">📝</div>
+          <div class="tile-title">أسئلة وبطاقات</div>
+          <div class="tile-sub">مخصّصة لسنتك وشعبتك</div>
+        </div>
+      </div>
         <div class="tile" onclick="openPage('flashcards')">
           <div class="tile-icon" style="background:#fce7f3;">📝</div>
           <div class="tile-title">أسئلة وبطاقات</div>
@@ -1239,6 +1245,27 @@
       `).join('');
     }
 
+    function syncArchiveTileByLevel() {
+      const spec = getStudentSpec();
+      const lvl = String(spec.level || currentUserLevel || '2AS').toUpperCase().trim();
+      const isOfficialExamYear = lvl === '4AM' || lvl === '3AS';
+
+      const titleEl = document.getElementById('archiveTileTitle');
+      const subEl = document.getElementById('archiveTileSub');
+      const examsLabelEl = document.getElementById('examsScopeLabel');
+
+      if (titleEl) {
+        titleEl.textContent = isOfficialExamYear ? 'مواضيع الباك / BEM' : 'سوجيات الاختبارات';
+      }
+      if (subEl) {
+        subEl.textContent = isOfficialExamYear
+          ? (lvl === '3AS' ? 'مواضيع البكالوريا مع الحل' : 'مواضيع BEM مع الحل')
+          : `اختبارات ${lvl} مع الحل`;
+      }
+      if (examsLabelEl) {
+        examsLabelEl.textContent = isOfficialExamYear ? `${lvl} · مواضيع رسمية` : `${lvl} · سوجيات الاختبارات`;
+      }
+    }
     function renderExamsPageList() {
       const spec = getStudentSpec();
       if (document.getElementById('examsScopeLabel')) document.getElementById('examsScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
