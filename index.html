@@ -1214,39 +1214,57 @@
       modal.classList.remove('show'); modal.style.display = 'none';
     }
     async function awardXpAndMinutes(deltaXp = 10, deltaMinutes = 0) {
-  const safeXp = Number(deltaXp) || 0;
-  const safeMins = Number(deltaMinutes) || 0;
-  if (safeXp === 0 && safeMins === 0) return;
+      const safeXp = Number(deltaXp) || 0;
+      const safeMins = Number(deltaMinutes) || 0;
+      if (safeXp === 0 && safeMins === 0) return;
 
-  const { data, error } = await db.rpc('add_student_xp', {
-    p_delta: safeXp,
-    p_minutes: safeMins
-  });
+      const { data, error } = await db.rpc('add_student_xp', {
+        p_delta: safeXp,
+        p_minutes: safeMins
+      });
 
-  if (error) {
-    console.error('XP update error:', error.message);
-    return;
-  }
+      if (error) {
+        console.error('XP update error:', error.message);
+        return;
+      }
 
-  const row = Array.isArray(data) ? data[0] : data;
-  if (row && typeof currentProfile === 'object' && currentProfile) {
-   currentProfile.xp = row.out_xp ?? row.xp;
-currentProfile.study_minutes_today = row.out_study_minutes_today ?? row.study_minutes_today;
-  }
+      const row = Array.isArray(data) ? data[0] : data;
+      if (row) {
+        const nextXp = Number(row.out_xp ?? row.xp ?? xp);
+        const nextMins = Number(row.out_study_minutes_today ?? row.study_minutes_today ?? Math.floor(studySeconds / 60));
+        xp = nextXp;
+        window.xp = nextXp;
+        studySeconds = nextMins * 60;
+        focusCompletedMinutes = Math.max(focusCompletedMinutes, nextMins);
+        localStorage.setItem('dz_focus_mins', String(focusCompletedMinutes));
+        if (document.getElementById('xpPill')) document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
+        if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
+        if (document.getElementById('profXpText')) document.getElementById('profXpText').textContent = `${xp} XP`;
+        const lvl = Math.floor(xp / 100) + 1;
+        const titles = ['مبتدئ', 'مثابر', 'مجتهد', 'متفوق', 'نجم البكالوريا'];
+        if (document.getElementById('profLevel')) document.getElementById('profLevel').textContent = `المستوى ${lvl} — ${titles[Math.min(lvl - 1, titles.length - 1)]}`;
+        if (document.getElementById('profNextGoal')) document.getElementById('profNextGoal').textContent = `الهدف التالي: ${lvl * 100} XP`;
+        if (document.getElementById('profXpBar')) document.getElementById('profXpBar').style.width = `${xp % 100}%`;
+        updateStudyUI();
+      }
 
-  if (typeof renderLeaderboard === 'function') {
-    await renderLeaderboard();
-  }
-}
+      if (typeof loadRankingLeaderboard === 'function') {
+        await loadRankingLeaderboard();
+      }
+    }
 async function awardStudyMinutesXp(minutesDelta = 0) {
   const mins = Number(minutesDelta) || 0;
   if (mins <= 0) return;
 
-  const prevMins = Number(window.currentProfile?.study_minutes_today || 0);
-  const newMins = prevMins + mins;
-  const earnedHours = Math.floor(newMins / 60) - Math.floor(prevMins / 60);
-  const xpDelta = earnedHours > 0 ? earnedHours * 5 : 0;
+  const uid = window.currentUser?.id || 'guest';
+  const key = `dz_xp_hour_acc_${uid}`;
+  const prevAcc = Number(localStorage.getItem(key) || 0);
+  const nextAcc = prevAcc + mins;
+  const earnedHours = Math.floor(nextAcc / 60);
+  const remMins = nextAcc % 60;
+  localStorage.setItem(key, String(remMins));
 
+  const xpDelta = earnedHours * 5;
   await awardXpAndMinutes(xpDelta, mins);
 }
 
@@ -1522,7 +1540,7 @@ async function awardQuizAnswerXp() {
     setInterval(() => {
       studySeconds++;
       if (studySeconds % 5 === 0) updateStudyUI();
-      if (studySeconds % 60 === 0 && window.saveStudyMinutes) window.saveStudyMinutes(Math.floor(studySeconds / 60));
+      if (studySeconds % 60 === 0) awardStudyMinutesXp(1);
     }, 1000);
     updateStudyUI();
 
@@ -1623,8 +1641,8 @@ async function awardQuizAnswerXp() {
           else {
             clearInterval(pomoTimer); pomoTimer = null;
             if (activeFocusSubject) { addSubjectStudiedMinutes(activeFocusSubject, 25); activeFocusElapsedSecs = 0; }
-            xp += 10; focusCompletedMinutes += 25; localStorage.setItem('dz_focus_mins', String(focusCompletedMinutes));
-            saveProgressToDB(10, 25);
+            focusCompletedMinutes += 25; localStorage.setItem('dz_focus_mins', String(focusCompletedMinutes));
+            awardXpAndMinutes(10, 25);
             document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
             document.getElementById('profileXp').textContent = xp;
             renderStudentAchievements(); resetPomodoro();
@@ -1690,8 +1708,7 @@ async function awardQuizAnswerXp() {
       if (optsEl) [...optsEl.children].forEach((btn, i) => { btn.disabled = true; if (i === item.ans) btn.classList.add('correct'); else if (i === choiceIdx && !isRight) btn.classList.add('wrong'); });
       if (fbEl) {
         fbEl.style.display = 'block';
-        if (isRight) { quizState.score += 1; xp += 2; document.getElementById('xpPill').textContent = `⭐ ${xp} XP`; document.getElementById('profileXp').textContent = xp; fbEl.className = 'quiz-feedback ok'; fbEl.innerHTML = `✅ <strong>جواب صح!</strong> (+1
-        XP) — ${item.why || ''}`; }
+        if (isRight) { quizState.score += 1; awardQuizAnswerXp(); fbEl.className = 'quiz-feedback ok'; fbEl.innerHTML = `✅ <strong>جواب صح!</strong> (+1 XP) — ${item.why || ''}`; }
         else { fbEl.className = 'quiz-feedback err'; fbEl.innerHTML = `❌ <strong>جواب غلط!</strong> الإجابة الصحيحة: <strong>${item.opts[item.ans]}</strong>${item.why ? `<br>${item.why}` : ''}`; }
       }
     }
@@ -1909,7 +1926,7 @@ async function awardQuizAnswerXp() {
       if (done[idx]) { done[idx] = false; localStorage.setItem(getPlanChecksKey(spec), JSON.stringify(done)); return generateStudyPlan(); }
       const studied = getSubjectStudiedMinutes(spec, subjectName);
       if (studied < requiredMins) return alert(`أكمل وقت مراجعة ${subjectName} أولاً (${studied}/${requiredMins} د) لتفعيل علامة ✓.`);
-      done[idx] = true; localStorage.setItem(getPlanChecksKey(spec), JSON.stringify(done)); generateStudyPlan();
+      done[idx] = true; localStorage.setItem(getPlanChecksKey(spec), JSON.stringify(done)); awardPlanTaskXp(); generateStudyPlan();
     }
     function resetDayPlanChecks() { localStorage.removeItem(getPlanChecksKey(getStudentSpec())); generateStudyPlan(); }
     function renderPlanDayChips() {
