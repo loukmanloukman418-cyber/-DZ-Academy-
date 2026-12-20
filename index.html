@@ -429,7 +429,11 @@
     <!-- PROFILE -->
     <main id="page-profile" class="page">
       <div class="hero-card" style="text-align:center;">
-        <div class="hero-avatar" id="profAvatar" style="margin:0 auto 8px;width:68px;height:68px;font-size:28px;">L</div>
+        <div class="hero-avatar" id="profAvatar" style="margin:0 auto 8px;width:68px;height:68px;font-size:28px;overflow:hidden;padding:0;">L</div>
+        <div style="margin-top:6px;">
+          <label for="avatarUploadInput" style="display:inline-block;background:rgba(255,255,255,0.22);color:#fff;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer;">📷 تغيير صورة البروفايل</label>
+          <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)" />
+        </div>
         <div class="hero-name" id="profName">لقمان</div>
         <div class="hero-role" id="profRole">تلميذ · 2AS · آداب وفلسفة</div>
         <div id="profLevel" style="margin-top:8px;display:inline-block;background:rgba(255,255,255,0.2);padding:3px 12px;border-radius:99px;font-size:11px;font-weight:800;">
@@ -1400,32 +1404,63 @@ async function awardQuizAnswerXp() {
       });
     }, 15000);
 
-    // ===== أسئلة دروس الفصل الثاني + اختبارات الوحدات (الاجتماعيات 2AS آداب وفلسفة) =====
+    // ===== أسئلة مباشرة وحقيقية (دروس + اختبارات + وحدات بدون تكرار مصطنع) =====
     const LESSON_QUIZ_CONTENT = {
       'التاريخ والجغرافيا': [
-        ['اختبار الوحدة 1 — عرّف الاستعمار في التاريخ:', ['حركة توسعية أوروبية للسيطرة على الشعوب واستغلال خيراتها', 'تبادل تجاري حر بين الدول', 'تحالف عسكري دفاعي'], 0, 'في اختبارات الاجتماعيات: الاستعمار سيطرة واستغلال شامل للمستعمرات.'],
-        ['اختبار الوحدة 1 — ما أبرز أنواع الاستعمار؟', ['الاستعمار الاستيطاني، الحماية، والانتداب', 'الاستعمار التجاري فقط', 'الاحتلال المؤقت فقط'], 0, 'أنواع الاستعمار: استيطاني (إحلالي)، حماية، وانتداب.'],
-        ['اختبار الوحدة 1 — ما أهم أهداف الحركة الاستعمارية؟', ['اقتصادية (نهب المواد الأولية)، استراتيجية، وثقافية', 'نشر التعليم المجاني فقط', 'توحيد العملات'], 0, 'من أهداف الاستعمار: البحث عن الأسواق والمواد الأولية وتأمين الطرق البحرية.'],
-        ['وضعية اختبارية — ما المقصود بالحرب الباردة؟', ['صراع إيديولوجي وسياسي دون مواجهة مباشرة', 'حرب نووية شاملة', 'اتفاق اقتصادي أوروبي'], 0, 'الحرب الباردة صراع بين المعسكرين الشرقي والغربي.']
+        ['ما هو التاريخ المرجعي لبداية الحرب الباردة رسمياً؟', ['1947 (مبدأ ترومان ومشروع مارشال)', '1914 (اندلاع الحرب العالمية الأولى)', '1962 (أزمة الصواريخ الكوبية)'], 0, 'انطلقت الحرب الباردة عملياً سنة 1947 مع مبدأ ترومان ومشروع مارشال.'],
+        ['ما الهدف الأساسي من مشروع مارشال (1947)؟', ['إعادة إعمار أوروبا وربطها اقتصادياً بالولايات المتحدة', 'تأسيس حلف وارسو العسكري', 'تأميم قناة السويس'], 0, 'استهدف مشروع مارشال دعم اقتصاد أوروبا الغربية لمنع انتشار الشيوعية.'],
+        ['ما المقصود بسياسة الاحتواء (Endiguement)؟', ['تطويق المد الشيوعي ومنع توسعه خارج مناطق نفوذه', 'فتح الحدود الجمركية بين المعسكرين', 'نزع السلاح النووي العالمي'], 0, 'تبنّت الولايات المتحدة سياسة الاحتواء للحد من النفوذ السوفياتي.'],
+        ['متى تأسس حلف وارسو العسكري؟', ['1955 رداً على انضمام ألمانيا الغربية للناتو', '1945 بعد مؤتمر يالطا', '1975 بعد اتفاق هلسنكي'], 0, 'تأسس حلف وارسو سنة 1955 بزعامة الاتحاد السوفياتي.'],
+        ['ما هو مفهوم التعايش السلمي؟', ['قبول تعدد المذاهب وتجنب الحرب النووية مع استمرار التنافس', 'اندماج المعسكرين في دولة واحدة', 'تخلي الاتحاد السوفياتي عن أوروبا الشرقية'], 0, 'طُرح التعايش السلمي بعد 1953 لتفادي المواجهة النووية المباشرة.'],
+        ['ما الذي يميز الاستعمار الاستيطاني عن الحماية؟', ['إحلال السكان الأجانب وطرد السكان الأصليين من أراضيهم', 'الإبقاء على السيادة الشكلية والملك المحلي', 'الاكتفاء بالمحطات التجارية الساحلية'], 0, 'في الاستعمار الاستيطاني تُصادر الأراضي ويُوطّن المعمّرون كما في الجزائر.'],
+        ['ما أبرز مؤشر لقياس التنمية البشرية (IDH)؟', ['أمل الحياة عند الولادة، المستوى التعليمي، والدخل الفردي', 'عدد السكان فقط', 'مساحة الغابات'], 0, 'يعتمد مؤشر التنمية البشرية على الصحة والتعليم ومستوى المعيشة.'],
+        ['ما المقصود بالتكتل الاقتصادي الإقليمي؟', ['تعاون دول متجاورة لتسهيل التبادل التجاري وتكامل الموارد', 'فرض حصار بحري على الجيران', 'إلغاء العملة الوطنية لصالح الذهب'], 0, 'مثال ذلك الاتحاد الأوروبي ومجموعة الآسيان.']
       ],
       'الفلسفة': [
-        ['ما المقصود بالجدلية في الفصل الثاني؟', ['تقابل قضية ونقيضها للوصول إلى تركيب', 'حفظ النصوص دون مقارنة', 'رفض العقل نهائياً'], 0, 'الجدلية تقوم على القضية ونقيضها والتركيب.'],
-        ['عرّف اللاشعور عند فرويد:', ['مخزون نفسي يضم الرغبات المكبوتة', 'إدراك مباشر للواقع اليومي', 'حساب منطقي مجرد'], 0, 'اللاشعور عند فرويد يضم المكبوتات المؤثرة في السلوك.']
+        ['ما الفرق الجوهري بين الإشكالية والمشكلة؟', ['الإشكالية أوسع وأعمق وتضم عدة مشاكل مترابطة، والمشكلة سؤال محدد', 'لا فرق بينهما مطلقاً', 'المشكلة لا تحتاج إلى منهج'], 0, 'الإشكالية نسق من الأسئلة المتشابكة بينما المشكلة سؤال جزئي مباشر.'],
+        ['ما المقصود بالجدلية (الديالكتيك) عند هيغل؟', ['تطور الفكر والواقع عبر قضايا متقابلة (قضية، نقيض، تركيب)', 'الاعتماد على التجربة الحسية فقط', 'إنكار التناقض في الطبيعة'], 0, 'تقوم الجدلية الهيغلية على حركة التجاوز من القضية إلى التركيب.'],
+        ['ما هو جوهر المذهب العقلي (العقلانية) عند ديكارت؟', ['العقل هو المصدر الأساسي للمعرفة اليقينية', 'الحواس وحدها تكفي لبناء العلم', 'المعرفة مستحيلة عملياً'], 0, 'يرى ديكارت أن الأفكار الفطرية الواضحة أساس اليقين.'],
+        ['بماذا يرتبط مفهوم اللاشعور عند سيغموند فرويد؟', ['بالرغبات والذكريات المكبوتة التي تؤثر في السلوك دون وعي', 'بالحسابات الرياضية المجردة', 'بالقوانين الفيزيائية فقط'], 0, 'اللاشعور طبقة نفسية خفية تظهر في الزلات والأحلام والأعراض.'],
+        ['في المقارنة بين العلم والفلسفة، ما الذي يميز الفلسفة؟', ['التساؤل النقدي حول الغايات والقيم والكلّيات', 'القياس المخبري الكمي فقط', 'الاكتفاء بالوصف الإحصائي'], 0, 'الفلسفة تطرح أسئلة المعنى والقيمة التي لا يحسمها المخبر وحده.']
+      ],
+      'اللغة العربية وآدابها': [
+        ['ما الغرض البلاغي الغالب في شعر المنفى والمهجر؟', ['الحنين إلى الوطن واستحضار الذكريات والتأمل الإنساني', 'الهجاء القبلي المباشر', 'المديح التكسبّي للولاة'], 0, 'يبرز في أدب المهجر النزوع الإنساني والوجداني والحنين للأوطان.'],
+        ['ما الفرق بين التشبيه البليغ والاستعارة التصريحية؟', ['التشبيه البليغ يذكر المشبه والمشبه به دون أداة، والتصريحية تحذف المشبه', 'لا فرق بينهما', 'الاستعارة تشترط أداة التشبيه'], 0, 'في التصريحية يُصرّح بالمشبه به ويُحذف المشبه مع قرينة.'],
+        ['ما نوع الأسلوب في: "هل يستوي الذين يعلمون والذين لا يعلمون"؟', ['إنشائي طلبي (استفهام) غرضه النفي والتقرير', 'خبري ابتدائي', 'إنشائي غير طلبي (تعجب)'], 0, 'الاستفهام هنا مجازي يفيد النفي والإنكار.']
       ],
       'العلوم الإسلامية': [
-        ['عرّف الميراث شرعاً:', ['انتقال مال المتوفى وحقوقه إلى ورثته', 'هبة تطوعية في الحياة', 'ضريبة سنوية'], 0, 'الميراث انتقال الحقوق والأموال بعد الوفاة.']
+        ['ما المقصود بالمقاصد الشرعية؟', ['الغايات والحِكم التي شرّع الله لأجلها الأحكام لحفظ مصالح العباد', 'قائمة العقوبات فقط', 'الأحاديث الضعيفة'], 0, 'من أبرزها حفظ الدين والنفس والعقل والنسل والمال.'],
+        ['ما شروط صحة الإرث الأساسية؟', ['تحقق موت المورّث، حياة الوارث، وانتفاء موانع الإرث', 'وجود وصية مكتوبة فقط', 'تساوي الأنصبة بين الجميع'], 0, 'يشترط في الميراث تحقق السبب والشرط وانتفاء المانع.']
+      ],
+      'الرياضيات': [
+        ['ما شرط وجود نهاية لدالة عند نقطة a؟', ['تساوي النهاية من اليمين والنهاية من اليسار وأن تكون منتهية', 'أن تكون الدالة معرفة عند a فقط', 'أن تكون الدالة زوجية'], 0, 'توجد النهاية إذا اتفقت النهايتان اليسرى واليمنى.'],
+        ['في متتالية حسابية أساسها r، ما عبارة الحد العام؟', ['Un = U0 + n·r', 'Un = U0 · r^n', 'Un = n^2 + r'], 0, 'المتتالية الحسابية تتزايد أو تتناقص بإضافة الأساس الثابت r.']
+      ],
+      'علوم الطبيعة والحياة': [
+        ['أين تحدث مرحلة الاستنساخ عند حقيقيات النوى؟', ['في النواة', 'في الهيولى فقط', 'في جهاز غولجي'], 0, 'يتم استنساخ الـ ADN إلى ARNm داخل النواة قبل خروجه إلى الهيولى.'],
+        ['ما دور الأنزيمات في التفاعلات الحيوية؟', ['تسريع التفاعلات النوعية دون أن تُستهلك نهائياً', 'توفير الطاقة الحرارية فقط', 'تخزين المعلومات الوراثية'], 0, 'يتميز الإنزيم بالنوعية المزدوجة تجاه الركيزة ونوع التفاعل.']
+      ],
+      'العلوم الفيزيائية': [
+        ['ما وحدة قياس الناقلية الكهربائية في الجملة الدولية؟', ['السيمنس (S)', 'الفاراد (F)', 'الهنري (H)'], 0, 'تُقاس الناقلية G بالسيمنس (S) وهي مقلوب المقاومة.'],
+        ['ماذا يمثل ميل المماس لمنحنى التقدم x(t) عند لحظة t؟', ['السرعة اللحظية للتفاعل الكيميائي', 'ثابت التوازن', 'الكتلة المولية'], 0, 'السرعة اللحظية تساوي مشتق التقدم بالنسبة للزمن dx/dt.']
       ]
     };
 
     function isForeignLanguageSubject(sub) { return /فرنسي|انجليز|إنجليز|french|english/i.test(sub || ''); }
     function buildTerm2QuestionsForSubject(level, stream, subjectName) {
       const base = LESSON_QUIZ_CONTENT[subjectName] || [
-        [`سؤال اختباري — عرّف مفهوماً أساسياً في ${subjectName} (${level}):`, [`تعريف منهجي مرتبط بمحاور ${subjectName}`, 'تعريف غير مرتبط بالمنهاج', 'حكم عام بلا دليل'], 0, `يركّز الاختبار في ${subjectName} على ضبط التعريفات الأساسية.`]
+        [`في مادة ${subjectName} (${level})، ما الخطوة الأولى لحل تمرين نموذجي؟`, ['قراءة المعطيات وتحديد المطلوب بدقة', 'حفظ النتيجة قبل فهم السؤال', 'تجاهل الوحدات والرموز'], 0, 'تبدأ الإجابة المنهجية بتحليل المعطيات وربطها بالمفهوم المطلوب.'],
+        [`أي عنصر يُعد أساسياً عند مراجعة وحدة في ${subjectName}؟`, ['ضبط المفاهيم الأساسية وتطبيقها على تمارين متنوعة', 'الاعتماد على التخمين فقط', 'تجاوز التعريفات والمصطلحات'], 0, 'الربط بين المفهوم والتطبيق يثبت الفهم استعداداً للفرض والاختبار.']
       ];
-      return Array.from({ length: 25 }, (_, i) => {
-        const item = base[i % base.length];
-        return { subject: subjectName, term: 'اختبار ووحدة', isForeign: isForeignLanguageSubject(subjectName), q: item[0], opts: item[1], ans: item[2], why: item[3] };
-      });
+      return base.map(item => ({
+        subject: subjectName,
+        term: 'سؤال مباشر',
+        isForeign: isForeignLanguageSubject(subjectName),
+        q: item[0],
+        opts: item[1],
+        ans: item[2],
+        why: item[3]
+      }));
     }
     function getCustomMcqKey() { return `dz_custom_mcq_${currentUserLevel}_${currentUserStream}`; }
     function getAllTerm2QuizBank() {
@@ -1600,13 +1635,22 @@ async function awardQuizAnswerXp() {
       const isMe = user && row.id === user.id;
       const hrs = (Number(row.study_minutes_today || 0) / 60).toFixed(1);
       const badge = medals[idx] || `#${idx + 1}`;
+      const rowName = row.full_name || 'تلميذ';
+      const initial = rowName.trim().charAt(0).toUpperCase() || 'T';
+      const rowAvatar = row.avatar_url || (isMe ? (window.currentProfile?.avatar_url || localStorage.getItem('dz_avatar_url') || '') : '');
+      const avHtml = rowAvatar
+        ? `<img src="${rowAvatar}" alt="${rowName}" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.5px solid var(--border);" onerror="this.outerHTML='<div style=\'width:38px;height:38px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:grid;place-items:center;font-weight:900;flex-shrink:0;\'>${initial}</div>';" />`
+        : `<div style="width:38px;height:38px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:grid;place-items:center;font-weight:900;flex-shrink:0;">${initial}</div>`;
       return `
         <div class="list-item" style="${isMe ? 'background:var(--primary-light);border-radius:12px;padding:10px;' : 'padding:10px;border-bottom:1px solid var(--border);'}display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div>
-            <strong>${idx + 1}. ${row.full_name || 'تلميذ'}${isMe ? ' (أنت)' : ''}</strong>
-            <div class="li-sub">${row.level || ''} · ${row.stream || ''} · ${hrs} ساعة</div>
+          <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+            ${avHtml}
+            <div style="min-width:0;">
+              <strong>${idx + 1}. ${rowName}${isMe ? ' (أنت)' : ''}</strong>
+              <div class="li-sub">${row.level || ''} · ${row.stream || ''} · ${hrs} ساعة</div>
+            </div>
           </div>
-          <div style="text-align:left;">
+          <div style="text-align:left;flex-shrink:0;">
             <div style="font-weight:800;">XP ${Number(row.xp || 0)}</div>
             <div class="li-sub">${badge}</div>
           </div>
@@ -1846,6 +1890,51 @@ async function awardQuizAnswerXp() {
       finally { btn.disabled = false; btn.textContent = authMode === 'login' ? 'دخول' : 'إنشاء الحساب الآن'; }
     }
 
+    function applyAvatarElement(el, name, avatarUrl) {
+      if (!el) return;
+      const initial = (name || 'L').trim().charAt(0).toUpperCase() || 'L';
+      if (avatarUrl) {
+        el.innerHTML = `<img src="${avatarUrl}" alt="${name || 'Avatar'}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" onerror="this.parentElement.textContent='${initial}';" />`;
+      } else {
+        el.textContent = initial;
+      }
+    }
+
+    async function handleAvatarUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) return alert('يرجى اختيار صورة صحيحة.');
+      if (file.size > 2 * 1024 * 1024) return alert('حجم الصورة كبير جداً (الحد الأقصى 2MB).');
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const dataUrl = String(reader.result || '');
+        let finalUrl = dataUrl;
+        try {
+          const { data: { user } } = await db.auth.getUser();
+          if (user) {
+            const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+            const path = `avatars/${user.id}.${ext}`;
+            const up = await db.storage.from('avatars').upload(path, file, { upsert: true });
+            if (!up.error) {
+              const { data: pub } = db.storage.from('avatars').getPublicUrl(path);
+              if (pub?.publicUrl) finalUrl = `${pub.publicUrl}?t=${Date.now()}`;
+            }
+            await db.from('profiles').update({ avatar_url: finalUrl }).eq('id', user.id);
+          }
+        } catch (_) {}
+
+        localStorage.setItem('dz_avatar_url', finalUrl);
+        window.currentProfile = Object.assign({}, window.currentProfile || {}, { avatar_url: finalUrl });
+        const name = document.getElementById('profName')?.textContent || 'لقمان';
+        applyAvatarElement(document.getElementById('heroAvatarText'), name, finalUrl);
+        applyAvatarElement(document.getElementById('profAvatar'), name, finalUrl);
+        if (document.getElementById('page-ranking')?.classList.contains('active')) loadRankingLeaderboard();
+        alert('تم تحديث صورة البروفايل ✅');
+      };
+      reader.readAsDataURL(file);
+    }
+
     async function loadUserProfile(userId) {
       const { data: prof } = await db.from('profiles').select('*').eq('id', userId).maybeSingle();
       if (!prof) return;
@@ -1864,13 +1953,15 @@ async function awardQuizAnswerXp() {
       }
       if (document.getElementById('myParentCodeText')) document.getElementById('myParentCodeText').textContent = parentCode;
 
+      const avUrl = prof.avatar_url || localStorage.getItem('dz_avatar_url') || '';
+      window.currentProfile = Object.assign({}, prof, { avatar_url: avUrl });
       if (prof.full_name) {
         document.getElementById('heroNameText').textContent = 'أهلاً، ' + prof.full_name + '! 👋';
         document.getElementById('heroRoleText').textContent = `${spec.level} · ${spec.stream}`;
-        document.getElementById('heroAvatarText').textContent = prof.full_name.charAt(0).toUpperCase();
+        applyAvatarElement(document.getElementById('heroAvatarText'), prof.full_name, avUrl);
         document.getElementById('profName').textContent = prof.full_name;
         document.getElementById('profRole').textContent = `${role === 'parent' ? 'ولي أمر' : 'تلميذ'} · ${spec.level} · ${spec.stream}`;
-        document.getElementById('profAvatar').textContent = prof.full_name.charAt(0).toUpperCase();
+        applyAvatarElement(document.getElementById('profAvatar'), prof.full_name, avUrl);
       }
       xp = typeof prof.xp === 'number' ? prof.xp : 0;
       currentStreakDays = Number(prof.streak || 0);
