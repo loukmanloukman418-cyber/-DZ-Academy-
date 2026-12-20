@@ -1225,8 +1225,8 @@
 
   const row = Array.isArray(data) ? data[0] : data;
   if (row && typeof currentProfile === 'object' && currentProfile) {
-    currentProfile.xp = row.xp;
-    currentProfile.study_minutes_today = row.study_minutes_today;
+   currentProfile.xp = row.out_xp ?? row.xp;
+currentProfile.study_minutes_today = row.out_study_minutes_today ?? row.study_minutes_today;
   }
 
   if (typeof renderLeaderboard === 'function') {
