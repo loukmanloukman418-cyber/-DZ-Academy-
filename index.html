@@ -51,7 +51,7 @@
     .prayer-ctrl-btn { border: 1px solid rgba(16,185,129,0.35); background: var(--card); color: var(--text); border-radius: 9px; padding: 4px 8px; font-size: 10.5px; font-weight: 800; cursor: pointer; }
     .prayer-ctrl-btn.primary { background: #059669; color: #fff; border-color: #059669; }
     .prayer-ctrl-btn.stop { background: #dc2626; color: #fff; border-color: #dc2626; }
-    .prayer-wilaya-select { border: 1px solid rgba(16,185,129,0.35); background: var(--card); color: var(--text); border-radius: 9px; padding: 4px 8px; font-size: 10.5px; font-weight: 700; }
+    .prayer-wilaya-select { border: 1px solid rgba(16,185,129,0.35); background: var(--card); color: var(--text); border-radius: 9px; padding: 4px 8px; font-size: 10.5px; font-weight: 700; flex: 1; min-width: 140px; }
     .hero-card { background: linear-gradient(135deg, var(--primary-dark), var(--primary), #2563eb); color: #fff; border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .hero-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: #1e293b; font-size: 20px; font-weight: 900; display: grid; place-items: center; border: 2px solid #fff; flex-shrink: 0; }
@@ -93,6 +93,7 @@
     .fc-tab { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
     .fc-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .quiz-opt-btn { display: block; width: 100%; text-align: right; padding: 10px 12px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .quiz-opt-btn.ltr-opt { direction: ltr; text-align: left; }
     .quiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
     .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
     .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
@@ -207,7 +208,7 @@
       <div class="prayer-card" id="prayerCardBox">
         <div class="prayer-head">
           <span id="prayerNextLabel">🕌 الصلاة القادمة: جاري التحديد...</span>
-          <span id="prayerLocationLabel" style="font-size:11px;">حسب موقعك</span>
+          <span id="prayerLocationLabel" style="font-size:11px;">الجزائر</span>
         </div>
         <div class="prayer-grid" id="prayerTimesGrid">
           <div class="prayer-item" data-prayer="Fajr">الفجر<span>--:--</span></div>
@@ -218,31 +219,7 @@
         </div>
         <div class="prayer-controls">
           <select id="prayerWilayaSelect" class="prayer-wilaya-select" onchange="selectAlgeriaWilaya(this.value)">
-            <option value="">اختر ولايتك...</option>
-            <option value="36.7538,3.0588,الجزائر">الجزائر</option>
-            <option value="35.6971,-0.6308,وهران">وهران</option>
-            <option value="36.365,6.6147,قسنطينة">قسنطينة</option>
-            <option value="36.9,7.7667,عنابة">عنابة</option>
-            <option value="35.5559,6.1741,باتنة">باتنة</option>
-            <option value="36.1911,5.4137,سطيف">سطيف</option>
-            <option value="36.7169,4.0497,تيزي وزو">تيزي وزو</option>
-            <option value="36.7509,5.0567,بجاية">بجاية</option>
-            <option value="36.4703,2.8277,البليدة">البليدة</option>
-            <option value="35.3769,1.3159,تيارت">تيارت</option>
-            <option value="34.8828,-1.3167,تلمسان">تلمسان</option>
-            <option value="33.8,2.8651,الأغواط">الأغواط</option>
-            <option value="34.8504,5.728,بسكرة">بسكرة</option>
-            <option value="32.65,3.67,غرداية">غرداية</option>
-            <option value="31.9493,5.325,ورقلة">ورقلة</option>
-            <option value="35.2015,-0.6414,سيدي بلعباس">سيدي بلعباس</option>
-            <option value="36.0736,4.7606,برج بوعريريج">برج بوعريريج</option>
-            <option value="36.3749,3.902,البويرة">البويرة</option>
-            <option value="36.2675,2.75,المدية">المدية</option>
-            <option value="35.759,0.089,مستغانم">مستغانم</option>
-            <option value="35.9,1.6667,غليزان">غليزان</option>
-            <option value="35.4,8.12,تبسة">تبسة</option>
-            <option value="35.43,7.14,خنشلة">خنشلة</option>
-            <option value="35.07,2.9,الجلفة">الجلفة</option>
+            <option value="">اختر ولايتك (58 ولاية)...</option>
           </select>
           <button type="button" class="prayer-ctrl-btn primary" onclick="enablePrayerNotifications()">🔔 الإشعارات</button>
           <button type="button" class="prayer-ctrl-btn" onclick="requestPrayerLocation(true)">📍 موقعي</button>
@@ -307,7 +284,7 @@
         <div class="tile" onclick="openPage('flashcards')">
           <div class="tile-icon" style="background:#fce7f3;">🎯</div>
           <div class="tile-title">أسئلة تفاعلية</div>
-          <div class="tile-sub">الفصل الثاني · +25 سؤال/مادة</div>
+          <div class="tile-sub">دروس الفصل الثاني · +25 سؤال/مادة</div>
         </div>
       </div>
 
@@ -330,13 +307,23 @@
         </div>
         <div class="tile" onclick="openBooksPage()">
           <div class="tile-icon" style="background:#dcfce7;">📚</div>
-          <div class="tile-title">ملخصات وكتب</div>
-          <div class="tile-sub">مواد وكتب سنتك فقط</div>
+          <div class="tile-title">ملخصات</div>
+          <div class="tile-sub">ملخصات دروس سنتك فقط</div>
         </div>
         <div class="tile" onclick="openBooksPage()">
           <div class="tile-icon" style="background:#dcfce7;">📖</div>
           <div class="tile-title">الكتب</div>
           <div class="tile-sub">مجانية — حسب سنتك وشعبتك</div>
+        </div>
+        <div class="tile" onclick="openReferenceModal('terms')">
+          <div class="tile-icon" style="background:#e0f2fe;">📘</div>
+          <div class="tile-title">المصطلحات</div>
+          <div class="tile-sub">مصطلحات الفصل الثاني حسب شعبتك</div>
+        </div>
+        <div class="tile" onclick="openReferenceModal('figures')">
+          <div class="tile-icon" style="background:#fae8ff;">🧑🏽‍🏫</div>
+          <div class="tile-title">الشخصيات</div>
+          <div class="tile-sub">شخصيات وأعلام المنهاج</div>
         </div>
         <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات متقدمة ✨', 'books')">
           <div class="lock-badge">🔒 Premium</div>
@@ -384,14 +371,14 @@
       </div>
     </main>
 
-    <!-- INTERACTIVE TERM 2 QUIZ ONLY (NO FLASHCARD FLIP / NO PREV-NEXT) -->
+    <!-- INTERACTIVE TERM 2 QUIZ -->
     <main id="page-flashcards" class="page">
-      <div class="sec-title" style="margin-top:0;">🎯 سؤال تفاعلي — الفصل الثاني <span id="fcScopeLabel">2AS · آداب وفلسفة</span></div>
+      <div class="sec-title" style="margin-top:0;">🎯 سؤال تفاعلي — دروس الفصل الثاني <span id="fcScopeLabel">2AS · آداب وفلسفة</span></div>
       <div class="fc-tabs" id="fcTabs"></div>
 
       <div class="card" id="mcqQuizCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <div style="font-size:13px;font-weight:900;">📝 بنك أسئلة الفصل الثاني</div>
+          <div style="font-size:13px;font-weight:900;">📝 أسئلة وتعريفات المنهاج (الفصل الثاني)</div>
           <div id="quizMeta" style="font-size:11px;font-weight:800;color:var(--primary);">0 سؤال</div>
         </div>
         <div id="quizQuestion" style="font-size:14px;font-weight:800;line-height:1.6;margin-bottom:10px;"></div>
@@ -406,8 +393,8 @@
       <div class="card">
         <div style="font-size:13px;font-weight:800;margin-bottom:8px;">➕ إضافة سؤال تفاعلي جديد للمادة الحالية</div>
         <select class="chat-input" id="customMcqSubject" style="width:100%;margin-bottom:8px;"></select>
-        <input class="chat-input" id="customFcQ" placeholder="نص السؤال (الفصل الثاني)..." style="width:100%;margin-bottom:8px;" />
-        <input class="chat-input" id="customOpt0" placeholder="الخيار 1 (الصحيح افتراضياً أو حدّد رقمه)" style="width:100%;margin-bottom:6px;" />
+        <input class="chat-input" id="customFcQ" placeholder="نص السؤال أو التعريف (الفصل الثاني)..." style="width:100%;margin-bottom:8px;" />
+        <input class="chat-input" id="customOpt0" placeholder="الخيار 1" style="width:100%;margin-bottom:6px;" />
         <input class="chat-input" id="customOpt1" placeholder="الخيار 2" style="width:100%;margin-bottom:6px;" />
         <input class="chat-input" id="customOpt2" placeholder="الخيار 3" style="width:100%;margin-bottom:6px;" />
         <div style="display:flex;gap:6px;margin-bottom:8px;">
@@ -424,7 +411,7 @@
 
     <!-- BOOKS -->
     <main id="page-books" class="page">
-      <div class="sec-title" style="margin-top:0;">📚 مكتبة الكتب والملخصات <span id="booksScopeLabel">حسب سنتك وشعبتك</span></div>
+      <div class="sec-title" style="margin-top:0;">📚 ملخصات وكتب <span id="booksScopeLabel">حسب سنتك وشعبتك</span></div>
       <div class="card" id="booksPageList"></div>
     </main>
 
@@ -434,16 +421,25 @@
       <div class="card" id="examsPageList"></div>
     </main>
 
-    <!-- NOTIFICATIONS -->
+    <!-- NOTIFICATIONS (أزرار تشغيل/إيقاف فقط بدون بلاكات تذكير أو أذكار) -->
     <main id="page-notifications" class="page">
-      <div class="sec-title" style="margin-top:0;">🔔 الإشعارات والتذكير اليومي</div>
+      <div class="sec-title" style="margin-top:0;">🔔 الإشعارات</div>
       <div class="card">
-        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#eff6ff;">🔔</div><div><div class="li-title">إشعارات المنصة</div><div class="li-sub">اختبارات جديدة وتنبيهات</div></div></div><label class="switch"><input type="checkbox" id="notifPlatformToggle" checked onchange="if(this.checked) enablePrayerNotifications()"><span class="slider"></span></label></div>
-        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#ecfdf5;">🕌</div><div><div class="li-title">منبّه الأذان (محمد مروان القصاص)</div><div class="li-sub">تنبيه صوتي وإشعار عند دخول وقت كل صلاة</div></div></div><label class="switch"><input type="checkbox" id="adhanAlarmToggle" checked onchange="saveAdhanSetting(this.checked)"><span class="slider"></span></label></div>
-        <div class="list-item"><div class="li-left"><div class="li-icon" style="background:#fef3c7;">⏰</div><div><div class="li-title">تذكير يومي بالدراسة (18:00)</div></div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+        <div class="list-item">
+          <div class="li-left">
+            <div class="li-icon" style="background:#eff6ff;">🔔</div>
+            <div><div class="li-title">إشعارات المنصة</div><div class="li-sub">تشغيل أو إيقاف تنبيهات المنصة</div></div>
+          </div>
+          <label class="switch"><input type="checkbox" id="notifPlatformToggle" checked onchange="togglePlatformNotifications(this.checked)"><span class="slider"></span></label>
+        </div>
+        <div class="list-item">
+          <div class="li-left">
+            <div class="li-icon" style="background:#ecfdf5;">🕌</div>
+            <div><div class="li-title">إشعارات الصلوات والأذان</div><div class="li-sub">تشغيل أو إيقاف تنبيهات أوقات الصلاة</div></div>
+          </div>
+          <label class="switch"><input type="checkbox" id="adhanAlarmToggle" checked onchange="saveAdhanSetting(this.checked)"><span class="slider"></span></label>
+        </div>
       </div>
-      <div class="card"><div class="li-title">💡 تذكير يومي</div><div class="li-sub">الوقت هو اليوم، والنتيجة تتبنى من دروك!</div></div>
-      <div class="card"><div class="li-title">🤲 أذكار المساء</div><div class="li-sub">«ربّ زدني علماً» — بالتوفيق في دراستك.</div></div>
     </main>
 
     <!-- PROFILE -->
@@ -518,8 +514,6 @@
         <span style="color:#16a34a;font-size:14px;font-weight:bold;">‹</span>
       </a>
 
-      <button onclick="logoutUser()" style="width:100%;margin-top:15px;padding:10px;background:#ef4444;color:#fff;border:none;border-radius:8px;font-weight:bold;">تسجيل الخروج</button>
-
       <div class="sec-title">🏅 أوسمتي وإنجازاتي <span id="achievementsHint">تُحدّث تلقائياً</span></div>
       <div class="card" style="padding:12px;">
         <div id="achievementsGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;">
@@ -548,7 +542,7 @@
       <div class="sec-title">⚙️ الإعدادات والتفضيلات</div>
       <div class="card">
         <div class="list-item" onclick="openPage('notifications')">
-          <div class="li-left"><div class="li-icon" style="background:#fee2e2;">🔔</div><div><div class="li-title">الإشعارات والتذكيرات</div><div class="li-sub">التذكير اليومي وأذكار التوفيق</div></div></div>
+          <div class="li-left"><div class="li-icon" style="background:#fee2e2;">🔔</div><div><div class="li-title">الإشعارات والتذكيرات</div><div class="li-sub">تشغيل أو إيقاف الإشعارات والأذان</div></div></div>
           <span class="li-val">إدارة ‹</span>
         </div>
         <div class="list-item">
@@ -557,13 +551,7 @@
         </div>
       </div>
 
-      <div class="sec-title">🛡️ الدعم والحساب</div>
-      <div class="card">
-        <div class="list-item" onclick="logoutUser()">
-          <div class="li-left"><div class="li-icon" style="background:#fee2e2;">🚪</div><div><div class="li-title" style="color:var(--red);">تسجيل الخروج</div><div class="li-sub">الخروج من حسابك الحالي</div></div></div>
-          <span class="li-val" style="color:var(--red);">‹</span>
-        </div>
-      </div>
+      <button onclick="logoutUser()" style="width:100%;margin-top:15px;margin-bottom:16px;padding:10px;background:#ef4444;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">تسجيل الخروج</button>
     </main>
 
     <!-- خطتي الدراسية -->
@@ -624,6 +612,17 @@
     <div style="display:flex;gap:6px;flex-shrink:0;">
       <button type="button" onclick="playAdhanQassas()" style="background:#10b981;color:#fff;border:none;border-radius:9px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;">▶ تشغيل</button>
       <button type="button" onclick="stopAdhanQassas()" style="background:#ef4444;color:#fff;border:none;border-radius:9px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;">⏹ إيقاف</button>
+    </div>
+  </div>
+
+  <!-- Reference Modal (المصطلحات / الشخصيات) -->
+  <div class="modal-overlay" id="refModal" onclick="if(event.target===this) closeReferenceModal()">
+    <div class="modal-box" style="max-height:82vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div id="refModalTitle" style="font-size:16px;font-weight:900;">المراجع</div>
+        <button type="button" onclick="closeReferenceModal()" style="background:#ef4444;color:#fff;border:none;border-radius:9px;padding:5px 12px;font-weight:800;cursor:pointer;">إغلاق ✕</button>
+      </div>
+      <div id="refModalBody"></div>
     </div>
   </div>
 
@@ -770,234 +769,268 @@
   <script>
     const DZ_CURRICULUM_BY_LEVEL = {
       '1AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 1 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [
-        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 1 ابتدائي' },
-        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 1 ابتدائي' },
-        { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — السنة 1 ابتدائي' },
-        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'كتاب التربية العلمية — السنة 1 ابتدائي' },
-        { name: 'التربية المدنية', coeff: 1, book: 'كتاب التربية المدنية — السنة 1 ابتدائي' }
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — السنة 1 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — السنة 1 ابتدائي' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — السنة 1 ابتدائي' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'ملخصات التربية العلمية — السنة 1 ابتدائي' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — السنة 1 ابتدائي' }
       ]}},
       '2AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 2 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [
-        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 2 ابتدائي' },
-        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 2 ابتدائي' },
-        { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — السنة 2 ابتدائي' },
-        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'كتاب التربية العلمية — السنة 2 ابتدائي' },
-        { name: 'التربية المدنية', coeff: 1, book: 'كتاب التربية المدنية — السنة 2 ابتدائي' }
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — السنة 2 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — السنة 2 ابتدائي' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — السنة 2 ابتدائي' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'ملخصات التربية العلمية — السنة 2 ابتدائي' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — السنة 2 ابتدائي' }
       ]}},
       '3AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 3 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'], subjects: [
-        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 3 ابتدائي' },
-        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 3 ابتدائي' },
-        { name: 'اللغة الفرنسية', coeff: 2, book: 'Le livre de Français — 3AP' },
-        { name: 'التاريخ والجغرافيا', coeff: 1, book: 'كتاب التاريخ والجغرافيا — 3AP' },
-        { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — 3AP' },
-        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'كتاب التربية العلمية — 3AP' }
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — السنة 3 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — السنة 3 ابتدائي' },
+        { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 3AP' },
+        { name: 'التاريخ والجغرافيا', coeff: 1, book: 'ملخصات التاريخ والجغرافيا — 3AP' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 3AP' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'ملخصات التربية العلمية — 3AP' }
       ]}},
       '4AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 4 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'], subjects: [
-        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — السنة 4 ابتدائي' },
-        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — السنة 4 ابتدائي' },
-        { name: 'اللغة الفرنسية', coeff: 2, book: 'Le livre de Français — 4AP' },
-        { name: 'اللغة الإنجليزية', coeff: 1, book: 'My Book of English — 4AP' },
-        { name: 'التاريخ والجغرافيا', coeff: 1, book: 'كتاب التاريخ والجغرافيا — 4AP' },
-        { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — 4AP' },
-        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'كتاب التربية العلمية — 4AP' }
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — السنة 4 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — السنة 4 ابتدائي' },
+        { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 4AP' },
+        { name: 'اللغة الإنجليزية', coeff: 1, book: 'English Notes — 4AP' },
+        { name: 'التاريخ والجغرافيا', coeff: 1, book: 'ملخصات التاريخ والجغرافيا — 4AP' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 4AP' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'ملخصات التربية العلمية — 4AP' }
       ]}},
       '5AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 5 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'], subjects: [
-        { name: 'اللغة العربية', coeff: 4, book: 'الكتاب المدرسي للغة العربية — السنة 5 ابتدائي' },
-        { name: 'الرياضيات', coeff: 4, book: 'الكتاب المدرسي للرياضيات — السنة 5 ابتدائي' },
-        { name: 'اللغة الفرنسية', coeff: 2, book: 'Le livre de Français — 5AP' },
-        { name: 'اللغة الإنجليزية', coeff: 2, book: 'My Book of English — 5AP' },
-        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 5AP' },
-        { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — 5AP' },
-        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'كتاب التربية العلمية — 5AP' }
+        { name: 'اللغة العربية', coeff: 4, book: 'ملخصات اللغة العربية — السنة 5 ابتدائي' },
+        { name: 'الرياضيات', coeff: 4, book: 'ملخصات الرياضيات — السنة 5 ابتدائي' },
+        { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 5AP' },
+        { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 5AP' },
+        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 5AP' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 5AP' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'ملخصات التربية العلمية — 5AP' }
       ]}},
       '1AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 1 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'العلوم الطبيعية'], subjects: [
-        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — 1 متوسط' },
-        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — 1 متوسط' },
-        { name: 'العلوم الطبيعية', coeff: 2, book: 'كتاب علوم الطبيعة والحياة — 1 متوسط' },
-        { name: 'الفيزياء', coeff: 2, book: 'كتاب العلوم الفيزيائية — 1 متوسط' },
-        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 1 متوسط' },
-        { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — 1 متوسط' },
-        { name: 'التربية المدنية', coeff: 1, book: 'كتاب التربية المدنية — 1 متوسط' },
-        { name: 'الفرنسية', coeff: 2, book: 'Français — 1AM' },
-        { name: 'الإنجليزية', coeff: 1, book: 'English — 1AM' }
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 1 متوسط' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 1 متوسط' },
+        { name: 'العلوم الطبيعية', coeff: 2, book: 'ملخصات علوم الطبيعة والحياة — 1 متوسط' },
+        { name: 'الفيزياء', coeff: 2, book: 'ملخصات العلوم الفيزيائية — 1 متوسط' },
+        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 1 متوسط' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 1 متوسط' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — 1 متوسط' },
+        { name: 'الفرنسية', coeff: 2, book: 'Résumés Français — 1AM' },
+        { name: 'الإنجليزية', coeff: 1, book: 'English Summaries — 1AM' }
       ]}},
       '2AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 2 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'الفيزياء'], subjects: [
-        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — 2 متوسط' },
-        { name: 'الرياضيات', coeff: 3, book: 'الكتاب المدرسي للرياضيات — 2 متوسط' },
-        { name: 'الفيزياء', coeff: 2, book: 'كتاب العلوم الفيزيائية — 2 متوسط' },
-        { name: 'العلوم الطبيعية', coeff: 2, book: 'كتاب علوم الطبيعة والحياة — 2 متوسط' },
-        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 2 متوسط' },
-        { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — 2 متوسط' },
-        { name: 'التربية المدنية', coeff: 1, book: 'كتاب التربية المدنية — 2 متوسط' },
-        { name: 'الفرنسية', coeff: 2, book: 'Français — 2AM' },
-        { name: 'الإنجليزية', coeff: 2, book: 'English — 2AM' }
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 2 متوسط' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 2 متوسط' },
+        { name: 'الفيزياء', coeff: 2, book: 'ملخصات العلوم الفيزيائية — 2 متوسط' },
+        { name: 'العلوم الطبيعية', coeff: 2, book: 'ملخصات علوم الطبيعة والحياة — 2 متوسط' },
+        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2 متوسط' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 2 متوسط' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — 2 متوسط' },
+        { name: 'الفرنسية', coeff: 2, book: 'Résumés Français — 2AM' },
+        { name: 'الإنجليزية', coeff: 2, book: 'English Summaries — 2AM' }
       ]}},
       '3AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 3 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'], subjects: [
-        { name: 'الرياضيات', coeff: 4, book: 'الكتاب المدرسي للرياضيات — 3 متوسط' },
-        { name: 'اللغة العربية', coeff: 3, book: 'الكتاب المدرسي للغة العربية — 3 متوسط' },
-        { name: 'الفيزياء', coeff: 3, book: 'كتاب العلوم الفيزيائية — 3 متوسط' },
-        { name: 'العلوم الطبيعية', coeff: 2, book: 'كتاب علوم الطبيعة والحياة — 3 متوسط' },
-        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 3 متوسط' },
-        { name: 'التربية الإسلامية', coeff: 1, book: 'كتاب التربية الإسلامية — 3 متوسط' },
-        { name: 'التربية المدنية', coeff: 1, book: 'كتاب التربية المدنية — 3 متوسط' },
-        { name: 'الفرنسية', coeff: 2, book: 'Français — 3AM' },
-        { name: 'الإنجليزية', coeff: 2, book: 'English — 3AM' }
+        { name: 'الرياضيات', coeff: 4, book: 'ملخصات الرياضيات — 3 متوسط' },
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 3 متوسط' },
+        { name: 'الفيزياء', coeff: 3, book: 'ملخصات العلوم الفيزيائية — 3 متوسط' },
+        { name: 'العلوم الطبيعية', coeff: 2, book: 'ملخصات علوم الطبيعة والحياة — 3 متوسط' },
+        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 3 متوسط' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 3 متوسط' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — 3 متوسط' },
+        { name: 'الفرنسية', coeff: 2, book: 'Résumés Français — 3AM' },
+        { name: 'الإنجليزية', coeff: 2, book: 'English Summaries — 3AM' }
       ]}},
       '4AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'شهادة التعليم المتوسط BEM 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'], subjects: [
-        { name: 'الرياضيات', coeff: 5, book: 'الكتاب المدرسي للرياضيات — BEM' },
-        { name: 'اللغة العربية', coeff: 5, book: 'الكتاب المدرسي للغة العربية — BEM' },
-        { name: 'الفيزياء', coeff: 3, book: 'كتاب العلوم الفيزيائية — BEM' },
-        { name: 'العلوم الطبيعية', coeff: 3, book: 'كتاب علوم الطبيعة والحياة — BEM' },
-        { name: 'التاريخ والجغرافيا', coeff: 3, book: 'كتاب التاريخ والجغرافيا — BEM' },
-        { name: 'التربية الإسلامية', coeff: 2, book: 'كتاب التربية الإسلامية — BEM' },
-        { name: 'التربية المدنية', coeff: 1, book: 'كتاب التربية المدنية — BEM' },
-        { name: 'الفرنسية', coeff: 2, book: 'Français — BEM' },
-        { name: 'الإنجليزية', coeff: 2, book: 'English — BEM' }
+        { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BEM' },
+        { name: 'اللغة العربية', coeff: 5, book: 'ملخصات اللغة العربية — BEM' },
+        { name: 'الفيزياء', coeff: 3, book: 'ملخصات العلوم الفيزيائية — BEM' },
+        { name: 'العلوم الطبيعية', coeff: 3, book: 'ملخصات علوم الطبيعة والحياة — BEM' },
+        { name: 'التاريخ والجغرافيا', coeff: 3, book: 'ملخصات التاريخ والجغرافيا — BEM' },
+        { name: 'التربية الإسلامية', coeff: 2, book: 'ملخصات التربية الإسلامية — BEM' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — BEM' },
+        { name: 'الفرنسية', coeff: 2, book: 'Résumés Français — BEM' },
+        { name: 'الإنجليزية', coeff: 2, book: 'English Summaries — BEM' }
       ]}},
       '1AS': {
         'جذع مشترك آداب': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية وآدابها', 'التاريخ والجغرافيا', 'اللغة الفرنسية'], subjects: [
-          { name: 'اللغة العربية وآدابها', coeff: 4, book: 'كتاب الأدب العربي — 1 ثانوي آداب' },
-          { name: 'التاريخ والجغرافيا', coeff: 3, book: 'كتاب التاريخ والجغرافيا — 1 ثانوي' },
-          { name: 'اللغة الفرنسية', coeff: 3, book: 'Français — 1AS Lettres' },
-          { name: 'الرياضيات', coeff: 3, book: 'كتاب الرياضيات — 1 ثانوي آداب' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — 1AS' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'كتاب العلوم الإسلامية — 1 ثانوي' },
-          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'كتاب العلوم الطبيعية — 1 ثانوي آداب' },
-          { name: 'العلوم الفيزيائية', coeff: 2, book: 'كتاب الفيزياء — 1 ثانوي آداب' }
+          { name: 'اللغة العربية وآدابها', coeff: 4, book: 'ملخصات الأدب العربي — 1 ثانوي آداب' },
+          { name: 'التاريخ والجغرافيا', coeff: 3, book: 'ملخصات التاريخ والجغرافيا — 1 ثانوي' },
+          { name: 'اللغة الفرنسية', coeff: 3, book: 'Résumés Français — 1AS' },
+          { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 1 ثانوي آداب' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 1AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 1 ثانوي' },
+          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'ملخصات العلوم الطبيعية — 1 ثانوي' },
+          { name: 'العلوم الفيزيائية', coeff: 2, book: 'ملخصات الفيزياء — 1 ثانوي' }
         ]},
         'جذع مشترك علوم وتكنولوجيا': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية', 'علوم الطبيعة والحياة'], subjects: [
-          { name: 'الرياضيات', coeff: 5, book: 'كتاب الرياضيات — 1 ثانوي علوم' },
-          { name: 'العلوم الفيزيائية', coeff: 4, book: 'كتاب الفيزياء — 1 ثانوي علوم' },
-          { name: 'علوم الطبيعة والحياة', coeff: 4, book: 'كتاب العلوم الطبيعية — 1 ثانوي علوم' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'كتاب الأدب العربي — 1 ثانوي' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 1 ثانوي' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'كتاب العلوم الإسلامية — 1 ثانوي' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Français — 1AS' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — 1AS' }
+          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 1 ثانوي علوم' },
+          { name: 'العلوم الفيزيائية', coeff: 4, book: 'ملخصات الفيزياء — 1 ثانوي علوم' },
+          { name: 'علوم الطبيعة والحياة', coeff: 4, book: 'ملخصات العلوم الطبيعية — 1 ثانوي علوم' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات الأدب العربي — 1 ثانوي' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 1 ثانوي' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 1 ثانوي' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 1AS' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 1AS' }
         ]}
       },
       '2AS': {
         'آداب وفلسفة': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [
-          { name: 'الفلسفة', coeff: 5, book: 'كتاب الفلسفة — 2 ثانوي آداب وفلسفة' },
-          { name: 'اللغة العربية وآدابها', coeff: 5, book: 'كتاب الأدب العربي — 2 ثانوي' },
-          { name: 'التاريخ والجغرافيا', coeff: 4, book: 'كتاب التاريخ والجغرافيا — 2 ثانوي' },
-          { name: 'اللغة الفرنسية', coeff: 3, book: 'Français — 2AS' },
-          { name: 'اللغة الإنجليزية', coeff: 3, book: 'English — 2AS' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'كتاب العلوم الإسلامية — 2 ثانوي' },
-          { name: 'الرياضيات', coeff: 2, book: 'كتاب الرياضيات — 2 ثانوي' }
+          { name: 'الفلسفة', coeff: 5, book: 'ملخصات الفلسفة — 2 ثانوي آداب وفلسفة' },
+          { name: 'اللغة العربية وآدابها', coeff: 5, book: 'ملخصات الأدب العربي — 2 ثانوي' },
+          { name: 'التاريخ والجغرافيا', coeff: 4, book: 'ملخصات التاريخ والجغرافيا — 2 ثانوي' },
+          { name: 'اللغة الفرنسية', coeff: 3, book: 'Résumés Français — 2AS' },
+          { name: 'اللغة الإنجليزية', coeff: 3, book: 'English Notes — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2 ثانوي' },
+          { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — 2 ثانوي' }
         ]},
         'علوم تجريبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [
-          { name: 'علوم الطبيعة والحياة', coeff: 5, book: 'كتاب العلوم الطبيعية — 2AS علوم' },
-          { name: 'العلوم الفيزيائية', coeff: 5, book: 'كتاب الفيزياء — 2AS علوم' },
-          { name: 'الرياضيات', coeff: 5, book: 'كتاب الرياضيات — 2AS علوم' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'كتاب الأدب العربي — 2AS' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 2AS' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'كتاب العلوم الإسلامية — 2AS' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Français — 2AS' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — 2AS' }
+          { name: 'علوم الطبيعة والحياة', coeff: 5, book: 'ملخصات العلوم الطبيعية — 2AS علوم' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS علوم' },
+          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 2AS علوم' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات الأدب العربي — 2AS' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
         ]},
         'تسيير واقتصاد': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
-          { name: 'التسيير المحاسبي والمالي', coeff: 5, book: 'كتاب التسيير المحاسبي والمالي — 2AS' },
-          { name: 'الاقتصاد والمناجمنت', coeff: 4, book: 'كتاب الاقتصاد والمناجمنت — 2AS' },
-          { name: 'الرياضيات', coeff: 3, book: 'كتاب الرياضيات — 2AS تسيير' },
-          { name: 'اللغة العربية وآدابها', coeff: 2, book: 'كتاب اللغة العربية وآدابها — 2AS' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 2AS' },
-          { name: 'القانون', coeff: 2, book: 'كتاب القانون — 2AS تسيير واقتصاد' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Français — 2AS' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — 2AS' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'كتاب العلوم الإسلامية — 2AS' }
+          { name: 'التسيير المحاسبي والمالي', coeff: 5, book: 'ملخصات التسيير المحاسبي والمالي — 2AS' },
+          { name: 'الاقتصاد والمناجمنت', coeff: 4, book: 'ملخصات الاقتصاد والمناجمنت — 2AS' },
+          { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 2AS تسيير' },
+          { name: 'اللغة العربية وآدابها', coeff: 2, book: 'ملخصات اللغة العربية وآدابها — 2AS' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
+          { name: 'القانون', coeff: 2, book: 'ملخصات القانون — 2AS تسيير واقتصاد' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' }
         ]},
         'رياضيات': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
-          { name: 'الرياضيات', coeff: 6, book: 'كتاب الرياضيات — 2AS رياضيات' },
-          { name: 'العلوم الفيزيائية', coeff: 5, book: 'كتاب الفيزياء — 2AS رياضيات' },
-          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'كتاب العلوم الطبيعية — 2AS' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'كتاب الأدب العربي — 2AS' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 2AS' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'كتاب العلوم الإسلامية — 2AS' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Français — 2AS' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — 2AS' }
+          { name: 'الرياضيات', coeff: 6, book: 'ملخصات الرياضيات — 2AS رياضيات' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS رياضيات' },
+          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'ملخصات العلوم الطبيعية — 2AS' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات الأدب العربي — 2AS' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
         ]},
         'تقني رياضي': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
-          { name: 'التكنولوجيا / الهندسة', coeff: 6, book: 'كتاب الهندسة — 2AS تقني رياضي' },
-          { name: 'الرياضيات', coeff: 5, book: 'كتاب الرياضيات — 2AS تقني رياضي' },
-          { name: 'العلوم الفيزيائية', coeff: 5, book: 'كتاب الفيزياء — 2AS تقني رياضي' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'كتاب الأدب العربي — 2AS' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 2AS' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'كتاب العلوم الإسلامية — 2AS' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Français — 2AS' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — 2AS' }
+          { name: 'التكنولوجيا / الهندسة', coeff: 6, book: 'ملخصات الهندسة — 2AS تقني رياضي' },
+          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 2AS تقني رياضي' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS تقني رياضي' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات الأدب العربي — 2AS' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
         ]},
         'لغات أجنبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
-          { name: 'اللغة الإنجليزية', coeff: 5, book: 'English — 2AS Languages' },
-          { name: 'اللغة الفرنسية', coeff: 5, book: 'Français — 2AS Languages' },
-          { name: 'اللغة العربية وآدابها', coeff: 4, book: 'كتاب الأدب العربي — 2AS' },
-          { name: 'اللغة الأجنبية الثالثة', coeff: 4, book: 'اللغة الأجنبية الثالثة — 2AS' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'كتاب التاريخ والجغرافيا — 2AS' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'كتاب العلوم الإسلامية — 2AS' },
-          { name: 'الرياضيات', coeff: 2, book: 'كتاب الرياضيات — 2AS' }
+          { name: 'اللغة الإنجليزية', coeff: 5, book: 'English Notes — 2AS Languages' },
+          { name: 'اللغة الفرنسية', coeff: 5, book: 'Résumés Français — 2AS Languages' },
+          { name: 'اللغة العربية وآدابها', coeff: 4, book: 'ملخصات الأدب العربي — 2AS' },
+          { name: 'اللغة الأجنبية الثالثة', coeff: 4, book: 'ملخصات اللغة الأجنبية الثالثة — 2AS' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
+          { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — 2AS' }
         ]}
       },
       '3AS': {
         'آداب وفلسفة': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [
-          { name: 'الفلسفة', coeff: 6, book: 'مقالات وملخصات الفلسفة — BAC' },
-          { name: 'اللغة العربية وآدابها', coeff: 6, book: 'الأدب العربي والبلاغة — BAC' },
-          { name: 'التاريخ والجغرافيا', coeff: 4, book: 'التاريخ والجغرافيا — BAC' },
-          { name: 'اللغة الفرنسية', coeff: 3, book: 'Français — BAC' },
-          { name: 'اللغة الإنجليزية', coeff: 3, book: 'English — BAC' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'العلوم الإسلامية — BAC' },
-          { name: 'الرياضيات', coeff: 2, book: 'الرياضيات — BAC آداب' }
+          { name: 'الفلسفة', coeff: 6, book: 'ملخصات الفلسفة — BAC' },
+          { name: 'اللغة العربية وآدابها', coeff: 6, book: 'ملخصات الأدب العربي والبلاغة — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 4, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'اللغة الفرنسية', coeff: 3, book: 'Résumés Français — BAC' },
+          { name: 'اللغة الإنجليزية', coeff: 3, book: 'English Notes — BAC' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — BAC آداب' }
         ]},
         'علوم تجريبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [
-          { name: 'علوم الطبيعة والحياة', coeff: 6, book: 'علوم الطبيعة والحياة — BAC' },
-          { name: 'العلوم الفيزيائية', coeff: 5, book: 'العلوم الفيزيائية — BAC' },
-          { name: 'الرياضيات', coeff: 5, book: 'الرياضيات — BAC' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'اللغة العربية وآدابها — BAC' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'التاريخ والجغرافيا — BAC' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'العلوم الإسلامية — BAC' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Français — BAC' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — BAC' }
+          { name: 'علوم الطبيعة والحياة', coeff: 6, book: 'ملخصات علوم الطبيعة والحياة — BAC' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات العلوم الفيزيائية — BAC' },
+          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BAC' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات اللغة العربية وآدابها — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
         ]},
         'تسيير واقتصاد': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
-          { name: 'التسيير المحاسبي والمالي', coeff: 6, book: 'التسيير المحاسبي — BAC' },
-          { name: 'الاقتصاد والمناجمنت', coeff: 5, book: 'الاقتصاد والمناجمنت — BAC' },
-          { name: 'الرياضيات', coeff: 5, book: 'الرياضيات — BAC' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'اللغة العربية وآدابها — BAC' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'التاريخ والجغرافيا — BAC' },
-          { name: 'القانون', coeff: 2, book: 'القانون — BAC تسيير واقتصاد' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'العلوم الإسلامية — BAC' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Français — BAC' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — BAC' }
+          { name: 'التسيير المحاسبي والمالي', coeff: 6, book: 'ملخصات التسيير المحاسبي — BAC' },
+          { name: 'الاقتصاد والمناجمنت', coeff: 5, book: 'ملخصات الاقتصاد والمناجمنت — BAC' },
+          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BAC' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات اللغة العربية وآدابها — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'القانون', coeff: 2, book: 'ملخصات القانون — BAC تسيير واقتصاد' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
         ]},
         'رياضيات': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
-          { name: 'الرياضيات', coeff: 7, book: 'الرياضيات — BAC رياضيات' },
-          { name: 'العلوم الفيزيائية', coeff: 6, book: 'الفيزياء — BAC رياضيات' },
-          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'العلوم الطبيعية — BAC رياضيات' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'اللغة العربية وآدابها — BAC' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'التاريخ والجغرافيا — BAC' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'العلوم الإسلامية — BAC' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Français — BAC' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — BAC' }
+          { name: 'الرياضيات', coeff: 7, book: 'ملخصات الرياضيات — BAC رياضيات' },
+          { name: 'العلوم الفيزيائية', coeff: 6, book: 'ملخصات الفيزياء — BAC رياضيات' },
+          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'ملخصات العلوم الطبيعية — BAC رياضيات' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات اللغة العربية وآدابها — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
         ]},
         'تقني رياضي': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
-          { name: 'التكنولوجيا / الهندسة', coeff: 7, book: 'الهندسة — BAC تقني رياضي' },
-          { name: 'الرياضيات', coeff: 6, book: 'الرياضيات — BAC تقني رياضي' },
-          { name: 'العلوم الفيزيائية', coeff: 6, book: 'الفيزياء — BAC تقني رياضي' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'اللغة العربية وآدابها — BAC' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'التاريخ والجغرافيا — BAC' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'العلوم الإسلامية — BAC' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Français — BAC' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English — BAC' }
+          { name: 'التكنولوجيا / الهندسة', coeff: 7, book: 'ملخصات الهندسة — BAC تقني رياضي' },
+          { name: 'الرياضيات', coeff: 6, book: 'ملخصات الرياضيات — BAC تقني رياضي' },
+          { name: 'العلوم الفيزيائية', coeff: 6, book: 'ملخصات الفيزياء — BAC تقني رياضي' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات اللغة العربية وآدابها — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
         ]},
         'لغات أجنبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
-          { name: 'اللغة الإنجليزية', coeff: 5, book: 'English — BAC Languages' },
-          { name: 'اللغة الفرنسية', coeff: 5, book: 'Français — BAC Languages' },
-          { name: 'اللغة العربية وآدابها', coeff: 5, book: 'الأدب العربي — BAC Languages' },
-          { name: 'اللغة الأجنبية الثالثة', coeff: 5, book: 'اللغة الأجنبية الثالثة — BAC' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'التاريخ والجغرافيا — BAC' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'العلوم الإسلامية — BAC' },
-          { name: 'الرياضيات', coeff: 2, book: 'الرياضيات — BAC لغات' }
+          { name: 'اللغة الإنجليزية', coeff: 5, book: 'English Notes — BAC Languages' },
+          { name: 'اللغة الفرنسية', coeff: 5, book: 'Résumés Français — BAC Languages' },
+          { name: 'اللغة العربية وآدابها', coeff: 5, book: 'ملخصات الأدب العربي — BAC Languages' },
+          { name: 'اللغة الأجنبية الثالثة', coeff: 5, book: 'ملخصات اللغة الأجنبية الثالثة — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — BAC لغات' }
         ]}
       }
     };
+
+    // ===== 58 ولاية جزائرية =====
+    const ALGERIA_58_WILAYAS = [
+      ['01', 'أدرار', 27.8743, -0.2939], ['02', 'الشلف', 36.1653, 1.3345], ['03', 'الأغواط', 33.8000, 2.8651],
+      ['04', 'أم البواقي', 35.8754, 7.1135], ['05', 'باتنة', 35.5559, 6.1741], ['06', 'بجاية', 36.7509, 5.0567],
+      ['07', 'بسكرة', 34.8504, 5.7280], ['08', 'بشار', 31.6167, -2.2167], ['09', 'البليدة', 36.4703, 2.8277],
+      ['10', 'البويرة', 36.3749, 3.9020], ['11', 'تمنراست', 22.7850, 5.5228], ['12', 'تبسة', 35.4042, 8.1242],
+      ['13', 'تلمسان', 34.8828, -1.3167], ['14', 'تيارت', 35.3769, 1.3159], ['15', 'تيزي وزو', 36.7169, 4.0497],
+      ['16', 'الجزائر', 36.7538, 3.0588], ['17', 'الجلفة', 34.6728, 3.2630], ['18', 'جيجل', 36.8206, 5.7667],
+      ['19', 'سطيف', 36.1911, 5.4137], ['20', 'سعيدة', 34.8303, 0.1517], ['21', 'سكيكدة', 36.8667, 6.9000],
+      ['22', 'سيدي بلعباس', 35.2015, -0.6414], ['23', 'عنابة', 36.9000, 7.7667], ['24', 'قالمة', 36.4621, 7.4331],
+      ['25', 'قسنطينة', 36.3650, 6.6147], ['26', 'المدية', 36.2675, 2.7500], ['27', 'مستغانم', 35.9311, 0.0892],
+      ['28', 'المسيلة', 35.7058, 4.5419], ['29', 'معسكر', 35.3966, 0.1403], ['30', 'ورقلة', 31.9493, 5.3250],
+      ['31', 'وهران', 35.6971, -0.6308], ['32', 'البيض', 33.6831, 1.0193], ['33', 'إليزي', 26.4833, 8.4667],
+      ['34', 'برج بوعريريج', 36.0736, 4.7606], ['35', 'بومرداس', 36.7664, 3.4772], ['36', 'الطارف', 36.7672, 8.3138],
+      ['37', 'تندوف', 27.6711, -8.1474], ['38', 'تيسمسيلت', 35.6072, 1.8111], ['39', 'الوادي', 33.3565, 6.8632],
+      ['40', 'خنشلة', 35.4358, 7.1433], ['41', 'سوق أهراس', 36.2864, 7.9511], ['42', 'تيبازة', 36.5892, 2.4475],
+      ['43', 'ميلة', 36.4503, 6.2644], ['44', 'عين الدفلى', 36.2642, 1.9661], ['45', 'النعامة', 33.2667, -0.3167],
+      ['46', 'عين تموشنت', 35.2975, -1.1400], ['47', 'غرداية', 32.6500, 3.6700], ['48', 'غليزان', 35.7373, 0.5559],
+      ['49', 'تيميمون', 29.2631, 0.2310], ['50', 'برج باجي مختار', 21.3267, 0.9539], ['51', 'أولاد جلال', 34.4167, 5.0667],
+      ['52', 'بني عباس', 30.1333, -2.1667], ['53', 'عين صالح', 27.1936, 2.4828], ['54', 'عين قزام', 19.5667, 5.7667],
+      ['55', 'تقرت', 33.1075, 6.0639], ['56', 'جانت', 24.5542, 9.4847], ['57', 'المغير', 33.9500, 5.9167],
+      ['58', 'المنيعة', 30.5792, 2.8792]
+    ];
+
+    function populateAlgeria58Wilayas() {
+      const sel = document.getElementById('prayerWilayaSelect');
+      if (!sel) return;
+      const opts = ['<option value="">اختر ولايتك (58 ولاية)...</option>']
+        .concat(ALGERIA_58_WILAYAS.map(([code, name, lat, lon]) =>
+          `<option value="${lat},${lon},${code} - ${name}">${code} - ${name}</option>`
+        ));
+      sel.innerHTML = opts.join('');
+    }
 
     function saveStudentTrack(level, stream) {
       const safeLevel = (level || '1AM').trim();
@@ -1006,43 +1039,21 @@
       localStorage.setItem('dz_stream', safeStream);
       localStorage.setItem('dz_student_level', safeLevel);
       localStorage.setItem('dz_student_stream', safeStream);
-      window.currentUser = Object.assign({}, window.currentUser || {}, {
-        level: safeLevel,
-        stream: safeStream
-      });
+      window.currentUser = Object.assign({}, window.currentUser || {}, { level: safeLevel, stream: safeStream });
     }
 
     function getStudentCurriculum() {
       const meta = (window.currentUser && window.currentUser.user_metadata) || {};
-      const level =
-        (window.currentUser && window.currentUser.level) ||
-        meta.level ||
-        localStorage.getItem('dz_student_level') ||
-        localStorage.getItem('dz_level') ||
-        '2AS';
-      const rawStream =
-        (window.currentUser && window.currentUser.stream) ||
-        meta.stream ||
-        localStorage.getItem('dz_student_stream') ||
-        localStorage.getItem('dz_stream') ||
-        '';
+      const level = (window.currentUser && window.currentUser.level) || meta.level || localStorage.getItem('dz_student_level') || localStorage.getItem('dz_level') || '2AS';
+      const rawStream = (window.currentUser && window.currentUser.stream) || meta.stream || localStorage.getItem('dz_student_stream') || localStorage.getItem('dz_stream') || '';
       const levelMap = DZ_CURRICULUM_BY_LEVEL[level] || {};
       const streamKeys = Object.keys(levelMap);
       let matchedStream = '';
-      if (rawStream && levelMap[rawStream]) {
-        matchedStream = rawStream;
-      } else if (rawStream) {
-        matchedStream = streamKeys.find(k => k.includes(rawStream) || rawStream.includes(k)) || '';
-      }
-      if (!matchedStream && streamKeys.length) {
-        matchedStream = streamKeys[0];
-      }
+      if (rawStream && levelMap[rawStream]) matchedStream = rawStream;
+      else if (rawStream) matchedStream = streamKeys.find(k => k.includes(rawStream) || rawStream.includes(k)) || '';
+      if (!matchedStream && streamKeys.length) matchedStream = streamKeys[0];
       const entry = (matchedStream && levelMap[matchedStream]) || {};
-      return {
-        level,
-        stream: matchedStream,
-        subjects: entry.subjects || []
-      };
+      return { level, stream: matchedStream, subjects: entry.subjects || [] };
     }
 
     function closeExamsModal() {
@@ -1064,87 +1075,125 @@
       const titleEl = document.getElementById('examsModalTitle');
       const listEl = document.getElementById('examsList');
       if (!modal || !listEl) return;
-
-      const label =
-        level === '3AS' ? 'مواضيع الباك' :
-        level === '4AM' ? 'مواضيع BEM' :
-        'سوجيات الاختبارات';
-
-      if (titleEl) {
-        titleEl.textContent = `${label} — ${level}${stream ? ' · ' + stream : ''}`;
-      }
-
+      const label = level === '3AS' ? 'مواضيع الباك' : level === '4AM' ? 'مواضيع BEM' : 'سوجيات الاختبارات';
+      if (titleEl) titleEl.textContent = `${label} — ${level}${stream ? ' · ' + stream : ''}`;
       listEl.innerHTML = subjects.length
-        ? subjects.map(s => {
-            const safeName = s.name.replace(/'/g, "\\'");
-            return `
-              <div class="exam-item" data-subject="${s.name}" onclick="openSubjectExams('${safeName}')">
-                <strong>${s.name}</strong>
-                <span>معامل ${s.coeff}</span>
-              </div>
-            `;
-          }).join('')
+        ? subjects.map(s => `<div class="exam-item" data-subject="${s.name}" onclick="openSubjectExams('${s.name.replace(/'/g, "\\'")}')"><strong>${s.name}</strong><span>معامل ${s.coeff}</span></div>`).join('')
         : '<p>لا توجد مواد مسجلة لهذا المستوى أو الشعبة.</p>';
-
       modal.classList.add('show');
       modal.style.display = 'flex';
     }
 
-    // ===== الصلوات الخمس + تحديد الموقع (GPS -> IP -> ولاية) + أذان القصاص =====
-    const ADHAN_SOURCES = ['./MzkQR4_QiZY.mp3', '/MzkQR4_QiZY.mp3'];
+    // ===== المصطلحات والشخصيات حسب الشعبة والسنة =====
+    const TERMS_DATA = {
+      'الفلسفة': [
+        ['الجدلية', 'منهج يقوم على التقابل بين قضية ونقيضها للوصول إلى تركيب أو تجاوز.'],
+        ['الاستقصاء بالرفع', 'إثبات صحة قضية فلسفية والدفاع عنها ضد خصومها.'],
+        ['الشعور', 'إدراك الذات لأحوالها وأفعالها إدراكاً مباشراً.'],
+        ['اللاشعور', 'مخزون نفسي يضم الرغبات المكبوتة المؤثرة في السلوك.']
+      ],
+      'التاريخ والجغرافيا': [
+        ['الحرب الباردة', 'صراع إيديولوجي وسياسي واقتصادي بين المعسكرين الشرقي والغربي دون مواجهة عسكرية مباشرة.'],
+        ['القطبية الثنائية', 'نظام دولي تهيمن عليه قوتان عظميان (الولايات المتحدة والاتحاد السوفياتي).'],
+        ['التنمية المستدامة', 'تلبية حاجات الحاضر دون المساس بقدرة الأجيال القادمة.']
+      ],
+      'العلوم الإسلامية': [
+        ['الميراث', 'انتقال مال المتوفى وحقوقه إلى ورثته الشرعيين.'],
+        ['الوقف', 'تحبيس الأصل وتسبيل المنفعة في سبيل الله.'],
+        ['الربا', 'كل زيادة مشروطة لا يقابلها عوض في عقد المعاوضة.']
+      ]
+    };
+
+    const FIGURES_DATA = {
+      'التاريخ والجغرافيا': [
+        ['مصطفي بن بولعيد', 'من مفجّري الثورة التحريرية وقائد المنطقة الأولى (الأوراس).'],
+        ['العربي بن مهيدي', 'أحد قادة الثورة الجزائرية ومهندس إضراب الثمانية أيام.'],
+        ['هاري ترومان', 'رئيس الولايات المتحدة الأمريكية وصاحب مبدأ ترومان (1947).'],
+        ['جوزيف ستالين', 'زعيم الاتحاد السوفياتي خلال الحرب العالمية الثانية وبداية الحرب الباردة.']
+      ],
+      'الفلسفة': [
+        ['رينيه ديكارت', 'رائد العقلانية الحديثة وصاحب «أنا أفكر إذن أنا موجود».'],
+        ['سيغموند فرويد', 'مؤسس مدرسة التحليل النفسي ومبرز دور اللاشعور.'],
+        ['أفلاطون', 'فيلسوف يوناني صاحب نظرية المثل.']
+      ]
+    };
+
+    function openReferenceModal(type) {
+      const spec = getStudentSpec();
+      const modal = document.getElementById('refModal');
+      const titleEl = document.getElementById('refModalTitle');
+      const bodyEl = document.getElementById('refModalBody');
+      if (!modal || !titleEl || !bodyEl) return;
+
+      if (type === 'terms') {
+        titleEl.textContent = `📘 المصطلحات — ${spec.level} · ${spec.stream}`;
+        const rows = [];
+        spec.subjects.forEach(s => {
+          const list = TERMS_DATA[s.name] || [[`مصطلح في ${s.name}`, `مفهوم أساسي مقرر في الفصل الثاني لمادة ${s.name}.`]];
+          list.forEach(([k, v]) => rows.push(`<div class="list-item"><div><div class="li-title">${k} <small style="color:var(--primary);">(${s.name})</small></div><div class="li-sub">${v}</div></div></div>`));
+        });
+        bodyEl.innerHTML = rows.join('');
+      } else {
+        titleEl.textContent = `🧑🏽‍🏫 الشخصيات — ${spec.level} · ${spec.stream}`;
+        const rows = [];
+        spec.subjects.forEach(s => {
+          const list = FIGURES_DATA[s.name] || [];
+          list.forEach(([k, v]) => rows.push(`<div class="list-item"><div><div class="li-title">${k} <small style="color:var(--primary);">(${s.name})</small></div><div class="li-sub">${v}</div></div></div>`));
+        });
+        bodyEl.innerHTML = rows.length
+          ? rows.join('')
+          : '<div class="li-sub">شخصيات الفصل الثاني لمواد شعبتك تُضاف تباعاً حسب المنهاج.</div>';
+      }
+      modal.classList.add('show');
+      modal.style.display = 'flex';
+    }
+
+    function closeReferenceModal() {
+      const modal = document.getElementById('refModal');
+      if (!modal) return;
+      modal.classList.remove('show');
+      modal.style.display = 'none';
+    }
+
+    // ===== الصلوات الخمس + 58 ولاية + أذان القصاص =====
+    const ADHAN_SOURCES = [
+      './MzkQR4_QiZY.mp3',
+      '/MzkQR4_QiZY.mp3',
+      'https://download.quranicaudio.com/adhan/adhan_makkah.mp3'
+    ];
     let adhanSourceIdx = 0;
     const adhanAudio = new Audio(ADHAN_SOURCES[0]);
     adhanAudio.preload = 'auto';
     let audioUnlocked = false;
     let adhanEnabled = localStorage.getItem('dz_adhan_enabled') !== 'false';
+    let platformNotifEnabled = localStorage.getItem('dz_platform_notif') !== 'false';
     let currentPrayerTimings = null;
     let firedPrayersToday = new Set();
     let lastPrayerDay = '';
 
-    const PRAYER_LABELS_AR = {
-      Fajr: 'الفجر',
-      Dhuhr: 'الظهر',
-      Asr: 'العصر',
-      Maghrib: 'المغرب',
-      Isha: 'العشاء'
-    };
+    const PRAYER_LABELS_AR = { Fajr: 'الفجر', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' };
 
     function unlockAdhanAudioOnce() {
       if (audioUnlocked) return;
       audioUnlocked = true;
       adhanAudio.muted = true;
       adhanAudio.play().then(() => {
-        adhanAudio.pause();
-        adhanAudio.currentTime = 0;
-        adhanAudio.muted = false;
-      }).catch(() => {
-        adhanAudio.muted = false;
-      });
+        adhanAudio.pause(); adhanAudio.currentTime = 0; adhanAudio.muted = false;
+      }).catch(() => { adhanAudio.muted = false; });
     }
     document.addEventListener('pointerdown', unlockAdhanAudioOnce, { once: true });
     document.addEventListener('keydown', unlockAdhanAudioOnce, { once: true });
-
-    function playFallbackChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-        gain.gain.setValueAtTime(0.12, ctx.currentTime);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 1.2);
-      } catch (_) {}
-    }
 
     function saveAdhanSetting(enabled) {
       adhanEnabled = Boolean(enabled);
       localStorage.setItem('dz_adhan_enabled', String(adhanEnabled));
       if (!adhanEnabled) stopAdhanQassas();
+    }
+
+    function togglePlatformNotifications(enabled) {
+      platformNotifEnabled = Boolean(enabled);
+      localStorage.setItem('dz_platform_notif', String(platformNotifEnabled));
+      if (platformNotifEnabled) enablePrayerNotifications();
     }
 
     function showAdhanBanner(prayerAr, extraMsg = '') {
@@ -1156,25 +1205,21 @@
       if (banner) banner.classList.add('show');
     }
 
-    function playAdhanQassas(prayerName = 'الصلاة') {
-      showAdhanBanner(prayerName, 'جاري تشغيل الأذان بصوت محمد مروان القصاص...');
+    function tryAdhanSource(index, prayerName) {
+      if (index >= ADHAN_SOURCES.length) {
+        showAdhanBanner(prayerName, 'تعذّر تشغيل الصوت — تأكد من رفع MzkQR4_QiZY.mp3 أو السماح بالصوت في المتصفح');
+        return;
+      }
       adhanAudio.pause();
       adhanAudio.currentTime = 0;
       adhanAudio.muted = false;
-      adhanAudio.src = ADHAN_SOURCES[adhanSourceIdx % ADHAN_SOURCES.length];
-      adhanAudio.play().catch(() => {
-        adhanSourceIdx++;
-        if (adhanSourceIdx < ADHAN_SOURCES.length * 2) {
-          adhanAudio.src = ADHAN_SOURCES[adhanSourceIdx % ADHAN_SOURCES.length];
-          adhanAudio.play().catch(() => {
-            playFallbackChime();
-            showAdhanBanner(prayerName, 'تعذّر تشغيل MzkQR4_QiZY.mp3 — تأكد من وجوده بجانب index.html ثم اضغط تشغيل');
-          });
-        } else {
-          playFallbackChime();
-          showAdhanBanner(prayerName, 'تعذّر تشغيل MzkQR4_QiZY.mp3 — اضغط ▶ تشغيل بعد التأكد من رفعه');
-        }
-      });
+      adhanAudio.src = ADHAN_SOURCES[index];
+      adhanAudio.play().catch(() => tryAdhanSource(index + 1, prayerName));
+    }
+
+    function playAdhanQassas(prayerName = 'الصلاة') {
+      showAdhanBanner(prayerName, 'جاري تشغيل الأذان...');
+      tryAdhanSource(adhanSourceIdx % ADHAN_SOURCES.length, prayerName);
     }
 
     function stopAdhanQassas() {
@@ -1185,12 +1230,8 @@
     }
 
     async function enablePrayerNotifications() {
-      if (!('Notification' in window)) {
-        return alert('المتصفح لا يدعم الإشعارات.');
-      }
-      if (Notification.permission === 'granted') {
-        return alert('الإشعارات مفعّلة بالفعل ✅');
-      }
+      if (!('Notification' in window)) return alert('المتصفح لا يدعم الإشعارات.');
+      if (Notification.permission === 'granted') return alert('الإشعارات مفعّلة بالفعل ✅');
       const perm = await Notification.requestPermission();
       alert(perm === 'granted' ? 'تم تفعيل الإشعارات بنجاح ✅' : 'لم يتم منح إذن الإشعارات.');
     }
@@ -1198,7 +1239,7 @@
     function triggerPrayerAdhanAlert(prayerAr) {
       const title = `حان وقت صلاة ${prayerAr}`;
       const body = 'الأذان بصوت الشيخ محمد مروان القصاص — DZ Academy';
-      if ('Notification' in window && Notification.permission === 'granted') {
+      if (platformNotifEnabled && 'Notification' in window && Notification.permission === 'granted') {
         try { new Notification(title, { body }); } catch (_) {}
       }
       if (adhanEnabled) playAdhanQassas(prayerAr);
@@ -1211,7 +1252,7 @@
       return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
     }
 
-    function renderPrayerTimesUI(timings, locationLabel = 'حسب موقعك') {
+    function renderPrayerTimesUI(timings, locationLabel = '16 - الجزائر') {
       currentPrayerTimings = timings;
       const grid = document.getElementById('prayerTimesGrid');
       const locEl = document.getElementById('prayerLocationLabel');
@@ -1229,9 +1270,7 @@
         const clean = (timings[k] || '--:--').slice(0, 5);
         const mins = parseTimeToMinutes(clean);
         if (!foundNext && mins !== null && mins > nowMins) {
-          nextKey = k;
-          nextTimeStr = clean;
-          foundNext = true;
+          nextKey = k; nextTimeStr = clean; foundNext = true;
         }
       }
 
@@ -1244,7 +1283,7 @@
       }
     }
 
-    async function fetchPrayerTimingsByCoords(lat, lon, label = 'موقعك الجغرافي') {
+    async function fetchPrayerTimingsByCoords(lat, lon, label = '16 - الجزائر') {
       const todayKey = new Date().toISOString().slice(0, 10);
       const cacheKey = `dz_timings_${todayKey}_${Number(lat).toFixed(2)}_${Number(lon).toFixed(2)}`;
       const cached = localStorage.getItem(cacheKey);
@@ -1265,6 +1304,16 @@
       }
     }
 
+    function findNearestAlgeriaWilaya(lat, lon) {
+      let best = ALGERIA_58_WILAYAS[15]; // 16 - الجزائر
+      let bestDist = Infinity;
+      for (const w of ALGERIA_58_WILAYAS) {
+        const d = Math.hypot(w[2] - lat, w[3] - lon);
+        if (d < bestDist) { bestDist = d; best = w; }
+      }
+      return best;
+    }
+
     function selectAlgeriaWilaya(val) {
       if (!val) return;
       const [lat, lon, name] = val.split(',');
@@ -1272,43 +1321,32 @@
       fetchPrayerTimingsByCoords(Number(lat), Number(lon), name).catch(() => {});
     }
 
-    async function fallbackLocationByIP(forceAlert = false) {
-      try {
-        const res = await fetch('https://get.geojs.io/v1/ip/geo.json');
-        const geo = await res.json();
-        if (geo && geo.latitude && geo.longitude) {
-          const label = geo.city || geo.region || 'موقع تقريبي';
-          localStorage.setItem('dz_last_geo', JSON.stringify({ lat: Number(geo.latitude), lon: Number(geo.longitude), label }));
-          await fetchPrayerTimingsByCoords(Number(geo.latitude), Number(geo.longitude), label);
-          if (forceAlert) alert(`تم تحديد الموقع تقريبياً: ${label} ✅`);
-          return;
-        }
-      } catch (_) {}
-
-      const saved = JSON.parse(localStorage.getItem('dz_last_geo') || 'null');
-      if (saved) {
-        fetchPrayerTimingsByCoords(saved.lat, saved.lon, saved.label || 'موقع محفوظ').catch(() => {});
-      } else {
-        fetchPrayerTimingsByCoords(36.7538, 3.0588, 'الجزائر (اختر ولايتك)').catch(() => {});
-      }
-      if (forceAlert) alert('تعذّر GPS — اختر ولايتك من القائمة لتحديث المواقيت.');
-    }
-
     function requestPrayerLocation(forceAlert = false) {
+      const saved = JSON.parse(localStorage.getItem('dz_last_geo') || 'null');
       if (!('geolocation' in navigator)) {
-        fallbackLocationByIP(forceAlert);
+        const fallback = saved || { lat: 36.7538, lon: 3.0588, label: '16 - الجزائر' };
+        fetchPrayerTimingsByCoords(fallback.lat, fallback.lon, fallback.label).catch(() => {});
+        if (forceAlert) alert('اختر ولايتك من القائمة (58 ولاية) لتحديث المواقيت.');
         return;
       }
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const lat = pos.coords.latitude;
           const lon = pos.coords.longitude;
-          localStorage.setItem('dz_last_geo', JSON.stringify({ lat, lon, label: 'موقعي GPS' }));
-          fetchPrayerTimingsByCoords(lat, lon, 'موقعي GPS').catch(() => fallbackLocationByIP(forceAlert));
-          if (forceAlert) alert('تم جلب موقعك الجغرافي وتحديث المواقيت ✅');
+          const w = findNearestAlgeriaWilaya(lat, lon);
+          const label = `${w[0]} - ${w[1]}`;
+          localStorage.setItem('dz_last_geo', JSON.stringify({ lat, lon, label }));
+          const sel = document.getElementById('prayerWilayaSelect');
+          if (sel) sel.value = `${w[2]},${w[3]},${label}`;
+          fetchPrayerTimingsByCoords(lat, lon, label).catch(() => {});
+          if (forceAlert) alert(`تم تحديد موقعك: ${label} ✅`);
         },
-        () => fallbackLocationByIP(forceAlert),
-        { enableHighAccuracy: true, timeout: 8000, maximumAge: 600000 }
+        () => {
+          const fallback = saved || { lat: 36.7538, lon: 3.0588, label: '16 - الجزائر' };
+          fetchPrayerTimingsByCoords(fallback.lat, fallback.lon, fallback.label).catch(() => {});
+          if (forceAlert) alert('تعذّر GPS — تم الإبقاء على الولاية المحددة أو اختر ولايتك من القائمة.');
+        },
+        { enableHighAccuracy: true, timeout: 9000, maximumAge: 300000 }
       );
     }
 
@@ -1316,10 +1354,7 @@
       if (!currentPrayerTimings) return;
       const now = new Date();
       const dayKey = now.toISOString().slice(0, 10);
-      if (dayKey !== lastPrayerDay) {
-        lastPrayerDay = dayKey;
-        firedPrayersToday.clear();
-      }
+      if (dayKey !== lastPrayerDay) { lastPrayerDay = dayKey; firedPrayersToday.clear(); }
       const hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       Object.entries(PRAYER_LABELS_AR).forEach(([key, ar]) => {
         const pTime = (currentPrayerTimings[key] || '').slice(0, 5);
@@ -1331,117 +1366,74 @@
       });
     }, 15000);
 
-    // ===== بنك أسئلة تفاعلية للفصل الثاني (25+ سؤال لكل مادة) =====
-    const TERM2_TOPICS = {
-      'الفلسفة': ['الجدلية والاستقصاء', 'الشعور واللاشعور', 'اللغة والفكر', 'الحرية والمسؤولية', 'الحقيقة والبرهان'],
-      'اللغة العربية': ['البلاغة والصور البيانية', 'النحو والإعراب', 'الأدب والنصوص', 'العروض والقافية', 'التعبير والإنشاء'],
-      'اللغة العربية وآدابها': ['الشعر السياسي والالتزام', 'المقال الأدبي', 'البلاغة البيانية', 'الإعراب والتراكيب', 'النقد الأدبي'],
-      'الرياضيات': ['الدوال العددية', 'المتتاليات', 'الاحتمالات', 'التكامل والحساب', 'الهندسة والأعداد المركبة'],
-      'العلوم الفيزيائية': ['الميكانيك والحركة', 'الظواهر الكهربائية', 'الدارات RC/RL', 'التحولات النووية', 'الكيمياء الكمية'],
-      'علوم الطبيعة والحياة': ['التركيب الضوئي', 'التنفس والتخمر', 'المناعة والاتصال العصبي', 'التركيب البروتيني', 'الوراثة'],
-      'التاريخ والجغرافيا': ['الحرب الباردة', 'الثورة الجزائرية', 'المبادلات والتنقل', 'التنمية الاقتصادية', 'القطبية الدولية'],
-      'العلوم الإسلامية': ['الميراث والفرائض', 'الربا والمعاملات', 'الوقف والوصية', 'القيم في القرآن', 'الاجتهاد'],
-      'الفرنسية': ['Le discours rapporté', 'Le subjonctif', 'La conditionnelle', 'Texte argumentatif', 'Vocabulaire thématique'],
-      'اللغة الفرنسية': ['Le discours rapporté', 'Le subjonctif', 'La conditionnelle', 'Texte argumentatif', 'Vocabulaire thématique'],
-      'الإنجليزية': ['Passive Voice', 'Conditionals', 'Reported Speech', 'Ethics in Business', 'Reading Comprehension'],
-      'اللغة الإنجليزية': ['Passive Voice', 'Conditionals', 'Reported Speech', 'Ethics in Business', 'Reading Comprehension'],
-      'القانون': ['العقود المدنية', 'الالتزامات', 'الشركات التجارية', 'قانون العمل', 'المنازعات'],
-      'التسيير المحاسبي والمالي': ['الإهتلاكات', 'المؤونات', 'حسابات التسيير', 'الميزانية الختامية', 'التحليل المالي'],
-      'الاقتصاد والمناجمنت': ['السوق والأسعار', 'التضخم والبطالة', 'التجارة الخارجية', 'القيادة والقرار', 'الرقابة']
+    // ===== أسئلة دروس الفصل الثاني (تعريفات ومفاهيم + لغات أجنبية بلغتها) =====
+    const LESSON_QUIZ_CONTENT = {
+      'الفلسفة': [
+        ['ما المقصود بالجدلية في الفصل الثاني؟', ['تقابل قضية ونقيضها للوصول إلى تركيب', 'حفظ النصوص دون مقارنة', 'رفض العقل نهائياً'], 0, 'الجدلية تقوم على القضية ونقيضها والتركيب.'],
+        ['عرّف اللاشعور عند فرويد:', ['مخزون نفسي يضم الرغبات المكبوتة', 'إدراك مباشر للواقع اليومي', 'حساب منطقي مجرد'], 0, 'اللاشعور عند فرويد يضم المكبوتات المؤثرة في السلوك.'],
+        ['ما الفرق الجوهري بين الشعور واللاشعور؟', ['الشعور وعي مباشر واللاشعور خفي', 'لا فرق بينهما', 'اللاشعور حسي فقط'], 0, 'الشعور حضور مباشر للذات واللاشعور مستوى خفي.']
+      ],
+      'التاريخ والجغرافيا': [
+        ['ما المقصود بالحرب الباردة؟', ['صراع إيديولوجي وسياسي دون مواجهة مباشرة', 'حرب نووية شاملة', 'اتفاق اقتصادي أوروبي'], 0, 'الحرب الباردة صراع بين المعسكرين الشرقي والغربي.'],
+        ['ما المقصود بالقطبية الثنائية؟', ['هيمنة قوتين عظميين على النظام الدولي', 'انفراد دولة واحدة بالعالم', 'غياب الدول الكبرى'], 0, 'القطبية الثنائية تميّزت بالولايات المتحدة والاتحاد السوفياتي.'],
+        ['ما معنى التنمية المستدامة؟', ['تلبية حاجات الحاضر دون الإضرار بالأجيال القادمة', 'استنزاف الموارد فوراً', 'إيقاف الصناعة'], 0, 'التنمية المستدامة توازن بين النمو والبيئة.']
+      ],
+      'العلوم الإسلامية': [
+        ['عرّف الميراث شرعاً:', ['انتقال مال المتوفى وحقوقه إلى ورثته', 'هبة تطوعية في الحياة', 'ضريبة سنوية'], 0, 'الميراث انتقال الحقوق والأموال بعد الوفاة.'],
+        ['ما المقصود بالوقف؟', ['تحبيس الأصل وتسبيل المنفعة', 'بيع العقار بالتقسيط', 'قرض بفائدة'], 0, 'الوقف حبس الأصل وصرف منفعته.']
+      ],
+      'الفرنسية': [
+        ['What is "le discours rapporté"?', ['Rapporter les paroles sans guillemets avec un verbe introducteur', 'Écrire un poème', 'Conjuguer au futur simple'], 0, 'شرح مبسّط: نقل الكلام بأفعال القول وتغيير الضمائر والأزمنة.'],
+        ['Quand utilise-t-on le subjonctif présent?', ['Après "il faut que" pour exprimer l’obligation ou le doute', 'Pour un fait certain passé', 'Uniquement à l’impératif'], 0, 'شرح مبسّط: يُستعمل بعد التعابير الدالة على الوجوب أو الشك.']
+      ],
+      'اللغة الفرنسية': [
+        ['What is "le discours rapporté"?', ['Rapporter les paroles sans guillemets avec un verbe introducteur', 'Écrire un poème', 'Conjuguer au futur simple'], 0, 'شرح مبسّط: نقل الكلام بأفعال القول وتغيير الضمائر والأزمنة.'],
+        ['Quand utilise-t-on le subjonctif présent?', ['Après "il faut que" pour exprimer l’obligation ou le doute', 'Pour un fait certain passé', 'Uniquement à l’impératif'], 0, 'شرح مبسّط: يُستعمل بعد التعابير الدالة على الوجوب أو الشك.']
+      ],
+      'الإنجليزية': [
+        ['What is the passive voice used for in Term 2?', ['Focusing on the action or receiver rather than the doer', 'Asking yes/no questions only', 'Listing irregular plurals'], 0, 'شرح مبسّط: التركيز على الحدث أو المفعول به.'],
+        ['Which conditional expresses an unreal present situation?', ['Second conditional (If + past simple, would + verb)', 'Zero conditional (If + present, present)', 'Imperative clause'], 0, 'شرح مبسّط: الشرط الثاني للفرضيات غير المتحققة في الحاضر.']
+      ],
+      'اللغة الإنجليزية': [
+        ['What is the passive voice used for in Term 2?', ['Focusing on the action or receiver rather than the doer', 'Asking yes/no questions only', 'Listing irregular plurals'], 0, 'شرح مبسّط: التركيز على الحدث أو المفعول به.'],
+        ['Which conditional expresses an unreal present situation?', ['Second conditional (If + past simple, would + verb)', 'Zero conditional (If + present, present)', 'Imperative clause'], 0, 'شرح مبسّط: الشرط الثاني للفرضيات غير المتحققة في الحاضر.']
+      ]
     };
 
-    function buildTerm2QuestionsForSubject(level, stream, subjectName) {
-      const topics = TERM2_TOPICS[subjectName] || [
-        `محاور الفصل الثاني في ${subjectName}`,
-        `تطبيقات ${subjectName} (${level})`,
-        `منهجية الحل في ${subjectName}`,
-        `مفاهيم أساسية في ${subjectName}`,
-        `نماذج فروض الفصل الثاني`
-      ];
-      const templates = [
-        (t, i) => ({
-          q: `[الفصل 2 · ${level}] في محور «${t}» لمادة ${subjectName}، ما الخطوة الأدق عند معالجة تمرين رقم ${i + 1}؟`,
-          opts: [
-            `تحديد المعطيات والمطلوب وربطهما بقانون/قاعدة «${t}»`,
-            `تطبيق صيغة عشوائية دون التحقق من الشروط`,
-            `تجاوز التعليل والاكتفاء بالنتيجة النهائية`
-          ],
-          ans: 0,
-          why: `في الفصل الثاني، ربط المعطيات بقاعدة «${t}» يضمن صحة البرهان.`
-        }),
-        (t, i) => ({
-          q: `[الفصل 2 · ${stream || level}] أي عبارة تعبّر بدقة عن فكرة أساسية في «${t}» (${subjectName} #${i + 1})؟`,
-          opts: [
-            `الفهم التدرجي للآلية الداخلية لـ «${t}» مع أمثلة تطبيقية`,
-            `حفظ التعريف حرفياً دون فهم سياقه في ${subjectName}`,
-            `إهمال الحالات الخاصة والاستثناءات`
-          ],
-          ans: 0,
-          why: `أسئلة الفصل الثاني تركز على الفهم التطبيقي لـ «${t}».`
-        }),
-        (t, i) => ({
-          q: `[الفصل 2 · ${subjectName}] ما الخطأ الشائع الذي يقع فيه التلميذ في «${t}» (نموذج ${i + 1})؟`,
-          opts: [
-            `الخلط بين الشروط الابتدائية والنتيجة النهائية`,
-            `مراجعة الوحدات قبل الفرض`,
-            `استعمال المسودة لتنظيم الأفكار`
-          ],
-          ans: 0,
-          why: `الخلط بين الشروط والنتائج من أكثر أخطاء الفصل الثاني شيوعاً.`
-        }),
-        (t, i) => ({
-          q: `[الفصل 2 · ${subjectName}] كيف تربط «${t}» ببقية دروس ${level} (${i + 1})؟`,
-          opts: [
-            `عبر بناء خريطة مفاهيم تجمع القواعد والروابط المنطقية`,
-            `بفصل كل درس عن الآخر نهائياً`,
-            `بالاعتماد على التخمين أثناء الامتحان`
-          ],
-          ans: 0,
-          why: `الخرائط الذهنية تساعد في استحضار «${t}» بسرعة.`
-        }),
-        (t, i) => ({
-          q: `[الفصل 2 · ${subjectName}] في سؤال تطبيقي حول «${t}» (#${i + 1})، ما أول ما يجب التحقق منه؟`,
-          opts: [
-            `صحة الفرضيات والوحدات أو الصيغة المعتمدة`,
-            `طول الإجابة بغض النظر عن دقتها`,
-            `تغيير المطلوب في السؤال`
-          ],
-          ans: 0,
-          why: `التحقق من الفرضيات والوحدات يحمي من أخطاء الفروض.`
-        })
-      ];
+    function isForeignLanguageSubject(sub) {
+      return /فرنسي|انجليز|إنجليز|french|english/i.test(sub || '');
+    }
 
+    function buildTerm2QuestionsForSubject(level, stream, subjectName) {
+      const base = LESSON_QUIZ_CONTENT[subjectName] || [
+        [`عرّف مفهوماً أساسياً في درس الفصل الثاني لمادة ${subjectName} (${level}):`, [`تعريف منهجي مرتبط بمحاور ${subjectName}`, 'تعريف غير مرتبط بالمنهاج', 'حكم عام بلا دليل'], 0, `يركّز الفصل الثاني في ${subjectName} على ضبط التعريفات الأساسية.`],
+        [`ما الهدف من دراسة محاور الفصل الثاني في ${subjectName}؟`, ['تطبيق القواعد والمفاهيم في الوضعيات', 'حفظ العناوين فقط', 'تجاوز التعليل'], 0, `توظيف المفاهيم في ${subjectName} هو أساس الفروض والاختبارات.`]
+      ];
       const list = [];
       for (let i = 0; i < 25; i++) {
-        const t = topics[i % topics.length];
-        const tpl = templates[i % templates.length](t, i);
+        const item = base[i % base.length];
         list.push({
           subject: subjectName,
           term: 'الفصل الثاني',
-          q: tpl.q,
-          opts: tpl.opts,
-          ans: tpl.ans,
-          why: tpl.why
+          isForeign: isForeignLanguageSubject(subjectName),
+          q: item[0],
+          opts: item[1],
+          ans: item[2],
+          why: item[3]
         });
       }
       return list;
     }
 
-    function getCustomMcqKey() {
-      return `dz_custom_mcq_${currentUserLevel}_${currentUserStream}`;
-    }
+    function getCustomMcqKey() { return `dz_custom_mcq_${currentUserLevel}_${currentUserStream}`; }
 
     function getAllTerm2QuizBank() {
       const spec = getStudentSpec();
       const bank = {};
-      spec.subjects.forEach(s => {
-        bank[s.name] = buildTerm2QuestionsForSubject(spec.level, spec.stream, s.name);
-      });
+      spec.subjects.forEach(s => { bank[s.name] = buildTerm2QuestionsForSubject(spec.level, spec.stream, s.name); });
       try {
         const custom = JSON.parse(localStorage.getItem(getCustomMcqKey()) || '{}');
-        Object.keys(custom).forEach(sub => {
-          bank[sub] = [...(custom[sub] || []), ...(bank[sub] || [])];
-        });
+        Object.keys(custom).forEach(sub => { bank[sub] = [...(custom[sub] || []), ...(bank[sub] || [])]; });
       } catch (_) {}
       return bank;
     }
@@ -1482,46 +1474,29 @@
       const focusMin = Math.max(focusCompletedMinutes, Math.floor(studySeconds / 60));
       const cards = Number(cardsReviewedCount || 0);
       const rank = Number(currentRank || 999);
-
       let activityStatus = { code: 'danger', label: 'ضعيف (قليل الدخول والمراجعة)', tone: 'danger' };
-      if (days >= 5 && focusMin >= 180 && cards >= 25) {
-        activityStatus = { code: 'strong', label: 'ممتاز ومواظب', tone: 'success' };
-      } else if (days >= 2 || focusMin >= 45 || cards >= 8) {
-        activityStatus = { code: 'medium', label: 'متوسط', tone: 'warning' };
-      }
-
-      return {
-        activityStatus,
-        badges: {
-          streak: days >= 3,
-          focusMaster: focusMin >= 120,
-          smartReviewer: cards >= 20,
-          topLeader: rank <= 10
-        }
-      };
+      if (days >= 5 && focusMin >= 180 && cards >= 25) activityStatus = { code: 'strong', label: 'ممتاز ومواظب', tone: 'success' };
+      else if (days >= 2 || focusMin >= 45 || cards >= 8) activityStatus = { code: 'medium', label: 'متوسط', tone: 'warning' };
+      return { activityStatus, badges: { streak: days >= 3, focusMaster: focusMin >= 120, smartReviewer: cards >= 20, topLeader: rank <= 10 } };
     }
 
     function renderStudentAchievements() {
       const res = computeStudentAchievements();
       const st = res.activityStatus;
-
-      const setBadgeEl = (id) => {
+      ['badge-streak', 'badge-focus', 'badge-review', 'badge-leader'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         const map = { 'badge-streak': 'streak', 'badge-focus': 'focusMaster', 'badge-review': 'smartReviewer', 'badge-leader': 'topLeader' };
         const ok = Boolean(res.badges[map[id]]);
         el.classList.toggle('locked', !ok);
         el.classList.toggle('unlocked-badge', ok);
-      };
-      ['badge-streak', 'badge-focus', 'badge-review', 'badge-leader'].forEach(setBadgeEl);
-
+      });
       ['homeActivityBadge', 'profActivityBadge'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.className = `activity-status-badge ${st.tone}`;
         el.textContent = `⚡ تقييم النشاط: ${st.label}`;
       });
-
       const hint = document.getElementById('achievementsHint');
       if (hint) hint.textContent = `مراجعة: ${cardsReviewedCount} · تركيز: ${Math.max(focusCompletedMinutes, Math.floor(studySeconds / 60))} د`;
     }
@@ -1539,25 +1514,16 @@
       const spec = getStudentSpec(currentUserLevel, currentUserStream);
       const rawLvl = String(spec.level || '2AS').toUpperCase().trim();
       const cfg = EXAM_CONFIG[rawLvl] || EXAM_CONFIG['2AS'];
-
       const diff = Math.max(0, Date.parse(cfg.date) - Date.now());
       const days = Math.floor(diff / 86400000);
       const hours = Math.floor((diff % 86400000) / 3600000);
       const mins = Math.floor((diff % 3600000) / 60000);
-
-      const elTitle = document.getElementById('examCdTitle');
-      const elSub = document.getElementById('examCdSub');
-      const elDays = document.getElementById('cdDays');
-      const elHours = document.getElementById('cdHours');
-      const elMins = document.getElementById('cdMins');
-
-      if (elTitle) elTitle.textContent = '⏳ ' + cfg.title;
-      if (elSub) elSub.textContent = `${spec.level} · ${spec.stream} — توقيت رسمي`;
-      if (elDays) elDays.textContent = String(days).padStart(3, '0');
-      if (elHours) elHours.textContent = String(hours).padStart(2, '0');
-      if (elMins) elMins.textContent = String(mins).padStart(2, '0');
+      if (document.getElementById('examCdTitle')) document.getElementById('examCdTitle').textContent = '⏳ ' + cfg.title;
+      if (document.getElementById('examCdSub')) document.getElementById('examCdSub').textContent = `${spec.level} · ${spec.stream} — توقيت رسمي`;
+      if (document.getElementById('cdDays')) document.getElementById('cdDays').textContent = String(days).padStart(3, '0');
+      if (document.getElementById('cdHours')) document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      if (document.getElementById('cdMins')) document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
     }
-
     setInterval(updateOfficialCountdown, 1000);
     updateOfficialCountdown();
 
@@ -1567,10 +1533,7 @@
       if (t) t.classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === name));
       const planSec = document.getElementById('page-plan');
-      if (planSec) {
-        planSec.classList.toggle('active', name === 'plan');
-        planSec.style.display = name === 'plan' ? 'block' : '';
-      }
+      if (planSec) { planSec.classList.toggle('active', name === 'plan'); planSec.style.display = name === 'plan' ? 'block' : ''; }
       if (name === 'plan') generateStudyPlan();
       if (name === 'flashcards') { initFC(); startStudentQuiz(false); }
       if (name === 'books') renderBooksPageList();
@@ -1613,7 +1576,7 @@
       if (!isPremium) { aiLeft--; document.getElementById('aiLimitTxt').textContent = `متبقي ${aiLeft}/3 أسئلة اليوم`; }
       const spec = getStudentSpec();
       setTimeout(() => {
-        box.innerHTML += `<div class="msg ai">إجابة مخصّصة لـ (${spec.level} · ${spec.stream}) حول "${q}" — سيتم ربطها بالذكاء الاصطناعي الحقيقي قريباً!</div>`;
+        box.innerHTML += `<div class="msg ai">إجابة مخصّصة لـ (${spec.level} · ${spec.stream}) حول "${q}".</div>`;
         box.scrollTop = box.scrollHeight;
       }, 350);
     }
@@ -1633,8 +1596,7 @@
         pomoTimer = setInterval(() => {
           if (pomoLeft > 0) { pomoLeft--; renderPomo(); }
           else {
-            clearInterval(pomoTimer); pomoTimer = null; xp += 10;
-            focusCompletedMinutes += 25;
+            clearInterval(pomoTimer); pomoTimer = null; xp += 10; focusCompletedMinutes += 25;
             localStorage.setItem('dz_focus_mins', String(focusCompletedMinutes));
             saveProgressToDB(10, 25);
             document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
@@ -1649,9 +1611,7 @@
     function resetPomodoro() { if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; } pomoLeft = POMO_TOTAL; if (document.getElementById('pomoToggleBtn')) document.getElementById('pomoToggleBtn').textContent = '▶ ابدأ التركيز'; renderPomo(); }
     function openFocusScreen(subjectName = '') {
       const spec = getStudentSpec();
-      if (document.getElementById('focusSubjectLabel')) {
-        document.getElementById('focusSubjectLabel').textContent = `${spec.level} · ${subjectName || spec.core[0] || spec.stream}`;
-      }
+      if (document.getElementById('focusSubjectLabel')) document.getElementById('focusSubjectLabel').textContent = `${spec.level} · ${subjectName || spec.core[0] || spec.stream}`;
       document.getElementById('focusScreen').classList.add('show');
     }
     function closeFocusScreen() { document.getElementById('focusScreen').classList.remove('show'); }
@@ -1662,26 +1622,18 @@
 
     function initFC() {
       const spec = getStudentSpec();
-      if (document.getElementById('fcScopeLabel')) {
-        document.getElementById('fcScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
-      }
+      if (document.getElementById('fcScopeLabel')) document.getElementById('fcScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
       const bank = getAllTerm2QuizBank();
       const subjects = Object.keys(bank);
-      if (selectedQuizSubject !== 'الكل' && !subjects.includes(selectedQuizSubject)) {
-        selectedQuizSubject = 'الكل';
-      }
-
+      if (selectedQuizSubject !== 'الكل' && !subjects.includes(selectedQuizSubject)) selectedQuizSubject = 'الكل';
       const tabsEl = document.getElementById('fcTabs');
       if (tabsEl) {
         const allTabs = ['الكل', ...subjects];
         tabsEl.innerHTML = allTabs.map(sub => {
-          const count = sub === 'الكل'
-            ? subjects.reduce((sum, k) => sum + (bank[k] || []).length, 0)
-            : (bank[sub] || []).length;
+          const count = sub === 'الكل' ? subjects.reduce((sum, k) => sum + (bank[k] || []).length, 0) : (bank[sub] || []).length;
           return `<button type="button" class="fc-tab ${sub === selectedQuizSubject ? 'active' : ''}" onclick="selectQuizSubject('${sub.replace(/'/g, "\\'")}')">${sub} (${count})</button>`;
         }).join('');
       }
-
       const subSelect = document.getElementById('customMcqSubject');
       if (subSelect) {
         subSelect.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join('');
@@ -1689,20 +1641,11 @@
       }
     }
 
-    function selectQuizSubject(sub) {
-      selectedQuizSubject = sub;
-      initFC();
-      startStudentQuiz(false);
-    }
-
+    function selectQuizSubject(sub) { selectedQuizSubject = sub; initFC(); startStudentQuiz(false); }
     function buildStudentQuizPool() {
       const bank = getAllTerm2QuizBank();
-      if (selectedQuizSubject === 'الكل') {
-        return Object.values(bank).flat();
-      }
-      return bank[selectedQuizSubject] || [];
+      return selectedQuizSubject === 'الكل' ? Object.values(bank).flat() : (bank[selectedQuizSubject] || []);
     }
-
     function startStudentQuiz(shuffle = false) {
       const pool = [...buildStudentQuizPool()];
       if (shuffle) {
@@ -1714,7 +1657,6 @@
       quizState = { pool, idx: 0, answered: false, score: quizState.score || 0 };
       renderQuizQuestion();
     }
-
     function renderQuizQuestion() {
       const metaEl = document.getElementById('quizMeta');
       const qEl = document.getElementById('quizQuestion');
@@ -1729,15 +1671,18 @@
       const item = quizState.pool[quizState.idx % quizState.pool.length];
       quizState.answered = false;
       if (metaEl) metaEl.textContent = `${item.subject} · ${(quizState.idx % quizState.pool.length) + 1}/${quizState.pool.length} · نقاطك: ${quizState.score}`;
-      if (qEl) qEl.textContent = item.q;
+      if (qEl) {
+        qEl.style.direction = item.isForeign ? 'ltr' : 'rtl';
+        qEl.style.textAlign = item.isForeign ? 'left' : 'right';
+        qEl.textContent = item.q;
+      }
       if (fbEl) { fbEl.style.display = 'none'; fbEl.className = 'quiz-feedback'; fbEl.innerHTML = ''; }
       if (optsEl) {
         optsEl.innerHTML = item.opts.map((opt, i) =>
-          `<button type="button" class="quiz-opt-btn" onclick="submitQuizAnswer(${i})">${opt}</button>`
+          `<button type="button" class="quiz-opt-btn ${item.isForeign ? 'ltr-opt' : ''}" onclick="submitQuizAnswer(${i})">${opt}</button>`
         ).join('');
       }
     }
-
     function submitQuizAnswer(choiceIdx) {
       if (quizState.answered) return;
       quizState.answered = true;
@@ -1745,11 +1690,9 @@
       const isRight = choiceIdx === item.ans;
       const optsEl = document.getElementById('quizOptions');
       const fbEl = document.getElementById('quizFeedback');
-
       cardsReviewedCount += 1;
       localStorage.setItem('dz_cards_reviewed', String(cardsReviewedCount));
       renderStudentAchievements();
-
       if (optsEl) {
         [...optsEl.children].forEach((btn, i) => {
           btn.disabled = true;
@@ -1760,26 +1703,19 @@
       if (fbEl) {
         fbEl.style.display = 'block';
         if (isRight) {
-          quizState.score += 1;
-          xp += 2;
+          quizState.score += 1; xp += 2;
           if (document.getElementById('xpPill')) document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
           if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
           if (document.getElementById('rankXp')) document.getElementById('rankXp').textContent = `${xp} XP`;
           fbEl.className = 'quiz-feedback ok';
-          fbEl.innerHTML = `✅ <strong>جواب صح!</strong> (+2 XP) — ${item.why || 'إجابة موفقة.'}`;
+          fbEl.innerHTML = `✅ <strong>جواب صح!</strong> (+2 XP) — ${item.why || ''}`;
         } else {
           fbEl.className = 'quiz-feedback err';
-          fbEl.innerHTML = `❌ <strong>جواب غلط!</strong> الإجابة الصحيحة: <strong>${item.opts[item.ans]}</strong>${item.why ? `<br>التوضيح: ${item.why}` : ''}`;
+          fbEl.innerHTML = `❌ <strong>جواب غلط!</strong> الإجابة الصحيحة: <strong>${item.opts[item.ans]}</strong>${item.why ? `<br>${item.why}` : ''}`;
         }
       }
     }
-
-    function nextQuizQuestion() {
-      if (!quizState.pool.length) return;
-      quizState.idx += 1;
-      renderQuizQuestion();
-    }
-
+    function nextQuizQuestion() { if (!quizState.pool.length) return; quizState.idx += 1; renderQuizQuestion(); }
     function addCustomFlashcard() {
       const sub = (document.getElementById('customMcqSubject')?.value || '').trim();
       const q = (document.getElementById('customFcQ')?.value || '').trim();
@@ -1788,32 +1724,14 @@
       const o2 = (document.getElementById('customOpt2')?.value || '').trim();
       const ans = parseInt(document.getElementById('customAnsIdx')?.value || '0', 10);
       const why = (document.getElementById('customFcA')?.value || '').trim() || 'سؤال مضاف من طرف التلميذ.';
-
-      if (!sub || !q || !o0 || !o1 || !o2) {
-        return alert('يرجى إدخال المادة والسؤال والخيارات الثلاثة.');
-      }
-
+      if (!sub || !q || !o0 || !o1 || !o2) return alert('يرجى إدخال المادة والسؤال والخيارات الثلاثة.');
       const key = getCustomMcqKey();
       const stored = JSON.parse(localStorage.getItem(key) || '{}');
       stored[sub] = stored[sub] || [];
-      stored[sub].unshift({
-        subject: sub,
-        term: 'الفصل الثاني',
-        q,
-        opts: [o0, o1, o2],
-        ans: [0, 1, 2].includes(ans) ? ans : 0,
-        why
-      });
+      stored[sub].unshift({ subject: sub, term: 'الفصل الثاني', isForeign: isForeignLanguageSubject(sub), q, opts: [o0, o1, o2], ans: [0, 1, 2].includes(ans) ? ans : 0, why });
       localStorage.setItem(key, JSON.stringify(stored));
-
-      ['customFcQ', 'customOpt0', 'customOpt1', 'customOpt2', 'customFcA'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = '';
-      });
-
-      selectedQuizSubject = sub;
-      initFC();
-      startStudentQuiz(false);
+      ['customFcQ', 'customOpt0', 'customOpt1', 'customOpt2', 'customFcA'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      selectedQuizSubject = sub; initFC(); startStudentQuiz(false);
       alert('تمت إضافة السؤال التفاعلي بنجاح ✅');
     }
 
@@ -1822,30 +1740,16 @@
       if (document.getElementById('booksScopeLabel')) document.getElementById('booksScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
       const el = document.getElementById('booksPageList');
       if (!el) return;
-      el.innerHTML = spec.subjects.map(s => `
-        <div class="list-item" onclick="alert('${s.book} — قريباً!')">
-          <div class="li-left"><div class="li-icon" style="background:#dcfce7;">📖</div><div><div class="li-title">${s.name}</div><div class="li-sub">${s.book}</div></div></div>
-          <span class="li-val">معامل ${s.coeff}</span>
-        </div>
-      `).join('');
+      el.innerHTML = spec.subjects.map(s => `<div class="list-item" onclick="alert('${s.book} — قريباً!')"><div class="li-left"><div class="li-icon" style="background:#dcfce7;">📖</div><div><div class="li-title">${s.name}</div><div class="li-sub">${s.book}</div></div></div><span class="li-val">معامل ${s.coeff}</span></div>`).join('');
     }
 
     function syncArchiveTileByLevel() {
       const spec = getStudentSpec();
       const lvl = String(spec.level || currentUserLevel || '2AS').toUpperCase().trim();
       const isOfficialExamYear = lvl === '4AM' || lvl === '3AS';
-
-      const titleEl = document.getElementById('archiveTileTitle');
-      const subEl = document.getElementById('archiveTileSub');
-      const examsLabelEl = document.getElementById('examsScopeLabel');
-
-      if (titleEl) titleEl.textContent = isOfficialExamYear ? 'مواضيع الباك / BEM' : 'سوجيات الاختبارات';
-      if (subEl) {
-        subEl.textContent = isOfficialExamYear
-          ? (lvl === '3AS' ? 'مواضيع البكالوريا مع الحل' : 'مواضيع BEM مع الحل')
-          : `اختبارات ${lvl} مع الحل`;
-      }
-      if (examsLabelEl) examsLabelEl.textContent = isOfficialExamYear ? `${lvl} · مواضيع رسمية` : `${lvl} · سوجيات الاختبارات`;
+      if (document.getElementById('archiveTileTitle')) document.getElementById('archiveTileTitle').textContent = isOfficialExamYear ? 'مواضيع الباك / BEM' : 'سوجيات الاختبارات';
+      if (document.getElementById('archiveTileSub')) document.getElementById('archiveTileSub').textContent = isOfficialExamYear ? (lvl === '3AS' ? 'مواضيع البكالوريا مع الحل' : 'مواضيع BEM مع الحل') : `اختبارات ${lvl} مع الحل`;
+      if (document.getElementById('examsScopeLabel')) document.getElementById('examsScopeLabel').textContent = isOfficialExamYear ? `${lvl} · مواضيع رسمية` : `${lvl} · سوجيات الاختبارات`;
     }
 
     function renderExamsPageList() {
@@ -1854,12 +1758,7 @@
       if (document.getElementById('examsScopeLabel')) document.getElementById('examsScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
       const el = document.getElementById('examsPageList');
       if (!el) return;
-      el.innerHTML = spec.subjects.map(s => `
-        <div class="list-item" onclick="alert('نماذج اختبارات ${s.name} (${spec.level}) مع الحل — قريباً!')">
-          <div class="li-left"><div class="li-icon" style="background:#fee2e2;">📝</div><div><div class="li-title">اختبارات ${s.name}</div><div class="li-sub">${spec.examTitle}</div></div></div>
-          <span class="li-val">فتح ‹</span>
-        </div>
-      `).join('');
+      el.innerHTML = spec.subjects.map(s => `<div class="list-item" onclick="alert('نماذج اختبارات ${s.name} (${spec.level}) مع الحل — قريباً!')"><div class="li-left"><div class="li-icon" style="background:#fee2e2;">📝</div><div><div class="li-title">اختبارات ${s.name}</div><div class="li-sub">${spec.examTitle}</div></div></div><span class="li-val">فتح ‹</span></div>`).join('');
     }
 
     const SUPABASE_URL = 'https://thiixzmpocvcsabifhpe.supabase.co';
@@ -1879,60 +1778,30 @@
       const fWrap = document.getElementById('forgotPassWrap');
       if (fWrap) fWrap.style.display = mode === 'login' ? 'block' : 'none';
     }
-    function showAuthMsg(text, isError = true) {
-      const el = document.getElementById('authMsg');
-      el.textContent = text; el.style.color = isError ? 'var(--red)' : 'var(--green)'; el.style.display = 'block';
-    }
-    function showResetMsg(id, text, isError = true) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.textContent = text; el.style.color = isError ? 'var(--red)' : 'var(--green)'; el.style.display = 'block';
-    }
-    function isDZPhone(raw) {
-      const clean = (raw || '').replace(/\s+/g, '');
-      return /^(0|\+213|213)?[567]\d{8}$/.test(clean) || clean.toLowerCase().endsWith('@dz-academy.app');
-    }
-    function getResetSendBtn() {
-      return document.getElementById('resetSendBtn') || document.querySelector('#resetStepEmail button[onclick*="sendPasswordReset"]');
-    }
+    function showAuthMsg(text, isError = true) { const el = document.getElementById('authMsg'); el.textContent = text; el.style.color = isError ? 'var(--red)' : 'var(--green)'; el.style.display = 'block'; }
+    function showResetMsg(id, text, isError = true) { const el = document.getElementById(id); if (!el) return; el.textContent = text; el.style.color = isError ? 'var(--red)' : 'var(--green)'; el.style.display = 'block'; }
+    function isDZPhone(raw) { const clean = (raw || '').replace(/\s+/g, ''); return /^(0|\+213|213)?[567]\d{8}$/.test(clean) || clean.toLowerCase().endsWith('@dz-academy.app'); }
+    function getResetSendBtn() { return document.getElementById('resetSendBtn') || document.querySelector('#resetStepEmail button[onclick*="sendPasswordReset"]'); }
     function updateResetModeForInput() {
-      const input = document.getElementById('resetEmailInput');
-      const sendBtn = getResetSendBtn();
+      const input = document.getElementById('resetEmailInput'); const sendBtn = getResetSendBtn();
       if (!input || !sendBtn) return;
       let triggerBtn = document.getElementById('resetSupportTriggerBtn');
       if (!triggerBtn) {
-        triggerBtn = document.createElement('button');
-        triggerBtn.type = 'button'; triggerBtn.id = 'resetSupportTriggerBtn';
-        triggerBtn.className = sendBtn.className || 'btn';
-        triggerBtn.style.cssText = 'width:100%;margin-bottom:8px;display:none;background:#16a34a;color:#fff;';
-        triggerBtn.textContent = 'التواصل مع الدعم (واتساب / تيليغرام)';
-        triggerBtn.onclick = () => openResetSupportStep(input.value.trim());
+        triggerBtn = document.createElement('button'); triggerBtn.type = 'button'; triggerBtn.id = 'resetSupportTriggerBtn';
+        triggerBtn.className = sendBtn.className || 'btn'; triggerBtn.style.cssText = 'width:100%;margin-bottom:8px;display:none;background:#16a34a;color:#fff;';
+        triggerBtn.textContent = 'التواصل مع الدعم (واتساب / تيليغرام)'; triggerBtn.onclick = () => openResetSupportStep(input.value.trim());
         sendBtn.insertAdjacentElement('afterend', triggerBtn);
       }
-      const raw = input.value.trim();
-      if (isDZPhone(raw)) {
-        sendBtn.style.display = 'none'; triggerBtn.style.display = 'block';
-        showResetMsg('resetMsg', 'لا يمكننا إرسال رسالة استعادة إلى رقم الهاتف. تواصل مع المسؤول عبر الزر بالأسفل.', false);
-      } else {
-        sendBtn.style.display = ''; triggerBtn.style.display = 'none';
-      }
+      if (isDZPhone(input.value.trim())) { sendBtn.style.display = 'none'; triggerBtn.style.display = 'block'; showResetMsg('resetMsg', 'تواصل مع المسؤول عبر الزر بالأسفل.', false); }
+      else { sendBtn.style.display = ''; triggerBtn.style.display = 'none'; }
     }
     function openResetSupportStep(rawPhone) {
-      const stepEmail = document.getElementById('resetStepEmail');
-      const stepNewPass = document.getElementById('resetStepNewPass');
-      const clean = (rawPhone || '').replace(/\s+/g, '');
-      const displayPhone = clean.replace(/@dz-academy\.app$/i, '');
+      const stepEmail = document.getElementById('resetStepEmail'); const stepNewPass = document.getElementById('resetStepNewPass');
+      const clean = (rawPhone || '').replace(/\s+/g, ''); const displayPhone = clean.replace(/@dz-academy\.app$/i, '');
       let stepSupport = document.getElementById('resetStepSupport');
       if (!stepSupport) {
         stepSupport = document.createElement('div'); stepSupport.id = 'resetStepSupport'; stepSupport.style.textAlign = 'center';
-        stepSupport.innerHTML = `
-          <div style="font-size:18px;font-weight:900;margin-bottom:6px;">اختر طريقة التواصل مع الدعم</div>
-          <div id="resetSupportPhoneNote" style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6;"></div>
-          <a id="resetSupportWaLink" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;padding:12px;border-radius:12px;background:#25D366;color:#fff;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:8px;">واتساب الدعم</a>
-          <a href="https://t.me/Loukman28" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;padding:12px;border-radius:12px;background:#229ED9;color:#fff;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:12px;">تيليغرام الدعم (@Loukman28)</a>
-          <button type="button" onclick="document.getElementById('resetStepSupport').style.display='none';document.getElementById('resetStepEmail').style.display='block';" style="background:none;border:none;color:var(--primary);font-size:13px;font-weight:700;cursor:pointer;margin:0 10px;">رجوع</button>
-          <button type="button" onclick="closeResetModal()" style="background:none;border:none;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;margin:0 10px;">إلغاء</button>
-        `;
+        stepSupport.innerHTML = `<div style="font-size:18px;font-weight:900;margin-bottom:6px;">اختر طريقة التواصل مع الدعم</div><div id="resetSupportPhoneNote" style="font-size:12px;color:var(--muted);margin-bottom:14px;"></div><a id="resetSupportWaLink" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;padding:12px;border-radius:12px;background:#25D366;color:#fff;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:8px;">واتساب الدعم</a><a href="https://t.me/Loukman28" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;padding:12px;border-radius:12px;background:#229ED9;color:#fff;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:12px;">تيليغرام الدعم (@Loukman28)</a><button type="button" onclick="document.getElementById('resetStepSupport').style.display='none';document.getElementById('resetStepEmail').style.display='block';" style="background:none;border:none;color:var(--primary);font-size:13px;font-weight:700;cursor:pointer;">رجوع</button>`;
         stepEmail.insertAdjacentElement('afterend', stepSupport);
       }
       document.getElementById('resetSupportPhoneNote').textContent = displayPhone ? `الرقم: ${displayPhone}` : 'تواصل مع الدعم:';
@@ -1940,28 +1809,18 @@
       stepEmail.style.display = 'none'; if (stepNewPass) stepNewPass.style.display = 'none'; stepSupport.style.display = 'block';
     }
     function openResetModal() {
-      const authEmailEl = document.getElementById('authEmail');
-      const resetInput = document.getElementById('resetEmailInput');
+      const authEmailEl = document.getElementById('authEmail'); const resetInput = document.getElementById('resetEmailInput');
       if (authEmailEl && resetInput && authEmailEl.value.trim()) resetInput.value = authEmailEl.value.trim();
-      document.getElementById('resetStepEmail').style.display = 'block';
-      document.getElementById('resetStepNewPass').style.display = 'none';
+      document.getElementById('resetStepEmail').style.display = 'block'; document.getElementById('resetStepNewPass').style.display = 'none';
       const sup = document.getElementById('resetStepSupport'); if (sup) sup.style.display = 'none';
-      updateResetModeForInput();
-      document.getElementById('resetModal').classList.add('show');
+      updateResetModeForInput(); document.getElementById('resetModal').classList.add('show');
     }
     function closeResetModal() { document.getElementById('resetModal').classList.remove('show'); }
-    function showNewPassStep() {
-      document.getElementById('resetStepEmail').style.display = 'none';
-      const sup = document.getElementById('resetStepSupport'); if (sup) sup.style.display = 'none';
-      document.getElementById('resetStepNewPass').style.display = 'block';
-      document.getElementById('resetModal').classList.add('show');
-    }
+    function showNewPassStep() { document.getElementById('resetStepEmail').style.display = 'none'; document.getElementById('resetStepNewPass').style.display = 'block'; document.getElementById('resetModal').classList.add('show'); }
     async function sendPasswordReset() {
       const raw = document.getElementById('resetEmailInput').value.trim();
       if (!raw) return showResetMsg('resetMsg', 'يرجى إدخال البريد الإلكتروني أو رقم الهاتف.');
-      const clean = raw.replace(/\s+/g, '');
-      if (isDZPhone(clean)) { updateResetModeForInput(); openResetSupportStep(clean); return; }
-      if (!raw.includes('@')) return showResetMsg('resetMsg', 'يرجى إدخال بريد إلكتروني صحيح.');
+      if (isDZPhone(raw)) { updateResetModeForInput(); openResetSupportStep(raw); return; }
       const { error } = await db.auth.resetPasswordForEmail(raw, { redirectTo: 'https://dz-academy-app.vercel.app' });
       showResetMsg('resetMsg', error ? ('تعذّر إرسال الرابط: ' + error.message) : 'تم إرسال رابط الاستعادة إلى بريدك الإلكتروني.', !error);
     }
@@ -1976,39 +1835,23 @@
     if (window.location.hash && window.location.hash.includes('type=recovery')) showNewPassStep();
 
     async function handleAuthSubmit() {
-      const rawInput = document.getElementById('authEmail').value.trim();
-      const password = document.getElementById('authPass').value.trim();
+      const rawInput = document.getElementById('authEmail').value.trim(); const password = document.getElementById('authPass').value.trim();
       if (!rawInput || !password) return showAuthMsg('يرجى إدخال البريد الإلكتروني أو رقم الهاتف مع كلمة المرور.');
       const isPhone = /^(0|\+213|213)?[567]\d{8}$/.test(rawInput.replace(/\s+/g, ''));
       const cleanPhone = rawInput.replace(/\s+/g, '');
       const email = isPhone ? `${cleanPhone}@dz-academy.app` : rawInput;
-      const btn = document.getElementById('authSubmitBtn');
-      btn.disabled = true; btn.textContent = 'جاري المعالجة...';
+      const btn = document.getElementById('authSubmitBtn'); btn.disabled = true; btn.textContent = 'جاري المعالجة...';
       try {
         if (authMode === 'signup') {
           const fullName = document.getElementById('authName').value.trim() || 'تلميذ';
-          const role = document.getElementById('authRole').value;
-          const level = document.getElementById('authLevel').value;
-          const stream = document.getElementById('authStream').value;
+          const role = document.getElementById('authRole').value; const level = document.getElementById('authLevel').value; const stream = document.getElementById('authStream').value;
           const { data, error } = await db.auth.signUp({ email, password });
           if (error) throw error;
           if (data.user) {
             const parentCode = 'DZ-P-' + Math.floor(10000 + Math.random() * 90000);
-            const { error: insertErr } = await db.from('profiles').insert({
-              id: data.user.id, full_name: fullName, role, level, stream,
-              phone: isPhone ? cleanPhone : null, parent_code: parentCode, xp: 0, streak: 1, is_premium: false
-            });
-            if (insertErr) {
-              await db.from('profiles').insert({
-                id: data.user.id, full_name: fullName, role, stream,
-                phone: isPhone ? cleanPhone : null, parent_code: parentCode, xp: 0, streak: 1, is_premium: false
-              });
-            }
-            saveStudentTrack(level, stream);
-            currentUserLevel = level;
-            currentUserStream = stream;
-            updateOfficialCountdown();
-            syncArchiveTileByLevel();
+            await db.from('profiles').insert({ id: data.user.id, full_name: fullName, role, level, stream, phone: isPhone ? cleanPhone : null, parent_code: parentCode, xp: 0, streak: 1, is_premium: false });
+            saveStudentTrack(level, stream); currentUserLevel = level; currentUserStream = stream;
+            updateOfficialCountdown(); syncArchiveTileByLevel();
             showAuthMsg('✅ تم إنشاء الحساب بنجاح!', false);
             setTimeout(() => { document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.user.id); }, 900);
           }
@@ -2028,13 +1871,8 @@
       currentUserLevel = prof.level || localStorage.getItem('dz_student_level') || currentUserLevel || '2AS';
       currentUserStream = prof.stream || localStorage.getItem('dz_student_stream') || currentUserStream || 'آداب وفلسفة';
       const spec = getStudentSpec(currentUserLevel, currentUserStream);
-      currentUserLevel = spec.level;
-      currentUserStream = spec.stream;
-      saveStudentTrack(currentUserLevel, currentUserStream);
-
-      if (prof.parent_code && document.getElementById('myParentCodeText')) {
-        document.getElementById('myParentCodeText').textContent = prof.parent_code;
-      }
+      currentUserLevel = spec.level; currentUserStream = spec.stream; saveStudentTrack(currentUserLevel, currentUserStream);
+      if (prof.parent_code && document.getElementById('myParentCodeText')) document.getElementById('myParentCodeText').textContent = prof.parent_code;
       if (prof.full_name) {
         document.getElementById('heroNameText').textContent = 'أهلاً، ' + prof.full_name + '! 👋';
         document.getElementById('heroRoleText').textContent = `${spec.level} · ${spec.stream}`;
@@ -2043,61 +1881,36 @@
         document.getElementById('profRole').textContent = `تلميذ · ${spec.level} · ${spec.stream}`;
         document.getElementById('profAvatar').textContent = prof.full_name.charAt(0).toUpperCase();
       }
-      const curXp = typeof prof.xp === 'number' ? prof.xp : 0;
-      xp = curXp;
+      xp = typeof prof.xp === 'number' ? prof.xp : 0;
       currentStreakDays = Number(prof.streak || 0);
       focusCompletedMinutes = Math.max(focusCompletedMinutes, Number(prof.study_minutes_today || 0));
-
       document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
       if (document.getElementById('streakPill')) document.getElementById('streakPill').textContent = `🔥 ${currentStreakDays} أيام متتالية`;
       document.getElementById('profileXp').textContent = xp;
       document.getElementById('profXpText').textContent = `${xp} XP`;
       document.getElementById('rankXp').textContent = `${xp} XP`;
-
-      const lvl = Math.floor(curXp / 100) + 1;
+      const lvl = Math.floor(xp / 100) + 1;
       const titles = ['مبتدئ', 'مثابر', 'مجتهد', 'متفوق', 'نجم البكالوريا'];
       if (document.getElementById('profLevel')) document.getElementById('profLevel').textContent = `المستوى ${lvl} — ${titles[Math.min(lvl - 1, titles.length - 1)]}`;
       if (document.getElementById('profNextGoal')) document.getElementById('profNextGoal').textContent = `الهدف التالي: ${lvl * 100} XP`;
-      if (document.getElementById('profXpBar')) document.getElementById('profXpBar').style.width = `${curXp % 100}%`;
+      if (document.getElementById('profXpBar')) document.getElementById('profXpBar').style.width = `${xp % 100}%`;
       if (document.getElementById('profAvg')) document.getElementById('profAvg').textContent = prof.average || 0;
       if (document.getElementById('profStreak')) document.getElementById('profStreak').textContent = currentStreakDays;
       if (document.getElementById('profExams')) document.getElementById('profExams').textContent = prof.exams_count || 0;
-
-      studySeconds = (prof.study_minutes_today || 0) * 60;
-      updateStudyUI();
-      window.saveStudyMinutes = async (mins) => {
-        try {
-          const { data } = await db.auth.getUser();
-          if (data?.user) await db.from('profiles').update({ study_minutes_today: mins }).eq('id', data.user.id);
-        } catch (e) {}
-      };
-
+      studySeconds = (prof.study_minutes_today || 0) * 60; updateStudyUI();
+      window.saveStudyMinutes = async (mins) => { try { const { data } = await db.auth.getUser(); if (data?.user) await db.from('profiles').update({ study_minutes_today: mins }).eq('id', data.user.id); } catch (e) {} };
       let premiumDaysLeft = 0;
       const premiumUntilDate = prof.premium_until ? new Date(prof.premium_until) : null;
       if (prof.is_premium && premiumUntilDate && !isNaN(premiumUntilDate.getTime())) {
         const diffMs = premiumUntilDate.getTime() - Date.now();
-        isPremium = diffMs > 0;
-        premiumDaysLeft = isPremium ? Math.ceil(diffMs / 86400000) : 0;
-      } else {
-        isPremium = !!prof.is_premium;
-        premiumDaysLeft = isPremium ? 30 : 0;
-      }
+        isPremium = diffMs > 0; premiumDaysLeft = isPremium ? Math.ceil(diffMs / 86400000) : 0;
+      } else { isPremium = !!prof.is_premium; premiumDaysLeft = isPremium ? 30 : 0; }
       window.isPremium = isPremium; window.premiumDaysLeft = premiumDaysLeft; window.premiumUntilDate = premiumUntilDate;
       document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
       if (document.getElementById('profilePlan')) document.getElementById('profilePlan').textContent = isPremium ? `Premium (${premiumDaysLeft} يوم متبقي)` : 'مجاني';
       if (document.getElementById('planPremiumBadge')) document.getElementById('planPremiumBadge').style.display = isPremium ? 'none' : 'inline-block';
-      document.querySelectorAll('.locked-item').forEach(el => {
-        el.classList.toggle('unlocked', isPremium);
-        const b = el.querySelector('.lock-badge');
-        if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium';
-      });
-
-      updateOfficialCountdown();
-      syncArchiveTileByLevel();
-      renderStudentAchievements();
-      generateStudyPlan();
-      initFC();
-      startStudentQuiz(false);
+      document.querySelectorAll('.locked-item').forEach(el => { el.classList.toggle('unlocked', isPremium); const b = el.querySelector('.lock-badge'); if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium'; });
+      updateOfficialCountdown(); syncArchiveTileByLevel(); renderStudentAchievements(); generateStudyPlan(); initFC(); startStudentQuiz(false);
     }
 
     function openSubscriptionStatus() {
@@ -2116,228 +1929,105 @@
       modal.classList.add('show');
     }
 
-    function getPlanChecksKey(spec) {
-      return `dz_plan_done_${spec.level}_${spec.stream}_${selectedPlanDay}`;
-    }
-    function loadPlanChecks(spec) {
-      try { return JSON.parse(localStorage.getItem(getPlanChecksKey(spec)) || '{}'); }
-      catch (e) { return {}; }
-    }
-    function togglePlanSlot(idx) {
-      const spec = getStudentSpec();
-      const done = loadPlanChecks(spec);
-      done[idx] = !done[idx];
-      localStorage.setItem(getPlanChecksKey(spec), JSON.stringify(done));
-      generateStudyPlan();
-    }
-    function resetDayPlanChecks() {
-      const spec = getStudentSpec();
-      localStorage.removeItem(getPlanChecksKey(spec));
-      generateStudyPlan();
-    }
+    function getPlanChecksKey(spec) { return `dz_plan_done_${spec.level}_${spec.stream}_${selectedPlanDay}`; }
+    function loadPlanChecks(spec) { try { return JSON.parse(localStorage.getItem(getPlanChecksKey(spec)) || '{}'); } catch (e) { return {}; } }
+    function togglePlanSlot(idx) { const spec = getStudentSpec(); const done = loadPlanChecks(spec); done[idx] = !done[idx]; localStorage.setItem(getPlanChecksKey(spec), JSON.stringify(done)); generateStudyPlan(); }
+    function resetDayPlanChecks() { const spec = getStudentSpec(); localStorage.removeItem(getPlanChecksKey(spec)); generateStudyPlan(); }
     function renderPlanDayChips() {
-      const wrap = document.getElementById('planDaysRow');
-      if (!wrap) return;
+      const wrap = document.getElementById('planDaysRow'); if (!wrap) return;
       const days = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
       wrap.innerHTML = days.map(d => `<button type="button" class="chip-btn ${d === selectedPlanDay ? 'active' : ''}" onclick="selectedPlanDay='${d}';renderPlanDayChips();generateStudyPlan();">${d}</button>`).join('');
     }
-    function formatMinutesToTime(totalMins) {
-      const h = Math.floor(totalMins / 60) % 24;
-      const m = totalMins % 60;
-      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-    }
+    function formatMinutesToTime(totalMins) { const h = Math.floor(totalMins / 60) % 24; const m = totalMins % 60; return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; }
     function generateStudyPlan() {
-      renderPlanDayChips();
-      const out = document.getElementById('planOutput');
-      if (!out) return;
+      renderPlanDayChips(); const out = document.getElementById('planOutput'); if (!out) return;
       const spec = getStudentSpec();
-      if (document.getElementById('planStreamLabel')) {
-        document.getElementById('planStreamLabel').textContent = `${spec.level} · ${spec.stream}`;
-      }
-
+      if (document.getElementById('planStreamLabel')) document.getElementById('planStreamLabel').textContent = `${spec.level} · ${spec.stream}`;
       const hours = parseInt((document.getElementById('planHoursSelect') || {}).value || '3', 10);
       const period = (document.getElementById('planPeriodSelect') || {}).value || 'evening';
-      const totalMins = hours * 60;
-
-      const ordered = [...spec.subjects].sort((a, b) => {
-        const coreDiff = (spec.core.includes(b.name) ? 1 : 0) - (spec.core.includes(a.name) ? 1 : 0);
-        if (coreDiff !== 0) return coreDiff;
-        return (b.coeff || 1) - (a.coeff || 1);
-      });
-
+      const ordered = [...spec.subjects].sort((a, b) => (spec.core.includes(b.name) ? 1 : 0) - (spec.core.includes(a.name) ? 1 : 0) || (b.coeff || 1) - (a.coeff || 1));
       const days = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
-      const dayShift = Math.max(0, days.indexOf(selectedPlanDay));
-      const rotated = ordered.map((_, i) => ordered[(i + dayShift) % ordered.length]);
-
+      const rotated = ordered.map((_, i) => ordered[(i + Math.max(0, days.indexOf(selectedPlanDay))) % ordered.length]);
       const slots = Math.max(rotated.length, hours >= 4 ? 4 : 3);
       const totalCoeff = Array.from({ length: slots }, (_, i) => rotated[i % rotated.length].coeff || 1).reduce((a, b) => a + b, 0);
-      const breakMins = 10;
-      const usableMins = Math.max(slots * 20, totalMins - (slots - 1) * breakMins);
-
+      const usableMins = Math.max(slots * 20, hours * 60 - (slots - 1) * 10);
       let cursor = period === 'morning' ? 8 * 60 : period === 'mixed' ? 9 * 60 : 17 * 60 + 30;
-      const doneMap = loadPlanChecks(spec);
-      let doneCount = 0;
-
-      const html = Array.from({ length: slots }, (_, i) => {
-        const sub = rotated[i % rotated.length];
-        const isCore = spec.core.includes(sub.name);
+      const doneMap = loadPlanChecks(spec); let doneCount = 0;
+      out.innerHTML = Array.from({ length: slots }, (_, i) => {
+        const sub = rotated[i % rotated.length]; const isCore = spec.core.includes(sub.name);
         const slotMins = Math.max(20, Math.round(((sub.coeff || 1) / totalCoeff) * usableMins));
-        const startStr = formatMinutesToTime(cursor);
-        const endStr = formatMinutesToTime(cursor + slotMins);
-        cursor += slotMins + breakMins;
-
-        if (period === 'mixed' && i === Math.floor(slots / 2) - 1) {
-          cursor = 17 * 60 + 30;
-        }
-
-        const isDone = Boolean(doneMap[i]);
-        if (isDone) doneCount++;
-
-        return `
-          <div class="plan-slot ${isDone ? 'done' : ''}">
-            <div style="min-width:0;">
-              <div style="font-size:13.5px;font-weight:800;">${sub.name} ${isCore ? '⭐' : ''}</div>
-              <div style="font-size:11px;color:var(--muted);">${selectedPlanDay} · معامل ${sub.coeff} · ${slotMins} د (${startStr} – ${endStr})</div>
-            </div>
-            <div class="plan-slot-actions">
-              <button type="button" class="mini-btn focus" onclick="openFocusScreen('${sub.name.replace(/'/g, '')}')">🎯</button>
-              <button type="button" class="mini-btn ${isDone ? 'ok' : ''}" onclick="togglePlanSlot(${i})">${isDone ? '✓ تم' : 'إنجاز'}</button>
-            </div>
-          </div>
-        `;
+        const startStr = formatMinutesToTime(cursor); const endStr = formatMinutesToTime(cursor + slotMins);
+        cursor += slotMins + 10; if (period === 'mixed' && i === Math.floor(slots / 2) - 1) cursor = 17 * 60 + 30;
+        const isDone = Boolean(doneMap[i]); if (isDone) doneCount++;
+        return `<div class="plan-slot ${isDone ? 'done' : ''}"><div style="min-width:0;"><div style="font-size:13.5px;font-weight:800;">${sub.name} ${isCore ? '⭐' : ''}</div><div style="font-size:11px;color:var(--muted);">${selectedPlanDay} · معامل ${sub.coeff} · ${slotMins} د (${startStr} – ${endStr})</div></div><div class="plan-slot-actions"><button type="button" class="mini-btn focus" onclick="openFocusScreen('${sub.name.replace(/'/g, '')}')">🎯</button><button type="button" class="mini-btn ${isDone ? 'ok' : ''}" onclick="togglePlanSlot(${i})">${isDone ? '✓ تم' : 'إنجاز'}</button></div></div>`;
       }).join('');
-
       const pct = slots ? Math.round((doneCount / slots) * 100) : 0;
       if (document.getElementById('planProgressBar')) document.getElementById('planProgressBar').style.width = `${pct}%`;
       if (document.getElementById('planProgressText')) document.getElementById('planProgressText').textContent = `${pct}% منجز`;
-      if (document.getElementById('planStatsHint')) {
-        document.getElementById('planStatsHint').textContent = `تم توظيف ${spec.subjects.length} مادة كاملة · ${doneCount}/${slots} حصص مكتملة اليوم`;
-      }
-      out.innerHTML = html;
+      if (document.getElementById('planStatsHint')) document.getElementById('planStatsHint').textContent = `تم توظيف ${spec.subjects.length} مادة كاملة · ${doneCount}/${slots} حصص مكتملة اليوم`;
     }
 
     async function logoutUser() { await db.auth.signOut(); location.reload(); }
-
     async function submitPremiumRequest() {
-      const refInput = document.getElementById('baridiRefInput');
-      const msgBox = document.getElementById('premiumMsg');
-      const showMsg = (text, isError = false) => {
-        if (!msgBox) return;
-        msgBox.innerHTML = `<div style="padding:10px;border-radius:8px;background:${isError ? '#fee2e2' : '#dcfce7'};color:${isError ? '#b91c1c' : '#15803d'};border:1px solid ${isError ? '#fca5a5' : '#86efac'};">${text}</div>`;
-      };
+      const refInput = document.getElementById('baridiRefInput'); const msgBox = document.getElementById('premiumMsg');
+      const showMsg = (text, isError = false) => { if (msgBox) msgBox.innerHTML = `<div style="padding:10px;border-radius:8px;background:${isError ? '#fee2e2' : '#dcfce7'};color:${isError ? '#b91c1c' : '#15803d'};">${text}</div>`; };
       const refNum = refInput ? refInput.value.trim() : '';
-      if (!refNum) return showMsg('⚠️ يرجى إدخال رقم العملية / المرجع الخاص بـ BaridiMob.', true);
+      if (!refNum) return showMsg('⚠️ يرجى إدخال رقم العملية / المرجع.', true);
       const { data: { user } } = await db.auth.getUser();
       if (!user) return showMsg('⚠️ يرجى تسجيل الدخول أولاً.', true);
       const { data: prof } = await db.from('profiles').select('full_name, phone').eq('id', user.id).single();
-      const { error } = await db.from('payment_requests').insert({
-        user_id: user.id, full_name: prof?.full_name || 'تلميذ',
-        phone_or_email: prof?.phone || user.email, reference_number: refNum, amount: 500, status: 'pending'
-      });
-      if (error) return showMsg('❌ خطأ في إرسال الطلب: ' + error.message, true);
-      showMsg('✅ تم إرسال طلب الاشتراك بنجاح!', false);
-      if (refInput) refInput.value = '';
+      const { error } = await db.from('payment_requests').insert({ user_id: user.id, full_name: prof?.full_name || 'تلميذ', phone_or_email: prof?.phone || user.email, reference_number: refNum, amount: 500, status: 'pending' });
+      if (error) return showMsg('❌ خطأ: ' + error.message, true);
+      showMsg('✅ تم إرسال طلب الاشتراك بنجاح!', false); if (refInput) refInput.value = '';
     }
-
     async function trackStudentByParentCode() {
-      const code = (document.getElementById('parentCodeInput')?.value || '').trim().toUpperCase();
-      const resultBox = document.getElementById('parentTrackResult');
+      const code = (document.getElementById('parentCodeInput')?.value || '').trim().toUpperCase(); const resultBox = document.getElementById('parentTrackResult');
       if (!code) return alert('أدخل كود التلميذ مثل: DZ-P-12345');
-      const { data: student, error } = await db.from('profiles')
-        .select('full_name, level, stream, xp, streak, study_minutes_today')
-        .eq('parent_code', code).single();
-      if (error || !student) {
-        if (resultBox) resultBox.innerHTML = '<p style="color:#e11d48;margin-top:8px;">❌ لم يتم العثور على تلميذ بهذا الكود.</p>';
-        return;
-      }
-      if (resultBox) {
-        resultBox.innerHTML = `
-          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-top:10px;text-align:right;color:#0f172a;">
-            <p><strong>👤 التلميذ:</strong> ${student.full_name}</p>
-            <p><strong>🎓 المستوى:</strong> ${student.level || '2AS'} · ${student.stream || ''}</p>
-            <p><strong>⭐ النقاط (XP):</strong> ${student.xp || 0} XP</p>
-            <p><strong>🔥 المداومة:</strong> ${student.streak || 0} أيام</p>
-            <p><strong>⏱️ دراسة اليوم:</strong> ${student.study_minutes_today || 0} دقيقة</p>
-          </div>
-        `;
-      }
+      const { data: student, error } = await db.from('profiles').select('full_name, level, stream, xp, streak, study_minutes_today').eq('parent_code', code).single();
+      if (error || !student) { if (resultBox) resultBox.innerHTML = '<p style="color:#e11d48;margin-top:8px;">❌ لم يتم العثور على تلميذ بهذا الكود.</p>'; return; }
+      if (resultBox) resultBox.innerHTML = `<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-top:10px;text-align:right;color:#0f172a;"><p><strong>👤 التلميذ:</strong> ${student.full_name}</p><p><strong>🎓 المستوى:</strong> ${student.level || '2AS'} · ${student.stream || ''}</p><p><strong>⭐ النقاط:</strong> ${student.xp || 0} XP</p><p><strong>🔥 المداومة:</strong> ${student.streak || 0} أيام</p><p><strong>⏱️ دراسة اليوم:</strong> ${student.study_minutes_today || 0} دقيقة</p></div>`;
     }
-
     async function saveProgressToDB(addedXp = 0, addedMinutes = 0) {
       if (!addedXp && !addedMinutes) return;
-      const { data: { session } } = await db.auth.getSession();
-      if (!session) return;
-      const userId = session.user.id;
-      const { data: prof } = await db.from('profiles').select('xp, study_minutes_today').eq('id', userId).single();
-      const newXp = (prof?.xp || 0) + addedXp;
-      const newMinutes = (prof?.study_minutes_today || 0) + addedMinutes;
-      await db.from('profiles').update({ xp: newXp, study_minutes_today: newMinutes }).eq('id', userId);
+      const { data: { session } } = await db.auth.getSession(); if (!session) return;
+      const { data: prof } = await db.from('profiles').select('xp, study_minutes_today').eq('id', session.user.id).single();
+      const newXp = (prof?.xp || 0) + addedXp; const newMinutes = (prof?.study_minutes_today || 0) + addedMinutes;
+      await db.from('profiles').update({ xp: newXp, study_minutes_today: newMinutes }).eq('id', session.user.id);
       xp = newXp; window.xp = newXp;
     }
-
     async function openBooksPage() {
-      const spec = getStudentSpec();
-      let bp = document.getElementById('booksModal');
-      if (bp) bp.remove();
-      bp = document.createElement('div');
-      bp.id = 'booksModal';
+      const spec = getStudentSpec(); let bp = document.getElementById('booksModal'); if (bp) bp.remove();
+      bp = document.createElement('div'); bp.id = 'booksModal';
       bp.style.cssText = 'position:fixed;inset:0;background:#f8fafc;z-index:9999;overflow-y:auto;padding:18px;direction:rtl;font-family:inherit;color:#0f172a;';
-      bp.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-          <div>
-            <div style="font-size:18px;font-weight:900;">📚 الكتب (${spec.level} · ${spec.stream})</div>
-            <div style="font-size:11px;color:#64748b;">مواد وكتب سنتك فقط — مجانية</div>
-          </div>
-          <button onclick="document.getElementById('booksModal').remove()" style="background:#ef4444;color:#fff;border:none;padding:6px 14px;border-radius:10px;font-weight:800;cursor:pointer;">إغلاق ✕</button>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
-          ${spec.subjects.map(b => `
-            <div class="tile" onclick="alert('${b.book} — قريباً!')">
-              <div class="tile-icon" style="background:#dcfce7;">📖</div>
-              <div class="tile-title">${b.name}</div>
-              <div class="tile-sub">معامل ${b.coeff}</div>
-            </div>
-          `).join('')}
-        </div>
-      `;
+      bp.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;"><div><div style="font-size:18px;font-weight:900;">📚 ملخصات وكتب (${spec.level} · ${spec.stream})</div><div style="font-size:11px;color:#64748b;">مواد سنتك فقط — مجانية</div></div><button onclick="document.getElementById('booksModal').remove()" style="background:#ef4444;color:#fff;border:none;padding:6px 14px;border-radius:10px;font-weight:800;cursor:pointer;">إغلاق ✕</button></div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">${spec.subjects.map(b => `<div class="tile" onclick="alert('${b.book} — قريباً!')"><div class="tile-icon" style="background:#dcfce7;">📖</div><div class="tile-title">${b.name}</div><div class="tile-sub">معامل ${b.coeff}</div></div>`).join('')}</div>`;
       document.body.appendChild(bp);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      populateAlgeria58Wilayas();
       syncAuthStreams('آداب وفلسفة');
-      initFC();
-      startStudentQuiz(false);
-      generateStudyPlan();
-      updateOfficialCountdown();
-      syncArchiveTileByLevel();
-      renderStudentAchievements();
+      initFC(); startStudentQuiz(false); generateStudyPlan(); updateOfficialCountdown(); syncArchiveTileByLevel(); renderStudentAchievements();
+      const saved = JSON.parse(localStorage.getItem('dz_last_geo') || 'null');
+      if (saved) {
+        const sel = document.getElementById('prayerWilayaSelect');
+        if (sel) sel.value = `${saved.lat},${saved.lon},${saved.label}`;
+        fetchPrayerTimingsByCoords(saved.lat, saved.lon, saved.label).catch(() => {});
+      } else {
+        fetchPrayerTimingsByCoords(36.7538, 3.0588, '16 - الجزائر').catch(() => {});
+      }
       requestPrayerLocation(false);
-      const adhanToggle = document.getElementById('adhanAlarmToggle');
-      if (adhanToggle) adhanToggle.checked = adhanEnabled;
-
+      const adhanToggle = document.getElementById('adhanAlarmToggle'); if (adhanToggle) adhanToggle.checked = adhanEnabled;
+      const platToggle = document.getElementById('notifPlatformToggle'); if (platToggle) platToggle.checked = platformNotifEnabled;
       db.auth.getSession().then(({ data }) => {
-        if (data.session) {
-          document.getElementById('authModal').classList.remove('show');
-          loadUserProfile(data.session.user.id);
-        } else {
-          document.getElementById('authModal').classList.add('show');
-        }
+        if (data.session) { document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.session.user.id); }
+        else { document.getElementById('authModal').classList.add('show'); }
       });
     });
 
-    window.alert = function(message) {
-      const modal = document.getElementById('customAlertModal');
-      const text = document.getElementById('customAlertText');
-      if (modal && text) { text.textContent = message; modal.style.display = 'flex'; }
-    };
-
-    function goBackHome() {
-      openPage('home');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    window.alert = function(message) { const modal = document.getElementById('customAlertModal'); const text = document.getElementById('customAlertText'); if (modal && text) { text.textContent = message; modal.style.display = 'flex'; } };
+    function goBackHome() { openPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function ensureBackBar() {
-      const activePage = document.querySelector('.page.active');
-      const id = activePage ? activePage.id : 'page-home';
+      const activePage = document.querySelector('.page.active'); const id = activePage ? activePage.id : 'page-home';
       const isMainTab = ['page-home', 'page-ai', 'page-plan', 'page-ranking', 'page-profile'].includes(id);
       let bar = document.getElementById('cleanBackBar');
       if (isMainTab) { if (bar) bar.style.display = 'none'; return; }
@@ -2345,55 +2035,26 @@
         bar = document.createElement('div'); bar.id = 'cleanBackBar';
         bar.style.cssText = 'width:100%;max-width:430px;margin:0 auto 10px;padding:8px 12px 0;display:flex;justify-content:flex-start;';
         bar.innerHTML = `<button type="button" onclick="goBackHome()" style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:6px 14px;font-size:13px;font-weight:bold;cursor:pointer;">‹ رجوع</button>`;
-        const header = document.querySelector('header');
-        if (header && header.parentNode) header.parentNode.insertBefore(bar, header.nextSibling);
+        const header = document.querySelector('header'); if (header && header.parentNode) header.parentNode.insertBefore(bar, header.nextSibling);
       }
       bar.style.display = 'flex';
     }
     setInterval(ensureBackBar, 300);
 
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-
     const ADMIN_EMAIL = "loukmanloukman418@gmail.com";
     async function checkAdminAccess() {
-      try {
-        const client = window.supabaseClient || window.sb;
-        if (client?.auth) {
-          const { data: { user } } = await client.auth.getUser();
-          if (user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-            document.getElementById('adminFabBtn').style.display = 'block';
-            return;
-          }
-        }
-      } catch (e) {}
+      try { const { data: { user } } = await db.auth.getUser(); if (user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) document.getElementById('adminFabBtn').style.display = 'block'; } catch (e) {}
     }
     setInterval(checkAdminAccess, 2500);
-
     async function openAdminPanel() {
-      const modal = document.getElementById('adminPanelModal');
-      const list = document.getElementById('adminRequestsList');
-      modal.style.display = 'block';
+      const modal = document.getElementById('adminPanelModal'); const list = document.getElementById('adminRequestsList'); modal.style.display = 'block';
       list.innerHTML = '<p style="text-align:center; color:#64748b;">جاري تحميل الطلبات...</p>';
-      try {
-        const { data, error } = await db.from('payment_requests').select('*').order('created_at', { ascending: false });
-        if (error) return list.innerHTML = `<p style="color:#ef4444; text-align:center;">${error.message}</p>`;
-        if (!data?.length) return list.innerHTML = '<p style="color:#d97706; text-align:center;">لا توجد طلبات حالياً.</p>';
-        list.innerHTML = data.map(req => `
-          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>${req.full_name || 'تلميذ'}</strong><span>${req.status}</span></div>
-            <div style="font-size:13px; color:#475569;">📞 ${req.phone_or_email || '-'}</div>
-            <div style="font-size:13px; color:#0f172a;">🧾 المرجع: <strong>${req.reference_number || '-'}</strong></div>
-            ${req.status === 'pending' ? `
-              <div style="display:flex; gap:8px; margin-top:8px;">
-                <button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✓ قبول</button>
-                <button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✕ رفض</button>
-              </div>
-            ` : ''}
-          </div>
-        `).join('');
-      } catch (err) { list.innerHTML = `<p style="color:#ef4444; text-align:center;">${err.message}</p>`; }
+      const { data, error } = await db.from('payment_requests').select('*').order('created_at', { ascending: false });
+      if (error) return list.innerHTML = `<p style="color:#ef4444; text-align:center;">${error.message}</p>`;
+      if (!data?.length) return list.innerHTML = '<p style="color:#d97706; text-align:center;">لا توجد طلبات حالياً.</p>';
+      list.innerHTML = data.map(req => `<div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>${req.full_name || 'تلميذ'}</strong><span>${req.status}</span></div><div style="font-size:13px; color:#475569;">📞 ${req.phone_or_email || '-'}</div><div style="font-size:13px; color:#0f172a;">🧾 المرجع: <strong>${req.reference_number || '-'}</strong></div>${req.status === 'pending' ? `<div style="display:flex; gap:8px; margin-top:8px;"><button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✓ قبول</button><button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✕ رفض</button></div>` : ''}</div>`).join('');
     }
-
     async function handlePayment(requestId, userId, newStatus) {
       await db.from('payment_requests').update({ status: newStatus }).eq('id', requestId);
       if (newStatus === 'approved' && userId) await db.from('profiles').update({ is_premium: true }).eq('id', userId);
