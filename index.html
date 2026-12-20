@@ -47,10 +47,11 @@
     .prayer-item { background: var(--card); border-radius: 10px; padding: 5px 2px; font-size: 10px; font-weight: 700; border: 1px solid transparent; }
     .prayer-item span { display: block; font-size: 11px; color: var(--muted); }
     .prayer-item.next { border-color: var(--green); background: #d1fae5; color: #064e3b; }
-    .prayer-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .prayer-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
     .prayer-ctrl-btn { border: 1px solid rgba(16,185,129,0.35); background: var(--card); color: var(--text); border-radius: 9px; padding: 4px 8px; font-size: 10.5px; font-weight: 800; cursor: pointer; }
     .prayer-ctrl-btn.primary { background: #059669; color: #fff; border-color: #059669; }
     .prayer-ctrl-btn.stop { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .prayer-wilaya-select { border: 1px solid rgba(16,185,129,0.35); background: var(--card); color: var(--text); border-radius: 9px; padding: 4px 8px; font-size: 10.5px; font-weight: 700; }
     .hero-card { background: linear-gradient(135deg, var(--primary-dark), var(--primary), #2563eb); color: #fff; border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .hero-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: #1e293b; font-size: 20px; font-weight: 900; display: grid; place-items: center; border: 2px solid #fff; flex-shrink: 0; }
@@ -82,7 +83,6 @@
     .sec-title { font-size: 14px; font-weight: 800; margin: 12px 2px 8px; display: flex; align-items: center; justify-content: space-between; }
     .sec-title span { font-size: 11px; color: var(--muted); font-weight: 700; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; align-items: stretch; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
     .tile { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px 10px; text-align: center; cursor: pointer; position: relative; box-shadow: var(--shadow); min-width: 0; width: 100%; writing-mode: horizontal-tb !important; }
     .tile-icon { width: 42px; height: 42px; border-radius: 12px; margin: 0 auto 7px; display: grid; place-items: center; font-size: 20px; }
     .tile-title { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
@@ -92,9 +92,6 @@
     .fc-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
     .fc-tab { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
     .fc-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .flashcard { background: linear-gradient(135deg, var(--primary-light), var(--card)); border: 2px dashed var(--primary); border-radius: 20px; min-height: 170px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; margin-bottom: 12px; }
-    .flashcard.flipped { background: linear-gradient(135deg, var(--green-light), var(--card)); border-style: solid; border-color: var(--green); }
-    .fc-text { font-size: 16px; font-weight: 800; line-height: 1.5; margin: 8px 0; }
     .quiz-opt-btn { display: block; width: 100%; text-align: right; padding: 10px 12px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.15s; }
     .quiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
     .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
@@ -220,8 +217,35 @@
           <div class="prayer-item" data-prayer="Isha">العشاء<span>--:--</span></div>
         </div>
         <div class="prayer-controls">
-          <button type="button" class="prayer-ctrl-btn primary" onclick="enablePrayerNotifications()">🔔 تفعيل الإشعارات</button>
-          <button type="button" class="prayer-ctrl-btn" onclick="requestPrayerLocation(true)">📍 تحديث الموقع</button>
+          <select id="prayerWilayaSelect" class="prayer-wilaya-select" onchange="selectAlgeriaWilaya(this.value)">
+            <option value="">اختر ولايتك...</option>
+            <option value="36.7538,3.0588,الجزائر">الجزائر</option>
+            <option value="35.6971,-0.6308,وهران">وهران</option>
+            <option value="36.365,6.6147,قسنطينة">قسنطينة</option>
+            <option value="36.9,7.7667,عنابة">عنابة</option>
+            <option value="35.5559,6.1741,باتنة">باتنة</option>
+            <option value="36.1911,5.4137,سطيف">سطيف</option>
+            <option value="36.7169,4.0497,تيزي وزو">تيزي وزو</option>
+            <option value="36.7509,5.0567,بجاية">بجاية</option>
+            <option value="36.4703,2.8277,البليدة">البليدة</option>
+            <option value="35.3769,1.3159,تيارت">تيارت</option>
+            <option value="34.8828,-1.3167,تلمسان">تلمسان</option>
+            <option value="33.8,2.8651,الأغواط">الأغواط</option>
+            <option value="34.8504,5.728,بسكرة">بسكرة</option>
+            <option value="32.65,3.67,غرداية">غرداية</option>
+            <option value="31.9493,5.325,ورقلة">ورقلة</option>
+            <option value="35.2015,-0.6414,سيدي بلعباس">سيدي بلعباس</option>
+            <option value="36.0736,4.7606,برج بوعريريج">برج بوعريريج</option>
+            <option value="36.3749,3.902,البويرة">البويرة</option>
+            <option value="36.2675,2.75,المدية">المدية</option>
+            <option value="35.759,0.089,مستغانم">مستغانم</option>
+            <option value="35.9,1.6667,غليزان">غليزان</option>
+            <option value="35.4,8.12,تبسة">تبسة</option>
+            <option value="35.43,7.14,خنشلة">خنشلة</option>
+            <option value="35.07,2.9,الجلفة">الجلفة</option>
+          </select>
+          <button type="button" class="prayer-ctrl-btn primary" onclick="enablePrayerNotifications()">🔔 الإشعارات</button>
+          <button type="button" class="prayer-ctrl-btn" onclick="requestPrayerLocation(true)">📍 موقعي</button>
           <button type="button" class="prayer-ctrl-btn" onclick="playAdhanQassas('اختبار')">🔊 أذان القصاص</button>
           <button type="button" class="prayer-ctrl-btn stop" onclick="stopAdhanQassas()">⏹ إيقاف</button>
         </div>
@@ -281,9 +305,9 @@
           <div class="tile-sub" id="archiveTileSub">حسب طورك مع الحل</div>
         </div>
         <div class="tile" onclick="openPage('flashcards')">
-          <div class="tile-icon" style="background:#fce7f3;">🃏</div>
-          <div class="tile-title">أسئلة وبطاقات</div>
-          <div class="tile-sub">مخصّصة لسنتك وشعبتك</div>
+          <div class="tile-icon" style="background:#fce7f3;">🎯</div>
+          <div class="tile-title">أسئلة تفاعلية</div>
+          <div class="tile-sub">الفصل الثاني · +25 سؤال/مادة</div>
         </div>
       </div>
 
@@ -304,7 +328,6 @@
           <div class="tile-title">إحصائياتي</div>
           <div class="tile-sub">المعدل وساعات الدراسة</div>
         </div>
-
         <div class="tile" onclick="openBooksPage()">
           <div class="tile-icon" style="background:#dcfce7;">📚</div>
           <div class="tile-title">ملخصات وكتب</div>
@@ -315,7 +338,6 @@
           <div class="tile-title">الكتب</div>
           <div class="tile-sub">مجانية — حسب سنتك وشعبتك</div>
         </div>
-
         <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات متقدمة ✨', 'books')">
           <div class="lock-badge">🔒 Premium</div>
           <div class="tile-icon" style="background:#fef3c7;">✨</div>
@@ -328,7 +350,6 @@
           <div class="tile-title">الاختبارات المتقدمة</div>
           <div class="tile-sub">أهم أسئلة الامتحانات</div>
         </div>
-
         <div class="tile locked-item" style="grid-column: 1 / -1;" onclick="handlePremiumFeature('فيديوهات تعليمية للدروس والاختبارات والفروض 🎬', 'videos')">
           <div class="lock-badge">🔒 Premium</div>
           <div class="tile-icon" style="background:#ede9fe;">🎬</div>
@@ -363,41 +384,41 @@
       </div>
     </main>
 
-    <!-- FLASHCARDS & MCQ QUIZ -->
+    <!-- INTERACTIVE TERM 2 QUIZ ONLY (NO FLASHCARD FLIP / NO PREV-NEXT) -->
     <main id="page-flashcards" class="page">
-      <div class="sec-title" style="margin-top:0;">🗂️ بطاقات المراجعة والأسئلة <span id="fcScopeLabel">2AS · آداب وفلسفة</span></div>
+      <div class="sec-title" style="margin-top:0;">🎯 سؤال تفاعلي — الفصل الثاني <span id="fcScopeLabel">2AS · آداب وفلسفة</span></div>
       <div class="fc-tabs" id="fcTabs"></div>
 
       <div class="card" id="mcqQuizCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <div style="font-size:13px;font-weight:900;">🎯 سؤال تفاعلي بالخيارات</div>
-          <div id="quizMeta" style="font-size:11px;font-weight:800;color:var(--primary);">السؤال 1 / 1 · نقاطك: 0</div>
+          <div style="font-size:13px;font-weight:900;">📝 بنك أسئلة الفصل الثاني</div>
+          <div id="quizMeta" style="font-size:11px;font-weight:800;color:var(--primary);">0 سؤال</div>
         </div>
         <div id="quizQuestion" style="font-size:14px;font-weight:800;line-height:1.6;margin-bottom:10px;"></div>
         <div id="quizOptions"></div>
         <div id="quizFeedback" class="quiz-feedback" style="display:none;"></div>
         <div style="display:flex;gap:8px;margin-top:10px;">
-          <button type="button" class="btn" onclick="nextQuizQuestion()">السؤال التالي ›</button>
-          <button type="button" class="btn outline" style="width:auto;white-space:nowrap;" onclick="startStudentQuiz(true)">خلط الأسئلة 🔀</button>
+          <button type="button" class="btn" onclick="nextQuizQuestion()">سؤال تفاعلي جديد ›</button>
+          <button type="button" class="btn outline" style="width:auto;white-space:nowrap;" onclick="startStudentQuiz(true)">خلط 🔀</button>
         </div>
       </div>
 
-      <div class="flashcard" id="flashcardBox" onclick="flipCard()">
-        <div style="font-size:11px;font-weight:800;color:var(--primary);" id="fcLabel">السؤال</div>
-        <div class="fc-text" id="fcText">...</div>
-        <div style="font-size:11px;color:var(--muted);" id="fcHint">اضغط لإظهار الإجابة 👆</div>
-      </div>
-      <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
-        <button class="btn outline" onclick="prevCard()">‹ السابقة</button>
-        <div style="font-size:12px;font-weight:800;color:var(--muted);" id="fcCounter">1 / 1</div>
-        <button class="btn" onclick="nextCard()">التالية ›</button>
-      </div>
-
       <div class="card">
-        <div style="font-size:13px;font-weight:800;margin-bottom:8px;">➕ إضافة سؤال جديد لسنتك وشعبتك</div>
-        <input class="chat-input" id="customFcQ" placeholder="اكتب السؤال..." style="width:100%;margin-bottom:8px;" />
-        <input class="chat-input" id="customFcA" placeholder="اكتب الإجابة النموذجية..." style="width:100%;margin-bottom:8px;" />
-        <button type="button" class="btn outline" onclick="addCustomFlashcard()">حفظ السؤال في البطاقات</button>
+        <div style="font-size:13px;font-weight:800;margin-bottom:8px;">➕ إضافة سؤال تفاعلي جديد للمادة الحالية</div>
+        <select class="chat-input" id="customMcqSubject" style="width:100%;margin-bottom:8px;"></select>
+        <input class="chat-input" id="customFcQ" placeholder="نص السؤال (الفصل الثاني)..." style="width:100%;margin-bottom:8px;" />
+        <input class="chat-input" id="customOpt0" placeholder="الخيار 1 (الصحيح افتراضياً أو حدّد رقمه)" style="width:100%;margin-bottom:6px;" />
+        <input class="chat-input" id="customOpt1" placeholder="الخيار 2" style="width:100%;margin-bottom:6px;" />
+        <input class="chat-input" id="customOpt2" placeholder="الخيار 3" style="width:100%;margin-bottom:6px;" />
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <select class="chat-input" id="customAnsIdx" style="width:120px;">
+            <option value="0">الصحيح: 1</option>
+            <option value="1">الصحيح: 2</option>
+            <option value="2">الصحيح: 3</option>
+          </select>
+          <input class="chat-input" id="customFcA" placeholder="شرح الإجابة النموذجية..." />
+        </div>
+        <button type="button" class="btn outline" onclick="addCustomFlashcard()">إضافة إلى الأسئلة التفاعلية</button>
       </div>
     </main>
 
@@ -545,7 +566,7 @@
       </div>
     </main>
 
-    <!-- صفحة خطتي الدراسية المطوّرة -->
+    <!-- خطتي الدراسية -->
     <section class="page" id="page-plan">
       <div class="sec-title">📅 خطتي الدراسية المطوّرة <span id="planProgressText">0% منجز</span></div>
       <div class="card" style="padding:16px;">
@@ -596,17 +617,17 @@
 
   <!-- Adhan Banner -->
   <div class="adhan-banner" id="adhanBanner">
-    <div>
+    <div style="min-width:0;">
       <div id="adhanBannerTitle" style="font-size:13px;font-weight:900;">🕌 حان وقت الصلاة</div>
-      <div style="font-size:11px;opacity:0.9;">الأذان بصوت الشيخ محمد مروان القصاص</div>
+      <div id="adhanBannerSub" style="font-size:11px;opacity:0.92;">الأذان بصوت الشيخ محمد مروان القصاص</div>
     </div>
-    <div style="display:flex;gap:6px;">
+    <div style="display:flex;gap:6px;flex-shrink:0;">
       <button type="button" onclick="playAdhanQassas()" style="background:#10b981;color:#fff;border:none;border-radius:9px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;">▶ تشغيل</button>
       <button type="button" onclick="stopAdhanQassas()" style="background:#ef4444;color:#fff;border:none;border-radius:9px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;">⏹ إيقاف</button>
     </div>
   </div>
 
-  <!-- Exams Modal (used by openExamsPage) -->
+  <!-- Exams Modal -->
   <div class="modal-overlay" id="examsModal" onclick="if(event.target===this) closeExamsModal()">
     <div class="modal-box" style="max-height:82vh;overflow-y:auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -1069,8 +1090,17 @@
       modal.style.display = 'flex';
     }
 
-    // ===== الصلاوات الخمس بالموقع الجغرافي + منبّه أذان محمد مروان القصاص =====
-    const ADHAN_AUDIO_SRC = './MzkQR4_QiZY.mp3';
+    // ===== الصلوات الخمس + تحديد الموقع (GPS -> IP -> ولاية) + أذان القصاص =====
+    const ADHAN_SOURCES = ['./MzkQR4_QiZY.mp3', '/MzkQR4_QiZY.mp3'];
+    let adhanSourceIdx = 0;
+    const adhanAudio = new Audio(ADHAN_SOURCES[0]);
+    adhanAudio.preload = 'auto';
+    let audioUnlocked = false;
+    let adhanEnabled = localStorage.getItem('dz_adhan_enabled') !== 'false';
+    let currentPrayerTimings = null;
+    let firedPrayersToday = new Set();
+    let lastPrayerDay = '';
+
     const PRAYER_LABELS_AR = {
       Fajr: 'الفجر',
       Dhuhr: 'الظهر',
@@ -1079,12 +1109,37 @@
       Isha: 'العشاء'
     };
 
-    const adhanAudio = new Audio(ADHAN_AUDIO_SRC);
-    adhanAudio.preload = 'auto';
-    let adhanEnabled = localStorage.getItem('dz_adhan_enabled') !== 'false';
-    let currentPrayerTimings = null;
-    let firedPrayersToday = new Set();
-    let lastPrayerDay = '';
+    function unlockAdhanAudioOnce() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      adhanAudio.muted = true;
+      adhanAudio.play().then(() => {
+        adhanAudio.pause();
+        adhanAudio.currentTime = 0;
+        adhanAudio.muted = false;
+      }).catch(() => {
+        adhanAudio.muted = false;
+      });
+    }
+    document.addEventListener('pointerdown', unlockAdhanAudioOnce, { once: true });
+    document.addEventListener('keydown', unlockAdhanAudioOnce, { once: true });
+
+    function playFallbackChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.2);
+      } catch (_) {}
+    }
 
     function saveAdhanSetting(enabled) {
       adhanEnabled = Boolean(enabled);
@@ -1092,18 +1147,33 @@
       if (!adhanEnabled) stopAdhanQassas();
     }
 
-    function showAdhanBanner(prayerAr) {
+    function showAdhanBanner(prayerAr, extraMsg = '') {
       const banner = document.getElementById('adhanBanner');
       const title = document.getElementById('adhanBannerTitle');
+      const sub = document.getElementById('adhanBannerSub');
       if (title) title.textContent = `🕌 حان وقت صلاة ${prayerAr}`;
+      if (sub) sub.textContent = extraMsg || 'الأذان بصوت الشيخ محمد مروان القصاص';
       if (banner) banner.classList.add('show');
     }
 
-    function playAdhanQassas(prayerName = '') {
-      if (prayerName) showAdhanBanner(prayerName);
+    function playAdhanQassas(prayerName = 'الصلاة') {
+      showAdhanBanner(prayerName, 'جاري تشغيل الأذان بصوت محمد مروان القصاص...');
+      adhanAudio.pause();
       adhanAudio.currentTime = 0;
+      adhanAudio.muted = false;
+      adhanAudio.src = ADHAN_SOURCES[adhanSourceIdx % ADHAN_SOURCES.length];
       adhanAudio.play().catch(() => {
-        if (prayerName) showAdhanBanner(prayerName);
+        adhanSourceIdx++;
+        if (adhanSourceIdx < ADHAN_SOURCES.length * 2) {
+          adhanAudio.src = ADHAN_SOURCES[adhanSourceIdx % ADHAN_SOURCES.length];
+          adhanAudio.play().catch(() => {
+            playFallbackChime();
+            showAdhanBanner(prayerName, 'تعذّر تشغيل MzkQR4_QiZY.mp3 — تأكد من وجوده بجانب index.html ثم اضغط تشغيل');
+          });
+        } else {
+          playFallbackChime();
+          showAdhanBanner(prayerName, 'تعذّر تشغيل MzkQR4_QiZY.mp3 — اضغط ▶ تشغيل بعد التأكد من رفعه');
+        }
       });
     }
 
@@ -1122,25 +1192,17 @@
         return alert('الإشعارات مفعّلة بالفعل ✅');
       }
       const perm = await Notification.requestPermission();
-      if (perm === 'granted') {
-        alert('تم تفعيل إشعارات الصلوات والأذان بنجاح ✅');
-      } else {
-        alert('لم يتم منح إذن الإشعارات.');
-      }
+      alert(perm === 'granted' ? 'تم تفعيل الإشعارات بنجاح ✅' : 'لم يتم منح إذن الإشعارات.');
     }
 
     function triggerPrayerAdhanAlert(prayerAr) {
       const title = `حان وقت صلاة ${prayerAr}`;
       const body = 'الأذان بصوت الشيخ محمد مروان القصاص — DZ Academy';
       if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification(title, { body });
-        } catch (_) {}
+        try { new Notification(title, { body }); } catch (_) {}
       }
-      showAdhanBanner(prayerAr);
-      if (adhanEnabled) {
-        playAdhanQassas(prayerAr);
-      }
+      if (adhanEnabled) playAdhanQassas(prayerAr);
+      else showAdhanBanner(prayerAr, 'منبّه الأذان متوقف في الإعدادات');
     }
 
     function parseTimeToMinutes(hm) {
@@ -1158,11 +1220,11 @@
 
       const now = new Date();
       const nowMins = now.getHours() * 60 + now.getMinutes();
+      const keys = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
       let nextKey = 'Fajr';
       let nextTimeStr = (timings.Fajr || '--:--').slice(0, 5);
       let foundNext = false;
 
-      const keys = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
       for (const k of keys) {
         const clean = (timings[k] || '--:--').slice(0, 5);
         const mins = parseTimeToMinutes(clean);
@@ -1173,22 +1235,18 @@
         }
       }
 
-      if (nextEl) {
-        nextEl.textContent = `🕌 الصلاة القادمة: ${PRAYER_LABELS_AR[nextKey]} ${nextTimeStr}`;
-      }
-
+      if (nextEl) nextEl.textContent = `🕌 الصلاة القادمة: ${PRAYER_LABELS_AR[nextKey]} ${nextTimeStr}`;
       if (grid) {
         grid.innerHTML = keys.map(k => {
           const clean = (timings[k] || '--:--').slice(0, 5);
-          const isNext = k === nextKey;
-          return `<div class="prayer-item ${isNext ? 'next' : ''}" data-prayer="${k}">${PRAYER_LABELS_AR[k]}<span>${clean}</span></div>`;
+          return `<div class="prayer-item ${k === nextKey ? 'next' : ''}" data-prayer="${k}">${PRAYER_LABELS_AR[k]}<span>${clean}</span></div>`;
         }).join('');
       }
     }
 
     async function fetchPrayerTimingsByCoords(lat, lon, label = 'موقعك الجغرافي') {
       const todayKey = new Date().toISOString().slice(0, 10);
-      const cacheKey = `dz_timings_${todayKey}_${lat.toFixed(2)}_${lon.toFixed(2)}`;
+      const cacheKey = `dz_timings_${todayKey}_${Number(lat).toFixed(2)}_${Number(lon).toFixed(2)}`;
       const cached = localStorage.getItem(cacheKey);
       if (cached) {
         try {
@@ -1207,33 +1265,50 @@
       }
     }
 
-    function requestPrayerLocation(forceAlert = false) {
-      const fallbackCoords = () => {
-        const saved = JSON.parse(localStorage.getItem('dz_last_geo') || 'null');
-        if (saved) {
-          fetchPrayerTimingsByCoords(saved.lat, saved.lon, 'موقع محفوظ').catch(() => {});
-        } else {
-          fetchPrayerTimingsByCoords(36.7538, 3.0588, 'الجزائر (احتياطي)').catch(() => {});
-        }
-      };
+    function selectAlgeriaWilaya(val) {
+      if (!val) return;
+      const [lat, lon, name] = val.split(',');
+      localStorage.setItem('dz_last_geo', JSON.stringify({ lat: Number(lat), lon: Number(lon), label: name }));
+      fetchPrayerTimingsByCoords(Number(lat), Number(lon), name).catch(() => {});
+    }
 
+    async function fallbackLocationByIP(forceAlert = false) {
+      try {
+        const res = await fetch('https://get.geojs.io/v1/ip/geo.json');
+        const geo = await res.json();
+        if (geo && geo.latitude && geo.longitude) {
+          const label = geo.city || geo.region || 'موقع تقريبي';
+          localStorage.setItem('dz_last_geo', JSON.stringify({ lat: Number(geo.latitude), lon: Number(geo.longitude), label }));
+          await fetchPrayerTimingsByCoords(Number(geo.latitude), Number(geo.longitude), label);
+          if (forceAlert) alert(`تم تحديد الموقع تقريبياً: ${label} ✅`);
+          return;
+        }
+      } catch (_) {}
+
+      const saved = JSON.parse(localStorage.getItem('dz_last_geo') || 'null');
+      if (saved) {
+        fetchPrayerTimingsByCoords(saved.lat, saved.lon, saved.label || 'موقع محفوظ').catch(() => {});
+      } else {
+        fetchPrayerTimingsByCoords(36.7538, 3.0588, 'الجزائر (اختر ولايتك)').catch(() => {});
+      }
+      if (forceAlert) alert('تعذّر GPS — اختر ولايتك من القائمة لتحديث المواقيت.');
+    }
+
+    function requestPrayerLocation(forceAlert = false) {
       if (!('geolocation' in navigator)) {
-        fallbackCoords();
+        fallbackLocationByIP(forceAlert);
         return;
       }
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const lat = pos.coords.latitude;
           const lon = pos.coords.longitude;
-          localStorage.setItem('dz_last_geo', JSON.stringify({ lat, lon }));
-          fetchPrayerTimingsByCoords(lat, lon, 'موقعك الحالي').catch(fallbackCoords);
-          if (forceAlert) alert('تم تحديث مواقيت الصلاة حسب موقعك الحالي ✅');
+          localStorage.setItem('dz_last_geo', JSON.stringify({ lat, lon, label: 'موقعي GPS' }));
+          fetchPrayerTimingsByCoords(lat, lon, 'موقعي GPS').catch(() => fallbackLocationByIP(forceAlert));
+          if (forceAlert) alert('تم جلب موقعك الجغرافي وتحديث المواقيت ✅');
         },
-        () => {
-          fallbackCoords();
-          if (forceAlert) alert('تعذّر الوصول للموقع — تم اعتماد التوقيت الاحتياطي.');
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
+        () => fallbackLocationByIP(forceAlert),
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 600000 }
       );
     }
 
@@ -1256,63 +1331,120 @@
       });
     }, 15000);
 
-    // ===== باقي الكود كما هو بدون تغيير في المنطق =====
-    const QUESTION_BANK = {
-      default: {
-        'اللغة العربية': [
-          { q: 'ما الفكرة العامة للنص السردي؟', a: 'التركيز على الحدث الرئيسي والرسالة التربوية.' },
-          { q: 'أعرب: يجتهد التلميذ.', a: 'يجتهد: فعل مضارع مرفوع، التلميذ: فاعل مرفوع.' }
-        ],
-        'الرياضيات': [
-          { q: 'كيف نحسب محيط المربع؟', a: 'الضلع × 4.' },
-          { q: 'ما هو ناتج 12 × 12؟', a: '144.' }
-        ]
-      },
-      '2AS|آداب وفلسفة': {
-        'الفلسفة': [
-          { q: 'ما الفرق بين السؤال العلمي والفلسفي؟', a: 'العلمي تجريبي ومحدّد، والفلسفي تأملي وإشكالي.' },
-          { q: 'خطوات المقالة الجدلية؟', a: 'طرح المشكلة، محاولة حل المشكلة (موقف أول + نقيض + تركيب)، حل المشكلة.' }
-        ],
-        'التاريخ والجغرافيا': [
-          { q: 'مؤتمر باندونغ؟', a: '1955 بإندونيسيا لدعم حركات التحرر وعدم الانحياز.' },
-          { q: 'النيباد NEPAD؟', a: 'الشراكة الجديدة لتنمية إفريقيا.' }
-        ],
-        'اللغة العربية وآدابها': [
-          { q: 'التشبيه البليغ؟', a: 'تشبيه حُذف منه الوجه والأداة مثل: العلم نور.' }
-        ]
-      },
-      '3AS|علوم تجريبية': {
-        'علوم الطبيعة والحياة': [
-          { q: 'أين يتم الاستنساخ؟', a: 'في النواة عند حقيقيات النوى وفي الهيولى عند بدائياتها.' }
-        ],
-        'الرياضيات': [
-          { q: 'شرط استمرار دالة عند نقطة؟', a: 'نهاية الدالة يميناً ويساراً تساوي صورة النقطة.' }
-        ]
-      }
+    // ===== بنك أسئلة تفاعلية للفصل الثاني (25+ سؤال لكل مادة) =====
+    const TERM2_TOPICS = {
+      'الفلسفة': ['الجدلية والاستقصاء', 'الشعور واللاشعور', 'اللغة والفكر', 'الحرية والمسؤولية', 'الحقيقة والبرهان'],
+      'اللغة العربية': ['البلاغة والصور البيانية', 'النحو والإعراب', 'الأدب والنصوص', 'العروض والقافية', 'التعبير والإنشاء'],
+      'اللغة العربية وآدابها': ['الشعر السياسي والالتزام', 'المقال الأدبي', 'البلاغة البيانية', 'الإعراب والتراكيب', 'النقد الأدبي'],
+      'الرياضيات': ['الدوال العددية', 'المتتاليات', 'الاحتمالات', 'التكامل والحساب', 'الهندسة والأعداد المركبة'],
+      'العلوم الفيزيائية': ['الميكانيك والحركة', 'الظواهر الكهربائية', 'الدارات RC/RL', 'التحولات النووية', 'الكيمياء الكمية'],
+      'علوم الطبيعة والحياة': ['التركيب الضوئي', 'التنفس والتخمر', 'المناعة والاتصال العصبي', 'التركيب البروتيني', 'الوراثة'],
+      'التاريخ والجغرافيا': ['الحرب الباردة', 'الثورة الجزائرية', 'المبادلات والتنقل', 'التنمية الاقتصادية', 'القطبية الدولية'],
+      'العلوم الإسلامية': ['الميراث والفرائض', 'الربا والمعاملات', 'الوقف والوصية', 'القيم في القرآن', 'الاجتهاد'],
+      'الفرنسية': ['Le discours rapporté', 'Le subjonctif', 'La conditionnelle', 'Texte argumentatif', 'Vocabulaire thématique'],
+      'اللغة الفرنسية': ['Le discours rapporté', 'Le subjonctif', 'La conditionnelle', 'Texte argumentatif', 'Vocabulaire thématique'],
+      'الإنجليزية': ['Passive Voice', 'Conditionals', 'Reported Speech', 'Ethics in Business', 'Reading Comprehension'],
+      'اللغة الإنجليزية': ['Passive Voice', 'Conditionals', 'Reported Speech', 'Ethics in Business', 'Reading Comprehension'],
+      'القانون': ['العقود المدنية', 'الالتزامات', 'الشركات التجارية', 'قانون العمل', 'المنازعات'],
+      'التسيير المحاسبي والمالي': ['الإهتلاكات', 'المؤونات', 'حسابات التسيير', 'الميزانية الختامية', 'التحليل المالي'],
+      'الاقتصاد والمناجمنت': ['السوق والأسعار', 'التضخم والبطالة', 'التجارة الخارجية', 'القيادة والقرار', 'الرقابة']
     };
 
-    const MCQ_BANK = {
-      '2AS|آداب وفلسفة': [
-        { subject: 'الفلسفة', q: 'ما الفرق الجوهري بين الإشكالية والمشكلة في الفلسفة؟', opts: ['الإشكالية أوسع وتحتمل تعدد المواقف، والمشكلة مسألة محددة', 'لا فرق بينهما نهائياً', 'المشكلة لا تُحل إلا بالمخبر'], ans: 0, why: 'الإشكالية تتضمن تساؤلاً عميقاً متعدد الأبعاد.' },
-        { subject: 'الفلسفة', q: 'ما هو عنصر «التركيب» في المنهج الجدلي؟', opts: ['تجاوز الصراع بين الأطروحة ونقيضها بصياغة جامعة', 'تكرار الموقف الأول فقط', 'حذف الخاتمة'], ans: 0, why: 'التركيب يجمع أو يوفّق بين الموقفين المتعارضين.' },
-        { subject: 'اللغة العربية وآدابها', q: 'من أبرز رواد المدرسة الكلاسيكية في الشعر الحديث؟', opts: ['محمود سامي البارودي', 'أدونيس', 'نازك الملائكة'], ans: 0, why: 'البارودي رائد الإحياء والبعث.' },
-        { subject: 'اللغة العربية وآدابها', q: 'ما نوع الصورة البيانية في: «تبسّم الصبح»؟', opts: ['استعارة مكنية', 'تشبيه بليغ', 'كناية عن نسبة'], ans: 0, why: 'شُبّه الصبح بإنسان يبتسم وحُذف المشبّه به.' },
-        { subject: 'التاريخ والجغرافيا', q: 'في أي سنة انعقد مؤتمر باندونغ؟', opts: ['1955', '1945', '1962'], ans: 0, why: 'مؤتمر باندونغ انعقد سنة 1955 بإندونيسيا.' }
-      ],
-      '2AS|علوم تجريبية': [
-        { subject: 'علوم الطبيعة والحياة', q: 'أين تتم عملية التركيب الضوئي في الخلية النباتية؟', opts: ['الصانعات الخضراء', 'الميتوكوندريا', 'الريبوزومات'], ans: 0, why: 'تحدث في الصانعات الخضراء.' },
-        { subject: 'العلوم الفيزيائية', q: 'ما وحدة قياس الطاقة في النظام الدولي؟', opts: ['الجول (J)', 'الواط (W)', 'الأوم (Ω)'], ans: 0, why: 'الجول هو وحدة الطاقة والعمل.' },
-        { subject: 'الرياضيات', q: 'مشتقة الدالة f(x) = x² هي:', opts: ['2x', 'x', '2'], ans: 0, why: 'نُنزّل الأس وننقص منه واحداً.' }
-      ],
-      '4AM|البرنامج العام': [
-        { subject: 'الرياضيات', q: 'ما حل المعادلة 2x + 6 = 14؟', opts: ['x = 4', 'x = 10', 'x = 3'], ans: 0, why: '2x = 8 إذن x = 4.' },
-        { subject: 'اللغة العربية', q: 'ما إعراب «يكتبُ» في: «يكتبُ التلميذُ»؟', opts: ['فعل مضارع مرفوع', 'فعل ماضٍ', 'فعل أمر'], ans: 0, why: 'مسبوق بحرف مضارعة ولم يسبقه ناصب ولا جازم.' }
-      ],
-      '3AS|آداب وفلسفة': [
-        { subject: 'التاريخ والجغرافيا', q: 'متى اندلعت الثورة التحريرية الجزائرية؟', opts: ['1 نوفمبر 1954', '5 جويلية 1962', '20 أوت 1955'], ans: 0, why: 'انطلقت ليلة الفاتح من نوفمبر 1954.' },
-        { subject: 'الفلسفة', q: 'ما المقصود بالمنهج الاستقصائي؟', opts: ['الدفاع عن رأي واحد وتثبيته بالحجج', 'المقارنة بين رأيين فقط', 'رفض جميع الأدلة'], ans: 0, why: 'الاستقصاء يعتمد على إثبات قضية أو إبطالها.' }
-      ]
-    };
+    function buildTerm2QuestionsForSubject(level, stream, subjectName) {
+      const topics = TERM2_TOPICS[subjectName] || [
+        `محاور الفصل الثاني في ${subjectName}`,
+        `تطبيقات ${subjectName} (${level})`,
+        `منهجية الحل في ${subjectName}`,
+        `مفاهيم أساسية في ${subjectName}`,
+        `نماذج فروض الفصل الثاني`
+      ];
+      const templates = [
+        (t, i) => ({
+          q: `[الفصل 2 · ${level}] في محور «${t}» لمادة ${subjectName}، ما الخطوة الأدق عند معالجة تمرين رقم ${i + 1}؟`,
+          opts: [
+            `تحديد المعطيات والمطلوب وربطهما بقانون/قاعدة «${t}»`,
+            `تطبيق صيغة عشوائية دون التحقق من الشروط`,
+            `تجاوز التعليل والاكتفاء بالنتيجة النهائية`
+          ],
+          ans: 0,
+          why: `في الفصل الثاني، ربط المعطيات بقاعدة «${t}» يضمن صحة البرهان.`
+        }),
+        (t, i) => ({
+          q: `[الفصل 2 · ${stream || level}] أي عبارة تعبّر بدقة عن فكرة أساسية في «${t}» (${subjectName} #${i + 1})؟`,
+          opts: [
+            `الفهم التدرجي للآلية الداخلية لـ «${t}» مع أمثلة تطبيقية`,
+            `حفظ التعريف حرفياً دون فهم سياقه في ${subjectName}`,
+            `إهمال الحالات الخاصة والاستثناءات`
+          ],
+          ans: 0,
+          why: `أسئلة الفصل الثاني تركز على الفهم التطبيقي لـ «${t}».`
+        }),
+        (t, i) => ({
+          q: `[الفصل 2 · ${subjectName}] ما الخطأ الشائع الذي يقع فيه التلميذ في «${t}» (نموذج ${i + 1})؟`,
+          opts: [
+            `الخلط بين الشروط الابتدائية والنتيجة النهائية`,
+            `مراجعة الوحدات قبل الفرض`,
+            `استعمال المسودة لتنظيم الأفكار`
+          ],
+          ans: 0,
+          why: `الخلط بين الشروط والنتائج من أكثر أخطاء الفصل الثاني شيوعاً.`
+        }),
+        (t, i) => ({
+          q: `[الفصل 2 · ${subjectName}] كيف تربط «${t}» ببقية دروس ${level} (${i + 1})؟`,
+          opts: [
+            `عبر بناء خريطة مفاهيم تجمع القواعد والروابط المنطقية`,
+            `بفصل كل درس عن الآخر نهائياً`,
+            `بالاعتماد على التخمين أثناء الامتحان`
+          ],
+          ans: 0,
+          why: `الخرائط الذهنية تساعد في استحضار «${t}» بسرعة.`
+        }),
+        (t, i) => ({
+          q: `[الفصل 2 · ${subjectName}] في سؤال تطبيقي حول «${t}» (#${i + 1})، ما أول ما يجب التحقق منه؟`,
+          opts: [
+            `صحة الفرضيات والوحدات أو الصيغة المعتمدة`,
+            `طول الإجابة بغض النظر عن دقتها`,
+            `تغيير المطلوب في السؤال`
+          ],
+          ans: 0,
+          why: `التحقق من الفرضيات والوحدات يحمي من أخطاء الفروض.`
+        })
+      ];
+
+      const list = [];
+      for (let i = 0; i < 25; i++) {
+        const t = topics[i % topics.length];
+        const tpl = templates[i % templates.length](t, i);
+        list.push({
+          subject: subjectName,
+          term: 'الفصل الثاني',
+          q: tpl.q,
+          opts: tpl.opts,
+          ans: tpl.ans,
+          why: tpl.why
+        });
+      }
+      return list;
+    }
+
+    function getCustomMcqKey() {
+      return `dz_custom_mcq_${currentUserLevel}_${currentUserStream}`;
+    }
+
+    function getAllTerm2QuizBank() {
+      const spec = getStudentSpec();
+      const bank = {};
+      spec.subjects.forEach(s => {
+        bank[s.name] = buildTerm2QuestionsForSubject(spec.level, spec.stream, s.name);
+      });
+      try {
+        const custom = JSON.parse(localStorage.getItem(getCustomMcqKey()) || '{}');
+        Object.keys(custom).forEach(sub => {
+          bank[sub] = [...(custom[sub] || []), ...(bank[sub] || [])];
+        });
+      } catch (_) {}
+      return bank;
+    }
 
     const EXAM_CONFIG = {
       '1AP': { date: '2027-03-02T08:00:00+01:00', title: 'امتحانات السنة 1 ابتدائي 2027' },
@@ -1524,29 +1656,55 @@
     }
     function closeFocusScreen() { document.getElementById('focusScreen').classList.remove('show'); }
 
+    // ===== نظام الأسئلة التفاعلية للفصل الثاني =====
+    let selectedQuizSubject = 'الكل';
     let quizState = { pool: [], idx: 0, answered: false, score: 0 };
-    function buildStudentQuizPool() {
+
+    function initFC() {
       const spec = getStudentSpec();
-      const key = `${spec.level}|${spec.stream}`;
-      const base = [...(MCQ_BANK[key] || [])];
-      const lvlFallback = Object.keys(MCQ_BANK).filter(k => k.startsWith(spec.level + '|') && k !== key);
-      lvlFallback.forEach(k => base.push(...(MCQ_BANK[k] || [])));
+      if (document.getElementById('fcScopeLabel')) {
+        document.getElementById('fcScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
+      }
+      const bank = getAllTerm2QuizBank();
+      const subjects = Object.keys(bank);
+      if (selectedQuizSubject !== 'الكل' && !subjects.includes(selectedQuizSubject)) {
+        selectedQuizSubject = 'الكل';
+      }
 
-      (spec.subjects || []).forEach((s) => {
-        const c = s.coeff || 1;
-        base.push({
-          subject: s.name,
-          q: `ما معامل مادة «${s.name}» في مستوى ${spec.level}؟`,
-          opts: [`${c}`, `${c + 1}`, `${Math.max(1, c - 1)}`],
-          ans: 0,
-          why: `معامل ${s.name} في ${spec.level} هو ${c}.`
-        });
-      });
+      const tabsEl = document.getElementById('fcTabs');
+      if (tabsEl) {
+        const allTabs = ['الكل', ...subjects];
+        tabsEl.innerHTML = allTabs.map(sub => {
+          const count = sub === 'الكل'
+            ? subjects.reduce((sum, k) => sum + (bank[k] || []).length, 0)
+            : (bank[sub] || []).length;
+          return `<button type="button" class="fc-tab ${sub === selectedQuizSubject ? 'active' : ''}" onclick="selectQuizSubject('${sub.replace(/'/g, "\\'")}')">${sub} (${count})</button>`;
+        }).join('');
+      }
 
-      return base.length ? base : MCQ_BANK['2AS|آداب وفلسفة'];
+      const subSelect = document.getElementById('customMcqSubject');
+      if (subSelect) {
+        subSelect.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+        if (selectedQuizSubject !== 'الكل') subSelect.value = selectedQuizSubject;
+      }
     }
+
+    function selectQuizSubject(sub) {
+      selectedQuizSubject = sub;
+      initFC();
+      startStudentQuiz(false);
+    }
+
+    function buildStudentQuizPool() {
+      const bank = getAllTerm2QuizBank();
+      if (selectedQuizSubject === 'الكل') {
+        return Object.values(bank).flat();
+      }
+      return bank[selectedQuizSubject] || [];
+    }
+
     function startStudentQuiz(shuffle = false) {
-      const pool = buildStudentQuizPool();
+      const pool = [...buildStudentQuizPool()];
       if (shuffle) {
         for (let i = pool.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -1556,15 +1714,21 @@
       quizState = { pool, idx: 0, answered: false, score: quizState.score || 0 };
       renderQuizQuestion();
     }
+
     function renderQuizQuestion() {
-      const item = quizState.pool[quizState.idx % quizState.pool.length];
-      if (!item) return;
-      quizState.answered = false;
       const metaEl = document.getElementById('quizMeta');
       const qEl = document.getElementById('quizQuestion');
       const optsEl = document.getElementById('quizOptions');
       const fbEl = document.getElementById('quizFeedback');
-      if (metaEl) metaEl.textContent = `${item.subject} · سؤال ${(quizState.idx % quizState.pool.length) + 1}/${quizState.pool.length} · نقاطك: ${quizState.score}`;
+      if (!quizState.pool.length) {
+        if (metaEl) metaEl.textContent = '0 سؤال';
+        if (qEl) qEl.textContent = 'لا توجد أسئلة متاحة لهذه المادة.';
+        if (optsEl) optsEl.innerHTML = '';
+        return;
+      }
+      const item = quizState.pool[quizState.idx % quizState.pool.length];
+      quizState.answered = false;
+      if (metaEl) metaEl.textContent = `${item.subject} · ${(quizState.idx % quizState.pool.length) + 1}/${quizState.pool.length} · نقاطك: ${quizState.score}`;
       if (qEl) qEl.textContent = item.q;
       if (fbEl) { fbEl.style.display = 'none'; fbEl.className = 'quiz-feedback'; fbEl.innerHTML = ''; }
       if (optsEl) {
@@ -1573,6 +1737,7 @@
         ).join('');
       }
     }
+
     function submitQuizAnswer(choiceIdx) {
       if (quizState.answered) return;
       quizState.answered = true;
@@ -1601,89 +1766,55 @@
           if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
           if (document.getElementById('rankXp')) document.getElementById('rankXp').textContent = `${xp} XP`;
           fbEl.className = 'quiz-feedback ok';
-          fbEl.innerHTML = `✅ <strong>جواب صح!</strong> بطاقة خضراء (+2 XP) — ${item.why || 'إجابة موفقة.'}`;
+          fbEl.innerHTML = `✅ <strong>جواب صح!</strong> (+2 XP) — ${item.why || 'إجابة موفقة.'}`;
         } else {
           fbEl.className = 'quiz-feedback err';
-          fbEl.innerHTML = `❌ <strong>جواب غلط!</strong> بطاقة حمراء — الإجابة الصحيحة: <strong>${item.opts[item.ans]}</strong>${item.why ? `<br>التوضيح: ${item.why}` : ''}`;
+          fbEl.innerHTML = `❌ <strong>جواب غلط!</strong> الإجابة الصحيحة: <strong>${item.opts[item.ans]}</strong>${item.why ? `<br>التوضيح: ${item.why}` : ''}`;
         }
       }
     }
+
     function nextQuizQuestion() {
+      if (!quizState.pool.length) return;
       quizState.idx += 1;
       renderQuizQuestion();
     }
 
-    function getCustomCardsKey() { return `dz_custom_fc_${currentUserLevel}_${currentUserStream}`; }
-    function getMergedFlashcards() {
-      const spec = getStudentSpec();
-      const bankKey = `${spec.level}|${spec.stream}`;
-      const base = QUESTION_BANK[bankKey] || {};
-      const merged = {};
-      spec.subjects.forEach(s => {
-        merged[s.name] = [...(base[s.name] || QUESTION_BANK.default[s.name] || [{ q: `سؤال مراجعة في ${s.name}`, a: `راجع ملخص درس ${s.name} وحل تطبيقاً.` }])];
-      });
-      try {
-        const custom = JSON.parse(localStorage.getItem(getCustomCardsKey()) || '{}');
-        Object.keys(custom).forEach(sub => {
-          merged[sub] = [...(merged[sub] || []), ...custom[sub]];
-        });
-      } catch (e) {}
-      return merged;
-    }
-
-    let fcData = {}, curSub = '', cIdx = 0, flipped = false;
-    function initFC() {
-      const spec = getStudentSpec();
-      if (document.getElementById('fcScopeLabel')) document.getElementById('fcScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
-      fcData = getMergedFlashcards();
-      const keys = Object.keys(fcData);
-      if (!keys.includes(curSub)) { curSub = keys[0] || ''; cIdx = 0; }
-      const t = document.getElementById('fcTabs');
-      if (!t) return;
-      t.innerHTML = '';
-      keys.forEach(s => {
-        const b = document.createElement('button');
-        b.className = 'fc-tab' + (s === curSub ? ' active' : '');
-        b.textContent = s;
-        b.onclick = () => { curSub = s; cIdx = 0; flipped = false; initFC(); };
-        t.appendChild(b);
-      });
-      renderFC();
-      if (!quizState.pool.length) startStudentQuiz(false);
-    }
-    function renderFC() {
-      const list = fcData[curSub] || [{ q: 'لا توجد بطاقات بعد', a: 'أضف سؤالاً بالأسفل.' }];
-      const it = list[cIdx % list.length];
-      document.getElementById('flashcardBox').classList.toggle('flipped', flipped);
-      document.getElementById('fcLabel').textContent = flipped ? '💡 الإجابة' : '❓ السؤال';
-      document.getElementById('fcText').textContent = flipped ? it.a : it.q;
-      document.getElementById('fcCounter').textContent = `${(cIdx % list.length) + 1} / ${list.length}`;
-    }
-    function flipCard() {
-      flipped = !flipped;
-      if (flipped) {
-        cardsReviewedCount += 1;
-        localStorage.setItem('dz_cards_reviewed', String(cardsReviewedCount));
-        renderStudentAchievements();
-      }
-      renderFC();
-    }
-    function nextCard() { const list = fcData[curSub] || [1]; cIdx = (cIdx + 1) % list.length; flipped = false; renderFC(); }
-    function prevCard() { const list = fcData[curSub] || [1]; cIdx = (cIdx - 1 + list.length) % list.length; flipped = false; renderFC(); }
     function addCustomFlashcard() {
-      const q = document.getElementById('customFcQ').value.trim();
-      const a = document.getElementById('customFcA').value.trim();
-      if (!q || !a || !curSub) return alert('اكتب السؤال والإجابة أولاً.');
-      const key = getCustomCardsKey();
+      const sub = (document.getElementById('customMcqSubject')?.value || '').trim();
+      const q = (document.getElementById('customFcQ')?.value || '').trim();
+      const o0 = (document.getElementById('customOpt0')?.value || '').trim();
+      const o1 = (document.getElementById('customOpt1')?.value || '').trim();
+      const o2 = (document.getElementById('customOpt2')?.value || '').trim();
+      const ans = parseInt(document.getElementById('customAnsIdx')?.value || '0', 10);
+      const why = (document.getElementById('customFcA')?.value || '').trim() || 'سؤال مضاف من طرف التلميذ.';
+
+      if (!sub || !q || !o0 || !o1 || !o2) {
+        return alert('يرجى إدخال المادة والسؤال والخيارات الثلاثة.');
+      }
+
+      const key = getCustomMcqKey();
       const stored = JSON.parse(localStorage.getItem(key) || '{}');
-      stored[curSub] = stored[curSub] || [];
-      stored[curSub].push({ q, a });
+      stored[sub] = stored[sub] || [];
+      stored[sub].unshift({
+        subject: sub,
+        term: 'الفصل الثاني',
+        q,
+        opts: [o0, o1, o2],
+        ans: [0, 1, 2].includes(ans) ? ans : 0,
+        why
+      });
       localStorage.setItem(key, JSON.stringify(stored));
-      document.getElementById('customFcQ').value = '';
-      document.getElementById('customFcA').value = '';
-      flipped = false;
+
+      ['customFcQ', 'customOpt0', 'customOpt1', 'customOpt2', 'customFcA'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+
+      selectedQuizSubject = sub;
       initFC();
-      alert('تمت إضافة السؤال بنجاح ✅');
+      startStudentQuiz(false);
+      alert('تمت إضافة السؤال التفاعلي بنجاح ✅');
     }
 
     function renderBooksPageList() {
@@ -1708,18 +1839,15 @@
       const subEl = document.getElementById('archiveTileSub');
       const examsLabelEl = document.getElementById('examsScopeLabel');
 
-      if (titleEl) {
-        titleEl.textContent = isOfficialExamYear ? 'مواضيع الباك / BEM' : 'سوجيات الاختبارات';
-      }
+      if (titleEl) titleEl.textContent = isOfficialExamYear ? 'مواضيع الباك / BEM' : 'سوجيات الاختبارات';
       if (subEl) {
         subEl.textContent = isOfficialExamYear
           ? (lvl === '3AS' ? 'مواضيع البكالوريا مع الحل' : 'مواضيع BEM مع الحل')
           : `اختبارات ${lvl} مع الحل`;
       }
-      if (examsLabelEl) {
-        examsLabelEl.textContent = isOfficialExamYear ? `${lvl} · مواضيع رسمية` : `${lvl} · سوجيات الاختبارات`;
-      }
+      if (examsLabelEl) examsLabelEl.textContent = isOfficialExamYear ? `${lvl} · مواضيع رسمية` : `${lvl} · سوجيات الاختبارات`;
     }
+
     function renderExamsPageList() {
       const spec = getStudentSpec();
       syncArchiveTileByLevel();
