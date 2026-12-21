@@ -213,6 +213,32 @@
     .class-chat-bar { background: var(--card); border-top: 1px solid var(--border); padding: 10px; display: flex; align-items: center; gap: 6px; }
     .rec-btn.recording { background: #dc2626 !important; color: #fff !important; animation: pulseRec 1s infinite; }
     @keyframes pulseRec { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+  
+    .chat-error-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5;
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 12px; font-weight: 800;
+    }
+    .chat-error-banner.show { display: flex; }
+    .chat-theme-bar {
+      display: flex; align-items: center; gap: 6px; padding: 6px 12px;
+      background: var(--card); border-bottom: 1px solid var(--border); overflow-x: auto; font-size: 11px;
+    }
+    .theme-chip {
+      border: 1px solid var(--border); border-radius: 99px; padding: 3px 9px;
+      background: var(--bg); color: var(--text); font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .theme-chip.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+    .class-chat-overlay.theme-ocean .class-chat-feed { background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%); }
+    .class-chat-overlay.theme-emerald .class-chat-feed { background: linear-gradient(180deg, #d1fae5 0%, #ecfdf5 100%); }
+    .class-chat-overlay.theme-sunset .class-chat-feed { background: linear-gradient(180deg, #ffedd5 0%, #fff7ed 100%); }
+    .class-chat-overlay.theme-night .class-chat-feed { background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); }
+    .parent-ctrl-box {
+      margin-top: 10px; padding: 12px; border-radius: 12px;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; text-align: right;
+    }
+    .parent-ctrl-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+
   </style>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0284c7">
@@ -547,6 +573,29 @@
             عرض تقدم التلميذ
           </button>
           <div id="parentTrackResult"></div>
+          <div class="parent-ctrl-box" id="parentChatControlsBox">
+            <div style="font-size:13px;font-weight:900;margin-bottom:6px;">🔐 تحكم الولي في دردشة الابن</div>
+            <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:4px;">كود قفل/فتح الدردشة (PIN)</label>
+            <input id="parentLockPinInput" type="password" maxlength="8" placeholder="مثال: 1234" class="chat-input" style="width:100%;margin-bottom:6px;" />
+            <div class="parent-ctrl-row">
+              <button type="button" class="mini-btn ok" style="flex:1;padding:8px;" onclick="saveParentChatLock(true)">🔒 قفل الدردشة بكود</button>
+              <button type="button" class="mini-btn" style="flex:1;padding:8px;" onclick="saveParentChatLock(false)">🔓 إلغاء القفل</button>
+            </div>
+            <div style="margin-top:10px;border-top:1px solid #e2e8f0;padding-top:8px;">
+              <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:4px;">وقت الدخول التلقائي للدردشة بدون كود</label>
+              <div class="parent-ctrl-row">
+                <input id="parentAutoStartInput" type="time" class="chat-input" style="flex:1;" value="18:00" />
+                <span style="font-size:11px;font-weight:800;">إلى</span>
+                <input id="parentAutoEndInput" type="time" class="chat-input" style="flex:1;" value="20:00" />
+              </div>
+              <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;margin-top:7px;">
+                <input type="checkbox" id="parentAutoWindowEnabled" />
+                تفعيل الدخول التلقائي بدون كود في هذا الوقت
+              </label>
+              <button type="button" class="btn" style="margin-top:8px;padding:8px;" onclick="saveParentAutoWindow()">💾 حفظ إعدادات الوقت</button>
+              <div id="parentCtrlStatusMsg" style="font-size:11.5px;font-weight:800;color:#0284c7;margin-top:6px;text-align:center;"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -706,8 +755,21 @@
       </div>
       <button type="button" class="modal-close-btn" onclick="closeStreamChat()">إغلاق ✕</button>
     </div>
+    <div class="chat-theme-bar" id="chatThemeBar">
+      <span style="font-weight:800;color:var(--muted);">السمة:</span>
+      <button type="button" class="theme-chip active" data-theme="" onclick="setChatTheme('', this)">افتراضي</button>
+      <button type="button" class="theme-chip" data-theme="theme-ocean" onclick="setChatTheme('theme-ocean', this)">🌊 أزرق</button>
+      <button type="button" class="theme-chip" data-theme="theme-emerald" onclick="setChatTheme('theme-emerald', this)">🌿 زمردي</button>
+      <button type="button" class="theme-chip" data-theme="theme-sunset" onclick="setChatTheme('theme-sunset', this)">🌅 غروب</button>
+      <button type="button" class="theme-chip" data-theme="theme-night" onclick="setChatTheme('theme-night', this)">🌙 ليلي</button>
+      <button type="button" class="theme-chip" onclick="openCustomChatThemePrompt()">🎨 مخصص</button>
+    </div>
     <div class="class-chat-feed" id="streamChatFeed">
-      <div class="li-sub" style="text-align:center;">جاري تحميل رسائل الشعبة...</div>
+      <div class="chat-error-banner" id="chatErrorBanner">
+        <span id="chatErrorText">تنبيه في الدردشة</span>
+        <button type="button" onclick="dismissChatErrorAndExit()" style="background:#991b1b;color:#fff;border:none;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;">إغلاق وخروج</button>
+      </div>
+      <div id="streamChatMessagesInner" class="li-sub" style="text-align:center;">جاري تحميل رسائل الشعبة...</div>
     </div>
     <div class="class-chat-bar">
       <label class="icon-btn" title="إرسال صورة" style="cursor:pointer;">
@@ -1193,16 +1255,109 @@
       if (!error) document.getElementById('setNewPasswordInput').value = '';
     }
 
-    // ===== دردشة الشعبة الجماعية (للمشتركين المدفوعين فقط) =====
+    // ===== دردشة الشعبة الجماعية (تلاميذ نفس الشعبة + سمات + صور + فوكال + تحكم الولي) =====
     let streamChatChannel = null, mediaRecorder = null, audioChunks = [], isRecordingVoice = false;
     function getStreamRoomKey() {
       const spec = getStudentSpec();
       return `room_${encodeURIComponent(spec.level)}_${encodeURIComponent(spec.stream)}`;
     }
+    function getLocalChatKey() { return `dz_local_chat_${getStreamRoomKey()}`; }
+    function getParentControlKey() {
+      const code = normalizeParentCode(document.getElementById('parentCodeInput')?.value || localStorage.getItem('dz_linked_parent_code') || window.currentProfile?.parent_code || 'default');
+      return `dz_parent_chat_ctrl_${code}`;
+    }
+    function getParentChatControls() {
+      try { return JSON.parse(localStorage.getItem(getParentControlKey()) || '{}'); } catch (_) { return {}; }
+    }
+    function saveParentChatLock(locked) {
+      const pin = (document.getElementById('parentLockPinInput')?.value || '').trim();
+      if (locked && pin.length < 3) return alert('أدخل كود PIN (3 أرقام على الأقل) لقفل الدردشة.');
+      const cur = getParentChatControls();
+      cur.locked = Boolean(locked);
+      if (pin) cur.pin = pin;
+      localStorage.setItem(getParentControlKey(), JSON.stringify(cur));
+      const st = document.getElementById('parentCtrlStatusMsg');
+      if (st) st.textContent = locked ? 'تم قفل الدردشة بكود الولي ✓' : 'تم إلغاء قفل الدردشة ✓';
+    }
+    function saveParentAutoWindow() {
+      const start = document.getElementById('parentAutoStartInput')?.value || '18:00';
+      const end = document.getElementById('parentAutoEndInput')?.value || '20:00';
+      const enabled = Boolean(document.getElementById('parentAutoWindowEnabled')?.checked);
+      const cur = getParentChatControls();
+      cur.autoWindow = { enabled, start, end };
+      localStorage.setItem(getParentControlKey(), JSON.stringify(cur));
+      const st = document.getElementById('parentCtrlStatusMsg');
+      if (st) st.textContent = enabled ? `تم تفعيل الدخول التلقائي (${start} - ${end}) ✓` : 'تم حفظ إعداد الوقت ✓';
+    }
+    function isInsideAutoWindow(ctrl) {
+      const w = ctrl?.autoWindow;
+      if (!w || !w.enabled || !w.start || !w.end) return false;
+      const now = new Date(), curMin = now.getHours() * 60 + now.getMinutes();
+      const [sh, sm] = w.start.split(':').map(Number), [eh, em] = w.end.split(':').map(Number);
+      const sMin = sh * 60 + sm, eMin = eh * 60 + em;
+      return sMin <= eMin ? (curMin >= sMin && curMin <= eMin) : (curMin >= sMin || curMin <= eMin);
+    }
+    function showChatErrorBanner(msg) {
+      const b = document.getElementById('chatErrorBanner'), t = document.getElementById('chatErrorText');
+      if (t) t.textContent = msg;
+      if (b) b.classList.add('show');
+    }
+    function dismissChatErrorAndExit() {
+      document.getElementById('chatErrorBanner')?.classList.remove('show');
+      closeStreamChat();
+      openPage('home');
+    }
+    function applySavedChatTheme() {
+      const overlay = document.getElementById('streamChatOverlay');
+      if (!overlay) return;
+      overlay.classList.remove('theme-ocean', 'theme-emerald', 'theme-sunset', 'theme-night');
+      const saved = localStorage.getItem('dz_chat_theme_class') || '';
+      if (saved) overlay.classList.add(saved);
+      const customBg = localStorage.getItem('dz_chat_custom_bg') || '';
+      const feed = document.getElementById('streamChatFeed');
+      if (feed) feed.style.background = customBg || '';
+      document.querySelectorAll('#chatThemeBar .theme-chip').forEach(btn => {
+        btn.classList.toggle('active', (btn.dataset.theme || '') === saved && !customBg);
+      });
+    }
+    function setChatTheme(cls, btn) {
+      localStorage.setItem('dz_chat_theme_class', cls || '');
+      localStorage.removeItem('dz_chat_custom_bg');
+      applySavedChatTheme();
+      if (btn) {
+        document.querySelectorAll('#chatThemeBar .theme-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+    function openCustomChatThemePrompt() {
+      const val = prompt('أدخل لون أو تدرج للخلفية (مثال: #fef9c3 أو linear-gradient(180deg,#ede9fe,#fff)):', localStorage.getItem('dz_chat_custom_bg') || '#fef9c3');
+      if (!val) return;
+      localStorage.setItem('dz_chat_custom_bg', val.trim());
+      localStorage.removeItem('dz_chat_theme_class');
+      applySavedChatTheme();
+    }
+    function readLocalMessages() {
+      try { return JSON.parse(localStorage.getItem(getLocalChatKey()) || '[]'); } catch (_) { return []; }
+    }
+    function writeLocalMessage(msg) {
+      const arr = readLocalMessages();
+      arr.push(msg);
+      localStorage.setItem(getLocalChatKey(), JSON.stringify(arr.slice(-100)));
+    }
     async function openStreamChat() {
       if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
+      const ctrl = getParentChatControls();
+      if (ctrl.locked && !isInsideAutoWindow(ctrl)) {
+        const entered = prompt('🔒 الدردشة مقفلة من طرف ولي الأمر. أدخل كود PIN للدخول:');
+        if (entered !== ctrl.pin) {
+          alert('كود PIN غير صحيح — تم إرجاعك للقائمة الرئيسية.');
+          return openPage('home');
+        }
+      }
       const spec = getStudentSpec(), overlay = document.getElementById('streamChatOverlay'), lbl = document.getElementById('streamChatRoomLabel');
-      if (lbl) lbl.textContent = `${spec.level} · ${spec.stream}`;
+      const autoNote = isInsideAutoWindow(ctrl) ? ' · دخول تلقائي مفعّل' : '';
+      if (lbl) lbl.textContent = `${spec.level} · ${spec.stream}${autoNote}`;
+      applySavedChatTheme();
       overlay.classList.add('show'); applyAppleStyleEmojis(overlay);
       await loadStreamMessages(); subscribeStreamMessages();
     }
@@ -1216,47 +1371,77 @@
       if (m.msg_type === 'image' && m.media_url) bodyHtml = `<img src="${m.media_url}" alt="صورة" style="max-width:100%;border-radius:10px;display:block;" />`;
       else if (m.msg_type === 'audio' && m.media_url) bodyHtml = `<audio controls src="${m.media_url}" style="max-width:100%;height:34px;"></audio>`;
       else bodyHtml = `<div>${String(m.content || '').replace(/</g, '&lt;')}</div>`;
-      return `<div class="chat-bubble ${mine ? 'mine' : 'other'}"><div class="chat-bubble-meta">${m.sender_name || 'تلميذ'}</div>${bodyHtml}</div>`;
+      const tag = m._local ? ' <span style="font-size:9px;color:#0284c7;">(محلي)</span>' : '';
+      return `<div class="chat-bubble ${mine ? 'mine' : 'other'}"><div class="chat-bubble-meta">${m.sender_name || 'تلميذ'}${tag}</div>${bodyHtml}</div>`;
     }
     async function loadStreamMessages() {
-      const feed = document.getElementById('streamChatFeed'); if (!feed) return;
+      const inner = document.getElementById('streamChatMessagesInner'); if (!inner) return;
       const { data: { user } } = await db.auth.getUser();
+      const localMsgs = readLocalMessages();
       const { data, error } = await db.from('stream_messages').select('*').eq('room_key', getStreamRoomKey()).order('created_at', { ascending: true }).limit(80);
-      if (error) { feed.innerHTML = `<div class="li-sub" style="text-align:center;">فعّل جدول stream_messages في Supabase لتفعيل الدردشة.</div>`; return; }
-      feed.innerHTML = (data || []).length ? data.map(m => renderChatBubble(m, user?.id)).join('') : '<div class="li-sub" style="text-align:center;">ابدأ النقاش مع تلاميذ شعبتك الآن!</div>';
-      feed.scrollTop = feed.scrollHeight; scheduleEmojiRefresh(feed);
+      if (error) {
+        showChatErrorBanner('تعذّر الاتصال بجدول stream_messages — تم تفعيل الوضع المحلي لتتمكن من المراسلة.');
+        inner.innerHTML = localMsgs.length ? localMsgs.map(m => renderChatBubble(m, user?.id)).join('') : '<div class="li-sub" style="text-align:center;">لا توجد رسائل بعد. ابدأ الدردشة!</div>';
+      } else {
+        document.getElementById('chatErrorBanner')?.classList.remove('show');
+        const merged = [...(data || []), ...localMsgs.filter(lm => !(data || []).some(dm => dm.id && dm.id === lm.id))];
+        inner.innerHTML = merged.length ? merged.map(m => renderChatBubble(m, user?.id)).join('') : '<div class="li-sub" style="text-align:center;">ابدأ النقاش مع تلاميذ شعبتك الآن!</div>';
+      }
+      const feed = document.getElementById('streamChatFeed');
+      if (feed) feed.scrollTop = feed.scrollHeight;
+      scheduleEmojiRefresh(inner);
     }
     function subscribeStreamMessages() {
       if (streamChatChannel) { try { db.removeChannel(streamChatChannel); } catch (_) {} }
       const roomKey = getStreamRoomKey();
       streamChatChannel = db.channel(`chat_${roomKey}`).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'stream_messages', filter: `room_key=eq.${roomKey}` }, async (payload) => {
-        const feed = document.getElementById('streamChatFeed'); if (!feed) return;
+        const inner = document.getElementById('streamChatMessagesInner'); if (!inner) return;
         const { data: { user } } = await db.auth.getUser();
-        feed.insertAdjacentHTML('beforeend', renderChatBubble(payload.new, user?.id));
-        feed.scrollTop = feed.scrollHeight; scheduleEmojiRefresh(feed);
+        inner.insertAdjacentHTML('beforeend', renderChatBubble(payload.new, user?.id));
+        const feed = document.getElementById('streamChatFeed');
+        if (feed) feed.scrollTop = feed.scrollHeight;
+        scheduleEmojiRefresh(inner);
       }).subscribe();
     }
     async function sendStreamTextMessage() {
       if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
       const inp = document.getElementById('streamChatInput'), text = (inp?.value || '').trim(); if (!text) return;
-      const { data: { user } } = await db.auth.getUser(); if (!user) return alert('سجّل دخولك أولاً.');
-      const visible = localStorage.getItem(`dz_chat_visible_${user.id}`) !== 'false';
+      const { data: { user } } = await db.auth.getUser();
+      const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
       const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
-      const { error } = await db.from('stream_messages').insert({ room_key: getStreamRoomKey(), sender_id: user.id, sender_name: senderName, msg_type: 'text', content: text });
-      if (error) return alert('تعذّر إرسال الرسالة: ' + error.message);
+      const payload = { room_key: getStreamRoomKey(), sender_id: user?.id || 'local', sender_name: senderName, msg_type: 'text', content: text };
+      const { error } = await db.from('stream_messages').insert(payload);
+      if (error) {
+        writeLocalMessage({ ...payload, id: 'loc_' + Date.now(), _local: true });
+        showChatErrorBanner('تم حفظ الرسالة محلياً لأن الجدول غير مفعّل في Supabase.');
+      }
       inp.value = '';
+      await loadStreamMessages();
+    }
+    function fileToDataUrl(file) {
+      return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || '')); r.onerror = rej; r.readAsDataURL(file); });
     }
     async function sendChatImage(event) {
       if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
       const file = event?.target?.files?.[0]; if (!file) return;
-      const { data: { user } } = await db.auth.getUser(); if (!user) return;
-      const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.jpg`;
-      const up = await db.storage.from('chat-media').upload(path, file, { upsert: true });
-      if (up.error) return alert('تعذّر رفع الصورة.');
-      const { data: pub } = db.storage.from('chat-media').getPublicUrl(path);
-      const visible = localStorage.getItem(`dz_chat_visible_${user.id}`) !== 'false';
-      await db.from('stream_messages').insert({ room_key: getStreamRoomKey(), sender_id: user.id, sender_name: visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك', msg_type: 'image', media_url: pub.publicUrl });
+      const { data: { user } } = await db.auth.getUser();
+      const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
+      const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
+      const dataUrl = await fileToDataUrl(file);
+      let mediaUrl = dataUrl, usedLocal = true;
+      if (user) {
+        const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.jpg`;
+        const up = await db.storage.from('chat-media').upload(path, file, { upsert: true });
+        if (!up.error) {
+          mediaUrl = db.storage.from('chat-media').getPublicUrl(path)?.data?.publicUrl || dataUrl;
+          usedLocal = false;
+        }
+      }
+      const payload = { room_key: getStreamRoomKey(), sender_id: user?.id || 'local', sender_name: senderName, msg_type: 'image', media_url: mediaUrl };
+      const { error } = await db.from('stream_messages').insert(payload);
+      if (error || usedLocal) writeLocalMessage({ ...payload, id: 'img_' + Date.now(), _local: true });
       event.target.value = '';
+      await loadStreamMessages();
     }
     async function toggleVoiceRecording() {
       if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
@@ -1269,13 +1454,23 @@
           mediaRecorder.onstop = async () => {
             stream.getTracks().forEach(t => t.stop());
             const blob = new Blob(audioChunks, { type: 'audio/webm' });
-            const { data: { user } } = await db.auth.getUser(); if (!user) return;
-            const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.webm`;
-            const up = await db.storage.from('chat-media').upload(path, blob, { upsert: true });
-            if (up.error) return alert('تعذّر رفع الفوكال.');
-            const { data: pub } = db.storage.from('chat-media').getPublicUrl(path);
-            const visible = localStorage.getItem(`dz_chat_visible_${user.id}`) !== 'false';
-            await db.from('stream_messages').insert({ room_key: getStreamRoomKey(), sender_id: user.id, sender_name: visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك', msg_type: 'audio', media_url: pub.publicUrl });
+            const { data: { user } } = await db.auth.getUser();
+            const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
+            const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
+            const dataUrl = await fileToDataUrl(blob);
+            let mediaUrl = dataUrl, usedLocal = true;
+            if (user) {
+              const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.webm`;
+              const up = await db.storage.from('chat-media').upload(path, blob, { upsert: true });
+              if (!up.error) {
+                mediaUrl = db.storage.from('chat-media').getPublicUrl(path)?.data?.publicUrl || dataUrl;
+                usedLocal = false;
+              }
+            }
+            const payload = { room_key: getStreamRoomKey(), sender_id: user?.id || 'local', sender_name: senderName, msg_type: 'audio', media_url: mediaUrl };
+            const { error } = await db.from('stream_messages').insert(payload);
+            if (error || usedLocal) writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
+            await loadStreamMessages();
           };
           mediaRecorder.start(); isRecordingVoice = true; btn?.classList.add('recording');
         } catch (_) { alert('يرجى السماح بالوصول إلى الميكروفون.'); }
