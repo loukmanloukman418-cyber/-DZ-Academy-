@@ -590,7 +590,7 @@
         <div><div class="brand-title">DZ Academy 🇩🇿</div><div class="brand-sub">منصة التفوق الجزائرية</div></div>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" id="topChatBtn" title="دردشة الشعبة (Premium)" onclick="openStreamChat()">💬<span id="chatLockMini" style="position:absolute;bottom:-2px;right:-2px;font-size:10px;">🔒</span><span id="chatUnreadBadge" class="badge" style="display:none;background:#ef4444;color:#fff;font-size:9.5px;font-weight:900;min-width:18px;height:18px;top:-5px;left:-6px;border-radius:99px;padding:0 5px;box-shadow:0 2px 6px rgba(239,68,68,0.45);z-index:2;">+1</span></button>
+        <button class="icon-btn" id="topChatBtn" title="دردشة الشعبة (Premium)" onclick="openStreamChat()">💬<span id="chatLockMini" style="position:absolute;bottom:-2px;right:-2px;font-size:10px;">🔒</span></button>
         <button class="icon-btn" title="الوضع الليلي" onclick="toggleTheme()">🌙</button>
         <button class="icon-btn" title="الإشعارات" onclick="loadUserNotifications(true); openPage('notifications');">🔔<span class="badge">0</span></button>
       </div>
@@ -698,12 +698,12 @@
           <div class="tile-title">إحصائياتي</div>
           <div class="tile-sub">المعدل وساعات الدراسة</div>
         </div>
-        <div class="tile" onclick="openSectionModal('summaries')">
+        <div class="tile" onclick="openBooksPage()">
           <div class="tile-icon" style="background:#dcfce7;">📚</div>
           <div class="tile-title">ملخصات</div>
           <div class="tile-sub">ملخصات دروس سنتك فقط</div>
         </div>
-        <div class="tile" onclick="openSectionModal('books')">
+        <div class="tile" onclick="openBooksPage()">
           <div class="tile-icon" style="background:#dcfce7;">📖</div>
           <div class="tile-title">الكتب</div>
           <div class="tile-sub">مجانية — حسب سنتك وشعبتك</div>
@@ -718,13 +718,13 @@
           <div class="tile-title">الشخصيات</div>
           <div class="tile-sub">جاهزة من الإدارة · شخصيات الاجتماعيات</div>
         </div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات متقدمة ✨', 'advanced_lessons')">
+        <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات متقدمة ✨', 'books')">
           <div class="lock-badge">🔒 Premium</div>
           <div class="tile-icon" style="background:#fef3c7;">✨</div>
           <div class="tile-title">دروس وملخصات متقدمة</div>
           <div class="tile-sub">مراجعة مركّزة للمشتركين</div>
         </div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('الاختبارات المتقدمة 🎯', 'advanced_exams')">
+        <div class="tile locked-item" onclick="handlePremiumFeature('الاختبارات المتقدمة 🎯', 'exams')">
           <div class="lock-badge">🔒 Premium</div>
           <div class="tile-icon" style="background:#fee2e2;">🎯</div>
           <div class="tile-title">الاختبارات المتقدمة</div>
@@ -1178,21 +1178,7 @@
     </div>
   </div>
 
-    <!-- Dedicated Subject Section Modal (Books, Summaries, Advanced Lessons, Advanced Exams, Videos) -->
-  <div class="modal-overlay" id="sectionSubjectsModal" onclick="if(event.target===this) closeSectionModal()">
-    <div class="modal-box" style="max-height:85vh;overflow-y:auto;">
-      <div class="modal-header-row" style="align-items:flex-start;">
-        <div>
-          <div id="sectionSubjectsTitle" style="font-size:16px;font-weight:900;line-height:1.35;">📚 ملخصات وكتب</div>
-          <div id="sectionSubjectsSub" style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;">مواد سنتك فقط — مجانية</div>
-        </div>
-        <button type="button" class="modal-close-btn" onclick="closeSectionModal()">إغلاق ✕</button>
-      </div>
-      <div id="sectionSubjectsGrid" class="grid-2" style="margin-top:8px;"></div>
-    </div>
-  </div>
-
-<!-- Exams Modal -->
+  <!-- Exams Modal -->
   <div class="modal-overlay" id="examsModal" onclick="if(event.target===this) closeExamsModal()">
     <div class="modal-box" style="max-height:82vh;overflow-y:auto;">
       <div class="modal-header-row">
@@ -1395,32 +1381,257 @@
     }
 
     const DZ_CURRICULUM_BY_LEVEL = {
-      '1AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 1 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [{ name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 1AP' }, { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 1AP' }] } },
-      '2AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 2 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [{ name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 2AP' }, { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 2AP' }] } },
-      '3AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 3 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [{ name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 3AP' }, { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 3AP' }] } },
-      '4AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 4 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [{ name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 4AP' }, { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 4AP' }] } },
-      '5AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 5 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [{ name: 'اللغة العربية', coeff: 4, book: 'ملخصات اللغة العربية — 5AP' }, { name: 'الرياضيات', coeff: 4, book: 'ملخصات الرياضيات — 5AP' }] } },
-      '1AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 1 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [{ name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 1AM' }, { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 1AM' }] } },
-      '2AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 2 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [{ name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 2AM' }, { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 2AM' }] } },
-      '3AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 3 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية'], subjects: [{ name: 'الرياضيات', coeff: 4, book: 'ملخصات الرياضيات — 3AM' }, { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 3AM' }] } },
-      '4AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'شهادة التعليم المتوسط BEM 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'], subjects: [{ name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BEM' }, { name: 'اللغة العربية', coeff: 5, book: 'ملخصات اللغة العربية — BEM' }, { name: 'الفيزياء', coeff: 3, book: 'ملخصات الفيزياء — BEM' }] } },
+      '1AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 1 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — السنة 1 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — السنة 1 ابتدائي' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — السنة 1 ابتدائي' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'ملخصات التربية العلمية — السنة 1 ابتدائي' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — السنة 1 ابتدائي' }
+      ]}},
+      '2AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 2 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — السنة 2 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — السنة 2 ابتدائي' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — السنة 2 ابتدائي' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'ملخصات التربية العلمية — السنة 2 ابتدائي' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — السنة 2 ابتدائي' }
+      ]}},
+      '3AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 3 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — السنة 3 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — السنة 3 ابتدائي' },
+        { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 3AP' },
+        { name: 'التاريخ والجغرافيا', coeff: 1, book: 'ملخصات التاريخ والجغرافيا — 3AP' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 3AP' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'ملخصات التربية العلمية — 3AP' }
+      ]}},
+      '4AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 4 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — السنة 4 ابتدائي' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — السنة 4 ابتدائي' },
+        { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 4AP' },
+        { name: 'اللغة الإنجليزية', coeff: 1, book: 'English Notes — 4AP' },
+        { name: 'التاريخ والجغرافيا', coeff: 1, book: 'ملخصات التاريخ والجغرافيا — 4AP' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 4AP' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'ملخصات التربية العلمية — 4AP' }
+      ]}},
+      '5AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 5 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'اللغة الفرنسية'], subjects: [
+        { name: 'اللغة العربية', coeff: 4, book: 'ملخصات اللغة العربية — السنة 5 ابتدائي' },
+        { name: 'الرياضيات', coeff: 4, book: 'ملخصات الرياضيات — السنة 5 ابتدائي' },
+        { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 5AP' },
+        { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 5AP' },
+        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 5AP' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 5AP' },
+        { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'ملخصات التربية العلمية — 5AP' }
+      ]}},
+      '1AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 1 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'العلوم الطبيعية'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 1 متوسط' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 1 متوسط' },
+        { name: 'العلوم الطبيعية', coeff: 2, book: 'ملخصات علوم الطبيعة والحياة — 1 متوسط' },
+        { name: 'الفيزياء', coeff: 2, book: 'ملخصات العلوم الفيزيائية — 1 متوسط' },
+        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 1 متوسط' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 1 متوسط' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — 1 متوسط' },
+        { name: 'الفرنسية', coeff: 2, book: 'Résumés Français — 1AM' },
+        { name: 'الإنجليزية', coeff: 1, book: 'English Summaries — 1AM' }
+      ]}},
+      '2AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 2 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'الفيزياء'], subjects: [
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 2 متوسط' },
+        { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 2 متوسط' },
+        { name: 'الفيزياء', coeff: 2, book: 'ملخصات العلوم الفيزيائية — 2 متوسط' },
+        { name: 'العلوم الطبيعية', coeff: 2, book: 'ملخصات علوم الطبيعة والحياة — 2 متوسط' },
+        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2 متوسط' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 2 متوسط' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — 2 متوسط' },
+        { name: 'الفرنسية', coeff: 2, book: 'Résumés Français — 2AM' },
+        { name: 'الإنجليزية', coeff: 2, book: 'English Summaries — 2AM' }
+      ]}},
+      '3AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 3 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'], subjects: [
+        { name: 'الرياضيات', coeff: 4, book: 'ملخصات الرياضيات — 3 متوسط' },
+        { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 3 متوسط' },
+        { name: 'الفيزياء', coeff: 3, book: 'ملخصات العلوم الفيزيائية — 3 متوسط' },
+        { name: 'العلوم الطبيعية', coeff: 2, book: 'ملخصات علوم الطبيعة والحياة — 3 متوسط' },
+        { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 3 متوسط' },
+        { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 3 متوسط' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — 3 متوسط' },
+        { name: 'الفرنسية', coeff: 2, book: 'Résumés Français — 3AM' },
+        { name: 'الإنجليزية', coeff: 2, book: 'English Summaries — 3AM' }
+      ]}},
+      '4AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'شهادة التعليم المتوسط BEM 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'], subjects: [
+        { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BEM' },
+        { name: 'اللغة العربية', coeff: 5, book: 'ملخصات اللغة العربية — BEM' },
+        { name: 'الفيزياء', coeff: 3, book: 'ملخصات العلوم الفيزيائية — BEM' },
+        { name: 'العلوم الطبيعية', coeff: 3, book: 'ملخصات علوم الطبيعة والحياة — BEM' },
+        { name: 'التاريخ والجغرافيا', coeff: 3, book: 'ملخصات التاريخ والجغرافيا — BEM' },
+        { name: 'التربية الإسلامية', coeff: 2, book: 'ملخصات التربية الإسلامية — BEM' },
+        { name: 'التربية المدنية', coeff: 1, book: 'ملخصات التربية المدنية — BEM' },
+        { name: 'الفرنسية', coeff: 2, book: 'Résumés Français — BEM' },
+        { name: 'الإنجليزية', coeff: 2, book: 'English Summaries — BEM' }
+      ]}},
       '1AS': {
-        'جذع مشترك آداب': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [{ name: 'اللغة العربية وآدابها', coeff: 4, book: 'ملخصات الأدب — 1AS' }, { name: 'التاريخ والجغرافيا', coeff: 3, book: 'ملخصات التاريخ — 1AS' }] },
-        'جذع مشترك علوم وتكنولوجيا': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [{ name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 1AS' }, { name: 'العلوم الفيزيائية', coeff: 4, book: 'ملخصات الفيزياء — 1AS' }] }
+        'جذع مشترك آداب': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية وآدابها', 'التاريخ والجغرافيا', 'اللغة الفرنسية'], subjects: [
+          { name: 'اللغة العربية وآدابها', coeff: 4, book: 'ملخصات الأدب العربي — 1 ثانوي آداب' },
+          { name: 'التاريخ والجغرافيا', coeff: 3, book: 'ملخصات التاريخ والجغرافيا — 1 ثانوي' },
+          { name: 'اللغة الفرنسية', coeff: 3, book: 'Résumés Français — 1AS' },
+          { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 1 ثانوي آداب' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 1AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 1 ثانوي' },
+          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'ملخصات العلوم الطبيعية — 1 ثانوي' },
+          { name: 'العلوم الفيزيائية', coeff: 2, book: 'ملخصات الفيزياء — 1 ثانوي' }
+        ]},
+        'جذع مشترك علوم وتكنولوجيا': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية', 'علوم الطبيعة والحياة'], subjects: [
+          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 1 ثانوي علوم' },
+          { name: 'العلوم الفيزيائية', coeff: 4, book: 'ملخصات الفيزياء — 1 ثانوي علوم' },
+          { name: 'علوم الطبيعة والحياة', coeff: 4, book: 'ملخصات العلوم الطبيعية — 1 ثانوي علوم' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات الأدب العربي — 1 ثانوي' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 1 ثانوي' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 1 ثانوي' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 1AS' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 1AS' }
+        ]}
       },
       '2AS': {
-        'آداب وفلسفة': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [{ name: 'الفلسفة', coeff: 5, book: 'ملخصات الفلسفة — 2AS' }, { name: 'اللغة العربية وآدابها', coeff: 5, book: 'ملخصات الأدب — 2AS' }, { name: 'التاريخ والجغرافيا', coeff: 4, book: 'ملخصات التاريخ — 2AS' }] },
-        'علوم تجريبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [{ name: 'علوم الطبيعة والحياة', coeff: 5, book: 'ملخصات العلوم — 2AS' }, { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS' }, { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 2AS' }] }
+        'آداب وفلسفة': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [
+          { name: 'الفلسفة', coeff: 5, book: 'ملخصات الفلسفة — 2 ثانوي آداب وفلسفة' },
+          { name: 'اللغة العربية وآدابها', coeff: 5, book: 'ملخصات الأدب العربي — 2 ثانوي' },
+          { name: 'التاريخ والجغرافيا', coeff: 4, book: 'ملخصات التاريخ والجغرافيا — 2 ثانوي' },
+          { name: 'اللغة الفرنسية', coeff: 3, book: 'Résumés Français — 2AS' },
+          { name: 'اللغة الإنجليزية', coeff: 3, book: 'English Notes — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2 ثانوي' },
+          { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — 2 ثانوي' }
+        ]},
+        'علوم تجريبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [
+          { name: 'علوم الطبيعة والحياة', coeff: 5, book: 'ملخصات العلوم الطبيعية — 2AS علوم' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS علوم' },
+          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 2AS علوم' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات الأدب العربي — 2AS' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
+        ]},
+        'تسيير واقتصاد': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
+          { name: 'التسيير المحاسبي والمالي', coeff: 5, book: 'ملخصات التسيير المحاسبي والمالي — 2AS' },
+          { name: 'الاقتصاد والمناجمنت', coeff: 4, book: 'ملخصات الاقتصاد والمناجمنت — 2AS' },
+          { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 2AS تسيير' },
+          { name: 'اللغة العربية وآدابها', coeff: 2, book: 'ملخصات اللغة العربية وآدابها — 2AS' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
+          { name: 'القانون', coeff: 2, book: 'ملخصات القانون — 2AS تسيير واقتصاد' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' }
+        ]},
+        'رياضيات': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
+          { name: 'الرياضيات', coeff: 6, book: 'ملخصات الرياضيات — 2AS رياضيات' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS رياضيات' },
+          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'ملخصات العلوم الطبيعية — 2AS' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات الأدب العربي — 2AS' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
+        ]},
+        'تقني رياضي': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
+          { name: 'التكنولوجيا / الهندسة', coeff: 6, book: 'ملخصات الهندسة — 2AS تقني رياضي' },
+          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 2AS تقني رياضي' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS تقني رياضي' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات الأدب العربي — 2AS' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
+        ]},
+        'لغات أجنبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
+          { name: 'اللغة الإنجليزية', coeff: 5, book: 'English Notes — 2AS Languages' },
+          { name: 'اللغة الفرنسية', coeff: 5, book: 'Résumés Français — 2AS Languages' },
+          { name: 'اللغة العربية وآدابها', coeff: 4, book: 'ملخصات الأدب العربي — 2AS' },
+          { name: 'اللغة الأجنبية الثالثة', coeff: 4, book: 'ملخصات اللغة الأجنبية الثالثة — 2AS' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
+          { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — 2AS' }
+        ]}
       },
       '3AS': {
-        'آداب وفلسفة': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [{ name: 'الفلسفة', coeff: 6, book: 'ملخصات الفلسفة — BAC' }, { name: 'اللغة العربية وآدابها', coeff: 6, book: 'ملخصات الأدب — BAC' }, { name: 'التاريخ والجغرافيا', coeff: 4, book: 'ملخصات التاريخ — BAC' }] },
-        'علوم تجريبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [{ name: 'علوم الطبيعة والحياة', coeff: 6, book: 'ملخصات العلوم — BAC' }, { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — BAC' }, { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BAC' }] }
+        'آداب وفلسفة': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [
+          { name: 'الفلسفة', coeff: 6, book: 'ملخصات الفلسفة — BAC' },
+          { name: 'اللغة العربية وآدابها', coeff: 6, book: 'ملخصات الأدب العربي والبلاغة — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 4, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'اللغة الفرنسية', coeff: 3, book: 'Résumés Français — BAC' },
+          { name: 'اللغة الإنجليزية', coeff: 3, book: 'English Notes — BAC' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — BAC آداب' }
+        ]},
+        'علوم تجريبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [
+          { name: 'علوم الطبيعة والحياة', coeff: 6, book: 'ملخصات علوم الطبيعة والحياة — BAC' },
+          { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات العلوم الفيزيائية — BAC' },
+          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BAC' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات اللغة العربية وآدابها — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
+        ]},
+        'تسيير واقتصاد': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
+          { name: 'التسيير المحاسبي والمالي', coeff: 6, book: 'ملخصات التسيير المحاسبي — BAC' },
+          { name: 'الاقتصاد والمناجمنت', coeff: 5, book: 'ملخصات الاقتصاد والمناجمنت — BAC' },
+          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BAC' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات اللغة العربية وآدابها — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'القانون', coeff: 2, book: 'ملخصات القانون — BAC تسيير واقتصاد' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
+        ]},
+        'رياضيات': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
+          { name: 'الرياضيات', coeff: 7, book: 'ملخصات الرياضيات — BAC رياضيات' },
+          { name: 'العلوم الفيزيائية', coeff: 6, book: 'ملخصات الفيزياء — BAC رياضيات' },
+          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'ملخصات العلوم الطبيعية — BAC رياضيات' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات اللغة العربية وآدابها — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
+        ]},
+        'تقني رياضي': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
+          { name: 'التكنولوجيا / الهندسة', coeff: 7, book: 'ملخصات الهندسة — BAC تقني رياضي' },
+          { name: 'الرياضيات', coeff: 6, book: 'ملخصات الرياضيات — BAC تقني رياضي' },
+          { name: 'العلوم الفيزيائية', coeff: 6, book: 'ملخصات الفيزياء — BAC تقني رياضي' },
+          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات اللغة العربية وآدابها — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
+          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
+        ]},
+        'لغات أجنبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
+          { name: 'اللغة الإنجليزية', coeff: 5, book: 'English Notes — BAC Languages' },
+          { name: 'اللغة الفرنسية', coeff: 5, book: 'Résumés Français — BAC Languages' },
+          { name: 'اللغة العربية وآدابها', coeff: 5, book: 'ملخصات الأدب العربي — BAC Languages' },
+          { name: 'اللغة الأجنبية الثالثة', coeff: 5, book: 'ملخصات اللغة الأجنبية الثالثة — BAC' },
+          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
+          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
+          { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — BAC لغات' }
+        ]}
       }
     };
 
     const ALGERIA_58_WILAYAS = [
-      ['01', 'أدرار', 27.8743, -0.2939], ['16', 'الجزائر', 36.7538, 3.0588], ['25', 'قسنطينة', 36.3650, 6.6147],
-      ['31', 'وهران', 35.6971, -0.6308], ['19', 'سطيف', 36.1911, 5.4137], ['09', 'البليدة', 36.4703, 2.8277]
+      ['01', 'أدرار', 27.8743, -0.2939], ['02', 'الشلف', 36.1653, 1.3345], ['03', 'الأغواط', 33.8000, 2.8651],
+      ['04', 'أم البواقي', 35.8754, 7.1135], ['05', 'باتنة', 35.5559, 6.1741], ['06', 'بجاية', 36.7509, 5.0567],
+      ['07', 'بسكرة', 34.8504, 5.7280], ['08', 'بشار', 31.6167, -2.2167], ['09', 'البليدة', 36.4703, 2.8277],
+      ['10', 'البويرة', 36.3749, 3.9020], ['11', 'تمنراست', 22.7850, 5.5228], ['12', 'تبسة', 35.4042, 8.1242],
+      ['13', 'تلمسان', 34.8828, -1.3167], ['14', 'تيارت', 35.3769, 1.3159], ['15', 'تيزي وزو', 36.7169, 4.0497],
+      ['16', 'الجزائر', 36.7538, 3.0588], ['17', 'الجلفة', 34.6728, 3.2630], ['18', 'جيجل', 36.8206, 5.7667],
+      ['19', 'سطيف', 36.1911, 5.4137], ['20', 'سعيدة', 34.8303, 0.1517], ['21', 'سكيكدة', 36.8667, 6.9000],
+      ['22', 'سيدي بلعباس', 35.2015, -0.6414], ['23', 'عنابة', 36.9000, 7.7667], ['24', 'قالمة', 36.4621, 7.4331],
+      ['25', 'قسنطينة', 36.3650, 6.6147], ['26', 'المدية', 36.2675, 2.7500], ['27', 'مستغانم', 35.9311, 0.0892],
+      ['28', 'المسيلة', 35.7058, 4.5419], ['29', 'معسكر', 35.3966, 0.1403], ['30', 'ورقلة', 31.9493, 5.3250],
+      ['31', 'وهران', 35.6971, -0.6308], ['32', 'البيض', 33.6831, 1.0193], ['33', 'إليزي', 26.4833, 8.4667],
+      ['34', 'برج بوعريريج', 36.0736, 4.7606], ['35', 'بومرداس', 36.7664, 3.4772], ['36', 'الطارف', 36.7672, 8.3138],
+      ['37', 'تندوف', 27.6711, -8.1474], ['38', 'تيسمسيلت', 35.6072, 1.8111], ['39', 'الوادي', 33.3565, 6.8632],
+      ['40', 'خنشلة', 35.4358, 7.1433], ['41', 'سوق أهراس', 36.2864, 7.9511], ['42', 'تيبازة', 36.5892, 2.4475],
+      ['43', 'ميلة', 36.4503, 6.2644], ['44', 'عين الدفلى', 36.2642, 1.9661], ['45', 'النعامة', 33.2667, -0.3167],
+      ['46', 'عين تموشنت', 35.2975, -1.1400], ['47', 'غرداية', 32.6500, 3.6700], ['48', 'غليزان', 35.7373, 0.5559],
+      ['49', 'تيميمون', 29.2631, 0.2310], ['50', 'برج باجي مختار', 21.3267, 0.9539], ['51', 'أولاد جلال', 34.4167, 5.0667],
+      ['52', 'بني عباس', 30.1333, -2.1667], ['53', 'عين صالح', 27.1936, 2.4828], ['54', 'عين قزام', 19.5667, 5.7667],
+      ['55', 'تقرت', 33.1075, 6.0639], ['56', 'جانت', 24.5542, 9.4847], ['57', 'المغير', 33.9500, 5.9167],
+      ['58', 'المنيعة', 30.5792, 2.8792]
     ];
 
     function generateParentCode() { return `DZA${Math.floor(10000 + Math.random() * 90000)}`; }
@@ -1663,69 +1874,6 @@
       }
     }
 
-
-    let chatUnreadCount = 0;
-    let globalChatBadgeChannel = null;
-    function getLastSeenChatKey() { return `dz_chat_last_seen_${getStreamRoomKey()}`; }
-    function updateChatUnreadBadgeUI() {
-      const badge = document.getElementById('chatUnreadBadge');
-      if (!badge) return;
-      if (chatUnreadCount > 0 && isPaidSubscriber()) {
-        badge.textContent = chatUnreadCount > 9 ? '+9' : `+${chatUnreadCount}`;
-        badge.style.display = 'grid';
-      } else {
-        badge.style.display = 'none';
-      }
-    }
-    function resetChatUnreadBadge() {
-      chatUnreadCount = 0;
-      localStorage.setItem(getLastSeenChatKey(), new Date().toISOString());
-      updateChatUnreadBadgeUI();
-    }
-    async function checkUnreadChatMessages() {
-      if (!isPaidSubscriber()) return;
-      const overlayOpen = document.getElementById('streamChatOverlay')?.classList.contains('show');
-      if (overlayOpen) { resetChatUnreadBadge(); return; }
-      const lastSeen = localStorage.getItem(getLastSeenChatKey()) || new Date(Date.now() - 86400000).toISOString();
-      const myId = window.currentUser?.id;
-      const { count, error } = await db
-        .from('stream_messages')
-        .select('id', { count: 'exact', head: true })
-        .eq('room_key', getStreamRoomKey())
-        .gt('created_at', lastSeen)
-        .neq('sender_id', myId || '');
-      if (!error && typeof count === 'number') {
-        chatUnreadCount = count;
-        updateChatUnreadBadgeUI();
-      }
-    }
-    function initGlobalChatUnreadListener() {
-      if (!isPaidSubscriber()) return;
-      if (globalChatBadgeChannel) { try { db.removeChannel(globalChatBadgeChannel); } catch (_) {} }
-      const roomKey = getStreamRoomKey();
-      globalChatBadgeChannel = db.channel(`badge_${roomKey}`)
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'stream_messages', filter: `room_key=eq.${roomKey}` }, (payload) => {
-          const row = payload?.new || {};
-          const myId = window.currentUser?.id;
-          if (row.sender_id && myId && String(row.sender_id) === String(myId)) return;
-          if (!document.getElementById('streamChatOverlay')?.classList.contains('show')) {
-            chatUnreadCount++;
-            updateChatUnreadBadgeUI();
-          }
-        })
-        .on('broadcast', { event: 'new_msg' }, (payload) => {
-          const row = payload?.payload || {};
-          const myId = window.currentUser?.id;
-          if (row.sender_id && myId && String(row.sender_id) === String(myId)) return;
-          if (!document.getElementById('streamChatOverlay')?.classList.contains('show')) {
-            chatUnreadCount++;
-            updateChatUnreadBadgeUI();
-          }
-        })
-        .subscribe();
-      checkUnreadChatMessages();
-    }
-
     function getStreamRoomKey() {
       const spec = getStudentSpec();
       return `room_${encodeURIComponent(spec.level)}_${encodeURIComponent(spec.stream)}`;
@@ -1828,7 +1976,6 @@
       if (lbl) lbl.textContent = `${spec.level} · ${spec.stream}${autoNote}`;
       applySavedChatTheme();
       overlay.classList.add('show'); applyAppleStyleEmojis(overlay);
-      resetChatUnreadBadge();
       await loadStreamMessages(); subscribeStreamMessages();
     }
     function closeStreamChat() {
@@ -2472,26 +2619,14 @@
       cancelChatReply();
       const { data: insertedAud, error } = await db.from('stream_messages').insert(payload).select('*').maybeSingle();
       if (error) {
-        // Always broadcast the voice note so others receive it live immediately, even if DB schema blocks a column
-        const minimalPayload = {
-          room_key: payload.room_key,
-          sender_id: payload.sender_id,
-          sender_name: payload.sender_name,
-          msg_type: 'audio',
-          media_url: payload.media_url,
-          content: '[فوكال]',
-          duration_sec: payload.duration_sec,
-          created_at: payload.created_at
-        };
-        const { data: retryAud, error: retryErr } = await db.from('stream_messages').insert(minimalPayload).select('*').maybeSingle();
-        if (retryErr) {
-          writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
-          broadcastChatEvent('new_msg', { ...minimalPayload, id: 'aud_bc_' + Date.now() });
-        } else {
-          broadcastChatEvent('new_msg', retryAud || minimalPayload);
-        }
+        // Fallback: send via broadcast if DB column/bucket blocks media_url, and keep local copy
+        writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
+        broadcastChatEvent('new_msg', payload);
       } else {
         broadcastChatEvent('new_msg', insertedAud || payload);
+        if (!uploadedRemote && !String(mediaUrl || '').startsWith('http')) {
+          writeLocalMessage({ ...(insertedAud || payload), _local: true });
+        }
       }
       await loadStreamMessages();
     }
@@ -2507,17 +2642,7 @@
       window.scrollTo({ top: 0, behavior: 'instant' }); scheduleEmojiRefresh(t || document.body);
     }
     function toggleTheme() { document.body.classList.toggle('dark'); }
-    function handlePremiumFeature(title, pageName) {
-      if (Boolean(window.isPremium || isPremium)) {
-        if (['advanced_lessons', 'advanced_exams', 'videos', 'books', 'summaries'].includes(pageName)) {
-          openSectionModal(pageName);
-        } else {
-          openPage(pageName);
-        }
-      } else {
-        openPremiumModal(title);
-      }
-    }
+    function handlePremiumFeature(title, pageName) { if (Boolean(window.isPremium || isPremium)) openPage(pageName); else openPremiumModal(title); }
     function openPremiumModal(title = 'اشترك في DZ Academy Premium') {
       const t = document.getElementById('modalFeatureTitle'); if (t) t.textContent = title;
       const m = document.getElementById('premiumModal'); if (m) { m.classList.add('show'); applyAppleStyleEmojis(m); }
@@ -2603,67 +2728,9 @@
     function nextQuizQuestion() { quizState.idx++; renderQuizQuestion(); }
     function addCustomFlashcard() { alert('تمت الإضافة ✔️'); }
 
-    const PLAN_DAYS = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
-    function getPlanChecksKey() { return `dz_plan_checks_${currentUserLevel}_${currentUserStream}_${selectedPlanDay}`; }
-    function readPlanChecks() { try { return JSON.parse(localStorage.getItem(getPlanChecksKey()) || '{}'); } catch (_) { return {}; } }
-    function togglePlanSlotDone(idx) {
-      const checks = readPlanChecks();
-      const next = !checks[idx];
-      checks[idx] = next;
-      localStorage.setItem(getPlanChecksKey(), JSON.stringify(checks));
-      if (next) awardPlanTaskXp();
-      generateStudyPlan();
-    }
-    function resetDayPlanChecks() {
-      localStorage.removeItem(getPlanChecksKey());
-      generateStudyPlan();
-    }
     function generateStudyPlan() {
-      const out = document.getElementById('planOutput');
-      const spec = getStudentSpec();
-      const daysRow = document.getElementById('planDaysRow');
-      if (daysRow) {
-        daysRow.innerHTML = PLAN_DAYS.map(d => `<button type="button" class="chip-btn ${d === selectedPlanDay ? 'active' : ''}" onclick="selectedPlanDay='${d}';generateStudyPlan();">${d}</button>`).join('');
-      }
-      if (document.getElementById('planStreamLabel')) {
-        document.getElementById('planStreamLabel').textContent = `${spec.level} · ${spec.stream}`;
-      }
-      if (!out) return;
-      const hours = Number(document.getElementById('planHoursSelect')?.value || 3);
-      const period = document.getElementById('planPeriodSelect')?.value || 'evening';
-      const totalMins = hours * 60;
-      const subjects = spec.subjects || [];
-      if (!subjects.length) { out.innerHTML = '<div class="li-sub">لا توجد مواد مسجلة.</div>'; return; }
-      const totalCoeff = subjects.reduce((a, s) => a + Number(s.coeff || 1), 0) || 1;
-      const checks = readPlanChecks();
-      let startHour = period === 'morning' ? 8 : (period === 'mixed' ? 9 : 17);
-      let cursorMins = startHour * 60;
-      let doneCount = 0;
-      out.innerHTML = subjects.map((s, i) => {
-        const alloc = Math.max(25, Math.round((Number(s.coeff || 1) / totalCoeff) * totalMins));
-        const sh = String(Math.floor(cursorMins / 60) % 24).padStart(2, '0');
-        const sm = String(cursorMins % 60).padStart(2, '0');
-        cursorMins += alloc;
-        const eh = String(Math.floor(cursorMins / 60) % 24).padStart(2, '0');
-        const em = String(cursorMins % 60).padStart(2, '0');
-        cursorMins += 10;
-        const isDone = Boolean(checks[i]);
-        if (isDone) doneCount++;
-        return `<div class="plan-slot ${isDone ? 'done' : ''}">
-          <div style="min-width:0;">
-            <strong style="${isDone ? 'text-decoration:line-through;' : ''}">${s.name}</strong>
-            <div class="li-sub">معامل ${s.coeff} · ${alloc} د · ${sh}:${sm} - ${eh}:${em}</div>
-          </div>
-          <div class="plan-slot-actions">
-            <button type="button" class="mini-btn focus" onclick="openFocusScreen('${s.name.replace(/'/g, "\'")}')">🎯 تركيز</button>
-            <button type="button" class="mini-btn ${isDone ? 'ok' : ''}" onclick="togglePlanSlotDone(${i})">${isDone ? '✓ تم' : 'إنجاز'}</button>
-          </div>
-        </div>`;
-      }).join('');
-      const pct = Math.round((doneCount / subjects.length) * 100);
-      if (document.getElementById('planProgressBar')) document.getElementById('planProgressBar').style.width = `${pct}%`;
-      if (document.getElementById('planProgressText')) document.getElementById('planProgressText').textContent = `${pct}% منجز (${doneCount}/${subjects.length})`;
-      scheduleEmojiRefresh(out);
+      const out = document.getElementById('planOutput'), spec = getStudentSpec(); if (!out) return;
+      out.innerHTML = spec.subjects.map((s, i) => `<div class="plan-slot"><div><strong>${s.name}</strong><div class="li-sub">معامل ${s.coeff}</div></div><button type="button" class="mini-btn focus" onclick="openFocusScreen('${s.name}')">🎯</button></div>`).join('');
     }
 
     const SUPABASE_URL = 'https://thiixzmpocvcsabifhpe.supabase.co';
@@ -2707,60 +2774,13 @@
       if (document.getElementById('profilePlan')) document.getElementById('profilePlan').textContent = isPremium ? `Premium (${premiumDaysLeft} يوم)` : 'مجاني';
       if (document.getElementById('planPremiumBadge')) document.getElementById('planPremiumBadge').style.display = isPremium ? 'none' : 'inline-block';
       document.querySelectorAll('.locked-item').forEach(el => { el.classList.toggle('unlocked', isPremium); const b = el.querySelector('.lock-badge'); if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium'; }); syncChatPremiumGateUI();
-      populateAccountSettingsForm(); generateStudyPlan(); initFC(); startStudentQuiz(); loadRankingLeaderboard(); initGlobalChatUnreadListener(); scheduleEmojiRefresh(document.body);
+      populateAccountSettingsForm(); generateStudyPlan(); initFC(); startStudentQuiz(); loadRankingLeaderboard(); scheduleEmojiRefresh(document.body);
     }
 
     function openSubscriptionStatus() { if (!window.isPremium) return openPremiumModal(); alert(`اشتراكك في Premium نشط — متبقي ${window.premiumDaysLeft || 0} يوم`); }
     async function logoutUser() { await db.auth.signOut(); location.reload(); }
     async function trackStudentByParentCode() { const code = normalizeParentCode(document.getElementById('parentCodeInput')?.value || ''); const { data } = await db.rpc('get_student_by_parent_code', { p_code: code }); const s = Array.isArray(data) ? data[0] : null; document.getElementById('parentTrackResult').innerHTML = s ? `<div class="parent-monitor-card">👤 ${s.full_name} · ⭐ ${s.xp} XP</div>` : '<p style="color:#e11d48;">لم يتم العثور على التلميذ.</p>'; }
-    const SECTION_META = {
-      books: { title: '📖 الكتب', sub: 'مواد سنتك فقط — مجانية', icon: '📖', bg: '#dcfce7', prefix: 'كتب' },
-      summaries: { title: '📚 ملخصات', sub: 'مواد سنتك فقط — مجانية', icon: '📚', bg: '#dcfce7', prefix: 'ملخصات' },
-      advanced_lessons: { title: '✨ دروس وملخصات متقدمة', sub: 'مواد سنتك فقط — للمشتركين', icon: '✨', bg: '#fef3c7', prefix: 'دروس وملخصات متقدمة في' },
-      advanced_exams: { title: '🎯 الاختبارات المتقدمة', sub: 'أهم أسئلة الامتحانات — للمشتركين', icon: '🎯', bg: '#fee2e2', prefix: 'اختبارات متقدمة في' },
-      videos: { title: '🎬 فيديوهات تعليمية', sub: 'شرح مصوّر للدروس والفروض — للمشتركين', icon: '🎬', bg: '#ede9fe', prefix: 'فيديوهات' }
-    };
-    const SECTION_CONTENT_BANK = {
-      books: {}, summaries: {}, advanced_lessons: {}, advanced_exams: {}, videos: {}
-    };
-    function openSectionModal(type = 'summaries') {
-      const meta = SECTION_META[type] || SECTION_META.summaries;
-      const spec = getStudentSpec();
-      const modal = document.getElementById('sectionSubjectsModal');
-      const titleEl = document.getElementById('sectionSubjectsTitle');
-      const subEl = document.getElementById('sectionSubjectsSub');
-      const gridEl = document.getElementById('sectionSubjectsGrid');
-      if (!modal || !gridEl) return;
-      if (titleEl) titleEl.textContent = `${meta.title} (${spec.level} · ${spec.stream})`;
-      if (subEl) subEl.textContent = meta.sub;
-      gridEl.innerHTML = spec.subjects.map(s => `
-        <div class="tile" onclick="openSectionSubjectItem('${type}', '${s.name.replace(/'/g, "\'")}')">
-          <div class="tile-icon" style="background:${meta.bg};">${meta.icon}</div>
-          <div class="tile-title">${s.name}</div>
-          <div class="tile-sub">معامل ${s.coeff}</div>
-        </div>
-      `).join('');
-      modal.classList.add('show');
-      modal.style.display = 'flex';
-      scheduleEmojiRefresh(modal);
-    }
-    function closeSectionModal() {
-      const modal = document.getElementById('sectionSubjectsModal');
-      if (modal) { modal.classList.remove('show'); modal.style.display = 'none'; }
-    }
-    function openSectionSubjectItem(type, subjectName) {
-      const meta = SECTION_META[type] || SECTION_META.summaries;
-      const spec = getStudentSpec();
-      const key = `${spec.level}_${spec.stream}_${subjectName}`;
-      const content = SECTION_CONTENT_BANK[type]?.[key];
-      if (content) {
-        alert(content);
-      } else {
-        const tag = spec.level === '4AM' ? 'BEM' : (spec.level === '3AS' ? 'BAC' : spec.level);
-        alert(`${meta.prefix} ${subjectName} — ${tag} — قريباً!`);
-      }
-    }
-    function openBooksPage() { openSectionModal('summaries'); }
+    function openBooksPage() { const spec = getStudentSpec(); alert(`كتب وملخصات ${spec.level} · ${spec.stream} — ${spec.subjects.map(s => s.name).join('، ')}`); }
 
     function openResetModal() { document.getElementById('resetModal').classList.add('show'); }
     function closeResetModal() { document.getElementById('resetModal').classList.remove('show'); }
