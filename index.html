@@ -277,6 +277,242 @@
       display: grid; place-items: center; font-weight: 900; font-size: 15px; flex-shrink: 0;
       overflow: hidden;
     }
+  
+    /* Instagram DM style enhancements */
+    .class-chat-overlay .class-chat-feed {
+      background: #ffffff;
+      padding: 12px 12px 16px;
+      gap: 6px;
+    }
+    body.dark .class-chat-overlay .class-chat-feed {
+      background: #0b1020;
+    }
+    .ig-msg-row {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 4px;
+      position: relative;
+    }
+    .ig-msg-row.mine {
+      align-items: flex-end;
+    }
+    .ig-msg-row.other {
+      align-items: flex-start;
+    }
+    .ig-sender-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 42px 2px;
+    }
+    .ig-reply-quote {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 3px;
+      max-width: 76%;
+    }
+    .ig-reply-caption {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+    .ig-reply-bubble {
+      background: #f1f5f9;
+      color: #334155;
+      border-radius: 14px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid #e2e8f0;
+    }
+    body.dark .ig-reply-bubble {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+    .ig-bubble-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      max-width: 84%;
+    }
+    .ig-msg-row.mine .ig-bubble-wrap {
+      flex-direction: row-reverse;
+    }
+    .ig-avatar-mini {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .ig-bubble {
+      padding: 9px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      line-height: 1.45;
+      word-break: break-word;
+      position: relative;
+    }
+    .ig-msg-row.mine .ig-bubble {
+      background: linear-gradient(135deg, #7e22ce, #6d28d9);
+      color: #ffffff;
+      border-bottom-right-radius: 6px;
+    }
+    .ig-msg-row.other .ig-bubble {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-bottom-left-radius: 6px;
+    }
+    body.dark .ig-msg-row.other .ig-bubble {
+      background: #1e293b;
+      color: #f8fafc;
+    }
+    .ig-voice-bubble {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 215px;
+      max-width: 270px;
+      padding: 9px 13px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #9333ea, #7c3aed);
+      color: #fff;
+    }
+    .ig-voice-play {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ig-voice-wave {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 22px;
+      cursor: pointer;
+    }
+    .ig-voice-wave span {
+      flex: 1;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.88);
+      min-width: 2px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .ig-voice-dur {
+      font-size: 11px;
+      font-weight: 800;
+      direction: ltr;
+      opacity: 0.95;
+      flex-shrink: 0;
+    }
+    .ig-time-divider {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 6px 0 4px;
+      direction: ltr;
+    }
+    .ig-msg-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      padding: 0 6px;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .ig-action-chip {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 3px;
+    }
+    .ig-action-chip.del { color: #dc2626; }
+    .ig-reply-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+    .ig-reply-banner.show { display: flex; }
+    .ig-draft-voice-bar {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+    }
+    .ig-draft-voice-bar.show { display: flex; }
+    .ig-rec-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      border-radius: 999px;
+      padding: 9px 14px;
+    }
+    .ig-rec-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ig-discard-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #dc2626;
+      font-size: 17px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .ig-send-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(79,70,229,0.35);
+    }
+
   </style>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0284c7">
@@ -818,6 +1054,24 @@
         <button type="button" onclick="dismissChatErrorAndExit()" style="background:#991b1b;color:#fff;border:none;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;">إغلاق وخروج</button>
       </div>
       <div id="streamChatMessagesInner" class="li-sub" style="text-align:center;">جاري تحميل رسائل الشعبة...</div>
+    </div>
+    <div class="ig-reply-banner" id="igReplyBanner">
+      <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+        <strong style="color:#7c3aed;">↩ رد على:</strong> <span id="igReplyPreviewText"></span>
+      </div>
+      <button type="button" onclick="cancelChatReply()" style="background:none;border:none;color:#dc2626;font-weight:900;cursor:pointer;">✕</button>
+    </div>
+    <div class="ig-draft-voice-bar" id="igDraftVoiceBar">
+      <div class="ig-rec-pill">
+        <button type="button" id="igStopRecBtn" onclick="stopAndReviewVoiceRecording()" style="width:24px;height:24px;border-radius:6px;border:none;background:#fff;color:#4f46e5;font-weight:900;cursor:pointer;display:grid;place-items:center;">■</button>
+        <div id="igDraftWave" style="flex:1;display:flex;align-items:center;gap:3px;height:18px;margin:0 6px;"></div>
+        <span id="igDraftTimer" style="font-size:12px;font-weight:900;direction:ltr;">00:00</span>
+      </div>
+      <div class="ig-rec-actions">
+        <button type="button" class="ig-discard-btn" title="حذف الفوكال قبل الإرسال" onclick="discardVoiceDraft()">🗑️</button>
+        <span id="igDraftStatus" style="font-size:11px;font-weight:800;color:var(--muted);">جاري التسجيل...</span>
+        <button type="button" class="ig-send-circle" title="إرسال الفوكال" onclick="sendVoiceDraft()">➤</button>
+      </div>
     </div>
     <div class="class-chat-bar">
       <label class="icon-btn" title="إرسال صورة" style="cursor:pointer;">
@@ -1518,26 +1772,140 @@
       await loadStreamMessages();
     }
 
+    let activeReplyTarget = null;
+    let draftAudioBlob = null;
+    let draftAudioUrl = '';
+    let draftAudioDuration = 0;
+    let voiceTimerInterval = null;
+    let voiceElapsedSec = 0;
+    let activeAudioPlayer = null;
+    let activeAudioBtn = null;
+
+    function formatMsgTime(isoStr) {
+      try {
+        const d = isoStr ? new Date(isoStr) : new Date();
+        if (isNaN(d.getTime())) return '12:00';
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      } catch (_) { return '12:00'; }
+    }
+
+    function formatDurationSec(sec) {
+      const s = Math.max(0, Math.round(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m > 0 ? `${m}:${String(r).padStart(2, '0')}` : `0:${String(r).padStart(2, '0')}`;
+    }
+
+    function setChatReply(msgId, senderName, previewText) {
+      activeReplyTarget = { id: String(msgId || ''), sender: senderName || 'تلميذ', text: previewText || 'رسالة صوتية' };
+      const banner = document.getElementById('igReplyBanner');
+      const txt = document.getElementById('igReplyPreviewText');
+      if (txt) txt.textContent = `${activeReplyTarget.sender}: ${activeReplyTarget.text}`;
+      if (banner) banner.classList.add('show');
+      document.getElementById('streamChatInput')?.focus();
+    }
+
+    function cancelChatReply() {
+      activeReplyTarget = null;
+      document.getElementById('igReplyBanner')?.classList.remove('show');
+    }
+
+    function buildWaveformSpans(count = 20, seed = 1) {
+      const bars = [];
+      for (let i = 0; i < count; i++) {
+        const h = 25 + ((Math.sin((i + 1) * 0.9 + seed) + 1) * 37);
+        bars.push(`<span style="height:${Math.round(h)}%;"></span>`);
+      }
+      return bars.join('');
+    }
+
+    function togglePlayVoiceBubble(btn, src) {
+      if (!src) return;
+      if (activeAudioPlayer && activeAudioBtn === btn) {
+        if (activeAudioPlayer.paused) {
+          activeAudioPlayer.play().catch(() => {});
+          btn.textContent = '❚❚';
+        } else {
+          activeAudioPlayer.pause();
+          btn.textContent = '▶';
+        }
+        return;
+      }
+      if (activeAudioPlayer) {
+        activeAudioPlayer.pause();
+        if (activeAudioBtn) activeAudioBtn.textContent = '▶';
+      }
+      const audio = new Audio(src);
+      activeAudioPlayer = audio;
+      activeAudioBtn = btn;
+      btn.textContent = '❚❚';
+      audio.onended = () => {
+        btn.textContent = '▶';
+        if (activeAudioPlayer === audio) { activeAudioPlayer = null; activeAudioBtn = null; }
+      };
+      audio.play().catch(() => { btn.textContent = '▶'; });
+    }
+
     function renderChatBubble(m, myId) {
       const mine = Boolean(myId && m.sender_id === myId);
       const isLocal = Boolean(m._local);
-      let bodyHtml = '';
-      if (m.msg_type === 'image' && m.media_url) bodyHtml = `<img src="${escapeHtmlText(m.media_url)}" alt="صورة" style="max-width:100%;border-radius:10px;display:block;" />`;
-      else if (m.msg_type === 'audio' && m.media_url) bodyHtml = `<audio controls src="${escapeHtmlText(m.media_url)}" style="max-width:100%;height:34px;"></audio>`;
-      else bodyHtml = `<div>${escapeHtmlText(m.content || '')}</div>`;
-      const tag = isLocal ? ' <span style="font-size:9px;color:#0284c7;">(محلي)</span>' : '';
-      const editedTag = m.edited_at ? '<span class="chat-edited-tag">(معدّل)</span>' : '';
       const safeId = escapeHtmlText(m.id || '');
-      let actionsHtml = '';
-      if (mine || isLocal) {
-        const editBtn = m.msg_type === 'text'
-          ? `<button type="button" class="chat-act-btn" onclick="editStreamMessage('${safeId}', ${isLocal})">✏️</button>`
-          : '';
-        const delBtn = `<button type="button" class="chat-act-btn del" onclick="deleteStreamMessage('${safeId}', ${isLocal})">🗑️</button>`;
-        actionsHtml = `<div class="chat-bubble-actions">${editBtn}${delBtn}</div>`;
+      const sender = escapeHtmlText(m.sender_name || 'تلميذ');
+      const initial = sender.charAt(0).toUpperCase() || 'T';
+      const timeStr = formatMsgTime(m.created_at);
+      const editedTag = m.edited_at ? '<span class="chat-edited-tag">(معدّل)</span>' : '';
+      const locTag = isLocal ? ' · محلي' : '';
+
+      let replyHtml = '';
+      if (m.reply_to_text) {
+        const rSender = escapeHtmlText(m.reply_to_sender || 'رسالة');
+        const rText = escapeHtmlText(m.reply_to_text);
+        replyHtml = `<div class="ig-reply-quote"><div class="ig-reply-caption">${mine ? 'You replied' : 'رد على ' + rSender}</div><div class="ig-reply-bubble">${rText}</div></div>`;
       }
-      return `<div class="chat-bubble ${mine ? 'mine' : 'other'}" data-msg-id="${safeId}"><div class="chat-bubble-meta">${escapeHtmlText(m.sender_name || 'تلميذ')}${tag}${editedTag}</div>${bodyHtml}${actionsHtml}</div>`;
+
+      let bubbleHtml = '';
+      let previewForReply = m.content || '';
+      if (m.msg_type === 'image' && m.media_url) {
+        previewForReply = 'صورة';
+        bubbleHtml = `<div class="ig-bubble" style="padding:4px;overflow:hidden;"><img src="${escapeHtmlText(m.media_url)}" alt="صورة" style="max-width:220px;border-radius:16px;display:block;" /></div>`;
+      } else if (m.msg_type === 'audio' && m.media_url) {
+        const durText = formatDurationSec(m.duration_sec || 0);
+        previewForReply = `فوكال (${durText})`;
+        const safeUrl = escapeHtmlText(m.media_url);
+        bubbleHtml = `<div class="ig-voice-bubble"><button type="button" class="ig-voice-play" onclick="togglePlayVoiceBubble(this, '${safeUrl}')">▶</button><div class="ig-voice-wave">${buildWaveformSpans(22, (m.id || '').length)}</div><span class="ig-voice-dur">${durText}</span></div>`;
+      } else {
+        bubbleHtml = `<div class="ig-bubble">${escapeHtmlText(m.content || '')}</div>`;
+      }
+
+      const avatarHtml = mine ? '' : `<div class="ig-avatar-mini">${initial}</div>`;
+      const safePreview = escapeHtmlText(previewForReply).replace(/'/g, '&#39;');
+      const replyBtn = `<button type="button" class="ig-action-chip" onclick="setChatReply('${safeId}', '${sender}', '${safePreview}')">↩ رد</button>`;
+      let ownerBtns = '';
+      if (mine || isLocal) {
+        if (m.msg_type === 'text') {
+          ownerBtns += `<button type="button" class="ig-action-chip" onclick="editStreamMessage('${safeId}', ${isLocal})">✏️ تعديل</button>`;
+        }
+        ownerBtns += `<button type="button" class="ig-action-chip del" onclick="deleteStreamMessage('${safeId}', ${isLocal})">🗑️ حذف</button>`;
+      }
+
+      return `
+        <div class="ig-msg-row ${mine ? 'mine' : 'other'}" data-msg-id="${safeId}">
+          ${!mine ? `<div class="ig-sender-label">${sender}</div>` : ''}
+          ${replyHtml}
+          <div class="ig-bubble-wrap">
+            ${avatarHtml}
+            ${bubbleHtml}
+          </div>
+          <div class="ig-msg-meta-row">
+            <span>${timeStr}${locTag}</span>
+            ${editedTag}
+            ${replyBtn}
+            ${ownerBtns}
+          </div>
+        </div>
+      `;
     }
+
     async function loadStreamMessages() {
       const inner = document.getElementById('streamChatMessagesInner'); if (!inner) return;
       const { data: { user } } = await db.auth.getUser();
@@ -1555,6 +1923,7 @@
       if (feed) feed.scrollTop = feed.scrollHeight;
       scheduleEmojiRefresh(inner);
     }
+
     function subscribeStreamMessages() {
       if (streamChatChannel) { try { db.removeChannel(streamChatChannel); } catch (_) {} }
       const roomKey = getStreamRoomKey();
@@ -1564,24 +1933,37 @@
         })
         .subscribe();
     }
+
     async function sendStreamTextMessage() {
       if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
       const inp = document.getElementById('streamChatInput'), text = (inp?.value || '').trim(); if (!text) return;
       const { data: { user } } = await db.auth.getUser();
       const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
       const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
-      const payload = { room_key: getStreamRoomKey(), sender_id: user?.id || 'local', sender_name: senderName, msg_type: 'text', content: text };
+      const replyMeta = activeReplyTarget ? { reply_to_id: activeReplyTarget.id, reply_to_sender: activeReplyTarget.sender, reply_to_text: activeReplyTarget.text } : {};
+      const payload = {
+        room_key: getStreamRoomKey(),
+        sender_id: user?.id || 'local',
+        sender_name: senderName,
+        msg_type: 'text',
+        content: text,
+        created_at: new Date().toISOString(),
+        ...replyMeta
+      };
       const { error } = await db.from('stream_messages').insert(payload);
       if (error) {
         writeLocalMessage({ ...payload, id: 'loc_' + Date.now(), _local: true });
         showChatErrorBanner('تم حفظ الرسالة محلياً لأن الجدول غير مفعّل في Supabase.');
       }
       inp.value = '';
+      cancelChatReply();
       await loadStreamMessages();
     }
+
     function fileToDataUrl(file) {
       return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || '')); r.onerror = rej; r.readAsDataURL(file); });
     }
+
     async function sendChatImage(event) {
       if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
       const file = event?.target?.files?.[0]; if (!file) return;
@@ -1598,46 +1980,145 @@
           usedLocal = false;
         }
       }
-      const payload = { room_key: getStreamRoomKey(), sender_id: user?.id || 'local', sender_name: senderName, msg_type: 'image', media_url: mediaUrl };
+      const replyMeta = activeReplyTarget ? { reply_to_id: activeReplyTarget.id, reply_to_sender: activeReplyTarget.sender, reply_to_text: activeReplyTarget.text } : {};
+      const payload = {
+        room_key: getStreamRoomKey(),
+        sender_id: user?.id || 'local',
+        sender_name: senderName,
+        msg_type: 'image',
+        media_url: mediaUrl,
+        created_at: new Date().toISOString(),
+        ...replyMeta
+      };
       const { error } = await db.from('stream_messages').insert(payload);
       if (error || usedLocal) writeLocalMessage({ ...payload, id: 'img_' + Date.now(), _local: true });
       event.target.value = '';
+      cancelChatReply();
       await loadStreamMessages();
     }
+
+    function updateDraftTimerUI() {
+      const el = document.getElementById('igDraftTimer');
+      if (el) {
+        const m = String(Math.floor(voiceElapsedSec / 60)).padStart(2, '0');
+        const s = String(voiceElapsedSec % 60).padStart(2, '0');
+        el.textContent = `${m}:${s}`;
+      }
+    }
+
+    function renderDraftWave(barsCount = 24) {
+      const w = document.getElementById('igDraftWave');
+      if (!w) return;
+      const arr = [];
+      for (let i = 0; i < barsCount; i++) {
+        const h = isRecordingVoice ? (25 + Math.random() * 70) : (25 + ((Math.sin(i * 0.8) + 1) * 35));
+        arr.push(`<span style="flex:1;height:${Math.round(h)}%;background:#fff;border-radius:99px;min-width:2px;"></span>`);
+      }
+      w.innerHTML = arr.join('');
+    }
+
     async function toggleVoiceRecording() {
       if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
       const btn = document.getElementById('chatVoiceBtn');
+      const draftBar = document.getElementById('igDraftVoiceBar');
       if (!isRecordingVoice) {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          mediaRecorder = new MediaRecorder(stream); audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          draftAudioBlob = null;
+          draftAudioUrl = '';
+          voiceElapsedSec = 0;
+          updateDraftTimerUI();
           mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
           mediaRecorder.onstop = async () => {
             stream.getTracks().forEach(t => t.stop());
-            const blob = new Blob(audioChunks, { type: 'audio/webm' });
-            const { data: { user } } = await db.auth.getUser();
-            const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
-            const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
-            const dataUrl = await fileToDataUrl(blob);
-            let mediaUrl = dataUrl, usedLocal = true;
-            if (user) {
-              const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.webm`;
-              const up = await db.storage.from('chat-media').upload(path, blob, { upsert: true });
-              if (!up.error) {
-                mediaUrl = db.storage.from('chat-media').getPublicUrl(path)?.data?.publicUrl || dataUrl;
-                usedLocal = false;
-              }
-            }
-            const payload = { room_key: getStreamRoomKey(), sender_id: user?.id || 'local', sender_name: senderName, msg_type: 'audio', media_url: mediaUrl };
-            const { error } = await db.from('stream_messages').insert(payload);
-            if (error || usedLocal) writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
-            await loadStreamMessages();
+            clearInterval(voiceTimerInterval);
+            voiceTimerInterval = null;
+            draftAudioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+            draftAudioUrl = await fileToDataUrl(draftAudioBlob);
+            draftAudioDuration = Math.max(1, voiceElapsedSec);
+            const st = document.getElementById('igDraftStatus');
+            if (st) st.textContent = 'جاهز للإرسال أو الحذف 🗑️';
+            renderDraftWave(24);
           };
-          mediaRecorder.start(); isRecordingVoice = true; btn?.classList.add('recording');
+          mediaRecorder.start();
+          isRecordingVoice = true;
+          btn?.classList.add('recording');
+          if (draftBar) draftBar.classList.add('show');
+          const st = document.getElementById('igDraftStatus');
+          if (st) st.textContent = 'جاري تسجيل الفوكال...';
+          voiceTimerInterval = setInterval(() => {
+            voiceElapsedSec++;
+            updateDraftTimerUI();
+            renderDraftWave(24);
+          }, 1000);
         } catch (_) { alert('يرجى السماح بالوصول إلى الميكروفون.'); }
       } else {
-        mediaRecorder?.stop(); isRecordingVoice = false; btn?.classList.remove('recording');
+        stopAndReviewVoiceRecording();
       }
+    }
+
+    function stopAndReviewVoiceRecording() {
+      if (mediaRecorder && isRecordingVoice) {
+        mediaRecorder.stop();
+      }
+      isRecordingVoice = false;
+      document.getElementById('chatVoiceBtn')?.classList.remove('recording');
+      clearInterval(voiceTimerInterval);
+      voiceTimerInterval = null;
+    }
+
+    function discardVoiceDraft() {
+      if (mediaRecorder && isRecordingVoice) {
+        try { mediaRecorder.stop(); } catch (_) {}
+      }
+      isRecordingVoice = false;
+      clearInterval(voiceTimerInterval);
+      voiceTimerInterval = null;
+      audioChunks = [];
+      draftAudioBlob = null;
+      draftAudioUrl = '';
+      draftAudioDuration = 0;
+      voiceElapsedSec = 0;
+      document.getElementById('chatVoiceBtn')?.classList.remove('recording');
+      document.getElementById('igDraftVoiceBar')?.classList.remove('show');
+    }
+
+    async function sendVoiceDraft() {
+      if (isRecordingVoice) {
+        stopAndReviewVoiceRecording();
+        await new Promise(r => setTimeout(r, 220));
+      }
+      if (!draftAudioBlob && !draftAudioUrl) return;
+      const { data: { user } } = await db.auth.getUser();
+      const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
+      const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
+      let mediaUrl = draftAudioUrl, usedLocal = true;
+      if (user && draftAudioBlob) {
+        const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.webm`;
+        const up = await db.storage.from('chat-media').upload(path, draftAudioBlob, { upsert: true });
+        if (!up.error) {
+          mediaUrl = db.storage.from('chat-media').getPublicUrl(path)?.data?.publicUrl || draftAudioUrl;
+          usedLocal = false;
+        }
+      }
+      const replyMeta = activeReplyTarget ? { reply_to_id: activeReplyTarget.id, reply_to_sender: activeReplyTarget.sender, reply_to_text: activeReplyTarget.text } : {};
+      const payload = {
+        room_key: getStreamRoomKey(),
+        sender_id: user?.id || 'local',
+        sender_name: senderName,
+        msg_type: 'audio',
+        media_url: mediaUrl,
+        duration_sec: draftAudioDuration || 1,
+        created_at: new Date().toISOString(),
+        ...replyMeta
+      };
+      const { error } = await db.from('stream_messages').insert(payload);
+      if (error || usedLocal) writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
+      discardVoiceDraft();
+      cancelChatReply();
+      await loadStreamMessages();
     }
 
     function openPage(name) {
