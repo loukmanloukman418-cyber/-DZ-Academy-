@@ -294,10 +294,10 @@
       position: relative;
     }
     .ig-msg-row.mine {
-      align-items: flex-end;
+      align-items: flex-start;
     }
     .ig-msg-row.other {
-      align-items: flex-start;
+      align-items: flex-end;
     }
     .ig-sender-label {
       font-size: 10px;
@@ -1552,7 +1552,8 @@
       const stream = document.getElementById('setStreamSelect')?.value || currentUserStream;
       const visible = Boolean(document.getElementById('setChatVisibleToggle')?.checked);
       if (!fullName) return alert('يرجى إدخال اسم المستخدم.');
-      const { data: { user } } = await db.auth.getUser();
+      let { data: { user } } = await db.auth.getUser();
+        if (!user && window.currentUser?.id) user = window.currentUser;
       if (!user) return alert('يرجى تسجيل الدخول أولاً.');
       const { error } = await db.from('profiles').update({ full_name: fullName, level, stream }).eq('id', user.id);
       if (error) { if (msgEl) { msgEl.style.color = 'var(--red)'; msgEl.textContent = 'خطأ: ' + error.message; } return; }
@@ -1849,7 +1850,13 @@
     }
 
     function renderChatBubble(m, myId) {
-      const mine = Boolean(myId && m.sender_id === myId);
+      const myProfileName = (window.currentProfile?.full_name || '').trim().toLowerCase();
+      const senderNameNorm = String(m.sender_name || '').trim().toLowerCase();
+      const mine = Boolean(
+        (myId && m.sender_id && String(m.sender_id) === String(myId)) ||
+        m._local ||
+        (myProfileName && senderNameNorm && myProfileName === senderNameNorm)
+      );
       const isLocal = Boolean(m._local);
       const safeId = escapeHtmlText(m.id || '');
       const sender = escapeHtmlText(m.sender_name || 'تلميذ');
