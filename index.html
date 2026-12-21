@@ -22,7 +22,7 @@
     }
     *, *::before, *::after {
       box-sizing: border-box; margin: 0; padding: 0;
-      font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent;
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent;
     }
     body { background: #cbd5e1; color: var(--text); display: flex; justify-content: center; min-height: 100vh; overflow-x: hidden; }
     .app-shell { width: 100%; max-width: 430px; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 125px; box-shadow: 0 0 30px rgba(0,0,0,0.15); overflow-x: hidden; }
@@ -165,9 +165,196 @@
     .exam-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); margin-bottom: 8px; cursor: pointer; }
     .adhan-banner { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 406px; z-index: 125000; background: #064e3b; color: #ecfdf5; border: 1px solid #34d399; border-radius: 16px; padding: 12px 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); display: none; align-items: center; justify-content: space-between; gap: 10px; }
     .adhan-banner.show { display: flex; }
+  
+    .ico, .tile-icon, .badge-tile > div:first-child, .hero-avatar, .brand-logo {
+      font-family: 'Apple Color Emoji', 'SF Pro Display', 'Cairo', sans-serif;
+      font-variant-emoji: emoji;
+    }
+
+
+    /* ===== شاشة الاشتراك المستقلة (نفس الستيل الداكن الفاخر) ===== */
+    .premium-full-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 130000;
+      background: radial-gradient(circle at top center, #1f1b13 0%, #0d0f14 48%, #090b0f 100%);
+      color: #f8fafc;
+      display: none;
+      overflow-y: auto;
+      padding: 18px 16px 32px;
+      direction: rtl;
+    }
+    .premium-full-overlay.show { display: block; }
+    .prem-wrap {
+      max-width: 410px;
+      margin: 0 auto;
+    }
+    .prem-crown {
+      font-size: 46px;
+      text-align: center;
+      margin: 6px 0 8px;
+      filter: drop-shadow(0 6px 18px rgba(245,158,11,0.45));
+    }
+    .prem-title {
+      font-size: 23px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.35;
+      background: linear-gradient(90deg, #fcd34d, #f59e0b, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .prem-sub {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .prem-card {
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .prem-card-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .prem-ico-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(245,158,11,0.16);
+      border: 1px solid rgba(245,158,11,0.35);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .prem-card-title { font-size: 14px; font-weight: 800; color: #f8fafc; }
+    .prem-card-desc { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+    .prem-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(245,158,11,0.2);
+      color: #fbbf24;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .prem-sec-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin: 18px 2px 10px;
+    }
+    .prem-pay-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .prem-pay-val {
+      direction: ltr;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-top: 3px;
+      word-break: break-all;
+    }
+    .prem-copy-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .prem-upload-box {
+      display: block;
+      border: 1.5px dashed rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.035);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      margin: 12px 0;
+    }
+    .prem-input {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .prem-submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #111827;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b);
+      box-shadow: 0 8px 22px rgba(245,158,11,0.32);
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .prem-back-btn {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 11px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
   </style>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0284c7">
+  <style id="dz-apple-emoji-style">
+    img.dz-emoji {
+      width: 1.18em;
+      height: 1.18em;
+      vertical-align: -0.18em;
+      margin: 0 0.08em;
+      display: inline-block;
+      pointer-events: none;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -180,7 +367,7 @@
       </div>
       <div class="top-actions">
         <button class="icon-btn" onclick="toggleTheme()">🌙</button>
-        <button class="icon-btn" onclick="openPage('notifications')">🔔<span class="badge">3</span></button>
+        <button class="icon-btn" onclick="loadUserNotifications(true); openPage('notifications');">🔔<span class="badge">0</span></button>
       </div>
     </header>
 
@@ -429,7 +616,11 @@
     <!-- PROFILE -->
     <main id="page-profile" class="page">
       <div class="hero-card" style="text-align:center;">
-        <div class="hero-avatar" id="profAvatar" style="margin:0 auto 8px;width:68px;height:68px;font-size:28px;">L</div>
+        <div class="hero-avatar" id="profAvatar" style="margin:0 auto 8px;width:68px;height:68px;font-size:28px;overflow:hidden;padding:0;">L</div>
+        <div style="margin-top:6px;">
+          <label for="avatarUploadInput" style="display:inline-block;background:rgba(255,255,255,0.22);color:#fff;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer;">📷 تغيير صورة البروفايل</label>
+          <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)" />
+        </div>
         <div class="hero-name" id="profName">لقمان</div>
         <div class="hero-role" id="profRole">تلميذ · 2AS · آداب وفلسفة</div>
         <div id="profLevel" style="margin-top:8px;display:inline-block;background:rgba(255,255,255,0.2);padding:3px 12px;border-radius:99px;font-size:11px;font-weight:800;">
@@ -659,15 +850,106 @@
     </div>
   </div>
 
-  <!-- Premium Modal -->
-  <div class="modal-overlay" id="premiumModal" onclick="if(event.target===this) closePremiumModal()">
-    <div class="modal-box">
-      <div style="font-size:36px;text-align:center;">👑</div>
-      <div style="font-size:17px;font-weight:900;text-align:center;margin:6px 0;" id="modalFeatureTitle">محتوى Premium</div>
-      <div style="font-size:13px;color:var(--muted);text-align:center;">اشترك في <strong>DZ Academy Premium</strong> بسعر <strong>500 دج/شهر</strong> لفتح جميع الكتب والاختبارات المتكررة.</div>
-      <div class="pay-box">• <strong>بريدي موب (BaridiMob)</strong><br>• <strong>USDT (TRC20)</strong></div>
-      <button class="btn gold" style="margin-bottom:8px;" onclick="closePremiumModal(); openPage('profile'); setTimeout(() => { const el = document.getElementById('baridiRefInput'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); } }, 150);">طلب التفعيل الآن</button>
-      <button class="btn outline" onclick="closePremiumModal()">إغلاق</button>
+  <!-- شاشة الاشتراك المستقلة DZ Academy Premium -->
+  <div class="premium-full-overlay" id="premiumModal">
+    <div class="prem-wrap">
+      <div class="prem-crown">👑</div>
+      <div class="prem-title" id="modalFeatureTitle">اشترك في DZ Academy Premium</div>
+      <div class="prem-sub">
+        بسعر <strong>500 دج / (50 ألف)</strong> للشهر | <strong>DZ Academy</strong> تقبل الدفع بـ <strong>$</strong> المبلغ <strong>3$</strong>
+      </div>
+
+      <div class="prem-card">
+        <div class="prem-card-right">
+          <div class="prem-ico-box">📚</div>
+          <div>
+            <div class="prem-card-title">جميع الملخصات المتقدمة</div>
+            <div class="prem-card-desc">محتوى حصري وشامل لجميع المواد</div>
+          </div>
+        </div>
+        <div class="prem-check">✓</div>
+      </div>
+
+      <div class="prem-card">
+        <div class="prem-card-right">
+          <div class="prem-ico-box">📝</div>
+          <div>
+            <div class="prem-card-title">الأسئلة المتكررة لكل المواد</div>
+            <div class="prem-card-desc">أسئلة محلولة ونماذج امتحانات نموذجية</div>
+          </div>
+        </div>
+        <div class="prem-check">✓</div>
+      </div>
+
+      <div class="prem-card">
+        <div class="prem-card-right">
+          <div class="prem-ico-box">🎬</div>
+          <div>
+            <div class="prem-card-title">الفيديوهات التعليمية</div>
+            <div class="prem-card-desc">شرح مصوّر تفصيلي بالفيديو للدروس</div>
+          </div>
+        </div>
+        <div class="prem-check">✓</div>
+      </div>
+
+      <div class="prem-card">
+        <div class="prem-card-right">
+          <div class="prem-ico-box">🤖</div>
+          <div>
+            <div class="prem-card-title">المساعد الذكي AI</div>
+            <div class="prem-card-desc">إجابات فورية ذكية لأسئلتك على مدار الساعة</div>
+          </div>
+        </div>
+        <div class="prem-check">✓</div>
+      </div>
+
+      <div class="prem-card">
+        <div class="prem-card-right">
+          <div class="prem-ico-box">📅</div>
+          <div>
+            <div class="prem-card-title">خطة دراسة وتنظيم وقتك مدعم بمساعد AI</div>
+            <div class="prem-card-desc">جدول يومي مخصص لمستواك وشعبتك</div>
+          </div>
+        </div>
+        <div class="prem-check">✓</div>
+      </div>
+
+      <div class="prem-sec-label">طرق الدفع المتاحة</div>
+
+      <div class="prem-pay-card">
+        <div style="min-width:0;">
+          <div style="font-size:13px;font-weight:800;color:#e2e8f0;">ريب بريدي موب (BaridiMob)</div>
+          <div class="prem-pay-val" id="premRipVal">00799999004462424096</div>
+        </div>
+        <button type="button" class="prem-copy-btn" onclick="copyTextWithBtn('00799999004462424096', this)">نسخ</button>
+      </div>
+
+      <div class="prem-pay-card">
+        <div style="min-width:0;">
+          <div style="font-size:13px;font-weight:800;color:#e2e8f0;">معرف بينانس (Binance ID)</div>
+          <div class="prem-pay-val" id="premBinanceVal">1129115668</div>
+        </div>
+        <button type="button" class="prem-copy-btn" onclick="copyTextWithBtn('1129115668', this)">نسخ</button>
+      </div>
+
+      <div class="prem-sec-label">تأكيد الدفع وإرسال الطلب</div>
+      <input type="text" id="premRefInput" class="prem-input" placeholder="رقم العملية / المرجع (اختياري إذا أرفقت صورة)" />
+
+      <label for="premProofInput" class="prem-upload-box">
+        <div style="font-size:26px;margin-bottom:4px;">📷</div>
+        <div style="font-size:13.5px;font-weight:800;color:#f8fafc;">إرفاق صورة إثبات الدفع (كابتور)</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:3px;">اضغط هنا لرفع لقطة الشاشة للتحقق</div>
+        <input type="file" id="premProofInput" accept="image/*" style="display:none;" onchange="handleProofFileSelect(event)" />
+        <div id="premProofPreview" style="margin-top:10px;display:none;">
+          <img id="premProofImg" src="" alt="معاينة الإثبات" style="max-width:100%;max-height:180px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);" />
+          <div style="font-size:11px;color:#4ade80;font-weight:800;margin-top:4px;">تم إرفاق الصورة بنجاح ✓</div>
+        </div>
+      </label>
+
+      <div id="premSubmitMsg" style="font-size:13px;font-weight:800;text-align:center;margin:8px 0;"></div>
+
+      <button type="button" class="prem-submit-btn" id="premSubmitBtn" onclick="submitFullPremiumRequest()">إرسال طلب الاشتراك</button>
+      <button type="button" class="prem-back-btn" onclick="closePremiumModal()">رجوع</button>
     </div>
   </div>
 
@@ -751,6 +1033,21 @@
       <div style="font-size:30px;margin-bottom:8px;">ℹ️</div>
       <p id="customAlertText" style="font-size:15px;color:#1e293b;margin:0 0 18px;line-height:1.6;font-weight:bold;"></p>
       <button type="button" onclick="document.getElementById('customAlertModal').style.display='none'" style="background:#0284c7;color:#fff;border:none;border-radius:10px;padding:10px 28px;font-size:14px;font-weight:bold;cursor:pointer;width:100%;">حسناً</button>
+    </div>
+  </div>
+
+
+  <!-- نافذة إشعارات التلميذ (قبول / رفض الدفع) -->
+  <div id="studentNotificationModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:126000;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)closeStudentNotificationModal()">
+    <div style="background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:20px 18px;max-width:370px;width:100%;text-align:center;box-shadow:0 20px 45px rgba(0,0,0,0.35);">
+      <div id="studentNotifIcon" style="font-size:38px;margin-bottom:8px;">👑</div>
+      <div id="studentNotifTitle" style="font-size:17px;font-weight:900;margin-bottom:8px;"></div>
+      <div id="studentNotifBody" style="font-size:13.5px;line-height:1.7;color:var(--muted);margin-bottom:14px;"></div>
+      <div id="studentNotifSupportActions" style="display:none;flex-direction:column;gap:8px;margin-bottom:12px;">
+        <a href="https://t.me/Loukman28" target="_blank" rel="noopener noreferrer" style="display:block;padding:10px 12px;border-radius:12px;background:#0284c7;color:#fff;font-weight:800;font-size:13px;text-decoration:none;">✈️ تواصل مع الدعم (تليجرام)</a>
+        <a href="https://wa.me/213562150530" target="_blank" rel="noopener noreferrer" style="display:block;padding:10px 12px;border-radius:12px;background:#16a34a;color:#fff;font-weight:800;font-size:13px;text-decoration:none;">💬 تواصل مع الدعم (واتساب)</a>
+      </div>
+      <button type="button" onclick="closeStudentNotificationModal()" class="btn">حسناً</button>
     </div>
   </div>
 
@@ -1314,9 +1611,9 @@ async function awardQuizAnswerXp() {
     function stopAdhanQassas() { adhanAudio.pause(); adhanAudio.currentTime = 0; document.getElementById('adhanBanner')?.classList.remove('show'); }
     async function enablePrayerNotifications() {
       if (!('Notification' in window)) return alert('المتصفح لا يدعم الإشعارات.');
-      if (Notification.permission === 'granted') return alert('الإشعارات مفعّلة بالفعل ✅');
+      if (Notification.permission === 'granted') return alert('الإشعارات مفعّلة بالفعل ✔️');
       const perm = await Notification.requestPermission();
-      alert(perm === 'granted' ? 'تم تفعيل الإشعارات بنجاح ✅' : 'لم يتم منح إذن الإشعارات.');
+      alert(perm === 'granted' ? 'تم تفعيل الإشعارات بنجاح ✔️' : 'لم يتم منح إذن الإشعارات.');
     }
     function triggerPrayerAdhanAlert(prayerAr) {
       if (platformNotifEnabled && 'Notification' in window && Notification.permission === 'granted') {
@@ -1377,7 +1674,7 @@ async function awardQuizAnswerXp() {
           const sel = document.getElementById('prayerWilayaSelect');
           if (sel) sel.value = `${w[2]},${w[3]},${label}`;
           fetchPrayerTimingsByCoords(pos.coords.latitude, pos.coords.longitude, label).catch(() => {});
-          if (forceAlert) alert(`تم تحديد موقعك: ${label} ✅`);
+          if (forceAlert) alert(`تم تحديد موقعك: ${label} ✔️`);
         },
         () => {
           const fb = saved || { lat: 36.7538, lon: 3.0588, label: '16 - الجزائر' };
@@ -1400,32 +1697,63 @@ async function awardQuizAnswerXp() {
       });
     }, 15000);
 
-    // ===== أسئلة دروس الفصل الثاني + اختبارات الوحدات (الاجتماعيات 2AS آداب وفلسفة) =====
+    // ===== أسئلة مباشرة وحقيقية (دروس + اختبارات + وحدات بدون تكرار مصطنع) =====
     const LESSON_QUIZ_CONTENT = {
       'التاريخ والجغرافيا': [
-        ['اختبار الوحدة 1 — عرّف الاستعمار في التاريخ:', ['حركة توسعية أوروبية للسيطرة على الشعوب واستغلال خيراتها', 'تبادل تجاري حر بين الدول', 'تحالف عسكري دفاعي'], 0, 'في اختبارات الاجتماعيات: الاستعمار سيطرة واستغلال شامل للمستعمرات.'],
-        ['اختبار الوحدة 1 — ما أبرز أنواع الاستعمار؟', ['الاستعمار الاستيطاني، الحماية، والانتداب', 'الاستعمار التجاري فقط', 'الاحتلال المؤقت فقط'], 0, 'أنواع الاستعمار: استيطاني (إحلالي)، حماية، وانتداب.'],
-        ['اختبار الوحدة 1 — ما أهم أهداف الحركة الاستعمارية؟', ['اقتصادية (نهب المواد الأولية)، استراتيجية، وثقافية', 'نشر التعليم المجاني فقط', 'توحيد العملات'], 0, 'من أهداف الاستعمار: البحث عن الأسواق والمواد الأولية وتأمين الطرق البحرية.'],
-        ['وضعية اختبارية — ما المقصود بالحرب الباردة؟', ['صراع إيديولوجي وسياسي دون مواجهة مباشرة', 'حرب نووية شاملة', 'اتفاق اقتصادي أوروبي'], 0, 'الحرب الباردة صراع بين المعسكرين الشرقي والغربي.']
+        ['ما هو التاريخ المرجعي لبداية الحرب الباردة رسمياً؟', ['1947 (مبدأ ترومان ومشروع مارشال)', '1914 (اندلاع الحرب العالمية الأولى)', '1962 (أزمة الصواريخ الكوبية)'], 0, 'انطلقت الحرب الباردة عملياً سنة 1947 مع مبدأ ترومان ومشروع مارشال.'],
+        ['ما الهدف الأساسي من مشروع مارشال (1947)؟', ['إعادة إعمار أوروبا وربطها اقتصادياً بالولايات المتحدة', 'تأسيس حلف وارسو العسكري', 'تأميم قناة السويس'], 0, 'استهدف مشروع مارشال دعم اقتصاد أوروبا الغربية لمنع انتشار الشيوعية.'],
+        ['ما المقصود بسياسة الاحتواء (Endiguement)؟', ['تطويق المد الشيوعي ومنع توسعه خارج مناطق نفوذه', 'فتح الحدود الجمركية بين المعسكرين', 'نزع السلاح النووي العالمي'], 0, 'تبنّت الولايات المتحدة سياسة الاحتواء للحد من النفوذ السوفياتي.'],
+        ['متى تأسس حلف وارسو العسكري؟', ['1955 رداً على انضمام ألمانيا الغربية للناتو', '1945 بعد مؤتمر يالطا', '1975 بعد اتفاق هلسنكي'], 0, 'تأسس حلف وارسو سنة 1955 بزعامة الاتحاد السوفياتي.'],
+        ['ما هو مفهوم التعايش السلمي؟', ['قبول تعدد المذاهب وتجنب الحرب النووية مع استمرار التنافس', 'اندماج المعسكرين في دولة واحدة', 'تخلي الاتحاد السوفياتي عن أوروبا الشرقية'], 0, 'طُرح التعايش السلمي بعد 1953 لتفادي المواجهة النووية المباشرة.'],
+        ['ما الذي يميز الاستعمار الاستيطاني عن الحماية؟', ['إحلال السكان الأجانب وطرد السكان الأصليين من أراضيهم', 'الإبقاء على السيادة الشكلية والملك المحلي', 'الاكتفاء بالمحطات التجارية الساحلية'], 0, 'في الاستعمار الاستيطاني تُصادر الأراضي ويُوطّن المعمّرون كما في الجزائر.'],
+        ['ما أبرز مؤشر لقياس التنمية البشرية (IDH)؟', ['أمل الحياة عند الولادة، المستوى التعليمي، والدخل الفردي', 'عدد السكان فقط', 'مساحة الغابات'], 0, 'يعتمد مؤشر التنمية البشرية على الصحة والتعليم ومستوى المعيشة.'],
+        ['ما المقصود بالتكتل الاقتصادي الإقليمي؟', ['تعاون دول متجاورة لتسهيل التبادل التجاري وتكامل الموارد', 'فرض حصار بحري على الجيران', 'إلغاء العملة الوطنية لصالح الذهب'], 0, 'مثال ذلك الاتحاد الأوروبي ومجموعة الآسيان.']
       ],
       'الفلسفة': [
-        ['ما المقصود بالجدلية في الفصل الثاني؟', ['تقابل قضية ونقيضها للوصول إلى تركيب', 'حفظ النصوص دون مقارنة', 'رفض العقل نهائياً'], 0, 'الجدلية تقوم على القضية ونقيضها والتركيب.'],
-        ['عرّف اللاشعور عند فرويد:', ['مخزون نفسي يضم الرغبات المكبوتة', 'إدراك مباشر للواقع اليومي', 'حساب منطقي مجرد'], 0, 'اللاشعور عند فرويد يضم المكبوتات المؤثرة في السلوك.']
+        ['ما الفرق الجوهري بين الإشكالية والمشكلة؟', ['الإشكالية أوسع وأعمق وتضم عدة مشاكل مترابطة، والمشكلة سؤال محدد', 'لا فرق بينهما مطلقاً', 'المشكلة لا تحتاج إلى منهج'], 0, 'الإشكالية نسق من الأسئلة المتشابكة بينما المشكلة سؤال جزئي مباشر.'],
+        ['ما المقصود بالجدلية (الديالكتيك) عند هيغل؟', ['تطور الفكر والواقع عبر قضايا متقابلة (قضية، نقيض، تركيب)', 'الاعتماد على التجربة الحسية فقط', 'إنكار التناقض في الطبيعة'], 0, 'تقوم الجدلية الهيغلية على حركة التجاوز من القضية إلى التركيب.'],
+        ['ما هو جوهر المذهب العقلي (العقلانية) عند ديكارت؟', ['العقل هو المصدر الأساسي للمعرفة اليقينية', 'الحواس وحدها تكفي لبناء العلم', 'المعرفة مستحيلة عملياً'], 0, 'يرى ديكارت أن الأفكار الفطرية الواضحة أساس اليقين.'],
+        ['بماذا يرتبط مفهوم اللاشعور عند سيغموند فرويد؟', ['بالرغبات والذكريات المكبوتة التي تؤثر في السلوك دون وعي', 'بالحسابات الرياضية المجردة', 'بالقوانين الفيزيائية فقط'], 0, 'اللاشعور طبقة نفسية خفية تظهر في الزلات والأحلام والأعراض.'],
+        ['في المقارنة بين العلم والفلسفة، ما الذي يميز الفلسفة؟', ['التساؤل النقدي حول الغايات والقيم والكلّيات', 'القياس المخبري الكمي فقط', 'الاكتفاء بالوصف الإحصائي'], 0, 'الفلسفة تطرح أسئلة المعنى والقيمة التي لا يحسمها المخبر وحده.']
+      ],
+      'اللغة العربية وآدابها': [
+        ['ما الغرض البلاغي الغالب في شعر المنفى والمهجر؟', ['الحنين إلى الوطن واستحضار الذكريات والتأمل الإنساني', 'الهجاء القبلي المباشر', 'المديح التكسبّي للولاة'], 0, 'يبرز في أدب المهجر النزوع الإنساني والوجداني والحنين للأوطان.'],
+        ['ما الفرق بين التشبيه البليغ والاستعارة التصريحية؟', ['التشبيه البليغ يذكر المشبه والمشبه به دون أداة، والتصريحية تحذف المشبه', 'لا فرق بينهما', 'الاستعارة تشترط أداة التشبيه'], 0, 'في التصريحية يُصرّح بالمشبه به ويُحذف المشبه مع قرينة.'],
+        ['ما نوع الأسلوب في: "هل يستوي الذين يعلمون والذين لا يعلمون"؟', ['إنشائي طلبي (استفهام) غرضه النفي والتقرير', 'خبري ابتدائي', 'إنشائي غير طلبي (تعجب)'], 0, 'الاستفهام هنا مجازي يفيد النفي والإنكار.']
       ],
       'العلوم الإسلامية': [
-        ['عرّف الميراث شرعاً:', ['انتقال مال المتوفى وحقوقه إلى ورثته', 'هبة تطوعية في الحياة', 'ضريبة سنوية'], 0, 'الميراث انتقال الحقوق والأموال بعد الوفاة.']
+        ['ما المقصود بالمقاصد الشرعية؟', ['الغايات والحِكم التي شرّع الله لأجلها الأحكام لحفظ مصالح العباد', 'قائمة العقوبات فقط', 'الأحاديث الضعيفة'], 0, 'من أبرزها حفظ الدين والنفس والعقل والنسل والمال.'],
+        ['ما شروط صحة الإرث الأساسية؟', ['تحقق موت المورّث، حياة الوارث، وانتفاء موانع الإرث', 'وجود وصية مكتوبة فقط', 'تساوي الأنصبة بين الجميع'], 0, 'يشترط في الميراث تحقق السبب والشرط وانتفاء المانع.']
+      ],
+      'الرياضيات': [
+        ['ما شرط وجود نهاية لدالة عند نقطة a؟', ['تساوي النهاية من اليمين والنهاية من اليسار وأن تكون منتهية', 'أن تكون الدالة معرفة عند a فقط', 'أن تكون الدالة زوجية'], 0, 'توجد النهاية إذا اتفقت النهايتان اليسرى واليمنى.'],
+        ['في متتالية حسابية أساسها r، ما عبارة الحد العام؟', ['Un = U0 + n·r', 'Un = U0 · r^n', 'Un = n^2 + r'], 0, 'المتتالية الحسابية تتزايد أو تتناقص بإضافة الأساس الثابت r.']
+      ],
+      'علوم الطبيعة والحياة': [
+        ['أين تحدث مرحلة الاستنساخ عند حقيقيات النوى؟', ['في النواة', 'في الهيولى فقط', 'في جهاز غولجي'], 0, 'يتم استنساخ الـ ADN إلى ARNm داخل النواة قبل خروجه إلى الهيولى.'],
+        ['ما دور الأنزيمات في التفاعلات الحيوية؟', ['تسريع التفاعلات النوعية دون أن تُستهلك نهائياً', 'توفير الطاقة الحرارية فقط', 'تخزين المعلومات الوراثية'], 0, 'يتميز الإنزيم بالنوعية المزدوجة تجاه الركيزة ونوع التفاعل.']
+      ],
+      'العلوم الفيزيائية': [
+        ['ما وحدة قياس الناقلية الكهربائية في الجملة الدولية؟', ['السيمنس (S)', 'الفاراد (F)', 'الهنري (H)'], 0, 'تُقاس الناقلية G بالسيمنس (S) وهي مقلوب المقاومة.'],
+        ['ماذا يمثل ميل المماس لمنحنى التقدم x(t) عند لحظة t؟', ['السرعة اللحظية للتفاعل الكيميائي', 'ثابت التوازن', 'الكتلة المولية'], 0, 'السرعة اللحظية تساوي مشتق التقدم بالنسبة للزمن dx/dt.']
       ]
     };
 
     function isForeignLanguageSubject(sub) { return /فرنسي|انجليز|إنجليز|french|english/i.test(sub || ''); }
     function buildTerm2QuestionsForSubject(level, stream, subjectName) {
       const base = LESSON_QUIZ_CONTENT[subjectName] || [
-        [`سؤال اختباري — عرّف مفهوماً أساسياً في ${subjectName} (${level}):`, [`تعريف منهجي مرتبط بمحاور ${subjectName}`, 'تعريف غير مرتبط بالمنهاج', 'حكم عام بلا دليل'], 0, `يركّز الاختبار في ${subjectName} على ضبط التعريفات الأساسية.`]
+        [`في مادة ${subjectName} (${level})، ما الخطوة الأولى لحل تمرين نموذجي؟`, ['قراءة المعطيات وتحديد المطلوب بدقة', 'حفظ النتيجة قبل فهم السؤال', 'تجاهل الوحدات والرموز'], 0, 'تبدأ الإجابة المنهجية بتحليل المعطيات وربطها بالمفهوم المطلوب.'],
+        [`أي عنصر يُعد أساسياً عند مراجعة وحدة في ${subjectName}؟`, ['ضبط المفاهيم الأساسية وتطبيقها على تمارين متنوعة', 'الاعتماد على التخمين فقط', 'تجاوز التعريفات والمصطلحات'], 0, 'الربط بين المفهوم والتطبيق يثبت الفهم استعداداً للفرض والاختبار.']
       ];
-      return Array.from({ length: 25 }, (_, i) => {
-        const item = base[i % base.length];
-        return { subject: subjectName, term: 'اختبار ووحدة', isForeign: isForeignLanguageSubject(subjectName), q: item[0], opts: item[1], ans: item[2], why: item[3] };
-      });
+      return base.map(item => ({
+        subject: subjectName,
+        term: 'سؤال مباشر',
+        isForeign: isForeignLanguageSubject(subjectName),
+        q: item[0],
+        opts: item[1],
+        ans: item[2],
+        why: item[3]
+      }));
     }
     function getCustomMcqKey() { return `dz_custom_mcq_${currentUserLevel}_${currentUserStream}`; }
     function getAllTerm2QuizBank() {
@@ -1526,8 +1854,130 @@ async function awardQuizAnswerXp() {
 
     function toggleTheme() { document.body.classList.toggle('dark'); }
     function handlePremiumFeature(title, pageName) { if (Boolean(window.isPremium || isPremium)) openPage(pageName); else openPremiumModal(title); }
-    function openPremiumModal(title) { document.getElementById('modalFeatureTitle').textContent = title + ' — مغلق'; document.getElementById('premiumModal').classList.add('show'); }
+    function openPremiumModal(title) { const el = document.getElementById('modalFeatureTitle'); if (el) el.textContent = 'اشترك في DZ Academy Premium'; document.getElementById('premiumModal').classList.add('show'); applyAppleStyleEmojis(document.getElementById('premiumModal')); }
     function closePremiumModal() { document.getElementById('premiumModal').classList.remove('show'); }
+
+    // ===== تطبيق إيموجي آيفون/موحد على أندرويد وويندوز =====
+    function applyAppleStyleEmojis(root = document.body) {
+      if (!window.twemoji || !root) return;
+      try {
+        window.twemoji.parse(root, {
+          folder: 'svg',
+          ext: '.svg',
+          className: 'dz-emoji',
+          base: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/'
+        });
+      } catch (_) {}
+    }
+
+    function copyTextWithBtn(text, btn) {
+      navigator.clipboard.writeText(text).catch(() => {});
+      if (!btn) return;
+      const old = btn.textContent;
+      btn.textContent = 'تم النسخ ✓';
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    }
+
+    let currentProofDataUrl = '';
+    let currentProofFile = null;
+    function compressProofImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = () => resolve(String(reader.result || ''));
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleProofFileSelect(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) return alert('يرجى اختيار صورة صحيحة.');
+      currentProofFile = file;
+      currentProofDataUrl = await compressProofImage(file);
+      const wrap = document.getElementById('premProofPreview');
+      const img = document.getElementById('premProofImg');
+      if (img) img.src = currentProofDataUrl;
+      if (wrap) wrap.style.display = 'block';
+    }
+
+    async function submitFullPremiumRequest() {
+      const refInput = document.getElementById('premRefInput');
+      const msgBox = document.getElementById('premSubmitMsg');
+      const btn = document.getElementById('premSubmitBtn');
+      const showMsg = (t, isErr = false) => {
+        if (msgBox) msgBox.innerHTML = `<div style="padding:10px;border-radius:10px;background:${isErr ? 'rgba(239,68,68,0.2)' : 'rgba(16,185,129,0.2)'};color:${isErr ? '#fca5a5' : '#6ee7b7'};">${t}</div>`;
+      };
+      const refNum = (refInput?.value || '').trim();
+      if (!refNum && !currentProofDataUrl) {
+        return showMsg('⚠️ يرجى إرفاق صورة إثبات الدفع (كابتور) أو إدخال رقم العملية.', true);
+      }
+      btn.disabled = true;
+      btn.textContent = 'جاري إرسال الطلب...';
+      try {
+        const { data: { user } } = await db.auth.getUser();
+        if (!user) return showMsg('⚠️ يرجى تسجيل الدخول أولاً.', true);
+        const { data: prof } = await db.from('profiles').select('full_name, phone').eq('id', user.id).maybeSingle();
+
+        let proofUrl = currentProofDataUrl;
+        if (currentProofFile) {
+          try {
+            const path = `proofs/${user.id}_${Date.now()}.jpg`;
+            const up = await db.storage.from('payment-proofs').upload(path, currentProofFile, { upsert: true });
+            if (!up.error) {
+              const { data: pub } = db.storage.from('payment-proofs').getPublicUrl(path);
+              if (pub?.publicUrl) proofUrl = pub.publicUrl;
+            }
+          } catch (_) {}
+        }
+
+        const payload = {
+          user_id: user.id,
+          full_name: prof?.full_name || 'تلميذ',
+          phone_or_email: prof?.phone || user.email,
+          reference_number: refNum || 'مرفق بصورة',
+          amount: 500,
+          status: 'pending',
+          proof_url: proofUrl || null
+        };
+        let { error } = await db.from('payment_requests').insert(payload);
+        if (error && String(error.message || '').includes('proof_url')) {
+          delete payload.proof_url;
+          const retry = await db.from('payment_requests').insert(payload);
+          error = retry.error;
+        }
+        if (error) {
+          // Fallback local queue so admin still sees requests immediately if RLS blocks
+          const localReqs = JSON.parse(localStorage.getItem('dz_local_payment_requests') || '[]');
+          localReqs.unshift(Object.assign({}, payload, { id: 'local_' + Date.now(), proof_url: proofUrl, created_at: new Date().toISOString() }));
+          localStorage.setItem('dz_local_payment_requests', JSON.stringify(localReqs));
+          return showMsg('⚠️ تعذّر الحفظ في Supabase: ' + error.message, true);
+        }
+
+        showMsg('✔️ تم إرسال طلب الاشتراك وإثبات الدفع بنجاح! سيتم التحقق وتفعيل حسابك قريباً.', false);
+        if (refInput) refInput.value = '';
+        currentProofDataUrl = '';
+        currentProofFile = null;
+        const wrap = document.getElementById('premProofPreview');
+        if (wrap) wrap.style.display = 'none';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'إرسال طلب الاشتراك';
+      }
+    }
+
 
     function updateStudyUI() {
       const m = Math.floor(studySeconds / 60);
@@ -1590,6 +2040,16 @@ async function awardQuizAnswerXp() {
     }
 
     const medals = ['🥇', '🥈', '🥉'];
+    let avatarMap = {};
+    try {
+      const ids = rows.map(r => r.id).filter(Boolean);
+      if (ids.length) {
+        const { data: profAvs } = await db.from('profiles').select('id, avatar_url').in('id', ids);
+        if (Array.isArray(profAvs)) {
+          profAvs.forEach(p => { if (p && p.id && p.avatar_url) avatarMap[p.id] = p.avatar_url; });
+        }
+      }
+    } catch (_) {}
     const myIdx = user ? rows.findIndex(r => r.id === user.id) : -1;
     const currentRank = myIdx >= 0 ? myIdx + 1 : rows.length + 1;
     if (typeof renderStudentAchievements === 'function') {
@@ -1600,13 +2060,22 @@ async function awardQuizAnswerXp() {
       const isMe = user && row.id === user.id;
       const hrs = (Number(row.study_minutes_today || 0) / 60).toFixed(1);
       const badge = medals[idx] || `#${idx + 1}`;
+      const rowName = row.full_name || 'تلميذ';
+      const initial = rowName.trim().charAt(0).toUpperCase() || 'T';
+      const rowAvatar = row.avatar_url || avatarMap[row.id] || (isMe ? (window.currentProfile?.avatar_url || localStorage.getItem('dz_avatar_url') || '') : '');
+      const avHtml = rowAvatar
+        ? `<img src="${rowAvatar}" alt="${rowName}" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.5px solid var(--border);" onerror="this.outerHTML='<div style=\'width:38px;height:38px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:grid;place-items:center;font-weight:900;flex-shrink:0;\'>${initial}</div>';" />`
+        : `<div style="width:38px;height:38px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:grid;place-items:center;font-weight:900;flex-shrink:0;">${initial}</div>`;
       return `
         <div class="list-item" style="${isMe ? 'background:var(--primary-light);border-radius:12px;padding:10px;' : 'padding:10px;border-bottom:1px solid var(--border);'}display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div>
-            <strong>${idx + 1}. ${row.full_name || 'تلميذ'}${isMe ? ' (أنت)' : ''}</strong>
-            <div class="li-sub">${row.level || ''} · ${row.stream || ''} · ${hrs} ساعة</div>
+          <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+            ${avHtml}
+            <div style="min-width:0;">
+              <strong>${idx + 1}. ${rowName}${isMe ? ' (أنت)' : ''}</strong>
+              <div class="li-sub">${row.level || ''} · ${row.stream || ''} · ${hrs} ساعة</div>
+            </div>
           </div>
-          <div style="text-align:left;">
+          <div style="text-align:left;flex-shrink:0;">
             <div style="font-weight:800;">XP ${Number(row.xp || 0)}</div>
             <div class="li-sub">${badge}</div>
           </div>
@@ -1684,8 +2153,18 @@ async function awardQuizAnswerXp() {
     }
     function selectQuizSubject(sub) { selectedQuizSubject = sub; initFC(); startStudentQuiz(false); }
     function buildStudentQuizPool() { const bank = getAllTerm2QuizBank(); return selectedQuizSubject === 'الكل' ? Object.values(bank).flat() : (bank[selectedQuizSubject] || []); }
+    function shuffleQuizItemOptions(item) {
+      if (!item || !Array.isArray(item.opts) || item.opts.length < 2) return item;
+      const indexed = item.opts.map((opt, i) => ({ opt, isCorrect: i === item.ans }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+      }
+      const newAns = indexed.findIndex(x => x.isCorrect);
+      return Object.assign({}, item, { opts: indexed.map(x => x.opt), ans: newAns >= 0 ? newAns : 0 });
+    }
     function startStudentQuiz(shuffle = false) {
-      const pool = [...buildStudentQuizPool()];
+      const pool = [...buildStudentQuizPool()].map(shuffleQuizItemOptions);
       if (shuffle) for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
       quizState = { pool, idx: 0, answered: false, score: quizState.score || 0 }; renderQuizQuestion();
     }
@@ -1708,11 +2187,17 @@ async function awardQuizAnswerXp() {
       if (optsEl) [...optsEl.children].forEach((btn, i) => { btn.disabled = true; if (i === item.ans) btn.classList.add('correct'); else if (i === choiceIdx && !isRight) btn.classList.add('wrong'); });
       if (fbEl) {
         fbEl.style.display = 'block';
-        if (isRight) { quizState.score += 1; awardQuizAnswerXp(); fbEl.className = 'quiz-feedback ok'; fbEl.innerHTML = `✅ <strong>جواب صح!</strong> (+1 XP) — ${item.why || ''}`; }
+        if (isRight) { quizState.score += 1; awardQuizAnswerXp(); fbEl.className = 'quiz-feedback ok'; fbEl.innerHTML = `✔️ <strong>جواب صح!</strong> (+1 XP) — ${item.why || ''}`; }
         else { fbEl.className = 'quiz-feedback err'; fbEl.innerHTML = `❌ <strong>جواب غلط!</strong> الإجابة الصحيحة: <strong>${item.opts[item.ans]}</strong>${item.why ? `<br>${item.why}` : ''}`; }
       }
     }
-    function nextQuizQuestion() { if (!quizState.pool.length) return; quizState.idx += 1; renderQuizQuestion(); }
+    function nextQuizQuestion() {
+      if (!quizState.pool.length) return;
+      quizState.idx += 1;
+      const curPos = quizState.idx % quizState.pool.length;
+      quizState.pool[curPos] = shuffleQuizItemOptions(quizState.pool[curPos]);
+      renderQuizQuestion();
+    }
     function addCustomFlashcard() {
       const sub = (document.getElementById('customMcqSubject')?.value || '').trim(), q = (document.getElementById('customFcQ')?.value || '').trim();
       const o0 = (document.getElementById('customOpt0')?.value || '').trim(), o1 = (document.getElementById('customOpt1')?.value || '').trim(), o2 = (document.getElementById('customOpt2')?.value || '').trim();
@@ -1722,7 +2207,7 @@ async function awardQuizAnswerXp() {
       stored[sub] = stored[sub] || []; stored[sub].unshift({ subject: sub, term: 'اختبار ووحدة', isForeign: isForeignLanguageSubject(sub), q, opts: [o0, o1, o2], ans, why });
       localStorage.setItem(key, JSON.stringify(stored));
       ['customFcQ', 'customOpt0', 'customOpt1', 'customOpt2', 'customFcA'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-      selectedQuizSubject = sub; initFC(); startStudentQuiz(false); alert('تمت إضافة السؤال التفاعلي بنجاح ✅');
+      selectedQuizSubject = sub; initFC(); startStudentQuiz(false); alert('تمت إضافة السؤال التفاعلي بنجاح ✔️');
     }
 
     function renderBooksPageList() {
@@ -1834,7 +2319,7 @@ async function awardQuizAnswerXp() {
             localStorage.setItem('dz_user_role', role);
             saveStudentTrack(level, stream); currentUserLevel = level; currentUserStream = stream;
             updateOfficialCountdown(); syncArchiveTileByLevel();
-            showAuthMsg('✅ تم إنشاء الحساب بنجاح!', false);
+            showAuthMsg('✔️ تم إنشاء الحساب بنجاح!', false);
             setTimeout(() => { document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.user.id); }, 900);
           }
         } else {
@@ -1844,6 +2329,70 @@ async function awardQuizAnswerXp() {
         }
       } catch (err) { showAuthMsg('خطأ: ' + err.message); }
       finally { btn.disabled = false; btn.textContent = authMode === 'login' ? 'دخول' : 'إنشاء الحساب الآن'; }
+    }
+
+    function applyAvatarElement(el, name, avatarUrl) {
+      if (!el) return;
+      const initial = (name || 'L').trim().charAt(0).toUpperCase() || 'L';
+      if (avatarUrl) {
+        el.innerHTML = `<img src="${avatarUrl}" alt="${name || 'Avatar'}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" onerror="this.parentElement.textContent='${initial}';" />`;
+      } else {
+        el.textContent = initial;
+      }
+    }
+
+    async function handleAvatarUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) return alert('يرجى اختيار صورة صحيحة.');
+      if (file.size > 2 * 1024 * 1024) return alert('حجم الصورة كبير جداً (الحد الأقصى 2MB).');
+
+      const compressImageToDataUrl = (f) => new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxSize = 240;
+            let w = img.width, h = img.height;
+            if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+            else if (h >= w && h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = () => resolve(String(reader.result || ''));
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(f);
+      });
+
+      const compactDataUrl = await compressImageToDataUrl(file);
+      let finalUrl = compactDataUrl;
+      let savedToDb = false;
+      try {
+        const { data: { user } } = await db.auth.getUser();
+        if (user) {
+          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+          const path = `avatars/${user.id}.${ext}`;
+          const up = await db.storage.from('avatars').upload(path, file, { upsert: true });
+          if (!up.error) {
+            const { data: pub } = db.storage.from('avatars').getPublicUrl(path);
+            if (pub?.publicUrl) finalUrl = `${pub.publicUrl}?t=${Date.now()}`;
+          }
+          const upd = await db.from('profiles').update({ avatar_url: finalUrl }).eq('id', user.id);
+          if (!upd.error) savedToDb = true;
+        }
+      } catch (_) {}
+
+      localStorage.setItem('dz_avatar_url', finalUrl);
+      window.currentProfile = Object.assign({}, window.currentProfile || {}, { avatar_url: finalUrl });
+      const name = document.getElementById('profName')?.textContent || 'لقمان';
+      applyAvatarElement(document.getElementById('heroAvatarText'), name, finalUrl);
+      applyAvatarElement(document.getElementById('profAvatar'), name, finalUrl);
+      if (document.getElementById('page-ranking')?.classList.contains('active')) loadRankingLeaderboard();
+      alert(savedToDb ? 'تم تحديث صورة البروفايل ومشاركتها مع الجميع' : 'تم حفظ الصورة محلياً (تأكد من وجود عمود avatar_url في جدول profiles في Supabase لتظهر للجميع)');
     }
 
     async function loadUserProfile(userId) {
@@ -1864,13 +2413,15 @@ async function awardQuizAnswerXp() {
       }
       if (document.getElementById('myParentCodeText')) document.getElementById('myParentCodeText').textContent = parentCode;
 
+      const avUrl = prof.avatar_url || localStorage.getItem('dz_avatar_url') || '';
+      window.currentProfile = Object.assign({}, prof, { avatar_url: avUrl });
       if (prof.full_name) {
         document.getElementById('heroNameText').textContent = 'أهلاً، ' + prof.full_name + '! 👋';
         document.getElementById('heroRoleText').textContent = `${spec.level} · ${spec.stream}`;
-        document.getElementById('heroAvatarText').textContent = prof.full_name.charAt(0).toUpperCase();
+        applyAvatarElement(document.getElementById('heroAvatarText'), prof.full_name, avUrl);
         document.getElementById('profName').textContent = prof.full_name;
         document.getElementById('profRole').textContent = `${role === 'parent' ? 'ولي أمر' : 'تلميذ'} · ${spec.level} · ${spec.stream}`;
-        document.getElementById('profAvatar').textContent = prof.full_name.charAt(0).toUpperCase();
+        applyAvatarElement(document.getElementById('profAvatar'), prof.full_name, avUrl);
       }
       xp = typeof prof.xp === 'number' ? prof.xp : 0;
       currentStreakDays = Number(prof.streak || 0);
@@ -1973,7 +2524,7 @@ async function awardQuizAnswerXp() {
       const { data: prof } = await db.from('profiles').select('full_name, phone').eq('id', user.id).maybeSingle();
       const { error } = await db.from('payment_requests').insert({ user_id: user.id, full_name: prof?.full_name || 'تلميذ', phone_or_email: prof?.phone || user.email, reference_number: refNum, amount: 500, status: 'pending' });
       if (error) return showMsg('❌ خطأ: ' + error.message, true);
-      showMsg('✅ تم إرسال طلب الاشتراك بنجاح!', false); if (refInput) refInput.value = '';
+      showMsg('✔️ تم إرسال طلب الاشتراك بنجاح!', false); if (refInput) refInput.value = '';
     }
 
   async function trackStudentByParentCode(silent = false) {
@@ -2010,7 +2561,7 @@ async function awardQuizAnswerXp() {
   localStorage.setItem('dz_linked_parent_code', student.parent_code || normalized);
   const mins = Number(student.study_minutes_today || 0);
   const alertInfo = mins >= 60
-    ? { label: 'ملتزم جداً اليوم ✅', color: '#15803d', bg: '#dcfce7' }
+    ? { label: 'ملتزم جداً اليوم ✔️', color: '#15803d', bg: '#dcfce7' }
     : mins >= 15
       ? { label: 'مراجعة متوسطة — شجّعه لإكمال 60 د ⚡', color: '#92400e', bg: '#fef3c7' }
       : { label: 'تنبيه حرص: لم يكمل وقت الدراسة اليوم ⚠️', color: '#b91c1c', bg: '#fee2e2' };
@@ -2052,10 +2603,11 @@ async function awardQuizAnswerXp() {
       if (saved) { const sel = document.getElementById('prayerWilayaSelect'); if (sel) sel.value = `${saved.lat},${saved.lon},${saved.label}`; fetchPrayerTimingsByCoords(saved.lat, saved.lon, saved.label).catch(() => {}); }
       else fetchPrayerTimingsByCoords(36.7538, 3.0588, '16 - الجزائر').catch(() => {});
       requestPrayerLocation(false);
+      applyAppleStyleEmojis(document.body);
       const adhanToggle = document.getElementById('adhanAlarmToggle'); if (adhanToggle) adhanToggle.checked = adhanEnabled;
       const platToggle = document.getElementById('notifPlatformToggle'); if (platToggle) platToggle.checked = platformNotifEnabled;
       db.auth.getSession().then(({ data }) => {
-        if (data.session) { document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.session.user.id); }
+        if (data.session) { document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.session.user.id); loadUserNotifications(true); }
         else { document.getElementById('authModal').classList.add('show'); loadRankingLeaderboard(); }
       });
     });
@@ -2089,12 +2641,136 @@ async function awardQuizAnswerXp() {
       const { data, error } = await db.from('payment_requests').select('*').order('created_at', { ascending: false });
       if (error) return list.innerHTML = `<p style="color:#ef4444; text-align:center;">${error.message}</p>`;
       if (!data?.length) return list.innerHTML = '<p style="color:#d97706; text-align:center;">لا توجد طلبات حالياً.</p>';
-      list.innerHTML = data.map(req => `<div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>${req.full_name || 'تلميذ'}</strong><span>${req.status}</span></div><div style="font-size:13px; color:#475569;">📞 ${req.phone_or_email || '-'}</div><div style="font-size:13px; color:#0f172a;">🧾 المرجع: <strong>${req.reference_number || '-'}</strong></div>${req.status === 'pending' ? `<div style="display:flex; gap:8px; margin-top:8px;"><button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✓ قبول</button><button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✕ رفض</button></div>` : ''}</div>`).join('');
+      list.innerHTML = data.map(req => {
+        const proofHtml = req.proof_url
+          ? `<div style="margin:8px 0;"><a href="${req.proof_url}" target="_blank" rel="noopener noreferrer"><img src="${req.proof_url}" alt="إثبات الدفع" style="width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;background:#fff;" /></a></div>`
+          : '';
+        return `<div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>${req.full_name || 'تلميذ'}</strong><span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:${req.status==='approved'?'#dcfce7':req.status==='rejected'?'#fee2e2':'#fef3c7'};color:${req.status==='approved'?'#15803d':req.status==='rejected'?'#b91c1c':'#92400e'};">${req.status}</span></div><div style="font-size:13px; color:#475569;">📞 ${req.phone_or_email || '-'}</div><div style="font-size:13px; color:#0f172a;">🧾 المرجع: <strong>${req.reference_number || '-'}</strong></div>${proofHtml}${req.status === 'pending' ? `<div style="display:flex; gap:8px; margin-top:8px;"><button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✓ قبول</button><button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✕ رفض</button></div>` : ''}</div>`;
+      }).join('');
+      applyAppleStyleEmojis(list);
     }
+    function closeStudentNotificationModal() {
+      const m = document.getElementById('studentNotificationModal');
+      if (m) m.style.display = 'none';
+    }
+
+    function showStudentNotificationPopup(notif) {
+      const m = document.getElementById('studentNotificationModal');
+      if (!m || !notif) return;
+      const isApproved = notif.type === 'approved';
+      const iconEl = document.getElementById('studentNotifIcon');
+      const titleEl = document.getElementById('studentNotifTitle');
+      const bodyEl = document.getElementById('studentNotifBody');
+      const supEl = document.getElementById('studentNotifSupportActions');
+      if (iconEl) iconEl.textContent = isApproved ? '👑' : '⚠️';
+      if (titleEl) titleEl.textContent = notif.title || (isApproved ? 'تم قبولك في بريموم الأكاديمية' : 'تم رفض طلب الدفع');
+      if (bodyEl) bodyEl.textContent = notif.body || '';
+      if (supEl) supEl.style.display = isApproved ? 'none' : 'flex';
+      m.style.display = 'flex';
+      applyAppleStyleEmojis(m);
+    }
+
+    async function loadUserNotifications(showPopup = true) {
+      try {
+        const { data: { user } } = await db.auth.getUser();
+        if (!user) return;
+        const { data, error } = await db
+          .from('notifications')
+          .select('*')
+          .eq('user_id', user.id)
+          .eq('is_read', false)
+          .order('created_at', { ascending: false });
+        if (error || !data?.length) return;
+
+        const badge = document.querySelector('.topbar .badge');
+        if (badge) badge.textContent = String(data.length);
+
+        if (showPopup) {
+          showStudentNotificationPopup(data[0]);
+          await db
+            .from('notifications')
+            .update({ is_read: true })
+            .in('id', data.map(n => n.id));
+          if (badge) badge.textContent = '0';
+        }
+      } catch (_) {}
+    }
+
     async function handlePayment(requestId, userId, newStatus) {
-      await db.from('payment_requests').update({ status: newStatus }).eq('id', requestId);
-      if (newStatus === 'approved' && userId) await db.from('profiles').update({ is_premium: true }).eq('id', userId);
-      openAdminPanel();
+      const { data, error } = await db
+        .from('payment_requests')
+        .update({ status: newStatus })
+        .eq('id', requestId)
+        .select();
+
+      if (error) {
+        alert('تعذّر تحديث الطلب: ' + error.message);
+        return;
+      }
+      if (!data || !data.length) {
+        alert('لم يتم تحديث أي سطر (تحقق من RLS أو رقم الطلب).');
+        return;
+      }
+
+      const targetUserId = (userId && userId !== 'null' && userId !== 'undefined')
+        ? userId
+        : data[0].user_id;
+
+      if (newStatus === 'approved') {
+        if (!targetUserId) {
+          alert('تم قبول الطلب لكن معرّف التلميذ غير موجود في الطلب.');
+          openAdminPanel();
+          return;
+        }
+
+        const premiumUntilIso = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+        let profRes = await db
+          .from('profiles')
+          .update({ is_premium: true, premium_until: premiumUntilIso })
+          .eq('id', targetUserId)
+          .select();
+
+        if (profRes.error && String(profRes.error.message || '').includes('premium_until')) {
+          profRes = await db
+            .from('profiles')
+            .update({ is_premium: true })
+            .eq('id', targetUserId)
+            .select();
+        }
+
+        if (profRes.error) {
+          alert('تم قبول الطلب لكن تعذّر تفعيل Premium: ' + profRes.error.message);
+          return;
+        }
+        if (!profRes.data || !profRes.data.length) {
+          alert('تم قبول الطلب لكن لم يُعثر على حساب التلميذ في جدول profiles.');
+          return;
+        }
+
+        const { error: notifErr } = await db.from('notifications').insert({
+          user_id: targetUserId,
+          type: 'approved',
+          title: 'تم قبولك في بريموم الأكاديمية 🎉',
+          body: 'بصحتك راك تم قبولك في بريموم الأكاديمية وتم تفعيل حسابك لمدة 30 يوماً بنجاح.'
+        });
+        if (notifErr) {
+          alert('تم تفعيل Premium لكن تعذّر إرسال إشعار القبول: ' + notifErr.message);
+        }
+      }
+
+      if (newStatus === 'rejected' && targetUserId) {
+        const { error: notifErr } = await db.from('notifications').insert({
+          user_id: targetUserId,
+          type: 'rejected',
+          title: 'تم رفض طلب الدفع ⚠️',
+          body: 'نأسف، تم رفض طلب الدفع الخاص بك. إذا كان لديك أي استفسار حول سبب الرفض، تواصل معنا عبر الدعم.'
+        });
+        if (notifErr) {
+          alert('تم رفض الطلب لكن تعذّر إرسال رسالة الرفض: ' + notifErr.message);
+        }
+      }
+
+      await openAdminPanel();
     }
   </script>
 </body>
