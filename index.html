@@ -1677,7 +1677,533 @@
     function closeStreamChat() {
       document.getElementById('streamChatOverlay')?.classList.remove('show');
       if (streamChatChannel) { try { db.removeChannel(streamChatChannel); } catch (_) {} streamChatChannel = null; }
+      if (streamChatPollTimer) { clearInterval(streamChatPollTimer); streamChatPollTimer = null; }
     }
+    function escapeHtmlText(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function openSectionMembersModal() {
+      const modal = document.getElementById('sectionMembersModal');
+      const list = document.getElementById('sectionMembersList');
+      const sub = document.getElementById('sectionMembersSubtitle');
+      if (!modal || !list) return;
+      const spec = getStudentSpec();
+      if (sub) sub.textContent = `${spec.level} · ${spec.stream}`;
+      list.innerHTML = '<div class="li-sub" style="text-align:center;padding:10px;">...</div>';
+      modal.classList.add('show');
+      loadSectionMembers(spec.level, spec.stream);
+    }
+
+    function closeSectionMembersModal() {
+      document.getElementById('sectionMembersModal')?.classList.remove('show');
+    }
+
+    async function loadSectionMembers(level, stream) {
+      const list = document.getElementById('sectionMembersList');
+      if (!list) return;
+      try {
+        const { data, error } = await db
+          .from('profiles')
+          .select('id, full_name, avatar_url, level, stream')
+          .eq('level', level)
+          .eq('stream', stream)
+          .order('full_name', { ascending: true });
+        if (error) throw error;
+        const rows = data || [];
+        if (!rows.length) {
+          list.innerHTML = '<div class="li-sub" style="text-align:center;padding:12px;">0</div>';
+          return;
+        }
+        list.innerHTML = rows.map(u => {
+          const safeName = escapeHtmlText(u.full_name || 'تلميذ');
+          const initial = safeName.charAt(0).toUpperCase() || 'T';
+          const avatarHtml = u.avatar_url
+            ? `<img src="${escapeHtmlText(u.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover;" />`
+            : initial;
+          return `<div class="member-row"><div class="member-avatar">${avatarHtml}</div><div style="font-size:13.5px;font-weight:800;">${safeName}</div></div>`;
+        }).join('');
+        scheduleEmojiRefresh(list);
+      } catch (e) {
+        list.innerHTML = `<div class="li-sub" style="color:var(--red);text-align:center;padding:10px;">${escapeHtmlText(e.message || 'تعذر التحميل')}</div>`;
+      }
+    }
+
+    async function editStreamMessage(msgId, isLocal) {
+      const roomKey = getStreamRoomKey();
+      let currentText = '';
+      if (isLocal) {
+        const arr = readLocalMessages();
+        const found = arr.find(x => String(x.id) === String(msgId));
+        currentText = found?.content || '';
+      } else {
+        const { data } = await db.from('stream_messages').select('content').eq('id', msgId).maybeSingle();
+        currentText = data?.content || '';
+      }
+      const nextText = prompt('تعديل الرسالة:', currentText);
+      if (nextText === null) return;
+      const trimmed = nextText.trim();
+      if (!trimmed || trimmed === currentText) return;
+
+      if (isLocal) {
+        const arr = readLocalMessages().map(x => String(x.id) === String(msgId) ? { ...x, content: trimmed, edited_at: new Date().toISOString() } : x);
+        localStorage.setItem(getLocalChatKey(), JSON.stringify(arr));
+        await loadStreamMessages();
+        return;
+      }
+
+      const { error } = await db
+        .from('stream_messages')
+        .update({ content: trimmed, edited_at: new Date().toISOString() })
+        .eq('id', msgId);
+      if (error) return alert('تعذر التعديل: ' + error.message);
+      await loadStreamMessages();
+    }
+
+    async function deleteStreamMessage(msgId, isLocal) {
+      if (!confirm('حذف هذه الرسالة؟')) return;
+      if (isLocal) {
+        const arr = readLocalMessages().filter(x => String(x.id) !== String(msgId));
+        localStorage.setItem(getLocalChatKey(), JSON.stringify(arr));
+        await loadStreamMessages();
+        return;
+      }
+      const { error } = await db.from('stream_messages').delete().eq('id', msgId);
+      if (error) return alert('تعذر الحذف: ' + error.message);
+      await loadStreamMessages();
+    }
+
+    let activeReplyTarget = null;
+    let draftAudioBlob = null;
+    let draftAudioUrl = '';
+    let draftAudioDuration = 0;
+    let voiceTimerInterval = null;
+    let voiceElapsedSec = 0;
+    let activeAudioPlayer = null;
+    let activeAudioBtn = null;
+
+    function formatMsgTime(isoStr) {
+      try {
+        const d = isoStr ? new Date(isoStr) : new Date();
+        if (isNaN(d.getTime())) return '12:00';
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      } catch (_) { return '12:00'; }
+    }
+
+    function formatDurationSec(sec) {
+      const s = Math.max(0, Math.round(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m > 0 ? `${m}:${String(r).padStart(2, '0')}` : `0:${String(r).padStart(2, '0')}`;
+    }
+
+    function setChatReply(msgId, senderName, previewText) {
+      activeReplyTarget = { id: String(msgId || ''), sender: senderName || 'تلميذ', text: previewText || 'رسالة صوتية' };
+      const banner = document.getElementById('igReplyBanner');
+      const txt = document.getElementById('igReplyPreviewText');
+      if (txt) txt.textContent = `${activeReplyTarget.sender}: ${activeReplyTarget.text}`;
+      if (banner) banner.classList.add('show');
+      document.getElementById('streamChatInput')?.focus();
+    }
+
+    function cancelChatReply() {
+      activeReplyTarget = null;
+      document.getElementById('igReplyBanner')?.classList.remove('show');
+    }
+
+    function buildWaveformSpans(count = 20, seed = 1) {
+      const bars = [];
+      for (let i = 0; i < count; i++) {
+        const h = 25 + ((Math.sin((i + 1) * 0.9 + seed) + 1) * 37);
+        bars.push(`<span style="height:${Math.round(h)}%;"></span>`);
+      }
+      return bars.join('');
+    }
+
+    function togglePlayVoiceBubble(btn, src) {
+      if (!src) return;
+      if (activeAudioPlayer && activeAudioBtn === btn) {
+        if (activeAudioPlayer.paused) {
+          activeAudioPlayer.play().catch(() => {});
+          btn.textContent = '❚❚';
+        } else {
+          activeAudioPlayer.pause();
+          btn.textContent = '▶';
+        }
+        return;
+      }
+      if (activeAudioPlayer) {
+        activeAudioPlayer.pause();
+        if (activeAudioBtn) activeAudioBtn.textContent = '▶';
+      }
+      const audio = new Audio(src);
+      activeAudioPlayer = audio;
+      activeAudioBtn = btn;
+      btn.textContent = '❚❚';
+      audio.onended = () => {
+        btn.textContent = '▶';
+        if (activeAudioPlayer === audio) { activeAudioPlayer = null; activeAudioBtn = null; }
+      };
+      audio.play().catch(() => { btn.textContent = '▶'; });
+    }
+
+    function renderChatBubble(m, myId) {
+      const mine = Boolean(myId && m.sender_id === myId);
+      const isLocal = Boolean(m._local);
+      const safeId = escapeHtmlText(m.id || '');
+      const sender = escapeHtmlText(m.sender_name || 'تلميذ');
+      const initial = sender.charAt(0).toUpperCase() || 'T';
+      const timeStr = formatMsgTime(m.created_at);
+      const editedTag = m.edited_at ? '<span class="chat-edited-tag">(معدّل)</span>' : '';
+      const locTag = isLocal ? ' · محلي' : '';
+
+      let replyHtml = '';
+      if (m.reply_to_text) {
+        const rSender = escapeHtmlText(m.reply_to_sender || 'رسالة');
+        const rText = escapeHtmlText(m.reply_to_text);
+        replyHtml = `<div class="ig-reply-quote"><div class="ig-reply-caption">${mine ? 'You replied' : 'رد على ' + rSender}</div><div class="ig-reply-bubble">${rText}</div></div>`;
+      }
+
+      let bubbleHtml = '';
+      let previewForReply = m.content || '';
+      if (m.msg_type === 'image' && m.media_url) {
+        previewForReply = 'صورة';
+        bubbleHtml = `<div class="ig-bubble" style="padding:4px;overflow:hidden;"><img src="${escapeHtmlText(m.media_url)}" alt="صورة" style="max-width:220px;border-radius:16px;display:block;" /></div>`;
+      } else if (m.msg_type === 'audio' && m.media_url) {
+        const durText = formatDurationSec(m.duration_sec || 0);
+        previewForReply = `فوكال (${durText})`;
+        const safeUrl = escapeHtmlText(m.media_url);
+        bubbleHtml = `<div class="ig-voice-bubble"><button type="button" class="ig-voice-play" onclick="togglePlayVoiceBubble(this, '${safeUrl}')">▶</button><div class="ig-voice-wave">${buildWaveformSpans(22, (m.id || '').length)}</div><span class="ig-voice-dur">${durText}</span></div>`;
+      } else {
+        bubbleHtml = `<div class="ig-bubble">${escapeHtmlText(m.content || '')}</div>`;
+      }
+
+      const avatarHtml = mine ? '' : `<div class="ig-avatar-mini">${initial}</div>`;
+      const safePreview = escapeHtmlText(previewForReply).replace(/'/g, '&#39;');
+      const replyBtn = `<button type="button" class="ig-action-chip" onclick="setChatReply('${safeId}', '${sender}', '${safePreview}')">↩ رد</button>`;
+      let ownerBtns = '';
+      if (mine || isLocal) {
+        if (m.msg_type === 'text') {
+          ownerBtns += `<button type="button" class="ig-action-chip" onclick="editStreamMessage('${safeId}', ${isLocal})">✏️ تعديل</button>`;
+        }
+        ownerBtns += `<button type="button" class="ig-action-chip del" onclick="deleteStreamMessage('${safeId}', ${isLocal})">🗑️ حذف</button>`;
+      }
+
+      return `
+        <div class="ig-msg-row ${mine ? 'mine' : 'other'}" data-msg-id="${safeId}">
+          ${!mine ? `<div class="ig-sender-label">${sender}</div>` : ''}
+          ${replyHtml}
+          <div class="ig-bubble-wrap">
+            ${avatarHtml}
+            ${bubbleHtml}
+          </div>
+          <div class="ig-msg-meta-row">
+            <span>${timeStr}${locTag}</span>
+            ${editedTag}
+            ${replyBtn}
+            ${ownerBtns}
+          </div>
+        </div>
+      `;
+    }
+
+    let streamChatPollTimer = null;
+    let isLoadingStreamMessages = false;
+
+    function getMsgTimeMs(m) {
+      const t = Date.parse(m?.created_at || '');
+      return Number.isFinite(t) ? t : 0;
+    }
+
+    function mergeAndSortMessages(remoteRows = [], localRows = []) {
+      const map = new Map();
+      for (const r of remoteRows) {
+        if (r && r.id != null) map.set(String(r.id), r);
+      }
+      for (const l of localRows) {
+        if (!l) continue;
+        const dup = remoteRows.some(r =>
+          (r.id && l.id && String(r.id) === String(l.id)) ||
+          (r.sender_id && r.sender_id === l.sender_id &&
+           r.msg_type === l.msg_type &&
+           (r.content || '') === (l.content || '') &&
+           Math.abs(getMsgTimeMs(r) - getMsgTimeMs(l)) < 5000)
+        );
+        if (!dup) {
+          const key = String(l.id || ('loc_' + getMsgTimeMs(l)));
+          map.set(key, l);
+        }
+      }
+      return Array.from(map.values()).sort((a, b) => getMsgTimeMs(a) - getMsgTimeMs(b));
+    }
+
+    async function flushLocalQueue(user) {
+      if (!user) return;
+      const localMsgs = readLocalMessages().filter(m => m._local);
+      if (!localMsgs.length) return;
+      const remaining = [];
+      for (const m of localMsgs) {
+        const clean = {
+          room_key: m.room_key || getStreamRoomKey(),
+          sender_id: user.id,
+          sender_name: m.sender_name || (window.currentProfile?.full_name || 'تلميذ'),
+          msg_type: m.msg_type || 'text',
+          content: m.content || null,
+          media_url: m.media_url || null,
+          duration_sec: m.duration_sec || null,
+          created_at: m.created_at || new Date().toISOString(),
+          reply_to_id: m.reply_to_id || null,
+          reply_to_sender: m.reply_to_sender || null,
+          reply_to_text: m.reply_to_text || null
+        };
+        const { error } = await db.from('stream_messages').insert(clean);
+        if (error) remaining.push(m);
+      }
+      localStorage.setItem(getLocalChatKey(), JSON.stringify(remaining.slice(-100)));
+    }
+
+    async function loadStreamMessages() {
+      const inner = document.getElementById('streamChatMessagesInner');
+      if (!inner || isLoadingStreamMessages) return;
+      isLoadingStreamMessages = true;
+      try {
+        const { data: { user } } = await db.auth.getUser();
+        if (user && navigator.onLine) {
+          await flushLocalQueue(user);
+        }
+        const localMsgs = readLocalMessages();
+        const { data, error } = await db
+          .from('stream_messages')
+          .select('*')
+          .eq('room_key', getStreamRoomKey())
+          .order('created_at', { ascending: true })
+          .limit(120);
+
+        if (error) {
+          showChatErrorBanner('تعذّر المزامنة الفورية — الرسائل محفوظة محلياً وسيعاد إرسالها.');
+          const sortedLocal = mergeAndSortMessages([], localMsgs);
+          inner.innerHTML = sortedLocal.length
+            ? sortedLocal.map(m => renderChatBubble(m, user?.id)).join('')
+            : '<div class="li-sub" style="text-align:center;">لا توجد رسائل بعد. ابدأ الدردشة!</div>';
+        } else {
+          document.getElementById('chatErrorBanner')?.classList.remove('show');
+          const merged = mergeAndSortMessages(data || [], localMsgs);
+          inner.innerHTML = merged.length
+            ? merged.map(m => renderChatBubble(m, user?.id)).join('')
+            : '<div class="li-sub" style="text-align:center;">ابدأ النقاش مع تلاميذ شعبتك الآن!</div>';
+        }
+        const feed = document.getElementById('streamChatFeed');
+        if (feed) feed.scrollTop = feed.scrollHeight;
+        scheduleEmojiRefresh(inner);
+      } finally {
+        isLoadingStreamMessages = false;
+      }
+    }
+
+    function subscribeStreamMessages() {
+      if (streamChatChannel) { try { db.removeChannel(streamChatChannel); } catch (_) {} }
+      if (streamChatPollTimer) { clearInterval(streamChatPollTimer); streamChatPollTimer = null; }
+      const roomKey = getStreamRoomKey();
+      streamChatChannel = db.channel(`chat_${roomKey}`)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'stream_messages', filter: `room_key=eq.${roomKey}` }, async () => {
+          await loadStreamMessages();
+        })
+        .subscribe();
+
+      streamChatPollTimer = setInterval(() => {
+        if (document.getElementById('streamChatOverlay')?.classList.contains('show')) {
+          loadStreamMessages();
+        }
+      }, 4000);
+    }
+
+    async function sendStreamTextMessage() {
+      if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
+      const inp = document.getElementById('streamChatInput'), text = (inp?.value || '').trim(); if (!text) return;
+      const { data: { user } } = await db.auth.getUser();
+      const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
+      const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
+      const replyMeta = activeReplyTarget ? { reply_to_id: activeReplyTarget.id, reply_to_sender: activeReplyTarget.sender, reply_to_text: activeReplyTarget.text } : {};
+      const payload = {
+        room_key: getStreamRoomKey(),
+        sender_id: user?.id || 'local',
+        sender_name: senderName,
+        msg_type: 'text',
+        content: text,
+        created_at: new Date().toISOString(),
+        ...replyMeta
+      };
+      const { error } = await db.from('stream_messages').insert(payload);
+      if (error) {
+        writeLocalMessage({ ...payload, id: 'loc_' + Date.now(), _local: true });
+        showChatErrorBanner('تم حفظ الرسالة محلياً وسيعاد إرسالها تلقائياً.');
+      }
+      inp.value = '';
+      cancelChatReply();
+      await loadStreamMessages();
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || '')); r.onerror = rej; r.readAsDataURL(file); });
+    }
+
+    async function sendChatImage(event) {
+      if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
+      const file = event?.target?.files?.[0]; if (!file) return;
+      const { data: { user } } = await db.auth.getUser();
+      const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
+      const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
+      const dataUrl = await fileToDataUrl(file);
+      let mediaUrl = dataUrl, usedLocal = true;
+      if (user) {
+        const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.jpg`;
+        const up = await db.storage.from('chat-media').upload(path, file, { upsert: true });
+        if (!up.error) {
+          mediaUrl = db.storage.from('chat-media').getPublicUrl(path)?.data?.publicUrl || dataUrl;
+          usedLocal = false;
+        }
+      }
+      const replyMeta = activeReplyTarget ? { reply_to_id: activeReplyTarget.id, reply_to_sender: activeReplyTarget.sender, reply_to_text: activeReplyTarget.text } : {};
+      const payload = {
+        room_key: getStreamRoomKey(),
+        sender_id: user?.id || 'local',
+        sender_name: senderName,
+        msg_type: 'image',
+        media_url: mediaUrl,
+        created_at: new Date().toISOString(),
+        ...replyMeta
+      };
+      const { error } = await db.from('stream_messages').insert(payload);
+      if (error || usedLocal) writeLocalMessage({ ...payload, id: 'img_' + Date.now(), _local: true });
+      event.target.value = '';
+      cancelChatReply();
+      await loadStreamMessages();
+    }
+
+    function updateDraftTimerUI() {
+      const el = document.getElementById('igDraftTimer');
+      if (el) {
+        const m = String(Math.floor(voiceElapsedSec / 60)).padStart(2, '0');
+        const s = String(voiceElapsedSec % 60).padStart(2, '0');
+        el.textContent = `${m}:${s}`;
+      }
+    }
+
+    function renderDraftWave(barsCount = 24) {
+      const w = document.getElementById('igDraftWave');
+      if (!w) return;
+      const arr = [];
+      for (let i = 0; i < barsCount; i++) {
+        const h = isRecordingVoice ? (25 + Math.random() * 70) : (25 + ((Math.sin(i * 0.8) + 1) * 35));
+        arr.push(`<span style="flex:1;height:${Math.round(h)}%;background:#fff;border-radius:99px;min-width:2px;"></span>`);
+      }
+      w.innerHTML = arr.join('');
+    }
+
+    async function toggleVoiceRecording() {
+      if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
+      const btn = document.getElementById('chatVoiceBtn');
+      const draftBar = document.getElementById('igDraftVoiceBar');
+      if (!isRecordingVoice) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          draftAudioBlob = null;
+          draftAudioUrl = '';
+          voiceElapsedSec = 0;
+          updateDraftTimerUI();
+          mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = async () => {
+            stream.getTracks().forEach(t => t.stop());
+            clearInterval(voiceTimerInterval);
+            voiceTimerInterval = null;
+            draftAudioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+            draftAudioUrl = await fileToDataUrl(draftAudioBlob);
+            draftAudioDuration = Math.max(1, voiceElapsedSec);
+            const st = document.getElementById('igDraftStatus');
+            if (st) st.textContent = 'جاهز للإرسال أو الحذف 🗑️';
+            renderDraftWave(24);
+          };
+          mediaRecorder.start();
+          isRecordingVoice = true;
+          btn?.classList.add('recording');
+          if (draftBar) draftBar.classList.add('show');
+          const st = document.getElementById('igDraftStatus');
+          if (st) st.textContent = 'جاري تسجيل الفوكال...';
+          voiceTimerInterval = setInterval(() => {
+            voiceElapsedSec++;
+            updateDraftTimerUI();
+            renderDraftWave(24);
+          }, 1000);
+        } catch (_) { alert('يرجى السماح بالوصول إلى الميكروفون.'); }
+      } else {
+        stopAndReviewVoiceRecording();
+      }
+    }
+
+    function stopAndReviewVoiceRecording() {
+      if (mediaRecorder && isRecordingVoice) {
+        mediaRecorder.stop();
+      }
+      isRecordingVoice = false;
+      document.getElementById('chatVoiceBtn')?.classList.remove('recording');
+      clearInterval(voiceTimerInterval);
+      voiceTimerInterval = null;
+    }
+
+    function discardVoiceDraft() {
+      if (mediaRecorder && isRecordingVoice) {
+        try { mediaRecorder.stop(); } catch (_) {}
+      }
+      isRecordingVoice = false;
+      clearInterval(voiceTimerInterval);
+      voiceTimerInterval = null;
+      audioChunks = [];
+      draftAudioBlob = null;
+      draftAudioUrl = '';
+      draftAudioDuration = 0;
+      voiceElapsedSec = 0;
+      document.getElementById('chatVoiceBtn')?.classList.remove('recording');
+      document.getElementById('igDraftVoiceBar')?.classList.remove('show');
+    }
+
+    async function sendVoiceDraft() {
+      if (isRecordingVoice) {
+        stopAndReviewVoiceRecording();
+        await new Promise(r => setTimeout(r, 220));
+      }
+      if (!draftAudioBlob && !draftAudioUrl) return;
+      const { data: { user } } = await db.auth.getUser();
+      const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
+      const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
+      let mediaUrl = draftAudioUrl, usedLocal = true;
+      if (user && draftAudioBlob) {
+        const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.webm`;
+        const up = await db.storage.from('chat-media').upload(path, draftAudioBlob, { upsert: true });
+        if (!up.error) {
+          mediaUrl = db.storage.from('chat-media').getPublicUrl(path)?.data?.publicUrl || draftAudioUrl;
+          usedLocal = false;
+        }
+      }
+      const replyMeta = activeReplyTarget ? { reply_to_id: activeReplyTarget.id, reply_to_sender: activeReplyTarget.sender, reply_to_text: activeReplyTarget.text } : {};
+      const payload = {
+        room_key: getStreamRoomKey(),
+        sender_id: user?.id || 'local',
+        sender_name: senderName,
+        msg_type: 'audio',
+        media_url: mediaUrl,
+        duration_sec: draftAudioDuration || 1,
+        created_at: new Date().toISOString(),
+        ...replyMeta
+      };
+      const { error } = await db.from('stream_messages').insert(payload);
+      if (error || usedLocal) writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
+      discardVoiceDraft();
+      cancelChatReply();
+      await loadStreamMessages();
+    }
+
     function escapeHtmlText(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
