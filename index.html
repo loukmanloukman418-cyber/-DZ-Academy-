@@ -156,6 +156,21 @@
     .plan-progress-wrap { background: var(--bg); border-radius: 99px; height: 8px; overflow: hidden; margin: 8px 0 4px; }
     .plan-progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--green)); transition: width 0.3s ease; }
     .plan-slot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; margin-bottom: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+
+    .plan-done-check {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--border); background: var(--bg); color: transparent;
+      display: inline-grid; place-items: center; font-size: 13px; font-weight: 900;
+      flex-shrink: 0; transition: all 0.2s ease;
+    }
+    .plan-done-check.completed {
+      background: var(--green); border-color: var(--green); color: #fff;
+      box-shadow: 0 3px 10px rgba(16,185,129,0.35);
+    }
+    .plan-done-check.locked-check {
+      opacity: 0.55; cursor: not-allowed;
+    }
+
     .plan-slot.done { background: var(--green-light); border-color: rgba(16,185,129,0.4); opacity: 0.92; }
     .plan-slot-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .mini-btn { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 9px; padding: 5px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
@@ -617,12 +632,12 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo" style="padding: 0; overflow: hidden; background: transparent;">
-          <img src="/Gemini_Generated_Image_bb6789c44bb1ea1c.png" alt="DZ Academy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+          <img src="/Gemini_Generated_Image_bb6789c44bb1ea1c.png" alt="DZ Academy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" onerror="this.style.display='none'; this.parentElement.innerHTML='🎓'; this.parentElement.style.background='linear-gradient(135deg,#1d4ed8,#3b82f6)';">
         </div>
         <div><div class="brand-title">DZ Academy 🇩🇿</div><div class="brand-sub">منصة التفوق الجزائرية</div></div>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" id="topChatBtn" title="دردشة الشعبة (Premium)" onclick="openStreamChat()">💬<span id="chatLockMini" style="position:absolute;bottom:-2px;right:-2px;font-size:10px;">🔒</span></button>
+        <button class="icon-btn" id="topChatBtn" title="دردشة الشعبة (Premium)" onclick="openStreamChat()">💬<span id="chatLockMini" style="position:absolute;bottom:-2px;right:-2px;font-size:10px;">🔒</span><span id="chatUnreadBadge" style="display:none;position:absolute;top:-5px;right:-5px;background:#ef4444;color:#fff;font-size:9.5px;font-weight:900;padding:0 4px;min-width:18px;height:16px;border-radius:999px;line-height:16px;text-align:center;box-shadow:0 2px 6px rgba(239,68,68,0.45);">+1</span></button>
         <button class="icon-btn" title="الوضع الليلي" onclick="toggleTheme()">🌙</button>
         <button class="icon-btn" title="الإشعارات" onclick="loadUserNotifications(true); openPage('notifications');">🔔<span class="badge">0</span></button>
       </div>
@@ -647,7 +662,7 @@
             <option value="">اختر ولايتك (58 ولاية)...</option>
           </select>
           <button type="button" class="prayer-ctrl-btn primary" onclick="enablePrayerNotifications()">🔔 الإشعارات</button>
-          <button type="button" class="prayer-ctrl-btn" onclick="requestPrayerLocation(true)">📍 موقعي</button>
+          
           <button type="button" class="prayer-ctrl-btn" onclick="playAdhanQassas('اختبار')">🔊 أذان القصاص</button>
           <button type="button" class="prayer-ctrl-btn stop" onclick="stopAdhanQassas()">⏹ إيقاف</button>
         </div>
@@ -2743,12 +2758,54 @@
     }
     setInterval(() => { studySeconds++; if (studySeconds % 5 === 0) updateStudyUI(); }, 1000);
 
+    function isStudentSubscribedNow() {
+      const prof = window.currentProfile || {};
+      const untilMs = prof.premium_until ? Date.parse(prof.premium_until) : NaN;
+      const activeUntil = Number.isFinite(untilMs) ? untilMs > Date.now() : true;
+      return Boolean((window.isPremium || isPremium || prof.is_premium) && activeUntil);
+    }
+    function getAiDailyStorageKey() {
+      const uid = window.currentUser?.id || 'guest';
+      const day = new Date().toISOString().slice(0, 10);
+      return `dz_ai_used_${uid}_${day}`;
+    }
+    function syncAiQuotaUI() {
+      const el = document.getElementById('aiLimitTxt');
+      if (!el) return;
+      if (isStudentSubscribedNow()) {
+        el.textContent = '∞ أسئلة غير محدودة (Premium)';
+        return;
+      }
+      const used = Math.min(3, Math.max(0, Number(localStorage.getItem(getAiDailyStorageKey()) || 0)));
+      const rem = Math.max(0, 3 - used);
+      aiLeft = rem;
+      el.textContent = `متبقي ${rem}/3 أسئلة اليوم`;
+    }
     function sendAiMsg() {
-      const inp = document.getElementById('aiInput'), q = inp.value.trim(); if (!q) return;
-      if (!isPremium && aiLeft <= 0) return openPremiumModal();
-      const box = document.getElementById('chatBox'); box.innerHTML += `<div class="msg user">${escapeHtmlText(q)}</div>`; inp.value = '';
-      if (!isPremium) { aiLeft--; document.getElementById('aiLimitTxt').textContent = `متبقي ${aiLeft}/3 أسئلة اليوم`; }
-      setTimeout(() => { box.innerHTML += `<div class="msg ai">إجابة حول "${escapeHtmlText(q)}".</div>`; box.scrollTop = box.scrollHeight; scheduleEmojiRefresh(box); }, 300);
+      const inp = document.getElementById('aiInput'), q = (inp?.value || '').trim(); if (!q) return;
+      const paid = isStudentSubscribedNow();
+      if (!paid) {
+        const used = Number(localStorage.getItem(getAiDailyStorageKey()) || 0);
+        if (used >= 3) {
+          syncAiQuotaUI();
+          return openPremiumModal('لقد استنفدت 3 أسئلة مجانية اليوم — اشترك في Premium لأسئلة غير محدودة');
+        }
+      }
+      const box = document.getElementById('chatBox');
+      box.innerHTML += `<div class="msg user">${escapeHtmlText(q)}</div>`;
+      inp.value = '';
+      if (!paid) {
+        const nextUsed = Math.min(3, Number(localStorage.getItem(getAiDailyStorageKey()) || 0) + 1);
+        localStorage.setItem(getAiDailyStorageKey(), String(nextUsed));
+        syncAiQuotaUI();
+      } else {
+        syncAiQuotaUI();
+      }
+      setTimeout(() => {
+        box.innerHTML += `<div class="msg ai">إجابة حول "${escapeHtmlText(q)}".</div>`;
+        box.scrollTop = box.scrollHeight;
+        scheduleEmojiRefresh(box);
+      }, 300);
     }
 
     async function loadRankingLeaderboard() {
@@ -2832,7 +2889,7 @@
       document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
       if (document.getElementById('profilePlan')) document.getElementById('profilePlan').textContent = isPremium ? `Premium (${premiumDaysLeft} يوم)` : 'مجاني';
       if (document.getElementById('planPremiumBadge')) document.getElementById('planPremiumBadge').style.display = isPremium ? 'none' : 'inline-block';
-      document.querySelectorAll('.locked-item').forEach(el => { el.classList.toggle('unlocked', isPremium); const b = el.querySelector('.lock-badge'); if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium'; }); syncChatPremiumGateUI();
+      document.querySelectorAll('.locked-item').forEach(el => { el.classList.toggle('unlocked', isPremium); const b = el.querySelector('.lock-badge'); if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium'; }); syncChatPremiumGateUI(); syncAiQuotaUI(); refreshChatUnreadBadge();
       populateAccountSettingsForm(); generateStudyPlan(); initFC(); startStudentQuiz(); loadRankingLeaderboard(); scheduleEmojiRefresh(document.body);
     }
 
@@ -3262,6 +3319,329 @@
     window.addEventListener('DOMContentLoaded', () => {
       syncExamCountdownAndArchiveLabels();
       tickExamCountdown();
+    });
+
+  
+    // ===== التعديلات المطلوبة (1 إلى 6) =====
+    let activeFocusPlanSubject = '';
+    let activeFocusTargetSeconds = 0;
+    let activeFocusElapsedSeconds = 0;
+    let lastChatSeenTimestamp = localStorage.getItem('dz_chat_last_seen_ts') || '';
+    let chatUnreadCount = 0;
+
+    function getCompletedPlanKey() {
+      const uid = window.currentUser?.id || 'guest';
+      const spec = getStudentSpec();
+      const day = new Date().toISOString().slice(0, 10);
+      return `dz_plan_done_${uid}_${spec.level}_${encodeURIComponent(spec.stream)}_${day}`;
+    }
+    function readCompletedPlanMap() {
+      try { return JSON.parse(localStorage.getItem(getCompletedPlanKey()) || '{}'); } catch (_) { return {}; }
+    }
+    function writeCompletedPlanMap(map) {
+      localStorage.setItem(getCompletedPlanKey(), JSON.stringify(map));
+    }
+
+    // ربط جلسة التركيز بالخطة: لا يُحتسب الإنجاز (✓) إلا بعد إكمال وقت التركيز المخصص للمادة
+    const _origOpenFocusScreen = openFocusScreen;
+    openFocusScreen = function(s = '', minutesForSubject = 25) {
+      activeFocusPlanSubject = String(s || currentUserStream || '').trim();
+      activeFocusTargetSeconds = Math.max(60, (Number(minutesForSubject) || 25) * 60);
+      activeFocusElapsedSeconds = 0;
+      pomoLeft = activeFocusTargetSeconds;
+      renderPomo();
+      _origOpenFocusScreen(activeFocusPlanSubject);
+    };
+
+    const _origTogglePomodoro2 = togglePomodoro;
+    togglePomodoro = function() {
+      const wasRunning = Boolean(pomoTimer);
+      if (!wasRunning && !activeFocusTargetSeconds) {
+        activeFocusTargetSeconds = POMO_TOTAL;
+      }
+      _origTogglePomodoro2();
+      if (!wasRunning && pomoTimer) {
+        clearInterval(pomoTimer);
+        pomoTimer = setInterval(() => {
+          if (pomoLeft > 0) {
+            pomoLeft--;
+            activeFocusElapsedSeconds++;
+            renderPomo();
+          } else {
+            clearInterval(pomoTimer);
+            pomoTimer = null;
+            syncPomoToggleButtons();
+            awardXpAndMinutes(10, Math.max(1, Math.round((activeFocusTargetSeconds || POMO_TOTAL) / 60)));
+            if (activeFocusPlanSubject) {
+              const map = readCompletedPlanMap();
+              map[activeFocusPlanSubject] = { completedAt: new Date().toISOString(), seconds: activeFocusTargetSeconds };
+              writeCompletedPlanMap(map);
+              generateStudyPlan();
+              alert(`أحسنت! أكملت تركيز مادة "${activeFocusPlanSubject}" وتم احتساب الإنجاز ✓`);
+            }
+          }
+        }, 1000);
+      }
+      syncPomoToggleButtons();
+    };
+
+    // إعادة توليد خطة الدراسة مع خانة الإنجاز (✓) على الجهة اليمنى (RTL) لكل مادة
+    generateStudyPlan = function() {
+      const out = document.getElementById('planOutput');
+      const spec = getStudentSpec();
+      const lbl = document.getElementById('planStreamLabel');
+      if (lbl) lbl.textContent = `${spec.level} · ${spec.stream}`;
+      if (!out) return;
+      const doneMap = readCompletedPlanMap();
+      const hours = Number(document.getElementById('planHoursSelect')?.value || 3);
+      const totalMins = hours * 60;
+      const perSubMins = Math.max(20, Math.round(totalMins / Math.max(1, spec.subjects.length)));
+      const doneCount = spec.subjects.filter(s => Boolean(doneMap[s.name])).length;
+      const pct = spec.subjects.length ? Math.round((doneCount / spec.subjects.length) * 100) : 0;
+      const pBar = document.getElementById('planProgressBar');
+      const pTxt = document.getElementById('planProgressText');
+      if (pBar) pBar.style.width = pct + '%';
+      if (pTxt) pTxt.textContent = `${pct}% منجز (${doneCount}/${spec.subjects.length})`;
+
+      out.innerHTML = spec.subjects.map((s) => {
+        const isDone = Boolean(doneMap[s.name]);
+        const safeName = escapeHtmlText(s.name).replace(/'/g, "\'");
+        return `<div class="plan-slot ${isDone ? 'done' : ''}">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <button type="button"
+              class="plan-done-check ${isDone ? 'completed' : 'locked-check'}"
+              title="${isDone ? 'تم إنجاز المادة بعد إكمال التركيز' : 'أكمل جلسة التركيز أولاً ليتم احتساب الإنجاز'}"
+              onclick="handlePlanCompletionClick('${safeName}', ${perSubMins}, ${isDone})">✓</button>
+            <div>
+              <strong>${escapeHtmlText(s.name)}</strong>
+              <div class="li-sub">معامل ${s.coeff} · ${perSubMins} د تركيز · ${isDone ? 'منجز ✓' : 'بانتظار إكمال التركيز'}</div>
+            </div>
+          </div>
+          <button type="button" class="mini-btn focus" onclick="openFocusScreen('${safeName}', ${perSubMins})">🎯 تركيز</button>
+        </div>`;
+      }).join('');
+    };
+
+    function handlePlanCompletionClick(subjectName, minutesForSubject, isDone) {
+      if (isDone) return;
+      alert(`لا يُحسب الإنجاز إلا بعد إكمال وقت التركيز (${minutesForSubject} د) لمادة "${subjectName}". سيتم فتح جلسة التركيز الآن.`);
+      openFocusScreen(subjectName, minutesForSubject);
+    }
+
+    // رفع الملفات سحابياً عبر Supabase Storage + جدول hub_attachments لتظهر عند كل التلاميذ
+    async function fetchCloudHubItems(mode, subKey) {
+      const spec = getStudentSpec();
+      try {
+        const { data, error } = await db
+          .from('hub_attachments')
+          .select('*')
+          .eq('mode', mode)
+          .eq('level', spec.level)
+          .eq('stream', spec.stream)
+          .eq('sub_key', subKey || 'root')
+          .order('created_at', { ascending: false });
+        if (!error && Array.isArray(data)) return data;
+      } catch (_) {}
+      return null;
+    }
+
+    const _origOpenHubSubSection = openHubSubSection;
+    openHubSubSection = async function(subKey, label) {
+      await _origOpenHubSubSection(subKey, label);
+      const list = document.getElementById('hubItemsList');
+      if (!list) return;
+      const cloudItems = await fetchCloudHubItems(activeHubMode, activeHubSubSection);
+      if (cloudItems && cloudItems.length) {
+        const admin = isAdminUser();
+        list.innerHTML = cloudItems.map((it) => `
+          <div class="hub-file-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong>${escapeHtmlText(it.title || 'ملف')}</strong>
+              ${admin ? `<button type="button" class="chat-act-btn del" onclick="deleteCloudHubItem('${escapeHtmlText(it.id)}')">حذف</button>` : ''}
+            </div>
+            ${it.note ? `<div class="li-sub" style="margin-top:4px;">${escapeHtmlText(it.note)}</div>` : ''}
+            ${it.file_url && it.mime_type && it.mime_type.startsWith('image/') ? `<img src="${escapeHtmlText(it.file_url)}" style="max-width:100%;border-radius:10px;margin-top:8px;" />` : ''}
+            ${it.file_url && it.mime_type && it.mime_type.startsWith('video/') ? `<video controls src="${escapeHtmlText(it.file_url)}" style="max-width:100%;border-radius:10px;margin-top:8px;"></video>` : ''}
+            ${it.file_url && (!it.mime_type || (!it.mime_type.startsWith('image/') && !it.mime_type.startsWith('video/'))) ? `<a href="${escapeHtmlText(it.file_url)}" target="_blank" rel="noopener noreferrer" class="btn outline" style="display:block;text-align:center;margin-top:8px;text-decoration:none;">⬇ تحميل ${escapeHtmlText(it.file_name || 'الملف')}</a>` : ''}
+          </div>
+        `).join('');
+      }
+    };
+
+    const _origSaveHubAttachment = saveHubAttachment;
+    saveHubAttachment = async function() {
+      if (!isAdminUser()) return alert('هذه الميزة مخصصة للمسؤول فقط.');
+      const title = (document.getElementById('hubItemTitle')?.value || '').trim();
+      const note = (document.getElementById('hubItemNote')?.value || '').trim();
+      const file = document.getElementById('hubFileInput')?.files?.[0];
+      if (!title && !file) return alert('أدخل عنواناً أو اختر ملفاً/صورة/فيديو.');
+      const spec = getStudentSpec();
+      let fileUrl = '', mime = file?.type || '', fileName = file?.name || '';
+      if (file) {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const path = `${activeHubMode}/${spec.level}/${Date.now()}_${safeName}`;
+        for (const bucket of ['hub-files', 'chat-media', 'payment-proofs']) {
+          const up = await db.storage.from(bucket).upload(path, file, { upsert: true });
+          if (!up.error) {
+            fileUrl = db.storage.from(bucket).getPublicUrl(path)?.data?.publicUrl || '';
+            if (fileUrl) break;
+          }
+        }
+      }
+      if (fileUrl) {
+        const { error } = await db.from('hub_attachments').insert({
+          mode: activeHubMode,
+          sub_key: activeHubSubSection || 'root',
+          level: spec.level,
+          stream: spec.stream,
+          title: title || fileName || 'ملف',
+          note,
+          file_name: fileName,
+          mime_type: mime,
+          file_url: fileUrl,
+          created_at: new Date().toISOString()
+        });
+        if (!error) {
+          document.getElementById('hubItemTitle').value = '';
+          document.getElementById('hubItemNote').value = '';
+          document.getElementById('hubFileInput').value = '';
+          updateHubFileNameLabel();
+          await openHubSubSection(activeHubSubSection, document.getElementById('hubTitle')?.textContent || '');
+          return alert('تم رفع الملف ونشره لجميع تلاميذ الشعبة ✓');
+        }
+      }
+      await _origSaveHubAttachment();
+    };
+
+    async function deleteCloudHubItem(id) {
+      if (!confirm('حذف هذا الملف من المنصة؟')) return;
+      await db.from('hub_attachments').delete().eq('id', id);
+      await openHubSubSection(activeHubSubSection, document.getElementById('hubTitle')?.textContent || '');
+    }
+
+    // إصلاح إرسال الفوكال لعدم تعليقه (توافق مع أندرويد/آيفون/متصفحات + fallback آمن)
+    sendVoiceDraft = async function() {
+      if (isRecordingVoice) {
+        stopAndReviewVoiceRecording();
+        await new Promise(r => setTimeout(r, 300));
+      }
+      if (!draftAudioBlob && !draftAudioUrl) return;
+      const { data: { user } } = await db.auth.getUser();
+      const uid = user?.id || window.currentUser?.id || 'guest';
+      const visible = localStorage.getItem(`dz_chat_visible_${uid}`) !== 'false';
+      const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
+      const replyMeta = activeReplyTarget ? { reply_to_id: activeReplyTarget.id, reply_to_sender: activeReplyTarget.sender, reply_to_text: activeReplyTarget.text } : {};
+      const dur = draftAudioDuration || 1;
+      const localUrl = draftAudioUrl;
+      const blobToUpload = draftAudioBlob;
+
+      let mediaUrl = localUrl;
+      let uploadedRemote = false;
+      if (user && blobToUpload && blobToUpload.size > 0) {
+        const mimeType = blobToUpload.type || 'audio/webm';
+        const ext = mimeType.includes('mp4') ? 'm4a' : (mimeType.includes('ogg') ? 'ogg' : 'webm');
+        const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.${ext}`;
+        const uploadPromise = (async () => {
+          for (const bucket of ['chat-media', 'payment-proofs']) {
+            try {
+              const up = await db.storage.from(bucket).upload(path, blobToUpload, { contentType: mimeType, upsert: true });
+              if (!up.error) {
+                const pub = db.storage.from(bucket).getPublicUrl(path)?.data?.publicUrl || '';
+                if (pub) return pub;
+              }
+            } catch (_) {}
+          }
+          return '';
+        })();
+        const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(''), 6000));
+        const remoteUrl = await Promise.race([uploadPromise, timeoutPromise]);
+        if (remoteUrl) { mediaUrl = remoteUrl; uploadedRemote = true; }
+      }
+
+      const payload = {
+        room_key: getStreamRoomKey(),
+        sender_id: uid,
+        sender_name: senderName,
+        msg_type: 'audio',
+        media_url: mediaUrl,
+        duration_sec: dur,
+        created_at: new Date().toISOString(),
+        ...replyMeta
+      };
+
+      const tempId = 'aud_' + Date.now();
+      appendOptimisticMessage({ ...payload, id: tempId, _optimistic: true }, uid);
+      discardVoiceDraft();
+      cancelChatReply();
+
+      try {
+        const { data: inserted, error } = await db.from('stream_messages').insert(payload).select('*').maybeSingle();
+        if (error) {
+          writeLocalMessage({ ...payload, id: tempId, _local: true });
+          broadcastChatEvent('new_msg', payload);
+        } else {
+          document.getElementById('chatErrorBanner')?.classList.remove('show');
+          broadcastChatEvent('new_msg', inserted || payload);
+          if (!uploadedRemote && !String(mediaUrl || '').startsWith('http')) {
+            writeLocalMessage({ ...(inserted || payload), _local: true });
+          }
+        }
+      } catch (_) {
+        writeLocalMessage({ ...payload, id: tempId, _local: true });
+        broadcastChatEvent('new_msg', payload);
+      }
+      await loadStreamMessages();
+    };
+
+    // علامة +1 بالأحمر فوق زر الدردشة عند توفر رسائل جديدة من تلاميذ الدردشة
+    function setChatUnreadBadge(count) {
+      const el = document.getElementById('chatUnreadBadge');
+      if (!el) return;
+      chatUnreadCount = Math.max(0, Number(count) || 0);
+      if (chatUnreadCount > 0 && !document.getElementById('streamChatOverlay')?.classList.contains('show')) {
+        el.textContent = chatUnreadCount > 1 ? `+${chatUnreadCount}` : '+1';
+        el.style.display = 'inline-grid';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+    async function refreshChatUnreadBadge() {
+      if (!isPaidSubscriber()) return setChatUnreadBadge(0);
+      if (document.getElementById('streamChatOverlay')?.classList.contains('show')) {
+        lastChatSeenTimestamp = new Date().toISOString();
+        localStorage.setItem('dz_chat_last_seen_ts', lastChatSeenTimestamp);
+        return setChatUnreadBadge(0);
+      }
+      try {
+        const { data: { user } } = await db.auth.getUser();
+        const myId = user?.id || window.currentUser?.id;
+        let q = db.from('stream_messages').select('id, sender_id, created_at').eq('room_key', getStreamRoomKey()).order('created_at', { ascending: false }).limit(20);
+        if (lastChatSeenTimestamp) q = q.gt('created_at', lastChatSeenTimestamp);
+        const { data, error } = await q;
+        if (!error && Array.isArray(data)) {
+          const others = data.filter(m => !myId || String(m.sender_id) !== String(myId));
+          setChatUnreadBadge(others.length);
+        }
+      } catch (_) {}
+    }
+
+    const _origOpenStreamChat = openStreamChat;
+    openStreamChat = async function() {
+      await _origOpenStreamChat();
+      lastChatSeenTimestamp = new Date().toISOString();
+      localStorage.setItem('dz_chat_last_seen_ts', lastChatSeenTimestamp);
+      setChatUnreadBadge(0);
+    };
+
+    setInterval(() => {
+      syncAiQuotaUI();
+      refreshChatUnreadBadge();
+    }, 10000);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncAiQuotaUI();
+      refreshChatUnreadBadge();
+      generateStudyPlan();
     });
 
   </script>
