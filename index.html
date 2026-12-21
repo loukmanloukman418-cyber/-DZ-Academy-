@@ -626,6 +626,76 @@
   </style>
   <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+  <style id="dz-media-upgrade-style">
+    /* Image Lightbox */
+    .dz-lightbox {
+      position: fixed; inset: 0; z-index: 150000;
+      background: rgba(0, 0, 0, 0.94); display: none;
+      align-items: center; justify-content: center; flex-direction: column;
+      gap: 12px; padding: 16px;
+    }
+    .dz-lightbox.show { display: flex; }
+    .dz-lb-close {
+      position: fixed; top: 14px; right: 14px;
+      background: rgba(255,255,255,0.18); color: #fff; border: none;
+      border-radius: 10px; padding: 8px 14px; font-size: 16px; font-weight: 900;
+      cursor: pointer; z-index: 150002;
+    }
+    .dz-lb-stage {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; width: 100%; max-width: 960px;
+    }
+    .dz-lb-nav {
+      background: rgba(255,255,255,0.18); color: #fff; border: none;
+      border-radius: 50%; width: 42px; height: 42px; font-size: 24px;
+      font-weight: 900; cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .dz-lb-img {
+      max-width: calc(100vw - 120px); max-height: 78vh;
+      object-fit: contain; border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+    }
+    .dz-lb-counter {
+      color: #e2e8f0; font-size: 13px; font-weight: 800; direction: ltr;
+    }
+    .hub-file-card img { cursor: zoom-in; }
+
+    /* Custom Video Player */
+    .dz-video-card {
+      margin-top: 8px; border-radius: 12px; overflow: hidden;
+      background: #0f172a; border: 1px solid #334155;
+    }
+    .dz-video-frame {
+      position: relative; width: 100%; background: #000;
+    }
+    .dz-video-frame.dz-zoomed {
+      position: fixed; inset: 0; z-index: 150000;
+      display: flex; flex-direction: column; justify-content: center;
+      background: #000; padding: 12px;
+    }
+    .dz-video-frame video {
+      width: 100%; max-height: 320px; display: block; background: #000;
+    }
+    .dz-video-frame.dz-zoomed video {
+      max-height: 82vh;
+    }
+    .dz-video-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px; padding: 8px 10px;
+      background: #1e293b; color: #f8fafc;
+    }
+    .dz-vbtn {
+      background: rgba(255,255,255,0.14); color: #fff; border: none;
+      border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .dz-vbtn:hover { background: rgba(255,255,255,0.24); }
+    .dz-vselect {
+      background: #0f172a; color: #fff; border: 1px solid #475569;
+      border-radius: 8px; padding: 4px 6px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -1495,7 +1565,7 @@
         { name: 'التربية الإسلامية', coeff: 1, book: 'ملخصات التربية الإسلامية — 5AP' },
         { name: 'التربية العلمية والتكنولوجية', coeff: 1, book: 'ملخصات التربية العلمية — 5AP' }
       ]}},
-      '1AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 1 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'العلوم الطبيعية'], subjects: [
+      '1AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 1 متوسط 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'العلوم الطبيعية'], subjects: [
         { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 1 متوسط' },
         { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 1 متوسط' },
         { name: 'العلوم الطبيعية', coeff: 2, book: 'ملخصات علوم الطبيعة والحياة — 1 متوسط' },
@@ -1506,7 +1576,7 @@
         { name: 'الفرنسية', coeff: 2, book: 'Résumés Français — 1AM' },
         { name: 'الإنجليزية', coeff: 1, book: 'English Summaries — 1AM' }
       ]}},
-      '2AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 2 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'الفيزياء'], subjects: [
+      '2AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 2 متوسط 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات', 'الفيزياء'], subjects: [
         { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 2 متوسط' },
         { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 2 متوسط' },
         { name: 'الفيزياء', coeff: 2, book: 'ملخصات العلوم الفيزيائية — 2 متوسط' },
@@ -1517,7 +1587,7 @@
         { name: 'الفرنسية', coeff: 2, book: 'Résumés Français — 2AM' },
         { name: 'الإنجليزية', coeff: 2, book: 'English Summaries — 2AM' }
       ]}},
-      '3AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 3 متوسط 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'], subjects: [
+      '3AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'امتحانات السنة 3 متوسط 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'], subjects: [
         { name: 'الرياضيات', coeff: 4, book: 'ملخصات الرياضيات — 3 متوسط' },
         { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — 3 متوسط' },
         { name: 'الفيزياء', coeff: 3, book: 'ملخصات العلوم الفيزيائية — 3 متوسط' },
@@ -1528,7 +1598,7 @@
         { name: 'الفرنسية', coeff: 2, book: 'Résumés Français — 3AM' },
         { name: 'الإنجليزية', coeff: 2, book: 'English Summaries — 3AM' }
       ]}},
-      '4AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'شهادة التعليم المتوسط BEM 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'], subjects: [
+      '4AM': { 'البرنامج العام': { stage: 'middle', examTitle: 'شهادة التعليم المتوسط BEM 2027', examDate: '2027-06-13T08:00:00+01:00', core: ['الرياضيات', 'اللغة العربية', 'الفيزياء'], subjects: [
         { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BEM' },
         { name: 'اللغة العربية', coeff: 5, book: 'ملخصات اللغة العربية — BEM' },
         { name: 'الفيزياء', coeff: 3, book: 'ملخصات العلوم الفيزيائية — BEM' },
@@ -1540,7 +1610,7 @@
         { name: 'الإنجليزية', coeff: 2, book: 'English Summaries — BEM' }
       ]}},
       '1AS': {
-        'جذع مشترك آداب': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة العربية وآدابها', 'التاريخ والجغرافيا', 'اللغة الفرنسية'], subjects: [
+        'جذع مشترك آداب': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية وآدابها', 'التاريخ والجغرافيا', 'اللغة الفرنسية'], subjects: [
           { name: 'اللغة العربية وآدابها', coeff: 4, book: 'ملخصات الأدب العربي — 1 ثانوي آداب' },
           { name: 'التاريخ والجغرافيا', coeff: 3, book: 'ملخصات التاريخ والجغرافيا — 1 ثانوي' },
           { name: 'اللغة الفرنسية', coeff: 3, book: 'Résumés Français — 1AS' },
@@ -1550,7 +1620,7 @@
           { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'ملخصات العلوم الطبيعية — 1 ثانوي' },
           { name: 'العلوم الفيزيائية', coeff: 2, book: 'ملخصات الفيزياء — 1 ثانوي' }
         ]},
-        'جذع مشترك علوم وتكنولوجيا': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية', 'علوم الطبيعة والحياة'], subjects: [
+        'جذع مشترك علوم وتكنولوجيا': { stage: 'high', examTitle: 'امتحانات السنة 1 ثانوي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية', 'علوم الطبيعة والحياة'], subjects: [
           { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 1 ثانوي علوم' },
           { name: 'العلوم الفيزيائية', coeff: 4, book: 'ملخصات الفيزياء — 1 ثانوي علوم' },
           { name: 'علوم الطبيعة والحياة', coeff: 4, book: 'ملخصات العلوم الطبيعية — 1 ثانوي علوم' },
@@ -1562,7 +1632,7 @@
         ]}
       },
       '2AS': {
-        'آداب وفلسفة': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [
+        'آداب وفلسفة': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [
           { name: 'الفلسفة', coeff: 5, book: 'ملخصات الفلسفة — 2 ثانوي آداب وفلسفة' },
           { name: 'اللغة العربية وآدابها', coeff: 5, book: 'ملخصات الأدب العربي — 2 ثانوي' },
           { name: 'التاريخ والجغرافيا', coeff: 4, book: 'ملخصات التاريخ والجغرافيا — 2 ثانوي' },
@@ -1571,7 +1641,7 @@
           { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2 ثانوي' },
           { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — 2 ثانوي' }
         ]},
-        'علوم تجريبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [
+        'علوم تجريبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [
           { name: 'علوم الطبيعة والحياة', coeff: 5, book: 'ملخصات العلوم الطبيعية — 2AS علوم' },
           { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS علوم' },
           { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 2AS علوم' },
@@ -1581,7 +1651,7 @@
           { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
           { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
         ]},
-        'تسيير واقتصاد': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
+        'تسيير واقتصاد': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
           { name: 'التسيير المحاسبي والمالي', coeff: 5, book: 'ملخصات التسيير المحاسبي والمالي — 2AS' },
           { name: 'الاقتصاد والمناجمنت', coeff: 4, book: 'ملخصات الاقتصاد والمناجمنت — 2AS' },
           { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 2AS تسيير' },
@@ -1592,7 +1662,7 @@
           { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' },
           { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' }
         ]},
-        'رياضيات': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
+        'رياضيات': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
           { name: 'الرياضيات', coeff: 6, book: 'ملخصات الرياضيات — 2AS رياضيات' },
           { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS رياضيات' },
           { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'ملخصات العلوم الطبيعية — 2AS' },
@@ -1602,7 +1672,7 @@
           { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
           { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
         ]},
-        'تقني رياضي': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
+        'تقني رياضي': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
           { name: 'التكنولوجيا / الهندسة', coeff: 6, book: 'ملخصات الهندسة — 2AS تقني رياضي' },
           { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 2AS تقني رياضي' },
           { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS تقني رياضي' },
@@ -1612,7 +1682,7 @@
           { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
           { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
         ]},
-        'لغات أجنبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
+        'لغات أجنبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
           { name: 'اللغة الإنجليزية', coeff: 5, book: 'English Notes — 2AS Languages' },
           { name: 'اللغة الفرنسية', coeff: 5, book: 'Résumés Français — 2AS Languages' },
           { name: 'اللغة العربية وآدابها', coeff: 4, book: 'ملخصات الأدب العربي — 2AS' },
@@ -1623,7 +1693,7 @@
         ]}
       },
       '3AS': {
-        'آداب وفلسفة': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [
+        'آداب وفلسفة': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-06-13T08:00:00+01:00', core: ['الفلسفة', 'اللغة العربية وآدابها', 'التاريخ والجغرافيا'], subjects: [
           { name: 'الفلسفة', coeff: 6, book: 'ملخصات الفلسفة — BAC' },
           { name: 'اللغة العربية وآدابها', coeff: 6, book: 'ملخصات الأدب العربي والبلاغة — BAC' },
           { name: 'التاريخ والجغرافيا', coeff: 4, book: 'ملخصات التاريخ والجغرافيا — BAC' },
@@ -1632,7 +1702,7 @@
           { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
           { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — BAC آداب' }
         ]},
-        'علوم تجريبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [
+        'علوم تجريبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-06-13T08:00:00+01:00', core: ['علوم الطبيعة والحياة', 'العلوم الفيزيائية', 'الرياضيات'], subjects: [
           { name: 'علوم الطبيعة والحياة', coeff: 6, book: 'ملخصات علوم الطبيعة والحياة — BAC' },
           { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات العلوم الفيزيائية — BAC' },
           { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BAC' },
@@ -1642,7 +1712,7 @@
           { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
           { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
         ]},
-        'تسيير واقتصاد': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
+        'تسيير واقتصاد': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-06-13T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
           { name: 'التسيير المحاسبي والمالي', coeff: 6, book: 'ملخصات التسيير المحاسبي — BAC' },
           { name: 'الاقتصاد والمناجمنت', coeff: 5, book: 'ملخصات الاقتصاد والمناجمنت — BAC' },
           { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BAC' },
@@ -1653,7 +1723,7 @@
           { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
           { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
         ]},
-        'رياضيات': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
+        'رياضيات': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-06-13T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
           { name: 'الرياضيات', coeff: 7, book: 'ملخصات الرياضيات — BAC رياضيات' },
           { name: 'العلوم الفيزيائية', coeff: 6, book: 'ملخصات الفيزياء — BAC رياضيات' },
           { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'ملخصات العلوم الطبيعية — BAC رياضيات' },
@@ -1663,7 +1733,7 @@
           { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
           { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
         ]},
-        'تقني رياضي': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
+        'تقني رياضي': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-06-13T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
           { name: 'التكنولوجيا / الهندسة', coeff: 7, book: 'ملخصات الهندسة — BAC تقني رياضي' },
           { name: 'الرياضيات', coeff: 6, book: 'ملخصات الرياضيات — BAC تقني رياضي' },
           { name: 'العلوم الفيزيائية', coeff: 6, book: 'ملخصات الفيزياء — BAC تقني رياضي' },
@@ -1673,7 +1743,7 @@
           { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
           { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
         ]},
-        'لغات أجنبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
+        'لغات أجنبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-06-13T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
           { name: 'اللغة الإنجليزية', coeff: 5, book: 'English Notes — BAC Languages' },
           { name: 'اللغة الفرنسية', coeff: 5, book: 'Résumés Français — BAC Languages' },
           { name: 'اللغة العربية وآدابها', coeff: 5, book: 'ملخصات الأدب العربي — BAC Languages' },
@@ -2945,17 +3015,17 @@
 
     // ===== 1) العد التنازلي المباشر (أيام/ساعات/دقائق/ثواني) + تحديث اسم الأرشيف =====
     const EXAM_SCHEDULE_BY_LEVEL = {
-      '1AP': { title: 'امتحانات السنة 1 ابتدائي 2027', date: '2027-05-23T08:00:00+01:00' },
-      '2AP': { title: 'امتحانات السنة 2 ابتدائي 2027', date: '2027-05-23T08:00:00+01:00' },
-      '3AP': { title: 'امتحانات السنة 3 ابتدائي 2027', date: '2027-05-23T08:00:00+01:00' },
-      '4AP': { title: 'امتحانات السنة 4 ابتدائي 2027', date: '2027-05-23T08:00:00+01:00' },
-      '5AP': { title: 'امتحانات السنة 5 ابتدائي 2027', date: '2027-05-23T08:00:00+01:00' },
-      '1AM': { title: 'امتحانات السنة 1 متوسط 2027', date: '2027-05-24T08:00:00+01:00' },
-      '2AM': { title: 'امتحانات السنة 2 متوسط 2027', date: '2027-05-24T08:00:00+01:00' },
-      '3AM': { title: 'امتحانات السنة 3 متوسط 2027', date: '2027-05-24T08:00:00+01:00' },
-      '4AM': { title: 'شهادة التعليم المتوسط BEM 2027', date: '2027-06-07T08:00:00+01:00' },
-      '1AS': { title: 'امتحانات السنة 1 ثانوي 2027', date: '2027-05-25T08:00:00+01:00' },
-      '2AS': { title: 'امتحانات السنة 2 ثانوي 2027', date: '2027-05-25T08:00:00+01:00' },
+      '1AP': { title: 'امتحانات السنة 1 ابتدائي 2027', date: '2027-03-02T08:00:00+01:00' },
+      '2AP': { title: 'امتحانات السنة 2 ابتدائي 2027', date: '2027-03-02T08:00:00+01:00' },
+      '3AP': { title: 'امتحانات السنة 3 ابتدائي 2027', date: '2027-03-02T08:00:00+01:00' },
+      '4AP': { title: 'امتحانات السنة 4 ابتدائي 2027', date: '2027-03-02T08:00:00+01:00' },
+      '5AP': { title: 'امتحانات السنة 5 ابتدائي 2027', date: '2027-03-02T08:00:00+01:00' },
+      '1AM': { title: 'امتحانات السنة 1 متوسط 2027', date: '2027-03-02T08:00:00+01:00' },
+      '2AM': { title: 'امتحانات السنة 2 متوسط 2027', date: '2027-03-02T08:00:00+01:00' },
+      '3AM': { title: 'امتحانات السنة 3 متوسط 2027', date: '2027-03-02T08:00:00+01:00' },
+      '4AM': { title: 'شهادة التعليم المتوسط BEM 2027', date: '2027-06-13T08:00:00+01:00' },
+      '1AS': { title: 'امتحانات السنة 1 ثانوي 2027', date: '2027-03-02T08:00:00+01:00' },
+      '2AS': { title: 'امتحانات السنة 2 ثانوي 2027', date: '2027-03-02T08:00:00+01:00' },
       '3AS': { title: 'بكالوريا الجزائر BAC 2027', date: '2027-06-13T08:00:00+01:00' }
     };
     function isOfficialExamLevel(lvl) {
@@ -3230,7 +3300,7 @@
           </div>
           ${it.note ? `<div class="li-sub" style="margin-top:4px;">${escapeHtmlText(it.note)}</div>` : ''}
           ${it.dataUrl && it.mime && it.mime.startsWith('image/') ? `<img src="${it.dataUrl}" style="max-width:100%;border-radius:10px;margin-top:8px;" />` : ''}
-          ${it.dataUrl && it.mime && it.mime.startsWith('video/') ? `<video controls src="${it.dataUrl}" style="max-width:100%;border-radius:10px;margin-top:8px;"></video>` : ''}
+          ${it.dataUrl && it.mime && it.mime.startsWith('video/') ? buildDzVideoPlayerHtml(it.dataUrl, it.fileName) : ''}
           ${it.dataUrl && (!it.mime || (!it.mime.startsWith('image/') && !it.mime.startsWith('video/'))) ? `<a href="${it.dataUrl}" download="${escapeHtmlText(it.fileName || 'file')}" class="btn outline" style="display:block;text-align:center;margin-top:8px;text-decoration:none;">⬇ تحميل ${escapeHtmlText(it.fileName || 'الملف')}</a>` : ''}
         </div>
       `).join('');
@@ -3417,14 +3487,20 @@
               <div class="li-sub">معامل ${s.coeff} · ${perSubMins} د تركيز · ${isDone ? 'منجز ✓' : 'بانتظار إكمال التركيز'}</div>
             </div>
           </div>
-          <button type="button" class="mini-btn focus" onclick="openFocusScreen('${safeName}', ${perSubMins})">🎯 تركيز</button>
+          <div class="plan-slot-actions">
+            <button type="button" class="mini-btn focus" onclick="openFocusScreen('${safeName}', ${perSubMins})">🎯 تركيز</button>
+            <button type="button" class="mini-btn ${isDone ? 'ok' : ''}" onclick="handlePlanCompletionClick('${safeName}', ${perSubMins}, ${isDone})">${isDone ? '✓ إنجاز' : 'إنجاز'}</button>
+          </div>
         </div>`;
       }).join('');
     };
 
     function handlePlanCompletionClick(subjectName, minutesForSubject, isDone) {
-      if (isDone) return;
-      alert(`لا يُحسب الإنجاز إلا بعد إكمال وقت التركيز (${minutesForSubject} د) لمادة "${subjectName}". سيتم فتح جلسة التركيز الآن.`);
+      if (isDone) {
+        alert(`أحسنت! مادة "${subjectName}" مُنجزة ومحسوبة ✓`);
+        return;
+      }
+      alert(`⚠️ لازم تكمل جلسة التركيز (${minutesForSubject} د) لمادة "${subjectName}" أولاً باش يتحسبلك الإنجاز ✓`);
       openFocusScreen(subjectName, minutesForSubject);
     }
 
@@ -3461,7 +3537,7 @@
             </div>
             ${it.note ? `<div class="li-sub" style="margin-top:4px;">${escapeHtmlText(it.note)}</div>` : ''}
             ${it.file_url && it.mime_type && it.mime_type.startsWith('image/') ? `<img src="${escapeHtmlText(it.file_url)}" style="max-width:100%;border-radius:10px;margin-top:8px;" />` : ''}
-            ${it.file_url && it.mime_type && it.mime_type.startsWith('video/') ? `<video controls src="${escapeHtmlText(it.file_url)}" style="max-width:100%;border-radius:10px;margin-top:8px;"></video>` : ''}
+            ${it.file_url && it.mime_type && it.mime_type.startsWith('video/') ? buildDzVideoPlayerHtml(it.file_url, it.file_name) : ''}
             ${it.file_url && (!it.mime_type || (!it.mime_type.startsWith('image/') && !it.mime_type.startsWith('video/'))) ? `<a href="${escapeHtmlText(it.file_url)}" target="_blank" rel="noopener noreferrer" class="btn outline" style="display:block;text-align:center;margin-top:8px;text-decoration:none;">⬇ تحميل ${escapeHtmlText(it.file_name || 'الملف')}</a>` : ''}
           </div>
         `).join('');
@@ -3644,6 +3720,132 @@
       generateStudyPlan();
     });
 
+  </script>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imgLightbox" class="dz-lightbox" role="dialog" aria-modal="true">
+    <button type="button" id="lbClose" class="dz-lb-close" aria-label="إغلاق">✕</button>
+    <div class="dz-lb-stage">
+      <button type="button" id="lbPrev" class="dz-lb-nav" aria-label="السابق">‹</button>
+      <img id="lbImg" class="dz-lb-img" src="" alt="" />
+      <button type="button" id="lbNext" class="dz-lb-nav" aria-label="التالي">›</button>
+    </div>
+    <div id="lbCounter" class="dz-lb-counter">1 / 1</div>
+  </div>
+
+  <script>
+    // ===== Lightbox for Images (تكبير الصور والتنقل بينها) =====
+    (function initDzLightbox() {
+      const box = document.getElementById('imgLightbox');
+      const imgEl = document.getElementById('lbImg');
+      const counterEl = document.getElementById('lbCounter');
+      if (!box || !imgEl || !counterEl) return;
+      let gallery = [], idx = 0, touchStartX = 0;
+
+      function renderLb() {
+        if (!gallery.length) return;
+        imgEl.src = gallery[idx].src;
+        imgEl.alt = gallery[idx].alt || '';
+        counterEl.textContent = (idx + 1) + ' / ' + gallery.length;
+        const showNav = gallery.length > 1 ? 'grid' : 'none';
+        document.getElementById('lbPrev').style.display = showNav;
+        document.getElementById('lbNext').style.display = showNav;
+      }
+      function openLb(imgs, startIdx) {
+        gallery = imgs; idx = startIdx; renderLb(); box.classList.add('show');
+      }
+      function closeLb() { box.classList.remove('show'); }
+      function prevLb() { if (gallery.length > 1) { idx = (idx - 1 + gallery.length) % gallery.length; renderLb(); } }
+      function nextLb() { if (gallery.length > 1) { idx = (idx + 1) % gallery.length; renderLb(); } }
+
+      document.addEventListener('click', (e) => {
+        const img = e.target.closest('#hubItemsList img, .hub-file-card img');
+        if (!img) return;
+        const container = document.getElementById('hubItemsList') || document;
+        const imgs = Array.from(container.querySelectorAll('img')).filter(i => i.src);
+        const startIdx = imgs.indexOf(img);
+        if (startIdx !== -1) { e.preventDefault(); openLb(imgs, startIdx); }
+      });
+
+      document.getElementById('lbClose').onclick = closeLb;
+      document.getElementById('lbPrev').onclick = prevLb;
+      document.getElementById('lbNext').onclick = nextLb;
+      box.addEventListener('click', (e) => { if (e.target === box) closeLb(); });
+      document.addEventListener('keydown', (e) => {
+        if (!box.classList.contains('show')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') prevLb();
+        if (e.key === 'ArrowRight') nextLb();
+      });
+      box.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) (dx < 0 ? nextLb : prevLb)();
+      }, { passive: true });
+    })();
+
+    // ===== Custom Video Player Renderer (تكبير، ±10ث، جودة يدوية، تنزيل) =====
+    function buildDzVideoPlayerHtml(url, fileName) {
+      const safeUrl = escapeHtmlText(url || '');
+      const safeName = escapeHtmlText(fileName || 'video.mp4');
+      const isWmv = /\.wmv(\?|$)/i.test(url || fileName || '');
+      return `
+        <div class="dz-video-card">
+          <div class="dz-video-frame">
+            <video controls playsinline preload="metadata" src="${safeUrl}"></video>
+            <div class="dz-video-controls">
+              <div style="display:flex;gap:5px;align-items:center;">
+                <button type="button" class="dz-vbtn" onclick="dzVideoSeek(this, -10)">⏪ -10ث</button>
+                <button type="button" class="dz-vbtn" onclick="dzVideoSeek(this, 10)">+10ث ⏩</button>
+              </div>
+              <div style="display:flex;gap:5px;align-items:center;">
+                <select class="dz-vselect" aria-label="جودة الفيديو" onchange="dzVideoQualityNote(this)">
+                  <option value="auto">جودة: تلقائي</option>
+                  <option value="1080p">1080p</option>
+                  <option value="720p">720p</option>
+                  <option value="480p">480p</option>
+                  <option value="360p">360p</option>
+                </select>
+                <button type="button" class="dz-vbtn" onclick="dzVideoToggleZoom(this)">⛶ تكبير</button>
+                <a href="${safeUrl}" download="${safeName}" class="dz-vbtn" target="_blank" rel="noopener noreferrer">⬇ تنزيل</a>
+              </div>
+            </div>
+          </div>
+          ${isWmv ? '<div style="padding:6px 10px;font-size:11px;color:#fbbf24;background:#1e293b;">ملاحظة: صيغة WMV لا تعمل في أغلب المتصفحات. يُفضّل رفع MP4 أو استخدام زر التنزيل أعلاه.</div>' : ''}
+        </div>
+      `;
+    }
+    function dzVideoSeek(btn, delta) {
+      const video = btn.closest('.dz-video-frame')?.querySelector('video');
+      if (!video) return;
+      const nextTime = Math.max(0, (video.currentTime || 0) + delta);
+      video.currentTime = isFinite(video.duration) ? Math.min(video.duration, nextTime) : nextTime;
+    }
+    function dzVideoToggleZoom(btn) {
+      const frame = btn.closest('.dz-video-frame');
+      if (!frame) return;
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+        frame.classList.remove('dz-zoomed');
+      } else if (frame.requestFullscreen) {
+        frame.requestFullscreen().catch(() => frame.classList.toggle('dz-zoomed'));
+      } else {
+        frame.classList.toggle('dz-zoomed');
+      }
+    }
+    function dzVideoQualityNote(sel) {
+      const frame = sel.closest('.dz-video-frame');
+      const video = frame?.querySelector('video');
+      if (!video) return;
+      // If multiple quality sources aren't provided by server, keep playing smoothly at current time
+      const t = video.currentTime;
+      const wasPlaying = !video.paused;
+      video.load();
+      video.addEventListener('loadedmetadata', () => {
+        if (t > 0 && isFinite(video.duration)) video.currentTime = Math.min(t, video.duration);
+        if (wasPlaying) video.play().catch(() => {});
+      }, { once: true });
+    }
   </script>
 </body>
 </html>
