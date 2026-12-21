@@ -568,6 +568,38 @@
       gap: 6px;
     }
 
+
+    .hub-overlay {
+      position: fixed; inset: 0; z-index: 132000;
+      background: var(--bg); color: var(--text);
+      display: none; flex-direction: column;
+      max-width: 430px; margin: 0 auto; overflow-y: auto;
+      padding: 14px 14px 28px;
+    }
+    .hub-overlay.show { display: flex; }
+    .hub-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 12px; position: sticky; top: 0; z-index: 5;
+    }
+    .hub-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .hub-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 12px; text-align: center; cursor: pointer; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .hub-card-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--primary-light);
+      color: var(--primary); display: grid; place-items: center; font-size: 22px;
+    }
+    .hub-card-title { font-size: 13.5px; font-weight: 900; line-height: 1.3; }
+    .hub-card-coeff { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .hub-file-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-bottom: 10px;
+    }
   </style>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0284c7">
@@ -646,6 +678,7 @@
           <div class="cd-box"><strong id="cdDays">000</strong><small>يوم</small></div>
           <div class="cd-box"><strong id="cdHours">00</strong><small>ساعة</small></div>
           <div class="cd-box"><strong id="cdMins">00</strong><small>د</small></div>
+          <div class="cd-box"><strong id="cdSecs">00</strong><small>ث</small></div>
         </div>
       </div>
 
@@ -669,7 +702,7 @@
 
       <div class="sec-title">الأرشيف والامتحانات <span>نماذج رسمية مع الحل</span></div>
       <div class="grid-2" style="margin-bottom:14px;">
-        <div class="tile" id="archiveTile" onclick="openExamsPage()">
+        <div class="tile" id="archiveTile" onclick="openSubjectHub('archive')">
           <div class="tile-icon" style="background:#dbeafe;">📝</div>
           <div class="tile-title" id="archiveTileTitle">مواضيع الباك / BEM</div>
           <div class="tile-sub" id="archiveTileSub">حسب طورك مع الحل</div>
@@ -698,39 +731,39 @@
           <div class="tile-title">إحصائياتي</div>
           <div class="tile-sub">المعدل وساعات الدراسة</div>
         </div>
-        <div class="tile" onclick="openBooksPage()">
+        <div class="tile" onclick="openSubjectHub('summaries')">
           <div class="tile-icon" style="background:#dcfce7;">📚</div>
           <div class="tile-title">ملخصات</div>
           <div class="tile-sub">ملخصات دروس سنتك فقط</div>
         </div>
-        <div class="tile" onclick="openBooksPage()">
+        <div class="tile" onclick="openSubjectHub('books')">
           <div class="tile-icon" style="background:#dcfce7;">📖</div>
           <div class="tile-title">الكتب</div>
           <div class="tile-sub">مجانية — حسب سنتك وشعبتك</div>
         </div>
-        <div class="tile" id="termsTile" onclick="openReferenceModal('terms')">
+        <div class="tile" id="termsTile" onclick="openSubjectHub('terms')">
           <div class="tile-icon" style="background:#e0f2fe;">📘</div>
           <div class="tile-title">المصطلحات</div>
           <div class="tile-sub">جاهزة من الإدارة · اجتماعيات · علوم · فيزياء</div>
         </div>
-        <div class="tile" id="figuresTile" onclick="openReferenceModal('figures')">
+        <div class="tile" id="figuresTile" onclick="openSubjectHub('figures')">
           <div class="tile-icon" style="background:#fae8ff;">🧑🏽‍🏫</div>
           <div class="tile-title">الشخصيات</div>
           <div class="tile-sub">جاهزة من الإدارة · شخصيات الاجتماعيات</div>
         </div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات متقدمة ✨', 'books')">
+        <div class="tile locked-item" onclick="openSubjectHub('adv_summaries')">
           <div class="lock-badge">🔒 Premium</div>
           <div class="tile-icon" style="background:#fef3c7;">✨</div>
           <div class="tile-title">دروس وملخصات متقدمة</div>
           <div class="tile-sub">مراجعة مركّزة للمشتركين</div>
         </div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('الاختبارات المتقدمة 🎯', 'exams')">
+        <div class="tile locked-item" onclick="openSubjectHub('adv_exams')">
           <div class="lock-badge">🔒 Premium</div>
           <div class="tile-icon" style="background:#fee2e2;">🎯</div>
           <div class="tile-title">الاختبارات المتقدمة</div>
           <div class="tile-sub">أهم أسئلة الامتحانات</div>
         </div>
-        <div class="tile locked-item" style="grid-column: 1 / -1;" onclick="handlePremiumFeature('فيديوهات تعليمية للدروس والاختبارات والفروض 🎬', 'videos')">
+        <div class="tile locked-item" style="grid-column: 1 / -1;" onclick="openSubjectHub('videos')">
           <div class="lock-badge">🔒 Premium</div>
           <div class="tile-icon" style="background:#ede9fe;">🎬</div>
           <div class="tile-title">فيديوهات تعليمية (دروس، اختبارات وفروض)</div>
@@ -1344,6 +1377,29 @@
   <button id="adminFabBtn" onclick="openAdminPanel()" style="display:none; position:fixed; bottom:80px; left:16px; z-index:900; background:#0284c7; color:#fff; border:none; border-radius:50px; padding:10px 16px; font-weight:bold; box-shadow:0 4px 12px rgba(2,132,199,0.4); cursor:pointer;">
     🛠️ الإدارة
   </button>
+
+
+  <!-- Subject / Archive / Reference Hub Overlay -->
+  <div class="hub-overlay" id="hubOverlay">
+    <div class="hub-header">
+      <div style="min-width:0;">
+        <div id="hubTitle" style="font-size:15px;font-weight:900;">المواد الدراسية</div>
+        <div id="hubSubtitle" style="font-size:11px;color:var(--muted);">حسب سنتك وشعبتك</div>
+      </div>
+      <button type="button" class="modal-close-btn" onclick="closeHubOverlay()">إغلاق ✕</button>
+    </div>
+    <div id="hubUploadBar" class="card" style="display:none;margin-bottom:12px;">
+      <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;">➕ إضافة ملف أو صورة أو نص للقراءة</div>
+      <input type="text" id="hubItemTitle" class="chat-input" placeholder="عنوان الملف أو الشخصية أو المصطلح..." style="width:100%;margin-bottom:6px;" />
+      <textarea id="hubItemNote" class="chat-input" rows="2" placeholder="ملاحظة أو شرح مختصر (اختياري)..." style="width:100%;margin-bottom:6px;"></textarea>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="file" id="hubFileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,image/*" style="flex:1;font-size:11px;" />
+        <button type="button" class="btn" style="width:auto;padding:8px 14px;" onclick="saveHubAttachment()">حفظ</button>
+      </div>
+    </div>
+    <div id="hubGrid" class="hub-grid"></div>
+    <div id="hubItemsList" style="margin-top:10px;"></div>
+  </div>
 
   <script>
     // ===== نظام توحيد إيموجي آيفون =====
@@ -2826,6 +2882,370 @@
     });
     window.alert = (msg) => { document.getElementById('customAlertText').textContent = msg; document.getElementById('customAlertModal').style.display = 'flex'; };
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+
+    // ===== 1) العد التنازلي المباشر (أيام/ساعات/دقائق/ثواني) + تحديث اسم الأرشيف =====
+    const EXAM_SCHEDULE_BY_LEVEL = {
+      '1AP': { title: 'امتحانات السنة 1 ابتدائي 2027', date: '2027-05-23T08:00:00+01:00' },
+      '2AP': { title: 'امتحانات السنة 2 ابتدائي 2027', date: '2027-05-23T08:00:00+01:00' },
+      '3AP': { title: 'امتحانات السنة 3 ابتدائي 2027', date: '2027-05-23T08:00:00+01:00' },
+      '4AP': { title: 'امتحانات السنة 4 ابتدائي 2027', date: '2027-05-23T08:00:00+01:00' },
+      '5AP': { title: 'امتحانات السنة 5 ابتدائي 2027', date: '2027-05-23T08:00:00+01:00' },
+      '1AM': { title: 'امتحانات السنة 1 متوسط 2027', date: '2027-05-24T08:00:00+01:00' },
+      '2AM': { title: 'امتحانات السنة 2 متوسط 2027', date: '2027-05-24T08:00:00+01:00' },
+      '3AM': { title: 'امتحانات السنة 3 متوسط 2027', date: '2027-05-24T08:00:00+01:00' },
+      '4AM': { title: 'شهادة التعليم المتوسط BEM 2027', date: '2027-06-07T08:00:00+01:00' },
+      '1AS': { title: 'امتحانات السنة 1 ثانوي 2027', date: '2027-05-25T08:00:00+01:00' },
+      '2AS': { title: 'امتحانات السنة 2 ثانوي 2027', date: '2027-05-25T08:00:00+01:00' },
+      '3AS': { title: 'بكالوريا الجزائر BAC 2027', date: '2027-06-13T08:00:00+01:00' }
+    };
+    function isOfficialExamLevel(lvl) {
+      return lvl === '4AM' || lvl === '3AS';
+    }
+    function syncExamCountdownAndArchiveLabels() {
+      const spec = getStudentSpec();
+      const sched = EXAM_SCHEDULE_BY_LEVEL[spec.level] || EXAM_SCHEDULE_BY_LEVEL['2AS'];
+      const titleEl = document.getElementById('examCdTitle');
+      const subEl = document.getElementById('examCdSub');
+      if (titleEl) titleEl.textContent = `⏳ ${sched.title}`;
+      if (subEl) subEl.textContent = `${spec.level} · ${spec.stream} — عدّ مباشر`;
+
+      const archTitle = document.getElementById('archiveTileTitle');
+      const archSub = document.getElementById('archiveTileSub');
+      if (archTitle && archSub) {
+        if (isOfficialExamLevel(spec.level)) {
+          archTitle.textContent = spec.level === '3AS' ? 'مواضيع الباك' : 'مواضيع البيام';
+          archSub.textContent = 'كل المواد الأساسية والثانوية';
+        } else {
+          archTitle.textContent = 'سوجيات اختبارات الفائتة';
+          archSub.textContent = 'مواد سنتك وشعبتك مع الحل';
+        }
+      }
+      syncTermsAndFiguresVisibility();
+    }
+    function tickExamCountdown() {
+      const spec = getStudentSpec();
+      const sched = EXAM_SCHEDULE_BY_LEVEL[spec.level] || EXAM_SCHEDULE_BY_LEVEL['2AS'];
+      let targetMs = Date.parse(sched.date);
+      if (targetMs <= Date.now()) targetMs = Date.parse('2027-06-13T08:00:00+01:00');
+      const diff = Math.max(0, targetMs - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      const dEl = document.getElementById('cdDays'), hEl = document.getElementById('cdHours'), mEl = document.getElementById('cdMins'), sEl = document.getElementById('cdSecs');
+      if (dEl) dEl.textContent = String(days).padStart(3, '0');
+      if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+      if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+      if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+    }
+    setInterval(tickExamCountdown, 1000);
+
+    // ===== 2) زر تشغيل وإيقاف مؤقت (Pause/Resume) في جلسة التركيز =====
+    const _origTogglePomodoro = togglePomodoro;
+    function syncPomoToggleButtons() {
+      const running = Boolean(pomoTimer);
+      const label = running ? '⏸ إيقاف مؤقت' : '▶ تشغيل';
+      const b1 = document.getElementById('pomoToggleBtn');
+      const b2 = document.getElementById('focusToggleBtn');
+      if (b1) b1.textContent = label;
+      if (b2) b2.textContent = label;
+    }
+    togglePomodoro = function() {
+      _origTogglePomodoro();
+      syncPomoToggleButtons();
+    };
+    const _origResetPomodoro = resetPomodoro;
+    resetPomodoro = function() {
+      _origResetPomodoro();
+      syncPomoToggleButtons();
+    };
+
+    // ===== 3) موقعي: جلب الإحداثيات الحقيقية عبر Geolocation مع fallback للجزائر =====
+    requestPrayerLocation = function(forcePrompt = false) {
+      const saved = JSON.parse(localStorage.getItem('dz_last_geo') || 'null');
+      if (saved && saved.lat && saved.lon && !forcePrompt) {
+        fetchPrayerTimingsByCoords(saved.lat, saved.lon, saved.label || 'موقعي').catch(() => {});
+      }
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude, lon = pos.coords.longitude;
+            const geo = { lat, lon, label: '📍 موقعي الحالي' };
+            localStorage.setItem('dz_last_geo', JSON.stringify(geo));
+            fetchPrayerTimingsByCoords(lat, lon, geo.label).catch(() => {});
+          },
+          () => {
+            const fb = saved || { lat: 36.7538, lon: 3.0588, label: '16 - الجزائر' };
+            fetchPrayerTimingsByCoords(fb.lat, fb.lon, fb.label).catch(() => {});
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      } else {
+        const fb = saved || { lat: 36.7538, lon: 3.0588, label: '16 - الجزائر' };
+        fetchPrayerTimingsByCoords(fb.lat, fb.lon, fb.label).catch(() => {});
+      }
+    };
+
+    // ===== 4) إصلاح إرسال الفوكال لعدم البقاء محلياً فقط =====
+    const _origSendVoiceDraft = sendVoiceDraft;
+    sendVoiceDraft = async function() {
+      if (isRecordingVoice) {
+        stopAndReviewVoiceRecording();
+        await new Promise(r => setTimeout(r, 260));
+      }
+      if (!draftAudioBlob && !draftAudioUrl) return;
+      const { data: { user } } = await db.auth.getUser();
+      if (!user) return alert('سجّل دخولك أولاً لإرسال الفوكال.');
+      const visible = localStorage.getItem(`dz_chat_visible_${user.id}`) !== 'false';
+      const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
+      const ext = (draftAudioBlob?.type || '').includes('mp4') ? 'm4a' : 'webm';
+      const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.${ext}`;
+      let mediaUrl = '';
+      for (const bucket of ['chat-media', 'payment-proofs']) {
+        const up = await db.storage.from(bucket).upload(path, draftAudioBlob, { contentType: draftAudioBlob.type || 'audio/webm', upsert: true });
+        if (!up.error) {
+          mediaUrl = db.storage.from(bucket).getPublicUrl(path)?.data?.publicUrl || '';
+          if (mediaUrl) break;
+        }
+      }
+      if (!mediaUrl) {
+        // Fallback to dataUrl only if storage bucket is unavailable, still trying DB insert
+        mediaUrl = draftAudioUrl;
+      }
+      const replyMeta = activeReplyTarget ? { reply_to_id: activeReplyTarget.id, reply_to_sender: activeReplyTarget.sender, reply_to_text: activeReplyTarget.text } : {};
+      const payload = {
+        room_key: getStreamRoomKey(),
+        sender_id: user.id,
+        sender_name: senderName,
+        msg_type: 'audio',
+        media_url: mediaUrl,
+        duration_sec: draftAudioDuration || 1,
+        created_at: new Date().toISOString(),
+        ...replyMeta
+      };
+      discardVoiceDraft();
+      cancelChatReply();
+      const { data: inserted, error } = await db.from('stream_messages').insert(payload).select('*').maybeSingle();
+      if (error) {
+        showChatErrorBanner('تعذر حفظ الفوكال في الخادم: ' + error.message);
+        writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
+      } else {
+        document.getElementById('chatErrorBanner')?.classList.remove('show');
+        broadcastChatEvent('new_msg', inserted || payload);
+      }
+      await loadStreamMessages();
+    };
+
+    // ===== 5) شاشات المواد المستقلة (ملخصات، كتب، اختبارات متقدمة، فيديوهات، أرشيف، مصطلحات، شخصيات) =====
+    let activeHubMode = 'books';
+    let activeHubSubSection = '';
+    const HUB_MODE_TITLES = {
+      summaries: '📚 ملخصات الدروس',
+      books: '📖 الكتب المدرسية',
+      adv_summaries: '✨ دروس وملخصات متقدمة',
+      adv_exams: '🎯 الاختبارات المتقدمة',
+      videos: '🎬 فيديوهات تعليمية (دروس، اختبارات وفروض)',
+      archive: '📝 الأرشيف والاختبارات',
+      terms: '📘 المصطلحات',
+      figures: '🧑🏽‍🏫 الشخصيات'
+    };
+    function isTermsOrFiguresAllowed() {
+      const lvl = String(getStudentSpec().level || '').toUpperCase().trim();
+      return ['4AM', '1AS', '2AS', '3AS'].includes(lvl);
+    }
+    syncTermsAndFiguresVisibility = function() {
+      const ok = isTermsOrFiguresAllowed();
+      const t = document.getElementById('termsTile');
+      const f = document.getElementById('figuresTile');
+      if (t) t.style.display = ok ? '' : 'none';
+      if (f) f.style.display = ok ? '' : 'none';
+    };
+    function getHubStorageKey(mode, subKey) {
+      const spec = getStudentSpec();
+      return `dz_hub_items_${mode}_${spec.level}_${encodeURIComponent(spec.stream)}_${encodeURIComponent(subKey || 'root')}`;
+    }
+    function readHubItems(mode, subKey) {
+      try { return JSON.parse(localStorage.getItem(getHubStorageKey(mode, subKey)) || '[]'); } catch (_) { return []; }
+    }
+    function writeHubItems(mode, subKey, items) {
+      localStorage.setItem(getHubStorageKey(mode, subKey), JSON.stringify(items));
+    }
+    function openSubjectHub(mode) {
+      if ((mode === 'terms' || mode === 'figures') && !isTermsOrFiguresAllowed()) {
+        return alert('المصطلحات والشخصيات متاحة فقط من السنة 4 متوسط إلى 3 ثانوي.');
+      }
+      const paidModes = ['adv_summaries', 'adv_exams', 'videos'];
+      if (paidModes.includes(mode) && !isPaidSubscriber()) {
+        return openPremiumModal(HUB_MODE_TITLES[mode] || 'ميزة Premium');
+      }
+      activeHubMode = mode;
+      activeHubSubSection = '';
+      const spec = getStudentSpec();
+      const overlay = document.getElementById('hubOverlay');
+      const titleEl = document.getElementById('hubTitle');
+      const subEl = document.getElementById('hubSubtitle');
+      const uploadBar = document.getElementById('hubUploadBar');
+      const grid = document.getElementById('hubGrid');
+      const list = document.getElementById('hubItemsList');
+      if (!overlay || !grid || !list) return;
+
+      let baseTitle = HUB_MODE_TITLES[mode] || 'المواد';
+      if (mode === 'archive') {
+        baseTitle = spec.level === '3AS' ? '📝 مواضيع الباك' : (spec.level === '4AM' ? '📝 مواضيع البيام' : '📝 سوجيات اختبارات الفائتة');
+      }
+      if (titleEl) titleEl.textContent = baseTitle;
+      if (subEl) subEl.textContent = `${spec.level} · ${spec.stream}`;
+      if (uploadBar) uploadBar.style.display = 'none';
+      list.innerHTML = '';
+
+      if (mode === 'terms') {
+        const boxes = [
+          { key: 'social', title: 'مادة الاجتماعيات', sub: 'مصطلحات التاريخ والجغرافيا' },
+          { key: 'bio', title: 'مادة العلوم', sub: 'مصطلحات علوم الطبيعة والحياة' },
+          { key: 'phys', title: 'مادة الفيزياء', sub: 'مصطلحات العلوم الفيزيائية' }
+        ];
+        grid.innerHTML = boxes.map(b => `<div class="hub-card" onclick="openHubSubSection('${b.key}', '${b.title}')"><div class="hub-card-icon">📘</div><div class="hub-card-title">${b.title}</div><div class="hub-card-coeff">${b.sub}</div></div>`).join('');
+      } else if (mode === 'figures') {
+        grid.innerHTML = `<div class="hub-card" style="grid-column:1/-1;" onclick="openHubSubSection('social_figures', 'شخصيات مادة الاجتماعيات')"><div class="hub-card-icon">🧑🏽‍🏫</div><div class="hub-card-title">شخصيات مادة الاجتماعيات</div><div class="hub-card-coeff">أضف ملفاتك وصور الشخصيات للقراءة</div></div>`;
+      } else {
+        grid.innerHTML = spec.subjects.map((s, idx) => `
+          <div class="hub-card" onclick="openHubSubSection('sub_${idx}', '${escapeHtmlText(s.name)}')">
+            <div class="hub-card-icon">📗</div>
+            <div class="hub-card-title">${escapeHtmlText(s.name)}</div>
+            <div class="hub-card-coeff">معامل ${s.coeff}</div>
+          </div>
+        `).join('');
+      }
+      overlay.classList.add('show');
+      scheduleEmojiRefresh(overlay);
+    }
+    function openHubSubSection(subKey, label) {
+      activeHubSubSection = subKey;
+      const spec = getStudentSpec();
+      const titleEl = document.getElementById('hubTitle');
+      const subEl = document.getElementById('hubSubtitle');
+      const uploadBar = document.getElementById('hubUploadBar');
+      const grid = document.getElementById('hubGrid');
+      if (titleEl) titleEl.textContent = label;
+      if (subEl) subEl.textContent = `${HUB_MODE_TITLES[activeHubMode] || ''} · ${spec.level} · ${spec.stream}`;
+      if (uploadBar) uploadBar.style.display = 'block';
+      if (grid) grid.innerHTML = `<button type="button" class="btn outline" style="grid-column:1/-1;" onclick="openSubjectHub('${activeHubMode}')">‹ رجوع إلى قائمة المواد</button>`;
+      renderHubSubItems();
+    }
+    function renderHubSubItems() {
+      const list = document.getElementById('hubItemsList');
+      if (!list) return;
+      const items = readHubItems(activeHubMode, activeHubSubSection);
+      if (!items.length) {
+        list.innerHTML = '<div class="card"><div class="li-sub" style="text-align:center;">لا توجد ملفات مضافة بعد. يمكنك إضافة ملف أو صورة أو نص من الأعلى.</div></div>';
+        return;
+      }
+      list.innerHTML = items.map((it, idx) => `
+        <div class="hub-file-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${escapeHtmlText(it.title || 'ملف')}</strong>
+            <button type="button" class="chat-act-btn del" onclick="deleteHubItem(${idx})">حذف</button>
+          </div>
+          ${it.note ? `<div class="li-sub" style="margin-top:4px;">${escapeHtmlText(it.note)}</div>` : ''}
+          ${it.dataUrl && it.mime && it.mime.startsWith('image/') ? `<img src="${it.dataUrl}" style="max-width:100%;border-radius:10px;margin-top:8px;" />` : ''}
+          ${it.dataUrl && (!it.mime || !it.mime.startsWith('image/')) ? `<a href="${it.dataUrl}" download="${escapeHtmlText(it.fileName || 'file')}" class="btn outline" style="display:block;text-align:center;margin-top:8px;text-decoration:none;">⬇ تحميل ${escapeHtmlText(it.fileName || 'الملف')}</a>` : ''}
+        </div>
+      `).join('');
+    }
+    async function saveHubAttachment() {
+      const title = (document.getElementById('hubItemTitle')?.value || '').trim();
+      const note = (document.getElementById('hubItemNote')?.value || '').trim();
+      const file = document.getElementById('hubFileInput')?.files?.[0];
+      if (!title && !file) return alert('أدخل عنواناً أو اختر ملفاً/صورة.');
+      let dataUrl = '', mime = '', fileName = '';
+      if (file) {
+        fileName = file.name;
+        mime = file.type;
+        dataUrl = await fileToDataUrl(file);
+      }
+      const items = readHubItems(activeHubMode, activeHubSubSection);
+      items.unshift({ title: title || fileName || 'ملف', note, fileName, mime, dataUrl, createdAt: new Date().toISOString() });
+      writeHubItems(activeHubMode, activeHubSubSection, items);
+      document.getElementById('hubItemTitle').value = '';
+      document.getElementById('hubItemNote').value = '';
+      document.getElementById('hubFileInput').value = '';
+      renderHubSubItems();
+    }
+    function deleteHubItem(idx) {
+      const items = readHubItems(activeHubMode, activeHubSubSection);
+      items.splice(idx, 1);
+      writeHubItems(activeHubMode, activeHubSubSection, items);
+      renderHubSubItems();
+    }
+    function closeHubOverlay() {
+      document.getElementById('hubOverlay')?.classList.remove('show');
+    }
+
+    // ===== 6) خطتي الدراسية تشمل كل المواد الأساسية والثانوية =====
+    generateStudyPlan = function() {
+      const out = document.getElementById('planOutput');
+      const spec = getStudentSpec();
+      const lbl = document.getElementById('planStreamLabel');
+      if (lbl) lbl.textContent = `${spec.level} · ${spec.stream}`;
+      if (!out) return;
+      const coreSet = new Set(spec.core || []);
+      out.innerHTML = spec.subjects.map((s) => {
+        const isCore = coreSet.has(s.name) || s.coeff >= 4;
+        return `<div class="plan-slot">
+          <div>
+            <strong>${escapeHtmlText(s.name)}</strong>
+            <div class="li-sub">معامل ${s.coeff} · ${isCore ? 'مادة أساسية' : 'مادة ثانوية'}</div>
+          </div>
+          <button type="button" class="mini-btn focus" onclick="openFocusScreen('${escapeHtmlText(s.name).replace(/'/g, "\'")}')">🎯 تركيز</button>
+        </div>`;
+      }).join('');
+    };
+
+    // ===== 7) ضمان عمل الكلاسمون و XP =====
+    const _origAwardXpAndMinutes = awardXpAndMinutes;
+    awardXpAndMinutes = async function(deltaXp = 10, deltaMinutes = 0) {
+      try {
+        await _origAwardXpAndMinutes(deltaXp, deltaMinutes);
+      } catch (_) {}
+      const { data: { user } } = await db.auth.getUser();
+      if (user) {
+        const { data: prof } = await db.from('profiles').select('xp').eq('id', user.id).maybeSingle();
+        const curXp = Number(prof?.xp ?? xp ?? 0);
+        const nextXp = curXp + (Number(deltaXp) || 0);
+        await db.from('profiles').update({ xp: nextXp }).eq('id', user.id);
+        xp = nextXp; window.xp = nextXp;
+        if (document.getElementById('xpPill')) document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
+        if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
+      }
+      if (document.getElementById('page-ranking')?.classList.contains('active')) {
+        loadRankingLeaderboard();
+      }
+    };
+
+    const _origLoadRankingLeaderboard = loadRankingLeaderboard;
+    loadRankingLeaderboard = async function() {
+      const box = document.getElementById('rankingListBox');
+      if (!box) return;
+      try {
+        await _origLoadRankingLeaderboard();
+        if (box.textContent && box.textContent.includes('لا توجد بيانات')) {
+          const scope = document.getElementById('lbScopeSelect')?.value || 'same_level_stream';
+          let q = db.from('profiles').select('id, full_name, level, stream, xp').order('xp', { ascending: false }).limit(30);
+          if (scope !== 'all') q = q.eq('level', currentUserLevel);
+          if (scope === 'same_level_stream') q = q.eq('stream', currentUserStream);
+          const { data } = await q;
+          if (data && data.length) {
+            box.innerHTML = data.map((r, i) => `<div class="list-item"><div><strong>${i + 1}. ${escapeHtmlText(r.full_name || 'تلميذ')}</strong><div class="li-sub">${escapeHtmlText(r.level || '')} · ${escapeHtmlText(r.stream || '')}</div></div><strong>XP ${r.xp || 0}</strong></div>`).join('');
+          }
+        }
+      } catch (_) {}
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncExamCountdownAndArchiveLabels();
+      tickExamCountdown();
+    });
+
   </script>
 </body>
 </html>
