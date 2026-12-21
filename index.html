@@ -590,7 +590,7 @@
         <div><div class="brand-title">DZ Academy 🇩🇿</div><div class="brand-sub">منصة التفوق الجزائرية</div></div>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" title="دردشة الشعبة" onclick="openStreamChat()">💬</button>
+        <button class="icon-btn" id="topChatBtn" title="دردشة الشعبة (Premium)" onclick="openStreamChat()">💬<span id="chatLockMini" style="position:absolute;bottom:-2px;right:-2px;font-size:10px;">🔒</span></button>
         <button class="icon-btn" title="الوضع الليلي" onclick="toggleTheme()">🌙</button>
         <button class="icon-btn" title="الإشعارات" onclick="loadUserNotifications(true); openPage('notifications');">🔔<span class="badge">0</span></button>
       </div>
@@ -1631,6 +1631,24 @@
 
     // ===== دردشة الشعبة الجماعية (تلاميذ نفس الشعبة + سمات + صور + فوكال + تحكم الولي) =====
     let streamChatChannel = null, mediaRecorder = null, audioChunks = [], isRecordingVoice = false;
+
+    function isPaidSubscriber() {
+      const prof = window.currentProfile || {};
+      const untilMs = prof.premium_until ? Date.parse(prof.premium_until) : NaN;
+      const activeUntil = Number.isFinite(untilMs) ? untilMs > Date.now() : true;
+      return Boolean((window.isPremium || isPremium || prof.is_premium) && activeUntil);
+    }
+    function syncChatPremiumGateUI() {
+      const paid = isPaidSubscriber();
+      const lockMini = document.getElementById('chatLockMini');
+      if (lockMini) lockMini.textContent = paid ? '' : '🔒';
+      const topBtn = document.getElementById('topChatBtn');
+      if (topBtn) topBtn.title = paid ? 'دردشة الشعبة' : 'دردشة الشعبة (للمشتركين المدفوعين فقط)';
+      if (!paid && document.getElementById('streamChatOverlay')?.classList.contains('show')) {
+        closeStreamChat();
+      }
+    }
+
     function getStreamRoomKey() {
       const spec = getStudentSpec();
       return `room_${encodeURIComponent(spec.level)}_${encodeURIComponent(spec.stream)}`;
@@ -1719,7 +1737,7 @@
       localStorage.setItem(getLocalChatKey(), JSON.stringify(arr.slice(-100)));
     }
     async function openStreamChat() {
-      if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
+      if (!isPaidSubscriber()) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك (للمشتركين المدفوعين فقط)');
       const ctrl = getParentChatControls();
       if (ctrl.locked && !isInsideAutoWindow(ctrl)) {
         const entered = prompt('🔒 الدردشة مقفلة من طرف ولي الأمر. أدخل كود PIN للدخول:');
@@ -2108,13 +2126,22 @@
           if (p.userId && myId && String(p.userId) === String(myId)) return;
           showRemoteTypingIndicator(p.name || 'تلميذ');
         })
+        .on('broadcast', { event: 'new_msg' }, async (payload) => {
+          const p = payload?.payload || {};
+          const myId = window.currentUser?.id;
+          if (p.sender_id && myId && String(p.sender_id) === String(myId)) return;
+          if (p.id || p.content || p.media_url) {
+            appendOptimisticMessage(p, myId);
+          }
+          await loadStreamMessages();
+        })
         .subscribe();
 
       streamChatPollTimer = setInterval(() => {
         if (document.getElementById('streamChatOverlay')?.classList.contains('show')) {
           loadStreamMessages();
         }
-      }, 4000);
+      }, 1500);
     }
 
 
@@ -2149,8 +2176,28 @@
       } catch (_) {}
     }
 
+
+    function appendOptimisticMessage(msg, myId) {
+      const inner = document.getElementById('streamChatMessagesInner');
+      if (!inner) return;
+      if (inner.querySelector('.li-sub')) inner.innerHTML = '';
+      inner.insertAdjacentHTML('beforeend', renderChatBubble(msg, myId));
+      const feed = document.getElementById('streamChatFeed');
+      if (feed) {
+        feed.scrollTop = feed.scrollHeight;
+        feed.dataset.hasScrolledOnce = '1';
+      }
+      scheduleEmojiRefresh(inner);
+    }
+    function broadcastChatEvent(event, payload) {
+      if (!streamChatChannel) return;
+      try {
+        streamChatChannel.send({ type: 'broadcast', event, payload });
+      } catch (_) {}
+    }
+
     async function sendStreamTextMessage() {
-      if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
+      if (!isPaidSubscriber()) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك (للمشتركين المدفوعين فقط)');
       const inp = document.getElementById('streamChatInput'), text = (inp?.value || '').trim(); if (!text) return;
       const { data: { user } } = await db.auth.getUser();
       const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
@@ -2165,13 +2212,18 @@
         created_at: new Date().toISOString(),
         ...replyMeta
       };
-      const { error } = await db.from('stream_messages').insert(payload);
+      const tempId = 'tmp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const optimisticMsg = { ...payload, id: tempId, _optimistic: true };
+      appendOptimisticMessage(optimisticMsg, user?.id);
+      inp.value = '';
+      cancelChatReply();
+      const { data: inserted, error } = await db.from('stream_messages').insert(payload).select('*').maybeSingle();
       if (error) {
         writeLocalMessage({ ...payload, id: 'loc_' + Date.now(), _local: true });
         showChatErrorBanner('تم حفظ الرسالة محلياً وسيعاد إرسالها تلقائياً.');
+      } else {
+        broadcastChatEvent('new_msg', inserted || payload);
       }
-      inp.value = '';
-      cancelChatReply();
       await loadStreamMessages();
     }
 
@@ -2180,7 +2232,7 @@
     }
 
     async function sendChatImage(event) {
-      if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
+      if (!isPaidSubscriber()) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك (للمشتركين المدفوعين فقط)');
       const file = event?.target?.files?.[0]; if (!file) return;
       const { data: { user } } = await db.auth.getUser();
       const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
@@ -2233,7 +2285,7 @@
     }
 
     async function toggleVoiceRecording() {
-      if (!Boolean(window.isPremium || isPremium)) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك');
+      if (!isPaidSubscriber()) return openPremiumModal('الدردشة مع تلاميذ نفس شعبتك (للمشتركين المدفوعين فقط)');
       const btn = document.getElementById('chatVoiceBtn');
       const draftBar = document.getElementById('igDraftVoiceBar');
       if (!isRecordingVoice) {
@@ -2309,13 +2361,20 @@
       const { data: { user } } = await db.auth.getUser();
       const visible = localStorage.getItem(`dz_chat_visible_${user?.id || 'guest'}`) !== 'false';
       const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
-      let mediaUrl = draftAudioUrl, usedLocal = true;
+      let mediaUrl = draftAudioUrl, uploadedRemote = false;
       if (user && draftAudioBlob) {
-        const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.webm`;
-        const up = await db.storage.from('chat-media').upload(path, draftAudioBlob, { upsert: true });
-        if (!up.error) {
+        const ext = (draftAudioBlob.type || '').includes('mp4') ? 'm4a' : 'webm';
+        const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.${ext}`;
+        let up = await db.storage.from('chat-media').upload(path, draftAudioBlob, { contentType: draftAudioBlob.type || 'audio/webm', upsert: true });
+        if (up.error) {
+          up = await db.storage.from('payment-proofs').upload('voice/' + path, draftAudioBlob, { contentType: draftAudioBlob.type || 'audio/webm', upsert: true });
+          if (!up.error) {
+            mediaUrl = db.storage.from('payment-proofs').getPublicUrl('voice/' + path)?.data?.publicUrl || draftAudioUrl;
+            uploadedRemote = true;
+          }
+        } else {
           mediaUrl = db.storage.from('chat-media').getPublicUrl(path)?.data?.publicUrl || draftAudioUrl;
-          usedLocal = false;
+          uploadedRemote = true;
         }
       }
       const replyMeta = activeReplyTarget ? { reply_to_id: activeReplyTarget.id, reply_to_sender: activeReplyTarget.sender, reply_to_text: activeReplyTarget.text } : {};
@@ -2329,10 +2388,21 @@
         created_at: new Date().toISOString(),
         ...replyMeta
       };
-      const { error } = await db.from('stream_messages').insert(payload);
-      if (error || usedLocal) writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
+      const tempAudId = 'tmp_aud_' + Date.now();
+      appendOptimisticMessage({ ...payload, id: tempAudId, _optimistic: true }, user?.id);
       discardVoiceDraft();
       cancelChatReply();
+      const { data: insertedAud, error } = await db.from('stream_messages').insert(payload).select('*').maybeSingle();
+      if (error) {
+        // Fallback: send via broadcast if DB column/bucket blocks media_url, and keep local copy
+        writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
+        broadcastChatEvent('new_msg', payload);
+      } else {
+        broadcastChatEvent('new_msg', insertedAud || payload);
+        if (!uploadedRemote && !String(mediaUrl || '').startsWith('http')) {
+          writeLocalMessage({ ...(insertedAud || payload), _local: true });
+        }
+      }
       await loadStreamMessages();
     }
 
@@ -2478,7 +2548,7 @@
       document.getElementById('accountPill').textContent = isPremium ? '👑 مشترك Premium' : '🆓 حساب مجاني';
       if (document.getElementById('profilePlan')) document.getElementById('profilePlan').textContent = isPremium ? `Premium (${premiumDaysLeft} يوم)` : 'مجاني';
       if (document.getElementById('planPremiumBadge')) document.getElementById('planPremiumBadge').style.display = isPremium ? 'none' : 'inline-block';
-      document.querySelectorAll('.locked-item').forEach(el => { el.classList.toggle('unlocked', isPremium); const b = el.querySelector('.lock-badge'); if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium'; });
+      document.querySelectorAll('.locked-item').forEach(el => { el.classList.toggle('unlocked', isPremium); const b = el.querySelector('.lock-badge'); if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium'; }); syncChatPremiumGateUI();
       populateAccountSettingsForm(); generateStudyPlan(); initFC(); startStudentQuiz(); loadRankingLeaderboard(); scheduleEmojiRefresh(document.body);
     }
 
