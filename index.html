@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -795,7 +795,6 @@
         <option value="all">كل التلاميذ</option>
       </select>
       <div class="card" id="rankingListBox">
-        <button type="button" class="mini-btn" onclick="awardXpAndMinutes(15, 5)">تجربة +15 XP</button>
         <div class="li-sub">جاري تحميل الترتيب...</div>
       </div>
     </main>
@@ -1774,7 +1773,7 @@
       const bank = ADMIN_REFERENCE_BANK[activeRefType] || {};
       bodyEl.innerHTML = secs.map(sec => {
         const items = (bank[sec.id] || []).filter(it => !q || String(it.title || '').toLowerCase().includes(q));
-        return `<div class="ref-box-card"><div class="ref-box-head"><strong>${sec.label}</strong><span>${items.length}</span></div>${items.length ? items.map(it => `<div class="ref-item-card"><div class="ref-item-title">${it.title}</div><div class="ref-item-desc">${it.desc}</div></div>`).join('') : '<div class="ref-box-empty"></div>'}</div>`;
+        return `<div class="ref-box-card"><div class="ref-box-head"><strong>${escapeHtmlText(sec.label)}</strong><span>${items.length}</span></div>${items.length ? items.map(it => `<div class="ref-item-card"><div class="ref-item-title">${escapeHtmlText(it.title)}</div><div class="ref-item-desc">${escapeHtmlText(it.desc)}</div></div>`).join('') : '<div class="ref-box-empty"></div>'}</div>`;
       }).join('');
     }
     function openReferenceModal(type) {
@@ -2426,7 +2425,7 @@
         if (document.getElementById('streamChatOverlay')?.classList.contains('show')) {
           loadStreamMessages();
         }
-      }, 1500);
+      }, 12000);
     }
 
 
@@ -2747,9 +2746,9 @@
     function sendAiMsg() {
       const inp = document.getElementById('aiInput'), q = inp.value.trim(); if (!q) return;
       if (!isPremium && aiLeft <= 0) return openPremiumModal();
-      const box = document.getElementById('chatBox'); box.innerHTML += `<div class="msg user">${q}</div>`; inp.value = '';
+      const box = document.getElementById('chatBox'); box.innerHTML += `<div class="msg user">${escapeHtmlText(q)}</div>`; inp.value = '';
       if (!isPremium) { aiLeft--; document.getElementById('aiLimitTxt').textContent = `متبقي ${aiLeft}/3 أسئلة اليوم`; }
-      setTimeout(() => { box.innerHTML += `<div class="msg ai">إجابة حول "${q}".</div>`; box.scrollTop = box.scrollHeight; scheduleEmojiRefresh(box); }, 300);
+      setTimeout(() => { box.innerHTML += `<div class="msg ai">إجابة حول "${escapeHtmlText(q)}".</div>`; box.scrollTop = box.scrollHeight; scheduleEmojiRefresh(box); }, 300);
     }
 
     async function loadRankingLeaderboard() {
@@ -3013,8 +3012,8 @@
         }
       }
       if (!mediaUrl) {
-        // Fallback to dataUrl only if storage bucket is unavailable, still trying DB insert
-        mediaUrl = draftAudioUrl;
+        showChatErrorBanner('تعذر رفع الفوكال إلى التخزين السحابي، تأكد من إعدادات Storage.');
+        return;
       }
       const replyMeta = activeReplyTarget ? { reply_to_id: activeReplyTarget.id, reply_to_sender: activeReplyTarget.sender, reply_to_text: activeReplyTarget.text } : {};
       const payload = {
@@ -3230,22 +3229,12 @@
       }).join('');
     };
 
-    // ===== 7) ضمان عمل الكلاسمون و XP =====
+    // ===== 7) ضمان عمل الكلاسمون و XP (مصدر واحد عبر RPC بدون مضاعفة) =====
     const _origAwardXpAndMinutes = awardXpAndMinutes;
     awardXpAndMinutes = async function(deltaXp = 10, deltaMinutes = 0) {
       try {
         await _origAwardXpAndMinutes(deltaXp, deltaMinutes);
       } catch (_) {}
-      const { data: { user } } = await db.auth.getUser();
-      if (user) {
-        const { data: prof } = await db.from('profiles').select('xp').eq('id', user.id).maybeSingle();
-        const curXp = Number(prof?.xp ?? xp ?? 0);
-        const nextXp = curXp + (Number(deltaXp) || 0);
-        await db.from('profiles').update({ xp: nextXp }).eq('id', user.id);
-        xp = nextXp; window.xp = nextXp;
-        if (document.getElementById('xpPill')) document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
-        if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
-      }
       if (document.getElementById('page-ranking')?.classList.contains('active')) {
         loadRankingLeaderboard();
       }
