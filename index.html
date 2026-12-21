@@ -2632,11 +2632,34 @@ async function awardQuizAnswerXp() {
         return `<div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>${req.full_name || 'تلميذ'}</strong><span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:${req.status==='approved'?'#dcfce7':req.status==='rejected'?'#fee2e2':'#fef3c7'};color:${req.status==='approved'?'#15803d':req.status==='rejected'?'#b91c1c':'#92400e'};">${req.status}</span></div><div style="font-size:13px; color:#475569;">📞 ${req.phone_or_email || '-'}</div><div style="font-size:13px; color:#0f172a;">🧾 المرجع: <strong>${req.reference_number || '-'}</strong></div>${proofHtml}${req.status === 'pending' ? `<div style="display:flex; gap:8px; margin-top:8px;"><button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✓ قبول</button><button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✕ رفض</button></div>` : ''}</div>`;
       }).join('');
     }
-    async function handlePayment(requestId, userId, newStatus) {
-      await db.from('payment_requests').update({ status: newStatus }).eq('id', requestId);
-      if (newStatus === 'approved' && userId) await db.from('profiles').update({ is_premium: true }).eq('id', userId);
-      openAdminPanel();
+   async function handlePayment(requestId, userId, newStatus) {
+  const { data, error } = await db
+    .from('payment_requests')
+    .update({ status: newStatus })
+    .eq('id', requestId)
+    .select();
+
+  if (error) {
+    alert('تعذّر تحديث الطلب: ' + error.message);
+    return;
+  }
+  if (!data || !data.length) {
+    alert('لم يتم تحديث أي سطر (تحقق من RLS أو رقم الطلب).');
+    return;
+  }
+
+  if (newStatus === 'approved' && userId) {
+    const { error: profErr } = await db
+      .from('profiles')
+      .update({ is_premium: true })
+      .eq('id', userId);
+    if (profErr) {
+      alert('تم تحديث الطلب لكن تعذّر تفعيل Premium: ' + profErr.message);
     }
+  }
+
+  openAdminPanel();
+}
   </script>
 </body>
 </html>
