@@ -1389,13 +1389,17 @@
       <button type="button" class="modal-close-btn" onclick="closeHubOverlay()">إغلاق ✕</button>
     </div>
     <div id="hubUploadBar" class="card" style="display:none;margin-bottom:12px;">
-      <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;">➕ إضافة ملف أو صورة أو نص للقراءة</div>
+      <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;">➕ إضافة ملف أو صورة أو فيديو أو نص للقراءة (للمسؤول فقط)</div>
       <input type="text" id="hubItemTitle" class="chat-input" placeholder="عنوان الملف أو الشخصية أو المصطلح..." style="width:100%;margin-bottom:6px;" />
       <textarea id="hubItemNote" class="chat-input" rows="2" placeholder="ملاحظة أو شرح مختصر (اختياري)..." style="width:100%;margin-bottom:6px;"></textarea>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <input type="file" id="hubFileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,image/*" style="flex:1;font-size:11px;" />
-        <button type="button" class="btn" style="width:auto;padding:8px 14px;" onclick="saveHubAttachment()">حفظ</button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <label for="hubFileInput" class="btn outline" style="width:auto;padding:8px 12px;cursor:pointer;font-size:12px;margin:0;display:inline-flex;align-items:center;gap:6px;">
+          📎 اختيار ملف / صورة / فيديو
+        </label>
+        <input type="file" id="hubFileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.zip,image/*,video/*" style="display:none;" onchange="updateHubFileNameLabel()" />
+        <button type="button" class="btn" style="width:auto;padding:8px 16px;" onclick="saveHubAttachment()">حفظ</button>
       </div>
+      <div id="hubSelectedFileName" class="li-sub" style="margin-top:6px;">لم يتم اختيار أي ملف بعد.</div>
     </div>
     <div id="hubGrid" class="hub-grid"></div>
     <div id="hubItemsList" style="margin-top:10px;"></div>
@@ -3119,7 +3123,16 @@
       overlay.classList.add('show');
       scheduleEmojiRefresh(overlay);
     }
-    function openHubSubSection(subKey, label) {
+    function isAdminUser() {
+      const em = (window.currentUser?.email || window.currentProfile?.email || '').toLowerCase().trim();
+      return Boolean(em && typeof ADMIN_EMAIL !== 'undefined' && em === ADMIN_EMAIL.toLowerCase());
+    }
+    function updateHubFileNameLabel() {
+      const f = document.getElementById('hubFileInput')?.files?.[0];
+      const lbl = document.getElementById('hubSelectedFileName');
+      if (lbl) lbl.textContent = f ? `تم اختيار: ${f.name}` : 'لم يتم اختيار أي ملف بعد.';
+    }
+    async function openHubSubSection(subKey, label) {
       activeHubSubSection = subKey;
       const spec = getStudentSpec();
       const titleEl = document.getElementById('hubTitle');
@@ -3128,35 +3141,50 @@
       const grid = document.getElementById('hubGrid');
       if (titleEl) titleEl.textContent = label;
       if (subEl) subEl.textContent = `${HUB_MODE_TITLES[activeHubMode] || ''} · ${spec.level} · ${spec.stream}`;
-      if (uploadBar) uploadBar.style.display = 'block';
       if (grid) grid.innerHTML = `<button type="button" class="btn outline" style="grid-column:1/-1;" onclick="openSubjectHub('${activeHubMode}')">‹ رجوع إلى قائمة المواد</button>`;
-      renderHubSubItems();
+      let admin = isAdminUser();
+      if (!admin) {
+        try {
+          const { data: { user } } = await db.auth.getUser();
+          if (user?.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+            window.currentUser = Object.assign({}, window.currentUser || {}, user);
+            admin = true;
+          }
+        } catch (_) {}
+      }
+      if (uploadBar) uploadBar.style.display = admin ? 'block' : 'none';
+      renderHubSubItems(admin);
     }
-    function renderHubSubItems() {
+    function renderHubSubItems(adminOverride) {
       const list = document.getElementById('hubItemsList');
       if (!list) return;
+      const admin = typeof adminOverride === 'boolean' ? adminOverride : isAdminUser();
       const items = readHubItems(activeHubMode, activeHubSubSection);
       if (!items.length) {
-        list.innerHTML = '<div class="card"><div class="li-sub" style="text-align:center;">لا توجد ملفات مضافة بعد. يمكنك إضافة ملف أو صورة أو نص من الأعلى.</div></div>';
+        list.innerHTML = admin
+          ? '<div class="card"><div class="li-sub" style="text-align:center;">لا توجد ملفات مضافة بعد. يمكنك إضافة ملف أو صورة أو فيديو أو نص من الأعلى.</div></div>'
+          : '<div class="card"><div class="li-sub" style="text-align:center;">لا يوجد محتوى حالياً — سوف يتم إضافة المحتوى الذي تبحث عنه قريباً.</div></div>';
         return;
       }
       list.innerHTML = items.map((it, idx) => `
         <div class="hub-file-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <strong>${escapeHtmlText(it.title || 'ملف')}</strong>
-            <button type="button" class="chat-act-btn del" onclick="deleteHubItem(${idx})">حذف</button>
+            ${admin ? `<button type="button" class="chat-act-btn del" onclick="deleteHubItem(${idx})">حذف</button>` : ''}
           </div>
           ${it.note ? `<div class="li-sub" style="margin-top:4px;">${escapeHtmlText(it.note)}</div>` : ''}
           ${it.dataUrl && it.mime && it.mime.startsWith('image/') ? `<img src="${it.dataUrl}" style="max-width:100%;border-radius:10px;margin-top:8px;" />` : ''}
-          ${it.dataUrl && (!it.mime || !it.mime.startsWith('image/')) ? `<a href="${it.dataUrl}" download="${escapeHtmlText(it.fileName || 'file')}" class="btn outline" style="display:block;text-align:center;margin-top:8px;text-decoration:none;">⬇ تحميل ${escapeHtmlText(it.fileName || 'الملف')}</a>` : ''}
+          ${it.dataUrl && it.mime && it.mime.startsWith('video/') ? `<video controls src="${it.dataUrl}" style="max-width:100%;border-radius:10px;margin-top:8px;"></video>` : ''}
+          ${it.dataUrl && (!it.mime || (!it.mime.startsWith('image/') && !it.mime.startsWith('video/'))) ? `<a href="${it.dataUrl}" download="${escapeHtmlText(it.fileName || 'file')}" class="btn outline" style="display:block;text-align:center;margin-top:8px;text-decoration:none;">⬇ تحميل ${escapeHtmlText(it.fileName || 'الملف')}</a>` : ''}
         </div>
       `).join('');
     }
     async function saveHubAttachment() {
+      if (!isAdminUser()) return alert('هذه الميزة مخصصة للمسؤول فقط.');
       const title = (document.getElementById('hubItemTitle')?.value || '').trim();
       const note = (document.getElementById('hubItemNote')?.value || '').trim();
       const file = document.getElementById('hubFileInput')?.files?.[0];
-      if (!title && !file) return alert('أدخل عنواناً أو اختر ملفاً/صورة.');
+      if (!title && !file) return alert('أدخل عنواناً أو اختر ملفاً/صورة/فيديو.');
       let dataUrl = '', mime = '', fileName = '';
       if (file) {
         fileName = file.name;
@@ -3169,7 +3197,8 @@
       document.getElementById('hubItemTitle').value = '';
       document.getElementById('hubItemNote').value = '';
       document.getElementById('hubFileInput').value = '';
-      renderHubSubItems();
+      updateHubFileNameLabel();
+      renderHubSubItems(true);
     }
     function deleteHubItem(idx) {
       const items = readHubItems(activeHubMode, activeHubSubSection);
