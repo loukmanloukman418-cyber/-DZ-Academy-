@@ -22,7 +22,7 @@
     }
     *, *::before, *::after {
       box-sizing: border-box; margin: 0; padding: 0;
-      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent;
+      font-family: 'Cairo', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; -webkit-tap-highlight-color: transparent;
     }
     body { background: #cbd5e1; color: var(--text); display: flex; justify-content: center; min-height: 100vh; overflow-x: hidden; }
     .app-shell { width: 100%; max-width: 430px; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 125px; box-shadow: 0 0 30px rgba(0,0,0,0.15); overflow-x: hidden; }
@@ -147,7 +147,6 @@
     .ref-item-desc { font-size:11.5px; color:var(--text); line-height:1.55; margin-top:3px; }
     .ref-box-empty { min-height: 44px; border: 1px dashed var(--border); border-radius: 10px; background: var(--card); }
     .parent-monitor-card { margin-top:10px; padding:12px; border-radius:12px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; text-align:right; }
-    .pay-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; font-size: 12.5px; margin: 12px 0; line-height: 1.6; }
     .focus-screen { position: fixed; inset: 0; z-index: 120000; background: #0f172a; color: #f8fafc; display: none; flex-direction: column; justify-content: space-between; padding: 24px 20px; }
     .focus-screen.show { display: flex; }
     .focus-ring-timer { font-size: 54px; font-weight: 900; direction: ltr; color: #fbbf24; text-align: center; }
@@ -165,182 +164,31 @@
     .exam-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); margin-bottom: 8px; cursor: pointer; }
     .adhan-banner { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 406px; z-index: 125000; background: #064e3b; color: #ecfdf5; border: 1px solid #34d399; border-radius: 16px; padding: 12px 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); display: none; align-items: center; justify-content: space-between; gap: 10px; }
     .adhan-banner.show { display: flex; }
-  
-    .ico, .tile-icon, .badge-tile > div:first-child, .hero-avatar, .brand-logo {
-      font-family: 'Apple Color Emoji', 'SF Pro Display', 'Cairo', sans-serif;
-      font-variant-emoji: emoji;
-    }
 
-
-    /* ===== شاشة الاشتراك المستقلة (نفس الستيل الداكن الفاخر) ===== */
     .premium-full-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 130000;
+      position: fixed; inset: 0; z-index: 130000;
       background: radial-gradient(circle at top center, #1f1b13 0%, #0d0f14 48%, #090b0f 100%);
-      color: #f8fafc;
-      display: none;
-      overflow-y: auto;
-      padding: 18px 16px 32px;
-      direction: rtl;
+      color: #f8fafc; display: none; overflow-y: auto; padding: 18px 16px 32px; direction: rtl;
     }
     .premium-full-overlay.show { display: block; }
-    .prem-wrap {
-      max-width: 410px;
-      margin: 0 auto;
-    }
-    .prem-crown {
-      font-size: 46px;
-      text-align: center;
-      margin: 6px 0 8px;
-      filter: drop-shadow(0 6px 18px rgba(245,158,11,0.45));
-    }
-    .prem-title {
-      font-size: 23px;
-      font-weight: 900;
-      text-align: center;
-      line-height: 1.35;
-      background: linear-gradient(90deg, #fcd34d, #f59e0b, #fbbf24);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
-    }
-    .prem-sub {
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-bottom: 18px;
-      line-height: 1.6;
-    }
-    .prem-card {
-      background: rgba(255,255,255,0.045);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 16px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      backdrop-filter: blur(8px);
-    }
-    .prem-card-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .prem-ico-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(245,158,11,0.16);
-      border: 1px solid rgba(245,158,11,0.35);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
+    .prem-wrap { max-width: 410px; margin: 0 auto; }
+    .prem-crown { font-size: 46px; text-align: center; margin: 6px 0 8px; filter: drop-shadow(0 6px 18px rgba(245,158,11,0.45)); }
+    .prem-title { font-size: 23px; font-weight: 900; text-align: center; line-height: 1.35; background: linear-gradient(90deg, #fcd34d, #f59e0b, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
+    .prem-sub { text-align: center; font-size: 13px; font-weight: 700; color: #cbd5e1; margin-bottom: 18px; line-height: 1.6; }
+    .prem-card { background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 13px 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; backdrop-filter: blur(8px); }
+    .prem-card-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .prem-ico-box { width: 40px; height: 40px; border-radius: 12px; background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.35); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
     .prem-card-title { font-size: 14px; font-weight: 800; color: #f8fafc; }
     .prem-card-desc { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
-    .prem-check {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(245,158,11,0.2);
-      color: #fbbf24;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-    .prem-sec-label {
-      font-size: 13px;
-      font-weight: 800;
-      color: #e2e8f0;
-      margin: 18px 2px 10px;
-    }
-    .prem-pay-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 16px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .prem-pay-val {
-      direction: ltr;
-      text-align: right;
-      font-size: 14px;
-      font-weight: 800;
-      color: #fbbf24;
-      margin-top: 3px;
-      word-break: break-all;
-    }
-    .prem-copy-btn {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.22);
-      color: #f8fafc;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .prem-upload-box {
-      display: block;
-      border: 1.5px dashed rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.035);
-      border-radius: 16px;
-      padding: 16px 14px;
-      text-align: center;
-      cursor: pointer;
-      margin: 12px 0;
-    }
-    .prem-input {
-      width: 100%;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.18);
-      color: #f8fafc;
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 13px;
-      margin-bottom: 10px;
-      outline: none;
-    }
-    .prem-submit-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 15px;
-      font-weight: 900;
-      color: #111827;
-      background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b);
-      box-shadow: 0 8px 22px rgba(245,158,11,0.32);
-      cursor: pointer;
-      margin-top: 6px;
-    }
-    .prem-back-btn {
-      width: 100%;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: transparent;
-      color: #e2e8f0;
-      border-radius: 14px;
-      padding: 11px;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
+    .prem-check { width: 24px; height: 24px; border-radius: 50%; background: rgba(245,158,11,0.2); color: #fbbf24; display: grid; place-items: center; font-size: 13px; font-weight: 900; flex-shrink: 0; }
+    .prem-sec-label { font-size: 13px; font-weight: 800; color: #e2e8f0; margin: 18px 2px 10px; }
+    .prem-pay-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 13px 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .prem-pay-val { direction: ltr; text-align: right; font-size: 14px; font-weight: 800; color: #fbbf24; margin-top: 3px; word-break: break-all; }
+    .prem-copy-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); color: #f8fafc; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .prem-upload-box { display: block; border: 1.5px dashed rgba(255,255,255,0.28); background: rgba(255,255,255,0.035); border-radius: 16px; padding: 16px 14px; text-align: center; cursor: pointer; margin: 12px 0; }
+    .prem-input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); color: #f8fafc; border-radius: 12px; padding: 11px 12px; font-size: 13px; margin-bottom: 10px; outline: none; }
+    .prem-submit-btn { width: 100%; border: none; border-radius: 14px; padding: 13px; font-size: 15px; font-weight: 900; color: #111827; background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b); box-shadow: 0 8px 22px rgba(245,158,11,0.32); cursor: pointer; margin-top: 6px; }
+    .prem-back-btn { width: 100%; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #e2e8f0; border-radius: 14px; padding: 11px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 10px; }
   </style>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0284c7">
@@ -352,6 +200,11 @@
       margin: 0 0.08em;
       display: inline-block;
       pointer-events: none;
+    }
+    .nav-btn .ico img.dz-emoji {
+      width: 1.25em;
+      height: 1.25em;
+      margin: 0;
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
@@ -531,11 +384,11 @@
     <!-- RANKING -->
     <main id="page-ranking" class="page">
       <div class="sec-title" style="margin-top:0;">🏆 الكلاسمون (ترتيب التلاميذ) <button type="button" class="mini-btn" onclick="loadRankingLeaderboard()">تحديث</button></div>
-     <select id="lbScopeSelect" onchange="loadRankingLeaderboard()" style="margin-bottom:8px;">
-  <option value="same_level_stream">نفس السنة والشعبة</option>
-  <option value="same_level">نفس السنة الدراسية</option>
-  <option value="all">كل التلاميذ</option>
-</select>
+      <select id="lbScopeSelect" onchange="loadRankingLeaderboard()" style="margin-bottom:8px;">
+        <option value="same_level_stream">نفس السنة والشعبة</option>
+        <option value="same_level">نفس السنة الدراسية</option>
+        <option value="all">كل التلاميذ</option>
+      </select>
       <div class="card" id="rankingListBox">
         <button type="button" class="mini-btn" onclick="awardXpAndMinutes(15, 5)">تجربة +15 XP</button>
         <div class="li-sub">جاري تحميل الترتيب...</div>
@@ -659,11 +512,8 @@
         <div id="premiumMsg" style="margin-top:8px;font-size:13px;font-weight:bold;text-align:center;"></div>
       </div>
 
-      <!-- متابعة ولي الأمر (منفصلة حسب الدور: student / parent) -->
       <div id="parentTrackingCard" style="margin-top:15px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--card);">
         <h4 id="parentSectionTitle">👨‍👩‍👧 متابعة ولي الأمر</h4>
-
-        <!-- واجهة التلميذ -->
         <div id="studentParentCodeSection">
           <div id="myParentCodeBox" style="font-size:12.5px;color:var(--muted);margin:8px 0;">
             كود التلميذ للولي الخاص بك: <strong id="myParentCodeText" style="color:var(--primary);letter-spacing:0.5px;">DZA00000</strong>
@@ -673,8 +523,6 @@
           </button>
           <div id="studentCodeCopyMsg" style="margin-top:6px;font-size:12px;font-weight:700;color:#0284c7;text-align:center;"></div>
         </div>
-
-        <!-- واجهة ولي الأمر -->
         <div id="parentMonitorSection" style="display:none;">
           <div style="font-size:12.5px;color:var(--muted);margin:8px 0;">
             كود إبنك التلميذ: <span style="font-size:11px;">(الصق الكود لمراقبة التزامه وتقدمه)</span>
@@ -810,7 +658,7 @@
     </div>
   </div>
 
-  <!-- Reference Modal (المصطلحات / الشخصيات — جاهزة من المسؤول) -->
+  <!-- Reference Modal -->
   <div class="modal-overlay" id="refModal" onclick="if(event.target===this) closeReferenceModal()">
     <div class="modal-box" style="max-height:82vh;overflow-y:auto;">
       <div class="modal-header-row">
@@ -833,7 +681,7 @@
     </div>
   </div>
 
-  <!-- شاشة جلسة التركيز الكاملة -->
+  <!-- Focus Screen -->
   <div class="focus-screen" id="focusScreen">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <div style="font-size:14px;font-weight:800;color:#fbbf24;">🎯 جلسة تركيز كاملة</div>
@@ -850,7 +698,7 @@
     </div>
   </div>
 
-  <!-- شاشة الاشتراك المستقلة DZ Academy Premium -->
+  <!-- Premium Modal -->
   <div class="premium-full-overlay" id="premiumModal">
     <div class="prem-wrap">
       <div class="prem-crown">👑</div>
@@ -858,79 +706,15 @@
       <div class="prem-sub">
         بسعر <strong>500 دج / (50 ألف)</strong> للشهر | <strong>DZ Academy</strong> تقبل الدفع بـ <strong>$</strong> المبلغ <strong>3$</strong>
       </div>
-
-      <div class="prem-card">
-        <div class="prem-card-right">
-          <div class="prem-ico-box">📚</div>
-          <div>
-            <div class="prem-card-title">جميع الملخصات المتقدمة</div>
-            <div class="prem-card-desc">محتوى حصري وشامل لجميع المواد</div>
-          </div>
-        </div>
-        <div class="prem-check">✓</div>
-      </div>
-
-      <div class="prem-card">
-        <div class="prem-card-right">
-          <div class="prem-ico-box">📝</div>
-          <div>
-            <div class="prem-card-title">الأسئلة المتكررة لكل المواد</div>
-            <div class="prem-card-desc">أسئلة محلولة ونماذج امتحانات نموذجية</div>
-          </div>
-        </div>
-        <div class="prem-check">✓</div>
-      </div>
-
-      <div class="prem-card">
-        <div class="prem-card-right">
-          <div class="prem-ico-box">🎬</div>
-          <div>
-            <div class="prem-card-title">الفيديوهات التعليمية</div>
-            <div class="prem-card-desc">شرح مصوّر تفصيلي بالفيديو للدروس</div>
-          </div>
-        </div>
-        <div class="prem-check">✓</div>
-      </div>
-
-      <div class="prem-card">
-        <div class="prem-card-right">
-          <div class="prem-ico-box">🤖</div>
-          <div>
-            <div class="prem-card-title">المساعد الذكي AI</div>
-            <div class="prem-card-desc">إجابات فورية ذكية لأسئلتك على مدار الساعة</div>
-          </div>
-        </div>
-        <div class="prem-check">✓</div>
-      </div>
-
-      <div class="prem-card">
-        <div class="prem-card-right">
-          <div class="prem-ico-box">📅</div>
-          <div>
-            <div class="prem-card-title">خطة دراسة وتنظيم وقتك مدعم بمساعد AI</div>
-            <div class="prem-card-desc">جدول يومي مخصص لمستواك وشعبتك</div>
-          </div>
-        </div>
-        <div class="prem-check">✓</div>
-      </div>
+      <div class="prem-card"><div class="prem-card-right"><div class="prem-ico-box">📚</div><div><div class="prem-card-title">جميع الملخصات المتقدمة</div><div class="prem-card-desc">محتوى حصري وشامل لجميع المواد</div></div></div><div class="prem-check">✓</div></div>
+      <div class="prem-card"><div class="prem-card-right"><div class="prem-ico-box">📝</div><div><div class="prem-card-title">الأسئلة المتكررة لكل المواد</div><div class="prem-card-desc">أسئلة محلولة ونماذج امتحانات نموذجية</div></div></div><div class="prem-check">✓</div></div>
+      <div class="prem-card"><div class="prem-card-right"><div class="prem-ico-box">🎬</div><div><div class="prem-card-title">الفيديوهات التعليمية</div><div class="prem-card-desc">شرح مصوّر تفصيلي بالفيديو للدروس</div></div></div><div class="prem-check">✓</div></div>
+      <div class="prem-card"><div class="prem-card-right"><div class="prem-ico-box">🤖</div><div><div class="prem-card-title">المساعد الذكي AI</div><div class="prem-card-desc">إجابات فورية ذكية لأسئلتك على مدار الساعة</div></div></div><div class="prem-check">✓</div></div>
+      <div class="prem-card"><div class="prem-card-right"><div class="prem-ico-box">📅</div><div><div class="prem-card-title">خطة دراسة وتنظيم وقتك مدعم بمساعد AI</div><div class="prem-card-desc">جدول يومي مخصص لمستواك وشعبتك</div></div></div><div class="prem-check">✓</div></div>
 
       <div class="prem-sec-label">طرق الدفع المتاحة</div>
-
-      <div class="prem-pay-card">
-        <div style="min-width:0;">
-          <div style="font-size:13px;font-weight:800;color:#e2e8f0;">ريب بريدي موب (BaridiMob)</div>
-          <div class="prem-pay-val" id="premRipVal">00799999004462424096</div>
-        </div>
-        <button type="button" class="prem-copy-btn" onclick="copyTextWithBtn('00799999004462424096', this)">نسخ</button>
-      </div>
-
-      <div class="prem-pay-card">
-        <div style="min-width:0;">
-          <div style="font-size:13px;font-weight:800;color:#e2e8f0;">معرف بينانس (Binance ID)</div>
-          <div class="prem-pay-val" id="premBinanceVal">1129115668</div>
-        </div>
-        <button type="button" class="prem-copy-btn" onclick="copyTextWithBtn('1129115668', this)">نسخ</button>
-      </div>
+      <div class="prem-pay-card"><div style="min-width:0;"><div style="font-size:13px;font-weight:800;color:#e2e8f0;">ريب بريدي موب (BaridiMob)</div><div class="prem-pay-val" id="premRipVal">00799999004462424096</div></div><button type="button" class="prem-copy-btn" onclick="copyTextWithBtn('00799999004462424096', this)">نسخ</button></div>
+      <div class="prem-pay-card"><div style="min-width:0;"><div style="font-size:13px;font-weight:800;color:#e2e8f0;">معرف بينانس (Binance ID)</div><div class="prem-pay-val" id="premBinanceVal">1129115668</div></div><button type="button" class="prem-copy-btn" onclick="copyTextWithBtn('1129115668', this)">نسخ</button></div>
 
       <div class="prem-sec-label">تأكيد الدفع وإرسال الطلب</div>
       <input type="text" id="premRefInput" class="prem-input" placeholder="رقم العملية / المرجع (اختياري إذا أرفقت صورة)" />
@@ -947,7 +731,6 @@
       </label>
 
       <div id="premSubmitMsg" style="font-size:13px;font-weight:800;text-align:center;margin:8px 0;"></div>
-
       <button type="button" class="prem-submit-btn" id="premSubmitBtn" onclick="submitFullPremiumRequest()">إرسال طلب الاشتراك</button>
       <button type="button" class="prem-back-btn" onclick="closePremiumModal()">رجوع</button>
     </div>
@@ -961,12 +744,10 @@
         <div style="font-size:18px;font-weight:900;">مرحباً بك في DZ Academy</div>
         <div style="font-size:12px;color:var(--muted);">سجّل دخولك لحفظ نقاطك وتقدمك الدراسي</div>
       </div>
-
       <div style="display:flex;gap:6px;margin-bottom:12px;">
         <button class="btn" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
         <button class="btn outline" id="tabSignup" onclick="switchAuthTab('signup')">إنشاء حساب</button>
       </div>
-
       <div id="signupExtra" style="display:none;">
         <input class="chat-input" id="authName" placeholder="الاسم الكامل (مثال: لقمان)" style="width:100%;margin-bottom:8px;" />
         <select class="chat-input" id="authRole" style="width:100%;margin-bottom:8px;">
@@ -989,12 +770,9 @@
         </select>
         <select class="chat-input" id="authStream" style="width:100%;margin-bottom:8px;"></select>
       </div>
-
       <input class="chat-input" id="authEmail" type="text" placeholder="البريد الإلكتروني أو رقم الهاتف (05/06/07...)" style="width:100%;margin-bottom:8px;direction:ltr;text-align:right;" />
       <input class="chat-input" id="authPass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" style="width:100%;margin-bottom:10px;direction:ltr;text-align:right;" />
-
       <div id="authMsg" style="font-size:12px;color:var(--red);text-align:center;margin-bottom:8px;display:none;"></div>
-
       <button class="btn" id="authSubmitBtn" onclick="handleAuthSubmit()">دخول</button>
       <div id="forgotPassWrap" style="text-align:center;margin-top:10px;">
         <button type="button" onclick="openResetModal()" style="background:none;border:none;color:var(--primary);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;">نسيت كلمة المرور؟</button>
@@ -1027,7 +805,7 @@
     </div>
   </div>
 
-  <!-- بطاقة تنبيه مخصصة -->
+  <!-- Custom Alert Modal -->
   <div id="customAlertModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:110000;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
     <div style="background:#ffffff;border-radius:16px;padding:22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,0.2);font-family:inherit;">
       <div style="font-size:30px;margin-bottom:8px;">ℹ️</div>
@@ -1036,8 +814,7 @@
     </div>
   </div>
 
-
-  <!-- نافذة إشعارات التلميذ (قبول / رفض الدفع) -->
+  <!-- Student Notification Modal -->
   <div id="studentNotificationModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.72);z-index:126000;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)closeStudentNotificationModal()">
     <div style="background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:20px 18px;max-width:370px;width:100%;text-align:center;box-shadow:0 20px 45px rgba(0,0,0,0.35);">
       <div id="studentNotifIcon" style="font-size:38px;margin-bottom:8px;">👑</div>
@@ -1051,7 +828,7 @@
     </div>
   </div>
 
-  <!-- لوحة تحكم الأدمن السرية -->
+  <!-- Admin Panel Modal -->
   <div id="adminPanelModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.85); z-index:9999; padding:16px; overflow-y:auto;">
     <div style="background:#fff; color:#0f172a; max-width:430px; margin:20px auto; border-radius:16px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
@@ -1069,6 +846,64 @@
   </button>
 
   <script>
+    // ===== نظام توحيد إيموجي آيفون (Twemoji + مراقبة تلقائية + احتياط) =====
+    let dzEmojiObserver = null;
+    let dzEmojiTimer = null;
+
+    function applyAppleStyleEmojis(root = document.body) {
+      if (!window.twemoji || !root) return;
+      try {
+        if (dzEmojiObserver) dzEmojiObserver.disconnect();
+        window.twemoji.parse(root, {
+          folder: 'svg',
+          ext: '.svg',
+          className: 'dz-emoji',
+          base: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/',
+          attributes: function () {
+            return {
+              onerror: "this.outerHTML = this.alt || '';"
+            };
+          }
+        });
+      } catch (_) {}
+      finally {
+        startEmojiObserver();
+      }
+    }
+
+    function scheduleEmojiRefresh(target = document.body) {
+      clearTimeout(dzEmojiTimer);
+      dzEmojiTimer = setTimeout(() => applyAppleStyleEmojis(target), 60);
+    }
+
+    function startEmojiObserver() {
+      if (!window.MutationObserver || !document.body) return;
+      if (!dzEmojiObserver) {
+        dzEmojiObserver = new MutationObserver((mutations) => {
+          const skipTags = new Set(['INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'SCRIPT', 'STYLE']);
+          for (const m of mutations) {
+            if (m.type === 'characterData') {
+              const parent = m.target?.parentElement;
+              if (parent && !skipTags.has(parent.tagName) && !parent.closest('.dz-emoji')) {
+                scheduleEmojiRefresh(parent);
+              }
+            } else if (m.type === 'childList') {
+              for (const node of m.addedNodes) {
+                if (node.nodeType === 1 && !skipTags.has(node.tagName) && !node.classList?.contains('dz-emoji')) {
+                  scheduleEmojiRefresh(node);
+                }
+              }
+            }
+          }
+        });
+      }
+      dzEmojiObserver.observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
+    }
+
     const DZ_CURRICULUM_BY_LEVEL = {
       '1AP': { 'البرنامج العام': { stage: 'primary', examTitle: 'امتحانات السنة 1 ابتدائي 2027', examDate: '2027-03-02T08:00:00+01:00', core: ['اللغة العربية', 'الرياضيات'], subjects: [
         { name: 'اللغة العربية', coeff: 3, book: 'ملخصات اللغة العربية — السنة 1 ابتدائي' },
@@ -1195,46 +1030,6 @@
           { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
           { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
           { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
-        ]},
-        'تسيير واقتصاد': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
-          { name: 'التسيير المحاسبي والمالي', coeff: 5, book: 'ملخصات التسيير المحاسبي والمالي — 2AS' },
-          { name: 'الاقتصاد والمناجمنت', coeff: 4, book: 'ملخصات الاقتصاد والمناجمنت — 2AS' },
-          { name: 'الرياضيات', coeff: 3, book: 'ملخصات الرياضيات — 2AS تسيير' },
-          { name: 'اللغة العربية وآدابها', coeff: 2, book: 'ملخصات اللغة العربية وآدابها — 2AS' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
-          { name: 'القانون', coeff: 2, book: 'ملخصات القانون — 2AS تسيير واقتصاد' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' }
-        ]},
-        'رياضيات': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
-          { name: 'الرياضيات', coeff: 6, book: 'ملخصات الرياضيات — 2AS رياضيات' },
-          { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS رياضيات' },
-          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'ملخصات العلوم الطبيعية — 2AS' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات الأدب العربي — 2AS' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
-        ]},
-        'تقني رياضي': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
-          { name: 'التكنولوجيا / الهندسة', coeff: 6, book: 'ملخصات الهندسة — 2AS تقني رياضي' },
-          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — 2AS تقني رياضي' },
-          { name: 'العلوم الفيزيائية', coeff: 5, book: 'ملخصات الفيزياء — 2AS تقني رياضي' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات الأدب العربي — 2AS' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — 2AS' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — 2AS' }
-        ]},
-        'لغات أجنبية': { stage: 'high', examTitle: 'امتحانات السنة 2 ثانوي 2027', examDate: '2027-03-01T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
-          { name: 'اللغة الإنجليزية', coeff: 5, book: 'English Notes — 2AS Languages' },
-          { name: 'اللغة الفرنسية', coeff: 5, book: 'Résumés Français — 2AS Languages' },
-          { name: 'اللغة العربية وآدابها', coeff: 4, book: 'ملخصات الأدب العربي — 2AS' },
-          { name: 'اللغة الأجنبية الثالثة', coeff: 4, book: 'ملخصات اللغة الأجنبية الثالثة — 2AS' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — 2AS' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — 2AS' },
-          { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — 2AS' }
         ]}
       },
       '3AS': {
@@ -1256,46 +1051,6 @@
           { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
           { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
           { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
-        ]},
-        'تسيير واقتصاد': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['التسيير المحاسبي والمالي', 'الاقتصاد والمناجمنت', 'الرياضيات'], subjects: [
-          { name: 'التسيير المحاسبي والمالي', coeff: 6, book: 'ملخصات التسيير المحاسبي — BAC' },
-          { name: 'الاقتصاد والمناجمنت', coeff: 5, book: 'ملخصات الاقتصاد والمناجمنت — BAC' },
-          { name: 'الرياضيات', coeff: 5, book: 'ملخصات الرياضيات — BAC' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات اللغة العربية وآدابها — BAC' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
-          { name: 'القانون', coeff: 2, book: 'ملخصات القانون — BAC تسيير واقتصاد' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
-        ]},
-        'رياضيات': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['الرياضيات', 'العلوم الفيزيائية'], subjects: [
-          { name: 'الرياضيات', coeff: 7, book: 'ملخصات الرياضيات — BAC رياضيات' },
-          { name: 'العلوم الفيزيائية', coeff: 6, book: 'ملخصات الفيزياء — BAC رياضيات' },
-          { name: 'علوم الطبيعة والحياة', coeff: 2, book: 'ملخصات العلوم الطبيعية — BAC رياضيات' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات اللغة العربية وآدابها — BAC' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
-        ]},
-        'تقني رياضي': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['التكنولوجيا / الهندسة', 'الرياضيات', 'العلوم الفيزيائية'], subjects: [
-          { name: 'التكنولوجيا / الهندسة', coeff: 7, book: 'ملخصات الهندسة — BAC تقني رياضي' },
-          { name: 'الرياضيات', coeff: 6, book: 'ملخصات الرياضيات — BAC تقني رياضي' },
-          { name: 'العلوم الفيزيائية', coeff: 6, book: 'ملخصات الفيزياء — BAC تقني رياضي' },
-          { name: 'اللغة العربية وآدابها', coeff: 3, book: 'ملخصات اللغة العربية وآدابها — BAC' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
-          { name: 'اللغة الفرنسية', coeff: 2, book: 'Résumés Français — BAC' },
-          { name: 'اللغة الإنجليزية', coeff: 2, book: 'English Notes — BAC' }
-        ]},
-        'لغات أجنبية': { stage: 'bac', examTitle: 'بكالوريا الجزائر 2027', examDate: '2027-05-09T08:00:00+01:00', core: ['اللغة الإنجليزية', 'اللغة الفرنسية', 'اللغة العربية وآدابها'], subjects: [
-          { name: 'اللغة الإنجليزية', coeff: 5, book: 'English Notes — BAC Languages' },
-          { name: 'اللغة الفرنسية', coeff: 5, book: 'Résumés Français — BAC Languages' },
-          { name: 'اللغة العربية وآدابها', coeff: 5, book: 'ملخصات الأدب العربي — BAC Languages' },
-          { name: 'اللغة الأجنبية الثالثة', coeff: 5, book: 'ملخصات اللغة الأجنبية الثالثة — BAC' },
-          { name: 'التاريخ والجغرافيا', coeff: 2, book: 'ملخصات التاريخ والجغرافيا — BAC' },
-          { name: 'العلوم الإسلامية', coeff: 2, book: 'ملخصات العلوم الإسلامية — BAC' },
-          { name: 'الرياضيات', coeff: 2, book: 'ملخصات الرياضيات — BAC لغات' }
         ]}
       }
     };
@@ -1323,14 +1078,8 @@
       ['58', 'المنيعة', 30.5792, 2.8792]
     ];
 
-    // ===== كود ولي الأمر بصيغة DZA + 5 أرقام مختلطة =====
-    function generateParentCode() {
-      const n = Math.floor(10000 + Math.random() * 90000);
-      return `DZA${n}`;
-    }
-    function normalizeParentCode(raw) {
-      return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').trim();
-    }
+    function generateParentCode() { return `DZA${Math.floor(10000 + Math.random() * 90000)}`; }
+    function normalizeParentCode(raw) { return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').trim(); }
 
     let currentUserRole = localStorage.getItem('dz_user_role') || 'student';
     function applyRoleToParentUI(role = currentUserRole) {
@@ -1345,15 +1094,13 @@
         if (parentSec) parentSec.style.display = 'block';
         const savedCode = localStorage.getItem('dz_linked_parent_code');
         const inp = document.getElementById('parentCodeInput');
-        if (savedCode && inp && !inp.value) {
-          inp.value = savedCode;
-          trackStudentByParentCode(true);
-        }
+        if (savedCode && inp && !inp.value) { inp.value = savedCode; trackStudentByParentCode(true); }
       } else {
         if (titleEl) titleEl.textContent = '👨‍👩‍👧 متابعة ولي الأمر';
         if (studentSec) studentSec.style.display = 'block';
         if (parentSec) parentSec.style.display = 'none';
       }
+      scheduleEmojiRefresh(document.getElementById('parentTrackingCard'));
     }
 
     async function revealAndCopyParentCode() {
@@ -1369,19 +1116,14 @@
       const sel = document.getElementById('prayerWilayaSelect');
       if (!sel) return;
       const opts = ['<option value="">اختر ولايتك (58 ولاية)...</option>']
-        .concat(ALGERIA_58_WILAYAS.map(([code, name, lat, lon]) =>
-          `<option value="${lat},${lon},${code} - ${name}">${code} - ${name}</option>`
-        ));
+        .concat(ALGERIA_58_WILAYAS.map(([code, name, lat, lon]) => `<option value="${lat},${lon},${code} - ${name}">${code} - ${name}</option>`));
       sel.innerHTML = opts.join('');
     }
 
     function saveStudentTrack(level, stream) {
-      const safeLevel = (level || '1AM').trim();
-      const safeStream = (stream || '').trim();
-      localStorage.setItem('dz_level', safeLevel);
-      localStorage.setItem('dz_stream', safeStream);
-      localStorage.setItem('dz_student_level', safeLevel);
-      localStorage.setItem('dz_student_stream', safeStream);
+      const safeLevel = (level || '1AM').trim(), safeStream = (stream || '').trim();
+      localStorage.setItem('dz_level', safeLevel); localStorage.setItem('dz_stream', safeStream);
+      localStorage.setItem('dz_student_level', safeLevel); localStorage.setItem('dz_student_stream', safeStream);
       window.currentUser = Object.assign({}, window.currentUser || {}, { level: safeLevel, stream: safeStream });
       syncTermsAndFiguresVisibility();
     }
@@ -1392,203 +1134,107 @@
       const rawStream = (window.currentUser && window.currentUser.stream) || meta.stream || localStorage.getItem('dz_student_stream') || localStorage.getItem('dz_stream') || '';
       const levelMap = DZ_CURRICULUM_BY_LEVEL[level] || {};
       const streamKeys = Object.keys(levelMap);
-      let matchedStream = '';
-      if (rawStream && levelMap[rawStream]) matchedStream = rawStream;
-      else if (rawStream) matchedStream = streamKeys.find(k => k.includes(rawStream) || rawStream.includes(k)) || '';
+      let matchedStream = (rawStream && levelMap[rawStream]) ? rawStream : (rawStream ? streamKeys.find(k => k.includes(rawStream) || rawStream.includes(k)) || '' : '');
       if (!matchedStream && streamKeys.length) matchedStream = streamKeys[0];
-      const entry = (matchedStream && levelMap[matchedStream]) || {};
-      return { level, stream: matchedStream, subjects: entry.subjects || [] };
+      return { level, stream: matchedStream, subjects: (matchedStream && levelMap[matchedStream]?.subjects) || [] };
     }
 
-    function closeExamsModal() {
-      const modal = document.getElementById('examsModal');
-      if (!modal) return;
-      modal.classList.remove('show'); modal.style.display = 'none';
-    }
-
+    function closeExamsModal() { const modal = document.getElementById('examsModal'); if (modal) { modal.classList.remove('show'); modal.style.display = 'none'; } }
     function openSubjectExams(subjectName) {
       const { level, stream } = getStudentCurriculum();
       const examKind = level === '3AS' ? 'موضوع بكالوريا (BAC)' : level === '4AM' ? 'موضوع شهادة التعليم المتوسط (BEM)' : 'اختبار فصلي';
       alert(`${examKind} — ${subjectName} (${level}${stream ? ' · ' + stream : ''}) — قريباً!`);
     }
-
     function openExamsPage() {
       const { level, stream, subjects } = getStudentCurriculum();
-      const modal = document.getElementById('examsModal');
-      const titleEl = document.getElementById('examsModalTitle');
-      const listEl = document.getElementById('examsList');
+      const modal = document.getElementById('examsModal'), titleEl = document.getElementById('examsModalTitle'), listEl = document.getElementById('examsList');
       if (!modal || !listEl) return;
       const label = level === '3AS' ? 'مواضيع الباك' : level === '4AM' ? 'مواضيع BEM' : 'سوجيات الاختبارات';
       if (titleEl) titleEl.textContent = `${label} — ${level}${stream ? ' · ' + stream : ''}`;
-      listEl.innerHTML = subjects.length
-        ? subjects.map(s => `<div class="exam-item" data-subject="${s.name}" onclick="openSubjectExams('${s.name.replace(/'/g, "\\'")}')"><strong>${s.name}</strong><span>معامل ${s.coeff}</span></div>`).join('')
-        : '<p>لا توجد مواد مسجلة لهذا المستوى أو الشعبة.</p>';
+      listEl.innerHTML = subjects.length ? subjects.map(s => `<div class="exam-item" onclick="openSubjectExams('${s.name.replace(/'/g, "\\'")}')"><strong>${s.name}</strong><span>معامل ${s.coeff}</span></div>`).join('') : '<p>لا توجد مواد مسجلة.</p>';
       modal.classList.add('show'); modal.style.display = 'flex';
+      scheduleEmojiRefresh(modal);
     }
 
-    // ===== المصطلحات والشخصيات (محتوى رسمي جاهز من المسؤول — بدون رفع ملفات للتلميذ) =====
     const REF_ELIGIBLE_LEVELS = new Set(['4AM', '1AS', '2AS', '3AS']);
-   const ADMIN_REFERENCE_BANK = {
-  terms: {
-    social_terms: [],
-    bio_terms: [],
-    phys_terms: []
-  },
-  figures: {
-    social_figures: []
-  }
-};
-
+    const ADMIN_REFERENCE_BANK = { terms: { social_terms: [], bio_terms: [], phys_terms: [] }, figures: { social_figures: [] } };
     let activeRefType = 'terms';
-
-    function isRefEligibleLevel() {
-      const spec = getStudentSpec();
-      return REF_ELIGIBLE_LEVELS.has(String(spec.level || '').toUpperCase().trim());
-    }
-
+    function isRefEligibleLevel() { return REF_ELIGIBLE_LEVELS.has(String(getStudentSpec().level || '').toUpperCase().trim()); }
     function syncTermsAndFiguresVisibility() {
       const allowed = isRefEligibleLevel();
-      const termsTile = document.getElementById('termsTile');
-      const figuresTile = document.getElementById('figuresTile');
-      if (termsTile) termsTile.style.display = allowed ? '' : 'none';
-      if (figuresTile) figuresTile.style.display = allowed ? '' : 'none';
+      if (document.getElementById('termsTile')) document.getElementById('termsTile').style.display = allowed ? '' : 'none';
+      if (document.getElementById('figuresTile')) document.getElementById('figuresTile').style.display = allowed ? '' : 'none';
     }
-
-   function renderReferenceModalBody() {
-  const bodyEl = document.getElementById('refModalBody');
-  const q = (document.getElementById('refSearchInput')?.value || '').trim().toLowerCase();
-  if (!bodyEl) return;
-
-  const sections = activeRefType === 'terms'
-    ? [
-        { id: 'social_terms', label: 'اجتماعيات' },
-        { id: 'bio_terms', label: 'العلوم الطبيعية' },
-        { id: 'phys_terms', label: 'الفيزياء' }
-      ]
-    : [{ id: 'social_figures', label: 'شخصيات الاجتماعيات' }];
-
-  const bank = ADMIN_REFERENCE_BANK[activeRefType] || {};
-  bodyEl.innerHTML = sections.map(sec => {
-    const items = (bank[sec.id] || []).filter(it =>
-      !q || String(it.title || '').toLowerCase().includes(q) || String(it.desc || '').toLowerCase().includes(q)
-    );
-    const cards = items.length
-      ? items.map(it => `<div class="ref-item-card"><div class="ref-item-title">${it.title}</div><div class="ref-item-desc">${it.desc}</div></div>`).join('')
-      : '<div class="ref-box-empty"></div>';
-    return `
-      <div class="ref-box-card">
-        <div class="ref-box-head">
-          <strong style="font-size:13.5px;">${sec.label}</strong>
-          <span style="font-size:11px;color:var(--muted);">${items.length}</span>
-        </div>
-        ${cards}
-      </div>
-    `;
-  }).join('');
-}
-
+    function renderReferenceModalBody() {
+      const bodyEl = document.getElementById('refModalBody');
+      const q = (document.getElementById('refSearchInput')?.value || '').trim().toLowerCase();
+      if (!bodyEl) return;
+      const sections = activeRefType === 'terms'
+        ? [{ id: 'social_terms', label: 'اجتماعيات' }, { id: 'bio_terms', label: 'العلوم الطبيعية' }, { id: 'phys_terms', label: 'الفيزياء' }]
+        : [{ id: 'social_figures', label: 'شخصيات الاجتماعيات' }];
+      const bank = ADMIN_REFERENCE_BANK[activeRefType] || {};
+      bodyEl.innerHTML = sections.map(sec => {
+        const items = (bank[sec.id] || []).filter(it => !q || String(it.title || '').toLowerCase().includes(q) || String(it.desc || '').toLowerCase().includes(q));
+        const cards = items.length ? items.map(it => `<div class="ref-item-card"><div class="ref-item-title">${it.title}</div><div class="ref-item-desc">${it.desc}</div></div>`).join('') : '<div class="ref-box-empty"></div>';
+        return `<div class="ref-box-card"><div class="ref-box-head"><strong style="font-size:13.5px;">${sec.label}</strong><span style="font-size:11px;color:var(--muted);">${items.length}</span></div>${cards}</div>`;
+      }).join('');
+      scheduleEmojiRefresh(bodyEl);
+    }
     function openReferenceModal(type) {
-      if (!isRefEligibleLevel()) {
-        return alert('المصطلحات والشخصيات متاحة فقط من السنة 4 متوسط إلى 3 ثانوي.');
-      }
+      if (!isRefEligibleLevel()) return alert('المصطلحات والشخصيات متاحة فقط من السنة 4 متوسط إلى 3 ثانوي.');
       activeRefType = type === 'figures' ? 'figures' : 'terms';
-      const spec = getStudentSpec();
-      const modal = document.getElementById('refModal');
-      const titleEl = document.getElementById('refModalTitle');
-      const searchEl = document.getElementById('refSearchInput');
+      const spec = getStudentSpec(), modal = document.getElementById('refModal'), titleEl = document.getElementById('refModalTitle'), searchEl = document.getElementById('refSearchInput');
       if (!modal || !titleEl) return;
       if (searchEl) searchEl.value = '';
-      titleEl.textContent = activeRefType === 'terms'
-        ? `📘 المصطلحات (محتوى رسمي) — ${spec.level} · ${spec.stream}`
-        : `🧑🏽‍🏫 الشخصيات (محتوى رسمي) — ${spec.level} · ${spec.stream}`;
+      titleEl.textContent = activeRefType === 'terms' ? `📘 المصطلحات (محتوى رسمي) — ${spec.level} · ${spec.stream}` : `🧑🏽‍🏫 الشخصيات (محتوى رسمي) — ${spec.level} · ${spec.stream}`;
       renderReferenceModalBody();
       modal.classList.add('show'); modal.style.display = 'flex';
+      scheduleEmojiRefresh(modal);
     }
+    function closeReferenceModal() { const modal = document.getElementById('refModal'); if (modal) { modal.classList.remove('show'); modal.style.display = 'none'; } }
 
-    function closeReferenceModal() {
-      const modal = document.getElementById('refModal');
-      if (!modal) return;
-      modal.classList.remove('show'); modal.style.display = 'none';
-    }
     async function awardXpAndMinutes(deltaXp = 10, deltaMinutes = 0) {
-      const safeXp = Number(deltaXp) || 0;
-      const safeMins = Number(deltaMinutes) || 0;
+      const safeXp = Number(deltaXp) || 0, safeMins = Number(deltaMinutes) || 0;
       if (safeXp === 0 && safeMins === 0) return;
-
-      const { data, error } = await db.rpc('add_student_xp', {
-        p_delta: safeXp,
-        p_minutes: safeMins
-      });
-
-      if (error) {
-        console.error('XP update error:', error.message);
-        return;
-      }
-
+      const { data, error } = await db.rpc('add_student_xp', { p_delta: safeXp, p_minutes: safeMins });
+      if (error) return;
       const row = Array.isArray(data) ? data[0] : data;
       if (row) {
-        const nextXp = Number(row.out_xp ?? row.xp ?? xp);
+        xp = Number(row.out_xp ?? row.xp ?? xp); window.xp = xp;
         const nextMins = Number(row.out_study_minutes_today ?? row.study_minutes_today ?? Math.floor(studySeconds / 60));
-        xp = nextXp;
-        window.xp = nextXp;
-        studySeconds = nextMins * 60;
-        focusCompletedMinutes = Math.max(focusCompletedMinutes, nextMins);
+        studySeconds = nextMins * 60; focusCompletedMinutes = Math.max(focusCompletedMinutes, nextMins);
         localStorage.setItem('dz_focus_mins', String(focusCompletedMinutes));
         if (document.getElementById('xpPill')) document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
         if (document.getElementById('profileXp')) document.getElementById('profileXp').textContent = xp;
         if (document.getElementById('profXpText')) document.getElementById('profXpText').textContent = `${xp} XP`;
-        const lvl = Math.floor(xp / 100) + 1;
-        const titles = ['مبتدئ', 'مثابر', 'مجتهد', 'متفوق', 'نجم البكالوريا'];
+        const lvl = Math.floor(xp / 100) + 1, titles = ['مبتدئ', 'مثابر', 'مجتهد', 'متفوق', 'نجم البكالوريا'];
         if (document.getElementById('profLevel')) document.getElementById('profLevel').textContent = `المستوى ${lvl} — ${titles[Math.min(lvl - 1, titles.length - 1)]}`;
         if (document.getElementById('profNextGoal')) document.getElementById('profNextGoal').textContent = `الهدف التالي: ${lvl * 100} XP`;
         if (document.getElementById('profXpBar')) document.getElementById('profXpBar').style.width = `${xp % 100}%`;
         updateStudyUI();
       }
-
-      if (typeof loadRankingLeaderboard === 'function') {
-        await loadRankingLeaderboard();
-      }
+      if (typeof loadRankingLeaderboard === 'function') await loadRankingLeaderboard();
     }
-async function awardStudyMinutesXp(minutesDelta = 0) {
-  const mins = Number(minutesDelta) || 0;
-  if (mins <= 0) return;
+    async function awardStudyMinutesXp(minutesDelta = 0) {
+      const mins = Number(minutesDelta) || 0; if (mins <= 0) return;
+      const key = `dz_xp_hour_acc_${window.currentUser?.id || 'guest'}`;
+      const nextAcc = Number(localStorage.getItem(key) || 0) + mins;
+      localStorage.setItem(key, String(nextAcc % 60));
+      await awardXpAndMinutes(Math.floor(nextAcc / 60) * 5, mins);
+    }
+    async function awardPlanTaskXp() { await awardXpAndMinutes(1, 0); }
+    async function awardQuizAnswerXp() { await awardXpAndMinutes(1, 0); }
 
-  const uid = window.currentUser?.id || 'guest';
-  const key = `dz_xp_hour_acc_${uid}`;
-  const prevAcc = Number(localStorage.getItem(key) || 0);
-  const nextAcc = prevAcc + mins;
-  const earnedHours = Math.floor(nextAcc / 60);
-  const remMins = nextAcc % 60;
-  localStorage.setItem(key, String(remMins));
-
-  const xpDelta = earnedHours * 5;
-  await awardXpAndMinutes(xpDelta, mins);
-}
-
-async function awardPlanTaskXp() {
-  await awardXpAndMinutes(1, 0);
-}
-
-async function awardQuizAnswerXp() {
-  await awardXpAndMinutes(1, 0);
-}
-    // ===== الصلوات الخمس + 58 ولاية + أذان القصاص =====
     const ADHAN_SOURCES = ['./MzkQR4_QiZY.mp3', '/MzkQR4_QiZY.mp3', 'https://download.quranicaudio.com/adhan/adhan_makkah.mp3'];
     let adhanSourceIdx = 0;
     const adhanAudio = new Audio(ADHAN_SOURCES[0]);
     adhanAudio.preload = 'auto';
-    let audioUnlocked = false;
-    let adhanEnabled = localStorage.getItem('dz_adhan_enabled') !== 'false';
-    let platformNotifEnabled = localStorage.getItem('dz_platform_notif') !== 'false';
-    let currentPrayerTimings = null;
-    let firedPrayersToday = new Set();
-    let lastPrayerDay = '';
+    let audioUnlocked = false, adhanEnabled = localStorage.getItem('dz_adhan_enabled') !== 'false', platformNotifEnabled = localStorage.getItem('dz_platform_notif') !== 'false';
+    let currentPrayerTimings = null, firedPrayersToday = new Set(), lastPrayerDay = '';
     const PRAYER_LABELS_AR = { Fajr: 'الفجر', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' };
 
     function unlockAdhanAudioOnce() {
-      if (audioUnlocked) return;
-      audioUnlocked = true;
-      adhanAudio.muted = true;
+      if (audioUnlocked) return; audioUnlocked = true; adhanAudio.muted = true;
       adhanAudio.play().then(() => { adhanAudio.pause(); adhanAudio.currentTime = 0; adhanAudio.muted = false; }).catch(() => { adhanAudio.muted = false; });
     }
     document.addEventListener('pointerdown', unlockAdhanAudioOnce, { once: true });
@@ -1600,7 +1246,7 @@ async function awardQuizAnswerXp() {
       const banner = document.getElementById('adhanBanner');
       if (document.getElementById('adhanBannerTitle')) document.getElementById('adhanBannerTitle').textContent = `🕌 حان وقت صلاة ${prayerAr}`;
       if (document.getElementById('adhanBannerSub')) document.getElementById('adhanBannerSub').textContent = extraMsg || 'الأذان بصوت الشيخ محمد مروان القصاص';
-      if (banner) banner.classList.add('show');
+      if (banner) { banner.classList.add('show'); scheduleEmojiRefresh(banner); }
     }
     function tryAdhanSource(index, prayerName) {
       if (index >= ADHAN_SOURCES.length) return showAdhanBanner(prayerName, 'تعذّر تشغيل الصوت — تأكد من رفع MzkQR4_QiZY.mp3');
@@ -1626,21 +1272,19 @@ async function awardQuizAnswerXp() {
     function renderPrayerTimesUI(timings, locationLabel = '16 - الجزائر') {
       currentPrayerTimings = timings;
       if (document.getElementById('prayerLocationLabel')) document.getElementById('prayerLocationLabel').textContent = locationLabel;
-      const nowMins = new Date().getHours() * 60 + new Date().getMinutes();
-      const keys = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+      const nowMins = new Date().getHours() * 60 + new Date().getMinutes(), keys = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
       let nextKey = 'Fajr', nextTimeStr = (timings.Fajr || '--:--').slice(0, 5), found = false;
       for (const k of keys) {
-        const clean = (timings[k] || '--:--').slice(0, 5);
-        const mins = parseTimeToMinutes(clean);
+        const clean = (timings[k] || '--:--').slice(0, 5), mins = parseTimeToMinutes(clean);
         if (!found && mins !== null && mins > nowMins) { nextKey = k; nextTimeStr = clean; found = true; }
       }
       if (document.getElementById('prayerNextLabel')) document.getElementById('prayerNextLabel').textContent = `🕌 الصلاة القادمة: ${PRAYER_LABELS_AR[nextKey]} ${nextTimeStr}`;
       const grid = document.getElementById('prayerTimesGrid');
       if (grid) grid.innerHTML = keys.map(k => `<div class="prayer-item ${k === nextKey ? 'next' : ''}" data-prayer="${k}">${PRAYER_LABELS_AR[k]}<span>${(timings[k] || '--:--').slice(0, 5)}</span></div>`).join('');
+      scheduleEmojiRefresh(document.getElementById('prayerCardBox'));
     }
     async function fetchPrayerTimingsByCoords(lat, lon, label = '16 - الجزائر') {
-      const todayKey = new Date().toISOString().slice(0, 10);
-      const cacheKey = `dz_timings_${todayKey}_${Number(lat).toFixed(2)}_${Number(lon).toFixed(2)}`;
+      const todayKey = new Date().toISOString().slice(0, 10), cacheKey = `dz_timings_${todayKey}_${Number(lat).toFixed(2)}_${Number(lon).toFixed(2)}`;
       const cached = localStorage.getItem(cacheKey);
       if (cached) { try { const p = JSON.parse(cached); renderPrayerTimesUI(p.timings, p.label || label); return; } catch (_) {} }
       const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&method=19`);
@@ -1668,11 +1312,9 @@ async function awardQuizAnswerXp() {
       }
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const w = findNearestAlgeriaWilaya(pos.coords.latitude, pos.coords.longitude);
-          const label = `${w[0]} - ${w[1]}`;
+          const w = findNearestAlgeriaWilaya(pos.coords.latitude, pos.coords.longitude), label = `${w[0]} - ${w[1]}`;
           localStorage.setItem('dz_last_geo', JSON.stringify({ lat: pos.coords.latitude, lon: pos.coords.longitude, label }));
-          const sel = document.getElementById('prayerWilayaSelect');
-          if (sel) sel.value = `${w[2]},${w[3]},${label}`;
+          const sel = document.getElementById('prayerWilayaSelect'); if (sel) sel.value = `${w[2]},${w[3]},${label}`;
           fetchPrayerTimingsByCoords(pos.coords.latitude, pos.coords.longitude, label).catch(() => {});
           if (forceAlert) alert(`تم تحديد موقعك: ${label} ✔️`);
         },
@@ -1691,69 +1333,26 @@ async function awardQuizAnswerXp() {
       const hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       Object.entries(PRAYER_LABELS_AR).forEach(([key, ar]) => {
         const fireId = `${dayKey}_${key}`;
-        if ((currentPrayerTimings[key] || '').slice(0, 5) === hm && !firedPrayersToday.has(fireId)) {
-          firedPrayersToday.add(fireId); triggerPrayerAdhanAlert(ar);
-        }
+        if ((currentPrayerTimings[key] || '').slice(0, 5) === hm && !firedPrayersToday.has(fireId)) { firedPrayersToday.add(fireId); triggerPrayerAdhanAlert(ar); }
       });
     }, 15000);
 
-    // ===== أسئلة مباشرة وحقيقية (دروس + اختبارات + وحدات بدون تكرار مصطنع) =====
     const LESSON_QUIZ_CONTENT = {
       'التاريخ والجغرافيا': [
         ['ما هو التاريخ المرجعي لبداية الحرب الباردة رسمياً؟', ['1947 (مبدأ ترومان ومشروع مارشال)', '1914 (اندلاع الحرب العالمية الأولى)', '1962 (أزمة الصواريخ الكوبية)'], 0, 'انطلقت الحرب الباردة عملياً سنة 1947 مع مبدأ ترومان ومشروع مارشال.'],
-        ['ما الهدف الأساسي من مشروع مارشال (1947)؟', ['إعادة إعمار أوروبا وربطها اقتصادياً بالولايات المتحدة', 'تأسيس حلف وارسو العسكري', 'تأميم قناة السويس'], 0, 'استهدف مشروع مارشال دعم اقتصاد أوروبا الغربية لمنع انتشار الشيوعية.'],
-        ['ما المقصود بسياسة الاحتواء (Endiguement)؟', ['تطويق المد الشيوعي ومنع توسعه خارج مناطق نفوذه', 'فتح الحدود الجمركية بين المعسكرين', 'نزع السلاح النووي العالمي'], 0, 'تبنّت الولايات المتحدة سياسة الاحتواء للحد من النفوذ السوفياتي.'],
-        ['متى تأسس حلف وارسو العسكري؟', ['1955 رداً على انضمام ألمانيا الغربية للناتو', '1945 بعد مؤتمر يالطا', '1975 بعد اتفاق هلسنكي'], 0, 'تأسس حلف وارسو سنة 1955 بزعامة الاتحاد السوفياتي.'],
-        ['ما هو مفهوم التعايش السلمي؟', ['قبول تعدد المذاهب وتجنب الحرب النووية مع استمرار التنافس', 'اندماج المعسكرين في دولة واحدة', 'تخلي الاتحاد السوفياتي عن أوروبا الشرقية'], 0, 'طُرح التعايش السلمي بعد 1953 لتفادي المواجهة النووية المباشرة.'],
-        ['ما الذي يميز الاستعمار الاستيطاني عن الحماية؟', ['إحلال السكان الأجانب وطرد السكان الأصليين من أراضيهم', 'الإبقاء على السيادة الشكلية والملك المحلي', 'الاكتفاء بالمحطات التجارية الساحلية'], 0, 'في الاستعمار الاستيطاني تُصادر الأراضي ويُوطّن المعمّرون كما في الجزائر.'],
-        ['ما أبرز مؤشر لقياس التنمية البشرية (IDH)؟', ['أمل الحياة عند الولادة، المستوى التعليمي، والدخل الفردي', 'عدد السكان فقط', 'مساحة الغابات'], 0, 'يعتمد مؤشر التنمية البشرية على الصحة والتعليم ومستوى المعيشة.'],
-        ['ما المقصود بالتكتل الاقتصادي الإقليمي؟', ['تعاون دول متجاورة لتسهيل التبادل التجاري وتكامل الموارد', 'فرض حصار بحري على الجيران', 'إلغاء العملة الوطنية لصالح الذهب'], 0, 'مثال ذلك الاتحاد الأوروبي ومجموعة الآسيان.']
+        ['ما الهدف الأساسي من مشروع مارشال (1947)؟', ['إعادة إعمار أوروبا وربطها اقتصادياً بالولايات المتحدة', 'تأسيس حلف وارسو العسكري', 'تأميم قناة السويس'], 0, 'استهدف مشروع مارشال دعم اقتصاد أوروبا الغربية لمنع انتشار الشيوعية.']
       ],
       'الفلسفة': [
-        ['ما الفرق الجوهري بين الإشكالية والمشكلة؟', ['الإشكالية أوسع وأعمق وتضم عدة مشاكل مترابطة، والمشكلة سؤال محدد', 'لا فرق بينهما مطلقاً', 'المشكلة لا تحتاج إلى منهج'], 0, 'الإشكالية نسق من الأسئلة المتشابكة بينما المشكلة سؤال جزئي مباشر.'],
-        ['ما المقصود بالجدلية (الديالكتيك) عند هيغل؟', ['تطور الفكر والواقع عبر قضايا متقابلة (قضية، نقيض، تركيب)', 'الاعتماد على التجربة الحسية فقط', 'إنكار التناقض في الطبيعة'], 0, 'تقوم الجدلية الهيغلية على حركة التجاوز من القضية إلى التركيب.'],
-        ['ما هو جوهر المذهب العقلي (العقلانية) عند ديكارت؟', ['العقل هو المصدر الأساسي للمعرفة اليقينية', 'الحواس وحدها تكفي لبناء العلم', 'المعرفة مستحيلة عملياً'], 0, 'يرى ديكارت أن الأفكار الفطرية الواضحة أساس اليقين.'],
-        ['بماذا يرتبط مفهوم اللاشعور عند سيغموند فرويد؟', ['بالرغبات والذكريات المكبوتة التي تؤثر في السلوك دون وعي', 'بالحسابات الرياضية المجردة', 'بالقوانين الفيزيائية فقط'], 0, 'اللاشعور طبقة نفسية خفية تظهر في الزلات والأحلام والأعراض.'],
-        ['في المقارنة بين العلم والفلسفة، ما الذي يميز الفلسفة؟', ['التساؤل النقدي حول الغايات والقيم والكلّيات', 'القياس المخبري الكمي فقط', 'الاكتفاء بالوصف الإحصائي'], 0, 'الفلسفة تطرح أسئلة المعنى والقيمة التي لا يحسمها المخبر وحده.']
-      ],
-      'اللغة العربية وآدابها': [
-        ['ما الغرض البلاغي الغالب في شعر المنفى والمهجر؟', ['الحنين إلى الوطن واستحضار الذكريات والتأمل الإنساني', 'الهجاء القبلي المباشر', 'المديح التكسبّي للولاة'], 0, 'يبرز في أدب المهجر النزوع الإنساني والوجداني والحنين للأوطان.'],
-        ['ما الفرق بين التشبيه البليغ والاستعارة التصريحية؟', ['التشبيه البليغ يذكر المشبه والمشبه به دون أداة، والتصريحية تحذف المشبه', 'لا فرق بينهما', 'الاستعارة تشترط أداة التشبيه'], 0, 'في التصريحية يُصرّح بالمشبه به ويُحذف المشبه مع قرينة.'],
-        ['ما نوع الأسلوب في: "هل يستوي الذين يعلمون والذين لا يعلمون"؟', ['إنشائي طلبي (استفهام) غرضه النفي والتقرير', 'خبري ابتدائي', 'إنشائي غير طلبي (تعجب)'], 0, 'الاستفهام هنا مجازي يفيد النفي والإنكار.']
-      ],
-      'العلوم الإسلامية': [
-        ['ما المقصود بالمقاصد الشرعية؟', ['الغايات والحِكم التي شرّع الله لأجلها الأحكام لحفظ مصالح العباد', 'قائمة العقوبات فقط', 'الأحاديث الضعيفة'], 0, 'من أبرزها حفظ الدين والنفس والعقل والنسل والمال.'],
-        ['ما شروط صحة الإرث الأساسية؟', ['تحقق موت المورّث، حياة الوارث، وانتفاء موانع الإرث', 'وجود وصية مكتوبة فقط', 'تساوي الأنصبة بين الجميع'], 0, 'يشترط في الميراث تحقق السبب والشرط وانتفاء المانع.']
-      ],
-      'الرياضيات': [
-        ['ما شرط وجود نهاية لدالة عند نقطة a؟', ['تساوي النهاية من اليمين والنهاية من اليسار وأن تكون منتهية', 'أن تكون الدالة معرفة عند a فقط', 'أن تكون الدالة زوجية'], 0, 'توجد النهاية إذا اتفقت النهايتان اليسرى واليمنى.'],
-        ['في متتالية حسابية أساسها r، ما عبارة الحد العام؟', ['Un = U0 + n·r', 'Un = U0 · r^n', 'Un = n^2 + r'], 0, 'المتتالية الحسابية تتزايد أو تتناقص بإضافة الأساس الثابت r.']
-      ],
-      'علوم الطبيعة والحياة': [
-        ['أين تحدث مرحلة الاستنساخ عند حقيقيات النوى؟', ['في النواة', 'في الهيولى فقط', 'في جهاز غولجي'], 0, 'يتم استنساخ الـ ADN إلى ARNm داخل النواة قبل خروجه إلى الهيولى.'],
-        ['ما دور الأنزيمات في التفاعلات الحيوية؟', ['تسريع التفاعلات النوعية دون أن تُستهلك نهائياً', 'توفير الطاقة الحرارية فقط', 'تخزين المعلومات الوراثية'], 0, 'يتميز الإنزيم بالنوعية المزدوجة تجاه الركيزة ونوع التفاعل.']
-      ],
-      'العلوم الفيزيائية': [
-        ['ما وحدة قياس الناقلية الكهربائية في الجملة الدولية؟', ['السيمنس (S)', 'الفاراد (F)', 'الهنري (H)'], 0, 'تُقاس الناقلية G بالسيمنس (S) وهي مقلوب المقاومة.'],
-        ['ماذا يمثل ميل المماس لمنحنى التقدم x(t) عند لحظة t؟', ['السرعة اللحظية للتفاعل الكيميائي', 'ثابت التوازن', 'الكتلة المولية'], 0, 'السرعة اللحظية تساوي مشتق التقدم بالنسبة للزمن dx/dt.']
+        ['ما الفرق الجوهري بين الإشكالية والمشكلة؟', ['الإشكالية أوسع وأعمق وتضم عدة مشاكل مترابطة، والمشكلة سؤال محدد', 'لا فرق بينهما مطلقاً', 'المشكلة لا تحتاج إلى منهج'], 0, 'الإشكالية نسق من الأسئلة المتشابكة بينما المشكلة سؤال جزئي مباشر.']
       ]
     };
 
     function isForeignLanguageSubject(sub) { return /فرنسي|انجليز|إنجليز|french|english/i.test(sub || ''); }
     function buildTerm2QuestionsForSubject(level, stream, subjectName) {
       const base = LESSON_QUIZ_CONTENT[subjectName] || [
-        [`في مادة ${subjectName} (${level})، ما الخطوة الأولى لحل تمرين نموذجي؟`, ['قراءة المعطيات وتحديد المطلوب بدقة', 'حفظ النتيجة قبل فهم السؤال', 'تجاهل الوحدات والرموز'], 0, 'تبدأ الإجابة المنهجية بتحليل المعطيات وربطها بالمفهوم المطلوب.'],
-        [`أي عنصر يُعد أساسياً عند مراجعة وحدة في ${subjectName}؟`, ['ضبط المفاهيم الأساسية وتطبيقها على تمارين متنوعة', 'الاعتماد على التخمين فقط', 'تجاوز التعريفات والمصطلحات'], 0, 'الربط بين المفهوم والتطبيق يثبت الفهم استعداداً للفرض والاختبار.']
+        [`في مادة ${subjectName} (${level})، ما الخطوة الأولى لحل تمرين نموذجي؟`, ['قراءة المعطيات وتحديد المطلوب بدقة', 'حفظ النتيجة قبل فهم السؤال', 'تجاهل الوحدات والرموز'], 0, 'تبدأ الإجابة المنهجية بتحليل المعطيات وربطها بالمفهوم المطلوب.']
       ];
-      return base.map(item => ({
-        subject: subjectName,
-        term: 'سؤال مباشر',
-        isForeign: isForeignLanguageSubject(subjectName),
-        q: item[0],
-        opts: item[1],
-        ans: item[2],
-        why: item[3]
-      }));
+      return base.map(item => ({ subject: subjectName, term: 'سؤال مباشر', isForeign: isForeignLanguageSubject(subjectName), q: item[0], opts: item[1], ans: item[2], why: item[3] }));
     }
     function getCustomMcqKey() { return `dz_custom_mcq_${currentUserLevel}_${currentUserStream}`; }
     function getAllTerm2QuizBank() {
@@ -1815,6 +1414,7 @@ async function awardQuizAnswerXp() {
       });
       const hint = document.getElementById('achievementsHint');
       if (hint) hint.textContent = `مراجعة: ${cardsReviewedCount} · تركيز: ${Math.max(focusCompletedMinutes, Math.floor(studySeconds / 60))} د`;
+      scheduleEmojiRefresh(document.getElementById('achievementsGrid'));
     }
 
     function syncAuthStreams(preferred = '') {
@@ -1850,47 +1450,34 @@ async function awardQuizAnswerXp() {
       if (name === 'ranking') loadRankingLeaderboard();
       if (name === 'profile') { renderStudentAchievements(); applyRoleToParentUI(currentUserRole); }
       window.scrollTo({ top: 0, behavior: 'instant' });
+      scheduleEmojiRefresh(t || document.body);
     }
 
     function toggleTheme() { document.body.classList.toggle('dark'); }
     function handlePremiumFeature(title, pageName) { if (Boolean(window.isPremium || isPremium)) openPage(pageName); else openPremiumModal(title); }
-    function openPremiumModal(title) { const el = document.getElementById('modalFeatureTitle'); if (el) el.textContent = 'اشترك في DZ Academy Premium'; document.getElementById('premiumModal').classList.add('show'); applyAppleStyleEmojis(document.getElementById('premiumModal')); }
-    function closePremiumModal() { document.getElementById('premiumModal').classList.remove('show'); }
-
-    // ===== تطبيق إيموجي آيفون/موحد على أندرويد وويندوز =====
-    function applyAppleStyleEmojis(root = document.body) {
-      if (!window.twemoji || !root) return;
-      try {
-        window.twemoji.parse(root, {
-          folder: 'svg',
-          ext: '.svg',
-          className: 'dz-emoji',
-          base: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/'
-        });
-      } catch (_) {}
+    function openPremiumModal() {
+      const m = document.getElementById('premiumModal');
+      if (m) { m.classList.add('show'); applyAppleStyleEmojis(m); }
     }
+    function closePremiumModal() { document.getElementById('premiumModal').classList.remove('show'); }
 
     function copyTextWithBtn(text, btn) {
       navigator.clipboard.writeText(text).catch(() => {});
       if (!btn) return;
-      const old = btn.textContent;
-      btn.textContent = 'تم النسخ ✓';
+      const old = btn.textContent; btn.textContent = 'تم النسخ ✓';
       setTimeout(() => { btn.textContent = old; }, 1400);
     }
 
-    let currentProofDataUrl = '';
-    let currentProofFile = null;
+    let currentProofDataUrl = '', currentProofFile = null;
     function compressProofImage(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxW = 900;
-            let w = img.width, h = img.height;
+            const maxW = 900; let w = img.width, h = img.height;
             if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
-            const c = document.createElement('canvas');
-            c.width = w; c.height = h;
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
             c.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(c.toDataURL('image/jpeg', 0.72));
           };
@@ -1903,81 +1490,40 @@ async function awardQuizAnswerXp() {
 
     async function handleProofFileSelect(event) {
       const file = event?.target?.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) return alert('يرجى اختيار صورة صحيحة.');
-      currentProofFile = file;
-      currentProofDataUrl = await compressProofImage(file);
-      const wrap = document.getElementById('premProofPreview');
-      const img = document.getElementById('premProofImg');
+      if (!file || !file.type.startsWith('image/')) return alert('يرجى اختيار صورة صحيحة.');
+      currentProofFile = file; currentProofDataUrl = await compressProofImage(file);
+      const wrap = document.getElementById('premProofPreview'), img = document.getElementById('premProofImg');
       if (img) img.src = currentProofDataUrl;
       if (wrap) wrap.style.display = 'block';
     }
 
     async function submitFullPremiumRequest() {
-      const refInput = document.getElementById('premRefInput');
-      const msgBox = document.getElementById('premSubmitMsg');
-      const btn = document.getElementById('premSubmitBtn');
-      const showMsg = (t, isErr = false) => {
-        if (msgBox) msgBox.innerHTML = `<div style="padding:10px;border-radius:10px;background:${isErr ? 'rgba(239,68,68,0.2)' : 'rgba(16,185,129,0.2)'};color:${isErr ? '#fca5a5' : '#6ee7b7'};">${t}</div>`;
-      };
+      const refInput = document.getElementById('premRefInput'), msgBox = document.getElementById('premSubmitMsg'), btn = document.getElementById('premSubmitBtn');
+      const showMsg = (t, isErr = false) => { if (msgBox) msgBox.innerHTML = `<div style="padding:10px;border-radius:10px;background:${isErr ? 'rgba(239,68,68,0.2)' : 'rgba(16,185,129,0.2)'};color:${isErr ? '#fca5a5' : '#6ee7b7'};">${t}</div>`; };
       const refNum = (refInput?.value || '').trim();
-      if (!refNum && !currentProofDataUrl) {
-        return showMsg('⚠️ يرجى إرفاق صورة إثبات الدفع (كابتور) أو إدخال رقم العملية.', true);
-      }
-      btn.disabled = true;
-      btn.textContent = 'جاري إرسال الطلب...';
+      if (!refNum && !currentProofDataUrl) return showMsg('⚠️ يرجى إرفاق صورة إثبات الدفع (كابتور) أو إدخال رقم العملية.', true);
+      btn.disabled = true; btn.textContent = 'جاري إرسال الطلب...';
       try {
         const { data: { user } } = await db.auth.getUser();
         if (!user) return showMsg('⚠️ يرجى تسجيل الدخول أولاً.', true);
         const { data: prof } = await db.from('profiles').select('full_name, phone').eq('id', user.id).maybeSingle();
-
         let proofUrl = currentProofDataUrl;
         if (currentProofFile) {
           try {
             const path = `proofs/${user.id}_${Date.now()}.jpg`;
             const up = await db.storage.from('payment-proofs').upload(path, currentProofFile, { upsert: true });
-            if (!up.error) {
-              const { data: pub } = db.storage.from('payment-proofs').getPublicUrl(path);
-              if (pub?.publicUrl) proofUrl = pub.publicUrl;
-            }
+            if (!up.error) { const { data: pub } = db.storage.from('payment-proofs').getPublicUrl(path); if (pub?.publicUrl) proofUrl = pub.publicUrl; }
           } catch (_) {}
         }
-
-        const payload = {
-          user_id: user.id,
-          full_name: prof?.full_name || 'تلميذ',
-          phone_or_email: prof?.phone || user.email,
-          reference_number: refNum || 'مرفق بصورة',
-          amount: 500,
-          status: 'pending',
-          proof_url: proofUrl || null
-        };
+        const payload = { user_id: user.id, full_name: prof?.full_name || 'تلميذ', phone_or_email: prof?.phone || user.email, reference_number: refNum || 'مرفق بصورة', amount: 500, status: 'pending', proof_url: proofUrl || null };
         let { error } = await db.from('payment_requests').insert(payload);
-        if (error && String(error.message || '').includes('proof_url')) {
-          delete payload.proof_url;
-          const retry = await db.from('payment_requests').insert(payload);
-          error = retry.error;
-        }
-        if (error) {
-          // Fallback local queue so admin still sees requests immediately if RLS blocks
-          const localReqs = JSON.parse(localStorage.getItem('dz_local_payment_requests') || '[]');
-          localReqs.unshift(Object.assign({}, payload, { id: 'local_' + Date.now(), proof_url: proofUrl, created_at: new Date().toISOString() }));
-          localStorage.setItem('dz_local_payment_requests', JSON.stringify(localReqs));
-          return showMsg('⚠️ تعذّر الحفظ في Supabase: ' + error.message, true);
-        }
-
-        showMsg('✔️ تم إرسال طلب الاشتراك وإثبات الدفع بنجاح! سيتم التحقق وتفعيل حسابك قريباً.', false);
-        if (refInput) refInput.value = '';
-        currentProofDataUrl = '';
-        currentProofFile = null;
-        const wrap = document.getElementById('premProofPreview');
-        if (wrap) wrap.style.display = 'none';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'إرسال طلب الاشتراك';
-      }
+        if (error && String(error.message || '').includes('proof_url')) { delete payload.proof_url; error = (await db.from('payment_requests').insert(payload)).error; }
+        if (error) return showMsg('⚠️ تعذّر الحفظ في Supabase: ' + error.message, true);
+        showMsg('✔️ تم إرسال طلب الاشتراك وإثبات الدفع بنجاح!', false);
+        if (refInput) refInput.value = ''; currentProofDataUrl = ''; currentProofFile = null;
+        const wrap = document.getElementById('premProofPreview'); if (wrap) wrap.style.display = 'none';
+      } finally { btn.disabled = false; btn.textContent = 'إرسال طلب الاشتراك'; }
     }
-
 
     function updateStudyUI() {
       const m = Math.floor(studySeconds / 60);
@@ -1987,105 +1533,40 @@ async function awardQuizAnswerXp() {
       if (document.getElementById('goalRing')) document.getElementById('goalRing').style.background = `conic-gradient(var(--primary) ${Math.min(100,(m/60)*100)}%, var(--border) 0)`;
       renderStudentAchievements();
     }
-    setInterval(() => {
-      studySeconds++;
-      if (studySeconds % 5 === 0) updateStudyUI();
-      if (studySeconds % 60 === 0) awardStudyMinutesXp(1);
-    }, 1000);
+    setInterval(() => { studySeconds++; if (studySeconds % 5 === 0) updateStudyUI(); if (studySeconds % 60 === 0) awardStudyMinutesXp(1); }, 1000);
     updateStudyUI();
 
     function sendAiMsg() {
-      const inp = document.getElementById('aiInput'), q = inp.value.trim();
-      if (!q) return;
-      if (!isPremium && aiLeft <= 0) { openPremiumModal('الأسئلة غير المحدودة في AI'); return; }
-      const box = document.getElementById('chatBox');
-      box.innerHTML += `<div class="msg user">${q}</div>`; inp.value = '';
+      const inp = document.getElementById('aiInput'), q = inp.value.trim(); if (!q) return;
+      if (!isPremium && aiLeft <= 0) { openPremiumModal(); return; }
+      const box = document.getElementById('chatBox'); box.innerHTML += `<div class="msg user">${q}</div>`; inp.value = '';
       if (!isPremium) { aiLeft--; document.getElementById('aiLimitTxt').textContent = `متبقي ${aiLeft}/3 أسئلة اليوم`; }
       const spec = getStudentSpec();
-      setTimeout(() => { box.innerHTML += `<div class="msg ai">إجابة مخصّصة لـ (${spec.level} · ${spec.stream}) حول "${q}".</div>`; box.scrollTop = box.scrollHeight; }, 350);
+      setTimeout(() => { box.innerHTML += `<div class="msg ai">إجابة مخصّصة لـ (${spec.level} · ${spec.stream}) حول "${q}".</div>`; box.scrollTop = box.scrollHeight; scheduleEmojiRefresh(box); }, 350);
     }
 
     async function loadRankingLeaderboard() {
-  const box = document.getElementById('rankingListBox');
-  if (!box) return;
-  box.innerHTML = '<div class="li-sub">جاري تحميل الترتيب...</div>';
-
-  try {
-    const { data: { user } } = await db.auth.getUser();
-
-    let myProfile = null;
-    if (user) {
-      const { data: me } = await db
-        .from('profiles')
-        .select('id, level, stream')
-        .eq('id', user.id)
-        .maybeSingle();
-      myProfile = me || null;
+      const box = document.getElementById('rankingListBox'); if (!box) return;
+      box.innerHTML = '<div class="li-sub">جاري تحميل الترتيب...</div>';
+      try {
+        const { data: { user } } = await db.auth.getUser();
+        let myProfile = null;
+        if (user) { const { data: me } = await db.from('profiles').select('id, level, stream').eq('id', user.id).maybeSingle(); myProfile = me || null; }
+        const scope = document.getElementById('lbScopeSelect')?.value || 'same_level_stream';
+        const myLevel = (myProfile?.level || window.currentProfile?.level || '').trim(), myStream = (myProfile?.stream || window.currentProfile?.stream || '').trim();
+        const { data, error } = await db.rpc('get_leaderboard', { p_level: scope === 'all' ? 'ALL' : (myLevel || 'ALL'), p_stream: scope === 'same_level_stream' ? (myStream || 'ALL') : 'ALL' });
+        if (error) throw error;
+        const rows = Array.isArray(data) ? data : [];
+        if (!rows.length) { box.innerHTML = '<div class="li-sub">لا توجد بيانات ترتيب حالياً.</div>'; return; }
+        const medals = ['🥇', '🥈', '🥉'];
+        box.innerHTML = rows.map((row, idx) => {
+          const isMe = user && row.id === user.id, hrs = (Number(row.study_minutes_today || 0) / 60).toFixed(1), badge = medals[idx] || `#${idx + 1}`, rowName = row.full_name || 'تلميذ';
+          return `<div class="list-item" style="${isMe ? 'background:var(--primary-light);border-radius:12px;padding:10px;' : 'padding:10px;border-bottom:1px solid var(--border);'}display:flex;justify-content:space-between;align-items:center;gap:8px;"><div style="min-width:0;"><strong>${idx + 1}. ${rowName}${isMe ? ' (أنت)' : ''}</strong><div class="li-sub">${row.level || ''} · ${row.stream || ''} · ${hrs} ساعة</div></div><div style="text-align:left;flex-shrink:0;"><div style="font-weight:800;">XP ${Number(row.xp || 0)}</div><div class="li-sub">${badge}</div></div></div>`;
+        }).join('');
+        scheduleEmojiRefresh(box);
+      } catch (e) { box.innerHTML = `<div class="li-sub" style="color:var(--red);">تعذّر تحميل الكلاسمون: ${e.message || 'خطأ في الاتصال'}</div>`; }
     }
 
-    const scope = document.getElementById('lbScopeSelect')?.value || 'same_level_stream';
-    const myLevel = (myProfile?.level || window.currentProfile?.level || '').trim();
-    const myStream = (myProfile?.stream || window.currentProfile?.stream || '').trim();
-
-    const { data, error } = await db.rpc('get_leaderboard', {
-      p_level: scope === 'all' ? 'ALL' : (myLevel || 'ALL'),
-      p_stream: scope === 'same_level_stream' ? (myStream || 'ALL') : 'ALL'
-    });
-    if (error) throw error;
-
-    const rows = Array.isArray(data) ? data : [];
-    if (!rows.length) {
-      box.innerHTML = '<div class="li-sub">لا توجد بيانات ترتيب حالياً.</div>';
-      return;
-    }
-
-    const medals = ['🥇', '🥈', '🥉'];
-    let avatarMap = {};
-    try {
-      const ids = rows.map(r => r.id).filter(Boolean);
-      if (ids.length) {
-        const { data: profAvs } = await db.from('profiles').select('id, avatar_url').in('id', ids);
-        if (Array.isArray(profAvs)) {
-          profAvs.forEach(p => { if (p && p.id && p.avatar_url) avatarMap[p.id] = p.avatar_url; });
-        }
-      }
-    } catch (_) {}
-    const myIdx = user ? rows.findIndex(r => r.id === user.id) : -1;
-    const currentRank = myIdx >= 0 ? myIdx + 1 : rows.length + 1;
-    if (typeof renderStudentAchievements === 'function') {
-      renderStudentAchievements();
-    }
-
-    box.innerHTML = rows.map((row, idx) => {
-      const isMe = user && row.id === user.id;
-      const hrs = (Number(row.study_minutes_today || 0) / 60).toFixed(1);
-      const badge = medals[idx] || `#${idx + 1}`;
-      const rowName = row.full_name || 'تلميذ';
-      const initial = rowName.trim().charAt(0).toUpperCase() || 'T';
-      const rowAvatar = row.avatar_url || avatarMap[row.id] || (isMe ? (window.currentProfile?.avatar_url || localStorage.getItem('dz_avatar_url') || '') : '');
-      const avHtml = rowAvatar
-        ? `<img src="${rowAvatar}" alt="${rowName}" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.5px solid var(--border);" onerror="this.outerHTML='<div style=\'width:38px;height:38px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:grid;place-items:center;font-weight:900;flex-shrink:0;\'>${initial}</div>';" />`
-        : `<div style="width:38px;height:38px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:grid;place-items:center;font-weight:900;flex-shrink:0;">${initial}</div>`;
-      return `
-        <div class="list-item" style="${isMe ? 'background:var(--primary-light);border-radius:12px;padding:10px;' : 'padding:10px;border-bottom:1px solid var(--border);'}display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div style="display:flex;align-items:center;gap:9px;min-width:0;">
-            ${avHtml}
-            <div style="min-width:0;">
-              <strong>${idx + 1}. ${rowName}${isMe ? ' (أنت)' : ''}</strong>
-              <div class="li-sub">${row.level || ''} · ${row.stream || ''} · ${hrs} ساعة</div>
-            </div>
-          </div>
-          <div style="text-align:left;flex-shrink:0;">
-            <div style="font-weight:800;">XP ${Number(row.xp || 0)}</div>
-            <div class="li-sub">${badge}</div>
-          </div>
-        </div>
-      `;
-    }).join('');
-  } catch (e) {
-    box.innerHTML = `<div class="li-sub" style="color:var(--red);">تعذّر تحميل الكلاسمون: ${e.message || 'خطأ في الاتصال'}</div>`;
-  }
-}
     const POMO_TOTAL = 25 * 60; let pomoLeft = POMO_TOTAL, pomoTimer = null;
     function syncFocusButtonsLabel() {
       const lbl = pomoTimer ? '⏸ إيقاف مؤقت' : (pomoLeft < POMO_TOTAL ? '▶ متابعة' : '▶ تشغيل');
@@ -2099,69 +1580,41 @@ async function awardQuizAnswerXp() {
       if (document.getElementById('pomoProgress')) document.getElementById('pomoProgress').style.width = (((POMO_TOTAL-pomoLeft)/POMO_TOTAL)*100) + '%';
     }
     function togglePomodoro() {
-      if (pomoTimer) {
-        clearInterval(pomoTimer); pomoTimer = null;
-        if (activeFocusSubject && activeFocusElapsedSecs >= 60) { addSubjectStudiedMinutes(activeFocusSubject, Math.floor(activeFocusElapsedSecs / 60)); activeFocusElapsedSecs %= 60; }
-        syncFocusButtonsLabel();
-      } else {
+      if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; syncFocusButtonsLabel(); }
+      else {
         syncFocusButtonsLabel();
         pomoTimer = setInterval(() => {
-          if (pomoLeft > 0) { pomoLeft--; if (activeFocusSubject) activeFocusElapsedSecs++; renderPomo(); }
-          else {
-            clearInterval(pomoTimer); pomoTimer = null;
-            if (activeFocusSubject) { addSubjectStudiedMinutes(activeFocusSubject, 25); activeFocusElapsedSecs = 0; }
-            focusCompletedMinutes += 25; localStorage.setItem('dz_focus_mins', String(focusCompletedMinutes));
-            awardXpAndMinutes(10, 25);
-            document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
-            document.getElementById('profileXp').textContent = xp;
-            renderStudentAchievements(); resetPomodoro();
-          }
+          if (pomoLeft > 0) { pomoLeft--; renderPomo(); }
+          else { clearInterval(pomoTimer); pomoTimer = null; focusCompletedMinutes += 25; localStorage.setItem('dz_focus_mins', String(focusCompletedMinutes)); awardXpAndMinutes(10, 25); resetPomodoro(); }
         }, 1000);
         syncFocusButtonsLabel();
       }
     }
-    function resetPomodoro() {
-      if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
-      if (activeFocusSubject && activeFocusElapsedSecs >= 60) addSubjectStudiedMinutes(activeFocusSubject, Math.floor(activeFocusElapsedSecs / 60));
-      activeFocusElapsedSecs = 0; pomoLeft = POMO_TOTAL; renderPomo(); syncFocusButtonsLabel();
-    }
+    function resetPomodoro() { if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; } pomoLeft = POMO_TOTAL; renderPomo(); syncFocusButtonsLabel(); }
     function openFocusScreen(subjectName = '') {
-      const spec = getStudentSpec(); activeFocusSubject = subjectName || spec.core[0] || ''; activeFocusElapsedSecs = 0;
+      const spec = getStudentSpec(); activeFocusSubject = subjectName || spec.core[0] || '';
       if (document.getElementById('focusSubjectLabel')) document.getElementById('focusSubjectLabel').textContent = `${spec.level} · ${activeFocusSubject || spec.stream}`;
-      document.getElementById('focusScreen').classList.add('show'); syncFocusButtonsLabel();
+      const fs = document.getElementById('focusScreen'); fs.classList.add('show'); syncFocusButtonsLabel(); scheduleEmojiRefresh(fs);
     }
-    function closeFocusScreen() {
-      if (activeFocusSubject && activeFocusElapsedSecs >= 60) { addSubjectStudiedMinutes(activeFocusSubject, Math.floor(activeFocusElapsedSecs / 60)); activeFocusElapsedSecs = 0; }
-      document.getElementById('focusScreen').classList.remove('show');
-    }
+    function closeFocusScreen() { document.getElementById('focusScreen').classList.remove('show'); }
 
     let selectedQuizSubject = 'الكل', quizState = { pool: [], idx: 0, answered: false, score: 0 };
     function initFC() {
-      const spec = getStudentSpec();
-      if (document.getElementById('fcScopeLabel')) document.getElementById('fcScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
+      const spec = getStudentSpec(); if (document.getElementById('fcScopeLabel')) document.getElementById('fcScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
       const bank = getAllTerm2QuizBank(), subjects = Object.keys(bank);
       if (selectedQuizSubject !== 'الكل' && !subjects.includes(selectedQuizSubject)) selectedQuizSubject = 'الكل';
       const tabsEl = document.getElementById('fcTabs');
-      if (tabsEl) {
-        tabsEl.innerHTML = ['الكل', ...subjects].map(sub => {
-          const count = sub === 'الكل' ? subjects.reduce((sum, k) => sum + (bank[k] || []).length, 0) : (bank[sub] || []).length;
-          return `<button type="button" class="fc-tab ${sub === selectedQuizSubject ? 'active' : ''}" onclick="selectQuizSubject('${sub.replace(/'/g, "\\'")}')">${sub} (${count})</button>`;
-        }).join('');
-      }
+      if (tabsEl) { tabsEl.innerHTML = ['الكل', ...subjects].map(sub => `<button type="button" class="fc-tab ${sub === selectedQuizSubject ? 'active' : ''}" onclick="selectQuizSubject('${sub.replace(/'/g, "\\'")}')">${sub}</button>`).join(''); scheduleEmojiRefresh(tabsEl); }
       const subSelect = document.getElementById('customMcqSubject');
-      if (subSelect) { subSelect.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join(''); if (selectedQuizSubject !== 'الكل') subSelect.value = selectedQuizSubject; }
+      if (subSelect) subSelect.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join('');
     }
     function selectQuizSubject(sub) { selectedQuizSubject = sub; initFC(); startStudentQuiz(false); }
     function buildStudentQuizPool() { const bank = getAllTerm2QuizBank(); return selectedQuizSubject === 'الكل' ? Object.values(bank).flat() : (bank[selectedQuizSubject] || []); }
     function shuffleQuizItemOptions(item) {
       if (!item || !Array.isArray(item.opts) || item.opts.length < 2) return item;
       const indexed = item.opts.map((opt, i) => ({ opt, isCorrect: i === item.ans }));
-      for (let i = indexed.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
-      }
-      const newAns = indexed.findIndex(x => x.isCorrect);
-      return Object.assign({}, item, { opts: indexed.map(x => x.opt), ans: newAns >= 0 ? newAns : 0 });
+      for (let i = indexed.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [indexed[i], indexed[j]] = [indexed[j], indexed[i]]; }
+      return Object.assign({}, item, { opts: indexed.map(x => x.opt), ans: Math.max(0, indexed.findIndex(x => x.isCorrect)) });
     }
     function startStudentQuiz(shuffle = false) {
       const pool = [...buildStudentQuizPool()].map(shuffleQuizItemOptions);
@@ -2171,16 +1624,15 @@ async function awardQuizAnswerXp() {
     function renderQuizQuestion() {
       const metaEl = document.getElementById('quizMeta'), qEl = document.getElementById('quizQuestion'), optsEl = document.getElementById('quizOptions'), fbEl = document.getElementById('quizFeedback');
       if (!quizState.pool.length) return;
-      const item = quizState.pool[quizState.idx % quizState.pool.length];
-      quizState.answered = false;
+      const item = quizState.pool[quizState.idx % quizState.pool.length]; quizState.answered = false;
       if (metaEl) metaEl.textContent = `${item.subject} · ${(quizState.idx % quizState.pool.length) + 1}/${quizState.pool.length} · نقاطك: ${quizState.score}`;
       if (qEl) { qEl.style.direction = item.isForeign ? 'ltr' : 'rtl'; qEl.style.textAlign = item.isForeign ? 'left' : 'right'; qEl.textContent = item.q; }
       if (fbEl) { fbEl.style.display = 'none'; fbEl.innerHTML = ''; }
       if (optsEl) optsEl.innerHTML = item.opts.map((opt, i) => `<button type="button" class="quiz-opt-btn ${item.isForeign ? 'ltr-opt' : ''}" onclick="submitQuizAnswer(${i})">${opt}</button>`).join('');
+      scheduleEmojiRefresh(document.getElementById('mcqQuizCard'));
     }
     function submitQuizAnswer(choiceIdx) {
-      if (quizState.answered) return;
-      quizState.answered = true;
+      if (quizState.answered) return; quizState.answered = true;
       const item = quizState.pool[quizState.idx % quizState.pool.length], isRight = choiceIdx === item.ans;
       const optsEl = document.getElementById('quizOptions'), fbEl = document.getElementById('quizFeedback');
       cardsReviewedCount += 1; localStorage.setItem('dz_cards_reviewed', String(cardsReviewedCount)); renderStudentAchievements();
@@ -2189,15 +1641,10 @@ async function awardQuizAnswerXp() {
         fbEl.style.display = 'block';
         if (isRight) { quizState.score += 1; awardQuizAnswerXp(); fbEl.className = 'quiz-feedback ok'; fbEl.innerHTML = `✔️ <strong>جواب صح!</strong> (+1 XP) — ${item.why || ''}`; }
         else { fbEl.className = 'quiz-feedback err'; fbEl.innerHTML = `❌ <strong>جواب غلط!</strong> الإجابة الصحيحة: <strong>${item.opts[item.ans]}</strong>${item.why ? `<br>${item.why}` : ''}`; }
+        scheduleEmojiRefresh(fbEl);
       }
     }
-    function nextQuizQuestion() {
-      if (!quizState.pool.length) return;
-      quizState.idx += 1;
-      const curPos = quizState.idx % quizState.pool.length;
-      quizState.pool[curPos] = shuffleQuizItemOptions(quizState.pool[curPos]);
-      renderQuizQuestion();
-    }
+    function nextQuizQuestion() { if (!quizState.pool.length) return; quizState.idx += 1; quizState.pool[quizState.idx % quizState.pool.length] = shuffleQuizItemOptions(quizState.pool[quizState.idx % quizState.pool.length]); renderQuizQuestion(); }
     function addCustomFlashcard() {
       const sub = (document.getElementById('customMcqSubject')?.value || '').trim(), q = (document.getElementById('customFcQ')?.value || '').trim();
       const o0 = (document.getElementById('customOpt0')?.value || '').trim(), o1 = (document.getElementById('customOpt1')?.value || '').trim(), o2 = (document.getElementById('customOpt2')?.value || '').trim();
@@ -2211,22 +1658,20 @@ async function awardQuizAnswerXp() {
     }
 
     function renderBooksPageList() {
-      const spec = getStudentSpec();
-      if (document.getElementById('booksScopeLabel')) document.getElementById('booksScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
+      const spec = getStudentSpec(); if (document.getElementById('booksScopeLabel')) document.getElementById('booksScopeLabel').textContent = `${spec.level} · ${spec.stream}`;
       const el = document.getElementById('booksPageList');
-      if (el) el.innerHTML = spec.subjects.map(s => `<div class="list-item" onclick="alert('${s.book} — قريباً!')"><div class="li-left"><div class="li-icon" style="background:#dcfce7;">📖</div><div><div class="li-title">${s.name}</div><div class="li-sub">${s.book}</div></div></div><span class="li-val">معامل ${s.coeff}</span></div>`).join('');
+      if (el) { el.innerHTML = spec.subjects.map(s => `<div class="list-item" onclick="alert('${s.book} — قريباً!')"><div class="li-left"><div class="li-icon" style="background:#dcfce7;">📖</div><div><div class="li-title">${s.name}</div><div class="li-sub">${s.book}</div></div></div><span class="li-val">معامل ${s.coeff}</span></div>`).join(''); scheduleEmojiRefresh(el); }
     }
     function syncArchiveTileByLevel() {
       const spec = getStudentSpec(), lvl = String(spec.level || currentUserLevel || '2AS').toUpperCase().trim(), isOff = lvl === '4AM' || lvl === '3AS';
       if (document.getElementById('archiveTileTitle')) document.getElementById('archiveTileTitle').textContent = isOff ? 'مواضيع الباك / BEM' : 'سوجيات الاختبارات';
       if (document.getElementById('archiveTileSub')) document.getElementById('archiveTileSub').textContent = isOff ? (lvl === '3AS' ? 'مواضيع البكالوريا مع الحل' : 'مواضيع BEM مع الحل') : `اختبارات ${lvl} مع الحل`;
-      if (document.getElementById('examsScopeLabel')) document.getElementById('examsScopeLabel').textContent = isOff ? `${lvl} · مواضيع رسمية` : `${lvl} · سوجيات الاختبارات`;
       syncTermsAndFiguresVisibility();
     }
     function renderExamsPageList() {
       const spec = getStudentSpec(); syncArchiveTileByLevel();
       const el = document.getElementById('examsPageList');
-      if (el) el.innerHTML = spec.subjects.map(s => `<div class="list-item" onclick="alert('نماذج اختبارات ${s.name} (${spec.level}) مع الحل — قريباً!')"><div class="li-left"><div class="li-icon" style="background:#fee2e2;">📝</div><div><div class="li-title">اختبارات ${s.name}</div><div class="li-sub">${spec.examTitle}</div></div></div><span class="li-val">فتح ‹</span></div>`).join('');
+      if (el) { el.innerHTML = spec.subjects.map(s => `<div class="list-item" onclick="alert('نماذج اختبارات ${s.name} (${spec.level}) مع الحل — قريباً!')"><div class="li-left"><div class="li-icon" style="background:#fee2e2;">📝</div><div><div class="li-title">اختبارات ${s.name}</div><div class="li-sub">${spec.examTitle}</div></div></div><span class="li-val">فتح ‹</span></div>`).join(''); scheduleEmojiRefresh(el); }
     }
 
     const SUPABASE_URL = 'https://thiixzmpocvcsabifhpe.supabase.co';
@@ -2250,8 +1695,7 @@ async function awardQuizAnswerXp() {
     function isDZPhone(raw) { const clean = (raw || '').replace(/\s+/g, ''); return /^(0|\+213|213)?[567]\d{8}$/.test(clean) || clean.toLowerCase().endsWith('@dz-academy.app'); }
     function getResetSendBtn() { return document.getElementById('resetSendBtn') || document.querySelector('#resetStepEmail button[onclick*="sendPasswordReset"]'); }
     function updateResetModeForInput() {
-      const input = document.getElementById('resetEmailInput'), sendBtn = getResetSendBtn();
-      if (!input || !sendBtn) return;
+      const input = document.getElementById('resetEmailInput'), sendBtn = getResetSendBtn(); if (!input || !sendBtn) return;
       let triggerBtn = document.getElementById('resetSupportTriggerBtn');
       if (!triggerBtn) {
         triggerBtn = document.createElement('button'); triggerBtn.type = 'button'; triggerBtn.id = 'resetSupportTriggerBtn';
@@ -2311,20 +1755,15 @@ async function awardQuizAnswerXp() {
         if (authMode === 'signup') {
           const fullName = document.getElementById('authName').value.trim() || 'تلميذ';
           const role = document.getElementById('authRole').value, level = document.getElementById('authLevel').value, stream = document.getElementById('authStream').value;
-          const { data, error } = await db.auth.signUp({ email, password });
-          if (error) throw error;
+          const { data, error } = await db.auth.signUp({ email, password }); if (error) throw error;
           if (data.user) {
-            const parentCode = generateParentCode();
-            await db.from('profiles').insert({ id: data.user.id, full_name: fullName, role, level, stream, phone: isPhone ? cleanPhone : null, parent_code: parentCode, xp: 0, streak: 1, is_premium: false });
-            localStorage.setItem('dz_user_role', role);
-            saveStudentTrack(level, stream); currentUserLevel = level; currentUserStream = stream;
-            updateOfficialCountdown(); syncArchiveTileByLevel();
-            showAuthMsg('✔️ تم إنشاء الحساب بنجاح!', false);
+            await db.from('profiles').insert({ id: data.user.id, full_name: fullName, role, level, stream, phone: isPhone ? cleanPhone : null, parent_code: generateParentCode(), xp: 0, streak: 1, is_premium: false });
+            localStorage.setItem('dz_user_role', role); saveStudentTrack(level, stream); currentUserLevel = level; currentUserStream = stream;
+            updateOfficialCountdown(); syncArchiveTileByLevel(); showAuthMsg('✔️ تم إنشاء الحساب بنجاح!', false);
             setTimeout(() => { document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.user.id); }, 900);
           }
         } else {
-          const { data, error } = await db.auth.signInWithPassword({ email, password });
-          if (error) throw error;
+          const { data, error } = await db.auth.signInWithPassword({ email, password }); if (error) throw error;
           document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.user.id);
         }
       } catch (err) { showAuthMsg('خطأ: ' + err.message); }
@@ -2334,85 +1773,41 @@ async function awardQuizAnswerXp() {
     function applyAvatarElement(el, name, avatarUrl) {
       if (!el) return;
       const initial = (name || 'L').trim().charAt(0).toUpperCase() || 'L';
-      if (avatarUrl) {
-        el.innerHTML = `<img src="${avatarUrl}" alt="${name || 'Avatar'}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" onerror="this.parentElement.textContent='${initial}';" />`;
-      } else {
-        el.textContent = initial;
-      }
+      if (avatarUrl) el.innerHTML = `<img src="${avatarUrl}" alt="${name || 'Avatar'}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" onerror="this.parentElement.textContent='${initial}';" />`;
+      else el.textContent = initial;
     }
 
     async function handleAvatarUpload(event) {
-      const file = event?.target?.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) return alert('يرجى اختيار صورة صحيحة.');
+      const file = event?.target?.files?.[0]; if (!file || !file.type.startsWith('image/')) return alert('يرجى اختيار صورة صحيحة.');
       if (file.size > 2 * 1024 * 1024) return alert('حجم الصورة كبير جداً (الحد الأقصى 2MB).');
-
-      const compressImageToDataUrl = (f) => new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const maxSize = 240;
-            let w = img.width, h = img.height;
-            if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
-            else if (h >= w && h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
-            const canvas = document.createElement('canvas');
-            canvas.width = w; canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.72));
-          };
-          img.onerror = () => resolve(String(reader.result || ''));
-          img.src = String(reader.result || '');
-        };
-        reader.readAsDataURL(f);
-      });
-
-      const compactDataUrl = await compressImageToDataUrl(file);
-      let finalUrl = compactDataUrl;
-      let savedToDb = false;
+      let finalUrl = '';
       try {
         const { data: { user } } = await db.auth.getUser();
         if (user) {
-          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-          const path = `avatars/${user.id}.${ext}`;
+          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase(), path = `avatars/${user.id}.${ext}`;
           const up = await db.storage.from('avatars').upload(path, file, { upsert: true });
-          if (!up.error) {
-            const { data: pub } = db.storage.from('avatars').getPublicUrl(path);
-            if (pub?.publicUrl) finalUrl = `${pub.publicUrl}?t=${Date.now()}`;
-          }
-          const upd = await db.from('profiles').update({ avatar_url: finalUrl }).eq('id', user.id);
-          if (!upd.error) savedToDb = true;
+          if (!up.error) { const { data: pub } = db.storage.from('avatars').getPublicUrl(path); if (pub?.publicUrl) finalUrl = `${pub.publicUrl}?t=${Date.now()}`; }
+          if (finalUrl) await db.from('profiles').update({ avatar_url: finalUrl }).eq('id', user.id);
         }
       } catch (_) {}
-
-      localStorage.setItem('dz_avatar_url', finalUrl);
-      window.currentProfile = Object.assign({}, window.currentProfile || {}, { avatar_url: finalUrl });
-      const name = document.getElementById('profName')?.textContent || 'لقمان';
-      applyAvatarElement(document.getElementById('heroAvatarText'), name, finalUrl);
-      applyAvatarElement(document.getElementById('profAvatar'), name, finalUrl);
-      if (document.getElementById('page-ranking')?.classList.contains('active')) loadRankingLeaderboard();
-      alert(savedToDb ? 'تم تحديث صورة البروفايل ومشاركتها مع الجميع' : 'تم حفظ الصورة محلياً (تأكد من وجود عمود avatar_url في جدول profiles في Supabase لتظهر للجميع)');
+      if (finalUrl) {
+        localStorage.setItem('dz_avatar_url', finalUrl);
+        const name = document.getElementById('profName')?.textContent || 'لقمان';
+        applyAvatarElement(document.getElementById('heroAvatarText'), name, finalUrl);
+        applyAvatarElement(document.getElementById('profAvatar'), name, finalUrl);
+        alert('تم تحديث صورة البروفايل');
+      }
     }
 
     async function loadUserProfile(userId) {
-      const { data: prof } = await db.from('profiles').select('*').eq('id', userId).maybeSingle();
-      if (!prof) return;
-      currentUserLevel = prof.level || localStorage.getItem('dz_student_level') || currentUserLevel || '2AS';
-      currentUserStream = prof.stream || localStorage.getItem('dz_student_stream') || currentUserStream || 'آداب وفلسفة';
+      const { data: prof } = await db.from('profiles').select('*').eq('id', userId).maybeSingle(); if (!prof) return;
+      currentUserLevel = prof.level || currentUserLevel || '2AS'; currentUserStream = prof.stream || currentUserStream || 'آداب وفلسفة';
       const spec = getStudentSpec(currentUserLevel, currentUserStream);
       currentUserLevel = spec.level; currentUserStream = spec.stream; saveStudentTrack(currentUserLevel, currentUserStream);
-
-      const role = prof.role === 'parent' ? 'parent' : 'student';
-      applyRoleToParentUI(role);
-
+      const role = prof.role === 'parent' ? 'parent' : 'student'; applyRoleToParentUI(role);
       let parentCode = normalizeParentCode(prof.parent_code);
-      if (!parentCode) {
-        parentCode = generateParentCode();
-        try { await db.from('profiles').update({ parent_code: parentCode }).eq('id', userId); } catch (_) {}
-      }
+      if (!parentCode) { parentCode = generateParentCode(); try { await db.from('profiles').update({ parent_code: parentCode }).eq('id', userId); } catch (_) {} }
       if (document.getElementById('myParentCodeText')) document.getElementById('myParentCodeText').textContent = parentCode;
-
       const avUrl = prof.avatar_url || localStorage.getItem('dz_avatar_url') || '';
       window.currentProfile = Object.assign({}, prof, { avatar_url: avUrl });
       if (prof.full_name) {
@@ -2423,22 +1818,11 @@ async function awardQuizAnswerXp() {
         document.getElementById('profRole').textContent = `${role === 'parent' ? 'ولي أمر' : 'تلميذ'} · ${spec.level} · ${spec.stream}`;
         applyAvatarElement(document.getElementById('profAvatar'), prof.full_name, avUrl);
       }
-      xp = typeof prof.xp === 'number' ? prof.xp : 0;
-      currentStreakDays = Number(prof.streak || 0);
+      xp = typeof prof.xp === 'number' ? prof.xp : 0; currentStreakDays = Number(prof.streak || 0);
       focusCompletedMinutes = Math.max(focusCompletedMinutes, Number(prof.study_minutes_today || 0));
       document.getElementById('xpPill').textContent = `⭐ ${xp} XP`;
       if (document.getElementById('streakPill')) document.getElementById('streakPill').textContent = `🔥 ${currentStreakDays} أيام متتالية`;
       document.getElementById('profileXp').textContent = xp;
-      document.getElementById('profXpText').textContent = `${xp} XP`;
-      const lvl = Math.floor(xp / 100) + 1, titles = ['مبتدئ', 'مثابر', 'مجتهد', 'متفوق', 'نجم البكالوريا'];
-      if (document.getElementById('profLevel')) document.getElementById('profLevel').textContent = `المستوى ${lvl} — ${titles[Math.min(lvl - 1, titles.length - 1)]}`;
-      if (document.getElementById('profNextGoal')) document.getElementById('profNextGoal').textContent = `الهدف التالي: ${lvl * 100} XP`;
-      if (document.getElementById('profXpBar')) document.getElementById('profXpBar').style.width = `${xp % 100}%`;
-      if (document.getElementById('profAvg')) document.getElementById('profAvg').textContent = prof.average || 0;
-      if (document.getElementById('profStreak')) document.getElementById('profStreak').textContent = currentStreakDays;
-      if (document.getElementById('profExams')) document.getElementById('profExams').textContent = prof.exams_count || 0;
-      studySeconds = (prof.study_minutes_today || 0) * 60; updateStudyUI();
-      window.saveStudyMinutes = async (mins) => { try { const { data } = await db.auth.getUser(); if (data?.user) await db.from('profiles').update({ study_minutes_today: mins }).eq('id', data.user.id); } catch (e) {} };
       let premiumDaysLeft = 0; const premiumUntilDate = prof.premium_until ? new Date(prof.premium_until) : null;
       if (prof.is_premium && premiumUntilDate && !isNaN(premiumUntilDate.getTime())) { const diffMs = premiumUntilDate.getTime() - Date.now(); isPremium = diffMs > 0; premiumDaysLeft = isPremium ? Math.ceil(diffMs / 86400000) : 0; }
       else { isPremium = !!prof.is_premium; premiumDaysLeft = isPremium ? 30 : 0; }
@@ -2448,30 +1832,19 @@ async function awardQuizAnswerXp() {
       if (document.getElementById('planPremiumBadge')) document.getElementById('planPremiumBadge').style.display = isPremium ? 'none' : 'inline-block';
       document.querySelectorAll('.locked-item').forEach(el => { el.classList.toggle('unlocked', isPremium); const b = el.querySelector('.lock-badge'); if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium'; });
       updateOfficialCountdown(); syncArchiveTileByLevel(); renderStudentAchievements(); generateStudyPlan(); initFC(); startStudentQuiz(false); loadRankingLeaderboard();
+      scheduleEmojiRefresh(document.body);
     }
 
     function openSubscriptionStatus() {
-      if (!window.isPremium) return openPremiumModal('الاشتراك في Premium — مغلق');
+      if (!window.isPremium) return openPremiumModal();
       const days = window.premiumDaysLeft || 0, endText = window.premiumUntilDate ? window.premiumUntilDate.toLocaleDateString('ar-DZ') : 'غير محدد';
-      let modal = document.getElementById('subTimerModal');
-      if (!modal) {
-        modal = document.createElement('div'); modal.id = 'subTimerModal'; modal.className = 'modal-overlay';
-        modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('show'); };
-        modal.innerHTML = `<div class="modal-box" style="text-align:center;"><div style="font-size:34px;margin-bottom:6px;">👑</div><div style="font-size:18px;font-weight:900;margin-bottom:8px;">اشتراكك في Premium نشط</div><div id="subTimerDays" style="font-size:28px;font-weight:900;color:var(--primary);margin:10px 0;"></div><div id="subTimerEnd" style="font-size:12px;color:var(--muted);margin-bottom:16px;"></div><button type="button" class="btn" onclick="document.getElementById('subTimerModal').classList.remove('show')">إغلاق</button></div>`;
-        document.body.appendChild(modal);
-      }
-      document.getElementById('subTimerDays').textContent = `متبقي ${days} يوم`; document.getElementById('subTimerEnd').textContent = `تاريخ انتهاء الاشتراك: ${endText}`; modal.classList.add('show');
+      alert(`اشتراكك في Premium نشط — متبقي ${days} يوم (ينتهي ${endText})`);
     }
 
     function getPlanChecksKey(spec) { return `dz_plan_done_${spec.level}_${spec.stream}_${selectedPlanDay}`; }
     function loadPlanChecks(spec) { try { return JSON.parse(localStorage.getItem(getPlanChecksKey(spec)) || '{}'); } catch (e) { return {}; } }
     function getSubjectMinsKey(spec, subjectName) { return `dz_sub_mins_${spec.level}_${spec.stream}_${selectedPlanDay}_${subjectName}`; }
     function getSubjectStudiedMinutes(spec, subjectName) { return Number(localStorage.getItem(getSubjectMinsKey(spec, subjectName)) || 0); }
-    function addSubjectStudiedMinutes(subjectName, mins) {
-      if (!subjectName || mins <= 0) return; const spec = getStudentSpec();
-      localStorage.setItem(getSubjectMinsKey(spec, subjectName), String(getSubjectStudiedMinutes(spec, subjectName) + mins));
-      if (document.getElementById('page-plan')?.classList.contains('active')) generateStudyPlan();
-    }
     function togglePlanSlot(idx, requiredMins = 20, subjectName = '') {
       const spec = getStudentSpec(), done = loadPlanChecks(spec);
       if (done[idx]) { done[idx] = false; localStorage.setItem(getPlanChecksKey(spec), JSON.stringify(done)); return generateStudyPlan(); }
@@ -2488,8 +1861,7 @@ async function awardQuizAnswerXp() {
     function formatMinutesToTime(totalMins) { return `${String(Math.floor(totalMins / 60) % 24).padStart(2, '0')}:${String(totalMins % 60).padStart(2, '0')}`; }
     function generateStudyPlan() {
       renderPlanDayChips(); const out = document.getElementById('planOutput'); if (!out) return;
-      const spec = getStudentSpec();
-      if (document.getElementById('planStreamLabel')) document.getElementById('planStreamLabel').textContent = `${spec.level} · ${spec.stream}`;
+      const spec = getStudentSpec(); if (document.getElementById('planStreamLabel')) document.getElementById('planStreamLabel').textContent = `${spec.level} · ${spec.stream}`;
       const hours = parseInt((document.getElementById('planHoursSelect') || {}).value || '3', 10), period = (document.getElementById('planPeriodSelect') || {}).value || 'evening';
       const ordered = [...spec.subjects].sort((a, b) => (spec.core.includes(b.name) ? 1 : 0) - (spec.core.includes(a.name) ? 1 : 0) || (b.coeff || 1) - (a.coeff || 1));
       const days = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
@@ -2501,8 +1873,7 @@ async function awardQuizAnswerXp() {
       const doneMap = loadPlanChecks(spec); let doneCount = 0;
       out.innerHTML = Array.from({ length: slots }, (_, i) => {
         const sub = rotated[i % rotated.length], isCore = spec.core.includes(sub.name), slotMins = Math.max(20, Math.round(((sub.coeff || 1) / totalCoeff) * usableMins));
-        const startStr = formatMinutesToTime(cursor), endStr = formatMinutesToTime(cursor + slotMins);
-        cursor += slotMins + 10; if (period === 'mixed' && i === Math.floor(slots / 2) - 1) cursor = 1050;
+        const startStr = formatMinutesToTime(cursor), endStr = formatMinutesToTime(cursor + slotMins); cursor += slotMins + 10;
         const isDone = Boolean(doneMap[i]); if (isDone) doneCount++;
         const studiedMins = getSubjectStudiedMinutes(spec, sub.name), ready = isDone || studiedMins >= slotMins, safeSub = sub.name.replace(/'/g, "\\'");
         return `<div class="plan-slot ${isDone ? 'done' : ''}"><div style="min-width:0;"><div style="font-size:13.5px;font-weight:800;">${sub.name} ${isCore ? '⭐' : ''}</div><div style="font-size:11px;color:var(--muted);">${selectedPlanDay} · معامل ${sub.coeff} · ${studiedMins}/${slotMins} د (${startStr} – ${endStr})</div></div><div class="plan-slot-actions"><button type="button" class="mini-btn focus" onclick="openFocusScreen('${safeSub}')">🎯</button><button type="button" class="mini-btn ${isDone ? 'ok' : ''}" style="${!ready ? 'opacity:0.6;' : ''}" onclick="togglePlanSlot(${i}, ${slotMins}, '${safeSub}')">${isDone ? '✓ تم' : 'إنجاز'}</button></div></div>`;
@@ -2510,90 +1881,41 @@ async function awardQuizAnswerXp() {
       const pct = slots ? Math.round((doneCount / slots) * 100) : 0;
       if (document.getElementById('planProgressBar')) document.getElementById('planProgressBar').style.width = `${pct}%`;
       if (document.getElementById('planProgressText')) document.getElementById('planProgressText').textContent = `${pct}% منجز`;
-      if (document.getElementById('planStatsHint')) document.getElementById('planStatsHint').textContent = `تم توظيف ${spec.subjects.length} مادة كاملة · ${doneCount}/${slots} حصص مكتملة اليوم`;
+      scheduleEmojiRefresh(out);
     }
 
     async function logoutUser() { localStorage.removeItem('dz_user_role'); await db.auth.signOut(); location.reload(); }
     async function submitPremiumRequest() {
       const refInput = document.getElementById('baridiRefInput'), msgBox = document.getElementById('premiumMsg');
       const showMsg = (text, isError = false) => { if (msgBox) msgBox.innerHTML = `<div style="padding:10px;border-radius:8px;background:${isError ? '#fee2e2' : '#dcfce7'};color:${isError ? '#b91c1c' : '#15803d'};">${text}</div>`; };
-      const refNum = refInput ? refInput.value.trim() : '';
-      if (!refNum) return showMsg('⚠️ يرجى إدخال رقم العملية / المرجع.', true);
-      const { data: { user } } = await db.auth.getUser();
-      if (!user) return showMsg('⚠️ يرجى تسجيل الدخول أولاً.', true);
+      const refNum = refInput ? refInput.value.trim() : ''; if (!refNum) return showMsg('⚠️ يرجى إدخال رقم العملية / المرجع.', true);
+      const { data: { user } } = await db.auth.getUser(); if (!user) return showMsg('⚠️ يرجى تسجيل الدخول أولاً.', true);
       const { data: prof } = await db.from('profiles').select('full_name, phone').eq('id', user.id).maybeSingle();
       const { error } = await db.from('payment_requests').insert({ user_id: user.id, full_name: prof?.full_name || 'تلميذ', phone_or_email: prof?.phone || user.email, reference_number: refNum, amount: 500, status: 'pending' });
       if (error) return showMsg('❌ خطأ: ' + error.message, true);
       showMsg('✔️ تم إرسال طلب الاشتراك بنجاح!', false); if (refInput) refInput.value = '';
     }
 
-  async function trackStudentByParentCode(silent = false) {
-  const rawInput = (document.getElementById('parentCodeInput')?.value || '').trim();
-  const normalized = typeof normalizeParentCode === 'function'
-    ? normalizeParentCode(rawInput)
-    : rawInput.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const resultBox = document.getElementById('parentTrackResult');
-
-  if (!normalized) {
-    if (!silent) alert('أدخل كود التلميذ مثل: DZA12345');
-    return;
-  }
-
-  let student = null;
-  let error = null;
-
-  const rpcRes = await db.rpc('get_student_by_parent_code', { p_code: normalized });
-  if (!rpcRes.error && Array.isArray(rpcRes.data) && rpcRes.data.length) {
-    student = rpcRes.data[0];
-  } else {
-    error = rpcRes.error;
-  }
-
-  if (error) {
-    if (resultBox) resultBox.innerHTML = `<p style="color:#e11d48;margin-top:8px;">⚠️ تعذّر التحقق من الكود: ${error.message}</p>`;
-    return;
-  }
-  if (!student) {
-    if (resultBox) resultBox.innerHTML = '<p style="color:#e11d48;margin-top:8px;">❌ لم يتم العثور على تلميذ بهذا الكود.</p>';
-    return;
-  }
-
-  localStorage.setItem('dz_linked_parent_code', student.parent_code || normalized);
-  const mins = Number(student.study_minutes_today || 0);
-  const alertInfo = mins >= 60
-    ? { label: 'ملتزم جداً اليوم ✔️', color: '#15803d', bg: '#dcfce7' }
-    : mins >= 15
-      ? { label: 'مراجعة متوسطة — شجّعه لإكمال 60 د ⚡', color: '#92400e', bg: '#fef3c7' }
-      : { label: 'تنبيه حرص: لم يكمل وقت الدراسة اليوم ⚠️', color: '#b91c1c', bg: '#fee2e2' };
-
-  if (resultBox) {
-    resultBox.innerHTML = `
-      <div class="parent-monitor-card">
-        <div style="display:inline-block;padding:4px 10px;border-radius:99px;background:${alertInfo.bg};color:${alertInfo.color};font-size:11.5px;font-weight:800;margin-bottom:8px;">${alertInfo.label}</div>
-        <p><strong>👤 التلميذ:</strong> ${student.full_name || 'تلميذ'}</p>
-        <p><strong>🎓 المستوى:</strong> ${student.level || '2AS'} · ${student.stream || ''}</p>
-        <p><strong>⭐ النقاط:</strong> ${student.xp || 0} XP</p>
-        <p><strong>🔥 المداومة:</strong> ${student.streak || 0} أيام</p>
-        <p><strong>⏱️ دراسة اليوم:</strong> ${mins} دقيقة</p>
-      </div>
-    `;
-  }
-}
-
-    async function saveProgressToDB(addedXp = 0, addedMinutes = 0) {
-      if (!addedXp && !addedMinutes) return;
-      const { data: { session } } = await db.auth.getSession(); if (!session) return;
-      const { data: prof } = await db.from('profiles').select('xp, study_minutes_today').eq('id', session.user.id).maybeSingle();
-      const newXp = (prof?.xp || 0) + addedXp, newMinutes = (prof?.study_minutes_today || 0) + addedMinutes;
-      await db.from('profiles').update({ xp: newXp, study_minutes_today: newMinutes }).eq('id', session.user.id);
-      xp = newXp; window.xp = newXp;
+    async function trackStudentByParentCode(silent = false) {
+      const normalized = normalizeParentCode(document.getElementById('parentCodeInput')?.value || '');
+      const resultBox = document.getElementById('parentTrackResult');
+      if (!normalized) { if (!silent) alert('أدخل كود التلميذ مثل: DZA12345'); return; }
+      const rpcRes = await db.rpc('get_student_by_parent_code', { p_code: normalized });
+      const student = (!rpcRes.error && Array.isArray(rpcRes.data) && rpcRes.data.length) ? rpcRes.data[0] : null;
+      if (!student) { if (resultBox) resultBox.innerHTML = '<p style="color:#e11d48;margin-top:8px;">❌ لم يتم العثور على تلميذ بهذا الكود.</p>'; return; }
+      localStorage.setItem('dz_linked_parent_code', student.parent_code || normalized);
+      if (resultBox) {
+        resultBox.innerHTML = `<div class="parent-monitor-card"><p><strong>👤 التلميذ:</strong> ${student.full_name || 'تلميذ'}</p><p><strong>🎓 المستوى:</strong> ${student.level || '2AS'} · ${student.stream || ''}</p><p><strong>⭐ النقاط:</strong> ${student.xp || 0} XP</p><p><strong>⏱️ دراسة اليوم:</strong> ${Number(student.study_minutes_today || 0)} دقيقة</p></div>`;
+        scheduleEmojiRefresh(resultBox);
+      }
     }
+
     async function openBooksPage() {
       const spec = getStudentSpec(); let bp = document.getElementById('booksModal'); if (bp) bp.remove();
       bp = document.createElement('div'); bp.id = 'booksModal';
       bp.style.cssText = 'position:fixed;inset:0;background:#f8fafc;z-index:9999;overflow-y:auto;padding:18px;direction:rtl;font-family:inherit;color:#0f172a;';
       bp.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;"><div><div style="font-size:18px;font-weight:900;">📚 ملخصات وكتب (${spec.level} · ${spec.stream})</div><div style="font-size:11px;color:#64748b;">مواد سنتك فقط — مجانية</div></div><button onclick="document.getElementById('booksModal').remove()" style="background:#ef4444;color:#fff;border:none;padding:6px 14px;border-radius:10px;font-weight:800;cursor:pointer;">إغلاق ✕</button></div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">${spec.subjects.map(b => `<div class="tile" onclick="alert('${b.book} — قريباً!')"><div class="tile-icon" style="background:#dcfce7;">📖</div><div class="tile-title">${b.name}</div><div class="tile-sub">معامل ${b.coeff}</div></div>`).join('')}</div>`;
-      document.body.appendChild(bp);
+      document.body.appendChild(bp); scheduleEmojiRefresh(bp);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -2612,27 +1934,11 @@ async function awardQuizAnswerXp() {
       });
     });
 
-    window.alert = function(message) { const modal = document.getElementById('customAlertModal'), text = document.getElementById('customAlertText'); if (modal && text) { text.textContent = message; modal.style.display = 'flex'; } };
-    function goBackHome() { openPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    function ensureBackBar() {
-      const activePage = document.querySelector('.page.active'), id = activePage ? activePage.id : 'page-home';
-      const isMainTab = ['page-home', 'page-ai', 'page-plan', 'page-ranking', 'page-profile'].includes(id);
-      let bar = document.getElementById('cleanBackBar');
-      if (isMainTab) { if (bar) bar.style.display = 'none'; return; }
-      if (!bar) {
-        bar = document.createElement('div'); bar.id = 'cleanBackBar';
-        bar.style.cssText = 'width:100%;max-width:430px;margin:0 auto 10px;padding:8px 12px 0;display:flex;justify-content:flex-start;';
-        bar.innerHTML = `<button type="button" onclick="goBackHome()" style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:6px 14px;font-size:13px;font-weight:bold;cursor:pointer;">‹ رجوع</button>`;
-        const header = document.querySelector('header'); if (header && header.parentNode) header.parentNode.insertBefore(bar, header.nextSibling);
-      }
-      bar.style.display = 'flex';
-    }
-    setInterval(ensureBackBar, 300);
-
+    window.alert = function(message) { const modal = document.getElementById('customAlertModal'), text = document.getElementById('customAlertText'); if (modal && text) { text.textContent = message; modal.style.display = 'flex'; scheduleEmojiRefresh(modal); } };
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
     const ADMIN_EMAIL = "loukmanloukman418@gmail.com";
     async function checkAdminAccess() {
-      try { const { data: { user } } = await db.auth.getUser(); if (user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) document.getElementById('adminFabBtn').style.display = 'block'; } catch (e) {}
+      try { const { data: { user } } = await db.auth.getUser(); if (user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) { const fab = document.getElementById('adminFabBtn'); fab.style.display = 'block'; scheduleEmojiRefresh(fab); } } catch (e) {}
     }
     setInterval(checkAdminAccess, 2500);
     async function openAdminPanel() {
@@ -2642,134 +1948,42 @@ async function awardQuizAnswerXp() {
       if (error) return list.innerHTML = `<p style="color:#ef4444; text-align:center;">${error.message}</p>`;
       if (!data?.length) return list.innerHTML = '<p style="color:#d97706; text-align:center;">لا توجد طلبات حالياً.</p>';
       list.innerHTML = data.map(req => {
-        const proofHtml = req.proof_url
-          ? `<div style="margin:8px 0;"><a href="${req.proof_url}" target="_blank" rel="noopener noreferrer"><img src="${req.proof_url}" alt="إثبات الدفع" style="width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;background:#fff;" /></a></div>`
-          : '';
+        const proofHtml = req.proof_url ? `<div style="margin:8px 0;"><a href="${req.proof_url}" target="_blank" rel="noopener noreferrer"><img src="${req.proof_url}" alt="إثبات الدفع" style="width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;background:#fff;" /></a></div>` : '';
         return `<div style="border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>${req.full_name || 'تلميذ'}</strong><span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:${req.status==='approved'?'#dcfce7':req.status==='rejected'?'#fee2e2':'#fef3c7'};color:${req.status==='approved'?'#15803d':req.status==='rejected'?'#b91c1c':'#92400e'};">${req.status}</span></div><div style="font-size:13px; color:#475569;">📞 ${req.phone_or_email || '-'}</div><div style="font-size:13px; color:#0f172a;">🧾 المرجع: <strong>${req.reference_number || '-'}</strong></div>${proofHtml}${req.status === 'pending' ? `<div style="display:flex; gap:8px; margin-top:8px;"><button onclick="handlePayment('${req.id}', '${req.user_id}', 'approved')" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✓ قبول</button><button onclick="handlePayment('${req.id}', '${req.user_id}', 'rejected')" style="flex:1; background:#ef4444; color:#fff; border:none; border-radius:8px; padding:8px; font-weight:bold; cursor:pointer;">✕ رفض</button></div>` : ''}</div>`;
       }).join('');
-      applyAppleStyleEmojis(list);
+      applyAppleStyleEmojis(modal);
     }
-    function closeStudentNotificationModal() {
-      const m = document.getElementById('studentNotificationModal');
-      if (m) m.style.display = 'none';
-    }
-
+    function closeStudentNotificationModal() { const m = document.getElementById('studentNotificationModal'); if (m) m.style.display = 'none'; }
     function showStudentNotificationPopup(notif) {
-      const m = document.getElementById('studentNotificationModal');
-      if (!m || !notif) return;
+      const m = document.getElementById('studentNotificationModal'); if (!m || !notif) return;
       const isApproved = notif.type === 'approved';
-      const iconEl = document.getElementById('studentNotifIcon');
-      const titleEl = document.getElementById('studentNotifTitle');
-      const bodyEl = document.getElementById('studentNotifBody');
-      const supEl = document.getElementById('studentNotifSupportActions');
-      if (iconEl) iconEl.textContent = isApproved ? '👑' : '⚠️';
-      if (titleEl) titleEl.textContent = notif.title || (isApproved ? 'تم قبولك في بريموم الأكاديمية' : 'تم رفض طلب الدفع');
-      if (bodyEl) bodyEl.textContent = notif.body || '';
-      if (supEl) supEl.style.display = isApproved ? 'none' : 'flex';
-      m.style.display = 'flex';
-      applyAppleStyleEmojis(m);
+      if (document.getElementById('studentNotifIcon')) document.getElementById('studentNotifIcon').textContent = isApproved ? '👑' : '⚠️';
+      if (document.getElementById('studentNotifTitle')) document.getElementById('studentNotifTitle').textContent = notif.title || (isApproved ? 'تم قبولك في بريموم الأكاديمية' : 'تم رفض طلب الدفع');
+      if (document.getElementById('studentNotifBody')) document.getElementById('studentNotifBody').textContent = notif.body || '';
+      if (document.getElementById('studentNotifSupportActions')) document.getElementById('studentNotifSupportActions').style.display = isApproved ? 'none' : 'flex';
+      m.style.display = 'flex'; applyAppleStyleEmojis(m);
     }
-
     async function loadUserNotifications(showPopup = true) {
       try {
-        const { data: { user } } = await db.auth.getUser();
-        if (!user) return;
-        const { data, error } = await db
-          .from('notifications')
-          .select('*')
-          .eq('user_id', user.id)
-          .eq('is_read', false)
-          .order('created_at', { ascending: false });
+        const { data: { user } } = await db.auth.getUser(); if (!user) return;
+        const { data, error } = await db.from('notifications').select('*').eq('user_id', user.id).eq('is_read', false).order('created_at', { ascending: false });
         if (error || !data?.length) return;
-
-        const badge = document.querySelector('.topbar .badge');
-        if (badge) badge.textContent = String(data.length);
-
-        if (showPopup) {
-          showStudentNotificationPopup(data[0]);
-          await db
-            .from('notifications')
-            .update({ is_read: true })
-            .in('id', data.map(n => n.id));
-          if (badge) badge.textContent = '0';
-        }
+        const badge = document.querySelector('.topbar .badge'); if (badge) badge.textContent = String(data.length);
+        if (showPopup) { showStudentNotificationPopup(data[0]); await db.from('notifications').update({ is_read: true }).in('id', data.map(n => n.id)); if (badge) badge.textContent = '0'; }
       } catch (_) {}
     }
-
     async function handlePayment(requestId, userId, newStatus) {
-      const { data, error } = await db
-        .from('payment_requests')
-        .update({ status: newStatus })
-        .eq('id', requestId)
-        .select();
-
-      if (error) {
-        alert('تعذّر تحديث الطلب: ' + error.message);
-        return;
-      }
-      if (!data || !data.length) {
-        alert('لم يتم تحديث أي سطر (تحقق من RLS أو رقم الطلب).');
-        return;
-      }
-
-      const targetUserId = (userId && userId !== 'null' && userId !== 'undefined')
-        ? userId
-        : data[0].user_id;
-
-      if (newStatus === 'approved') {
-        if (!targetUserId) {
-          alert('تم قبول الطلب لكن معرّف التلميذ غير موجود في الطلب.');
-          openAdminPanel();
-          return;
-        }
-
+      const { data, error } = await db.from('payment_requests').update({ status: newStatus }).eq('id', requestId).select();
+      if (error || !data?.length) return alert('تعذّر تحديث الطلب.');
+      const targetUserId = (userId && userId !== 'null' && userId !== 'undefined') ? userId : data[0].user_id;
+      if (newStatus === 'approved' && targetUserId) {
         const premiumUntilIso = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-        let profRes = await db
-          .from('profiles')
-          .update({ is_premium: true, premium_until: premiumUntilIso })
-          .eq('id', targetUserId)
-          .select();
-
-        if (profRes.error && String(profRes.error.message || '').includes('premium_until')) {
-          profRes = await db
-            .from('profiles')
-            .update({ is_premium: true })
-            .eq('id', targetUserId)
-            .select();
-        }
-
-        if (profRes.error) {
-          alert('تم قبول الطلب لكن تعذّر تفعيل Premium: ' + profRes.error.message);
-          return;
-        }
-        if (!profRes.data || !profRes.data.length) {
-          alert('تم قبول الطلب لكن لم يُعثر على حساب التلميذ في جدول profiles.');
-          return;
-        }
-
-        const { error: notifErr } = await db.from('notifications').insert({
-          user_id: targetUserId,
-          type: 'approved',
-          title: 'تم قبولك في بريموم الأكاديمية 🎉',
-          body: 'بصحتك راك تم قبولك في بريموم الأكاديمية وتم تفعيل حسابك لمدة 30 يوماً بنجاح.'
-        });
-        if (notifErr) {
-          alert('تم تفعيل Premium لكن تعذّر إرسال إشعار القبول: ' + notifErr.message);
-        }
+        await db.from('profiles').update({ is_premium: true, premium_until: premiumUntilIso }).eq('id', targetUserId);
+        await db.from('notifications').insert({ user_id: targetUserId, type: 'approved', title: 'تم قبولك في بريموم الأكاديمية 🎉', body: 'تم تفعيل حسابك لمدة 30 يوماً بنجاح.' });
       }
-
       if (newStatus === 'rejected' && targetUserId) {
-        const { error: notifErr } = await db.from('notifications').insert({
-          user_id: targetUserId,
-          type: 'rejected',
-          title: 'تم رفض طلب الدفع ⚠️',
-          body: 'نأسف، تم رفض طلب الدفع الخاص بك. إذا كان لديك أي استفسار حول سبب الرفض، تواصل معنا عبر الدعم.'
-        });
-        if (notifErr) {
-          alert('تم رفض الطلب لكن تعذّر إرسال رسالة الرفض: ' + notifErr.message);
-        }
+        await db.from('notifications').insert({ user_id: targetUserId, type: 'rejected', title: 'تم رفض طلب الدفع ⚠️', body: 'نأسف، تم رفض طلب الدفع الخاص بك.' });
       }
-
       await openAdminPanel();
     }
   </script>
