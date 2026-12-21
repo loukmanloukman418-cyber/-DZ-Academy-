@@ -590,7 +590,7 @@
         <div><div class="brand-title">DZ Academy 🇩🇿</div><div class="brand-sub">منصة التفوق الجزائرية</div></div>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" id="topChatBtn" title="دردشة الشعبة (Premium)" onclick="openStreamChat()">💬<span id="chatLockMini" style="position:absolute;bottom:-2px;right:-2px;font-size:10px;">🔒</span></button>
+        <button class="icon-btn" id="topChatBtn" title="دردشة الشعبة (Premium)" onclick="openStreamChat()">💬<span id="chatLockMini" style="position:absolute;bottom:-2px;right:-2px;font-size:10px;">🔒</span><span id="chatUnreadBadge" class="badge" style="display:none;background:#ef4444;color:#fff;font-size:9.5px;font-weight:900;min-width:18px;height:18px;top:-5px;left:-6px;border-radius:99px;padding:0 5px;box-shadow:0 2px 6px rgba(239,68,68,0.45);z-index:2;">+1</span></button>
         <button class="icon-btn" title="الوضع الليلي" onclick="toggleTheme()">🌙</button>
         <button class="icon-btn" title="الإشعارات" onclick="loadUserNotifications(true); openPage('notifications');">🔔<span class="badge">0</span></button>
       </div>
@@ -698,12 +698,12 @@
           <div class="tile-title">إحصائياتي</div>
           <div class="tile-sub">المعدل وساعات الدراسة</div>
         </div>
-        <div class="tile" onclick="openBooksPage()">
+        <div class="tile" onclick="openSectionModal('summaries')">
           <div class="tile-icon" style="background:#dcfce7;">📚</div>
           <div class="tile-title">ملخصات</div>
           <div class="tile-sub">ملخصات دروس سنتك فقط</div>
         </div>
-        <div class="tile" onclick="openBooksPage()">
+        <div class="tile" onclick="openSectionModal('books')">
           <div class="tile-icon" style="background:#dcfce7;">📖</div>
           <div class="tile-title">الكتب</div>
           <div class="tile-sub">مجانية — حسب سنتك وشعبتك</div>
@@ -718,13 +718,13 @@
           <div class="tile-title">الشخصيات</div>
           <div class="tile-sub">جاهزة من الإدارة · شخصيات الاجتماعيات</div>
         </div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات متقدمة ✨', 'books')">
+        <div class="tile locked-item" onclick="handlePremiumFeature('دروس وملخصات متقدمة ✨', 'advanced_lessons')">
           <div class="lock-badge">🔒 Premium</div>
           <div class="tile-icon" style="background:#fef3c7;">✨</div>
           <div class="tile-title">دروس وملخصات متقدمة</div>
           <div class="tile-sub">مراجعة مركّزة للمشتركين</div>
         </div>
-        <div class="tile locked-item" onclick="handlePremiumFeature('الاختبارات المتقدمة 🎯', 'exams')">
+        <div class="tile locked-item" onclick="handlePremiumFeature('الاختبارات المتقدمة 🎯', 'advanced_exams')">
           <div class="lock-badge">🔒 Premium</div>
           <div class="tile-icon" style="background:#fee2e2;">🎯</div>
           <div class="tile-title">الاختبارات المتقدمة</div>
@@ -1178,7 +1178,21 @@
     </div>
   </div>
 
-  <!-- Exams Modal -->
+    <!-- Dedicated Subject Section Modal (Books, Summaries, Advanced Lessons, Advanced Exams, Videos) -->
+  <div class="modal-overlay" id="sectionSubjectsModal" onclick="if(event.target===this) closeSectionModal()">
+    <div class="modal-box" style="max-height:85vh;overflow-y:auto;">
+      <div class="modal-header-row" style="align-items:flex-start;">
+        <div>
+          <div id="sectionSubjectsTitle" style="font-size:16px;font-weight:900;line-height:1.35;">📚 ملخصات وكتب</div>
+          <div id="sectionSubjectsSub" style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;">مواد سنتك فقط — مجانية</div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeSectionModal()">إغلاق ✕</button>
+      </div>
+      <div id="sectionSubjectsGrid" class="grid-2" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+<!-- Exams Modal -->
   <div class="modal-overlay" id="examsModal" onclick="if(event.target===this) closeExamsModal()">
     <div class="modal-box" style="max-height:82vh;overflow-y:auto;">
       <div class="modal-header-row">
@@ -1649,6 +1663,69 @@
       }
     }
 
+
+    let chatUnreadCount = 0;
+    let globalChatBadgeChannel = null;
+    function getLastSeenChatKey() { return `dz_chat_last_seen_${getStreamRoomKey()}`; }
+    function updateChatUnreadBadgeUI() {
+      const badge = document.getElementById('chatUnreadBadge');
+      if (!badge) return;
+      if (chatUnreadCount > 0 && isPaidSubscriber()) {
+        badge.textContent = chatUnreadCount > 9 ? '+9' : `+${chatUnreadCount}`;
+        badge.style.display = 'grid';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+    function resetChatUnreadBadge() {
+      chatUnreadCount = 0;
+      localStorage.setItem(getLastSeenChatKey(), new Date().toISOString());
+      updateChatUnreadBadgeUI();
+    }
+    async function checkUnreadChatMessages() {
+      if (!isPaidSubscriber()) return;
+      const overlayOpen = document.getElementById('streamChatOverlay')?.classList.contains('show');
+      if (overlayOpen) { resetChatUnreadBadge(); return; }
+      const lastSeen = localStorage.getItem(getLastSeenChatKey()) || new Date(Date.now() - 86400000).toISOString();
+      const myId = window.currentUser?.id;
+      const { count, error } = await db
+        .from('stream_messages')
+        .select('id', { count: 'exact', head: true })
+        .eq('room_key', getStreamRoomKey())
+        .gt('created_at', lastSeen)
+        .neq('sender_id', myId || '');
+      if (!error && typeof count === 'number') {
+        chatUnreadCount = count;
+        updateChatUnreadBadgeUI();
+      }
+    }
+    function initGlobalChatUnreadListener() {
+      if (!isPaidSubscriber()) return;
+      if (globalChatBadgeChannel) { try { db.removeChannel(globalChatBadgeChannel); } catch (_) {} }
+      const roomKey = getStreamRoomKey();
+      globalChatBadgeChannel = db.channel(`badge_${roomKey}`)
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'stream_messages', filter: `room_key=eq.${roomKey}` }, (payload) => {
+          const row = payload?.new || {};
+          const myId = window.currentUser?.id;
+          if (row.sender_id && myId && String(row.sender_id) === String(myId)) return;
+          if (!document.getElementById('streamChatOverlay')?.classList.contains('show')) {
+            chatUnreadCount++;
+            updateChatUnreadBadgeUI();
+          }
+        })
+        .on('broadcast', { event: 'new_msg' }, (payload) => {
+          const row = payload?.payload || {};
+          const myId = window.currentUser?.id;
+          if (row.sender_id && myId && String(row.sender_id) === String(myId)) return;
+          if (!document.getElementById('streamChatOverlay')?.classList.contains('show')) {
+            chatUnreadCount++;
+            updateChatUnreadBadgeUI();
+          }
+        })
+        .subscribe();
+      checkUnreadChatMessages();
+    }
+
     function getStreamRoomKey() {
       const spec = getStudentSpec();
       return `room_${encodeURIComponent(spec.level)}_${encodeURIComponent(spec.stream)}`;
@@ -1751,6 +1828,7 @@
       if (lbl) lbl.textContent = `${spec.level} · ${spec.stream}${autoNote}`;
       applySavedChatTheme();
       overlay.classList.add('show'); applyAppleStyleEmojis(overlay);
+      resetChatUnreadBadge();
       await loadStreamMessages(); subscribeStreamMessages();
     }
     function closeStreamChat() {
@@ -2394,14 +2472,26 @@
       cancelChatReply();
       const { data: insertedAud, error } = await db.from('stream_messages').insert(payload).select('*').maybeSingle();
       if (error) {
-        // Fallback: send via broadcast if DB column/bucket blocks media_url, and keep local copy
-        writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
-        broadcastChatEvent('new_msg', payload);
+        // Always broadcast the voice note so others receive it live immediately, even if DB schema blocks a column
+        const minimalPayload = {
+          room_key: payload.room_key,
+          sender_id: payload.sender_id,
+          sender_name: payload.sender_name,
+          msg_type: 'audio',
+          media_url: payload.media_url,
+          content: '[فوكال]',
+          duration_sec: payload.duration_sec,
+          created_at: payload.created_at
+        };
+        const { data: retryAud, error: retryErr } = await db.from('stream_messages').insert(minimalPayload).select('*').maybeSingle();
+        if (retryErr) {
+          writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
+          broadcastChatEvent('new_msg', { ...minimalPayload, id: 'aud_bc_' + Date.now() });
+        } else {
+          broadcastChatEvent('new_msg', retryAud || minimalPayload);
+        }
       } else {
         broadcastChatEvent('new_msg', insertedAud || payload);
-        if (!uploadedRemote && !String(mediaUrl || '').startsWith('http')) {
-          writeLocalMessage({ ...(insertedAud || payload), _local: true });
-        }
       }
       await loadStreamMessages();
     }
@@ -2417,7 +2507,17 @@
       window.scrollTo({ top: 0, behavior: 'instant' }); scheduleEmojiRefresh(t || document.body);
     }
     function toggleTheme() { document.body.classList.toggle('dark'); }
-    function handlePremiumFeature(title, pageName) { if (Boolean(window.isPremium || isPremium)) openPage(pageName); else openPremiumModal(title); }
+    function handlePremiumFeature(title, pageName) {
+      if (Boolean(window.isPremium || isPremium)) {
+        if (['advanced_lessons', 'advanced_exams', 'videos', 'books', 'summaries'].includes(pageName)) {
+          openSectionModal(pageName);
+        } else {
+          openPage(pageName);
+        }
+      } else {
+        openPremiumModal(title);
+      }
+    }
     function openPremiumModal(title = 'اشترك في DZ Academy Premium') {
       const t = document.getElementById('modalFeatureTitle'); if (t) t.textContent = title;
       const m = document.getElementById('premiumModal'); if (m) { m.classList.add('show'); applyAppleStyleEmojis(m); }
@@ -2503,9 +2603,67 @@
     function nextQuizQuestion() { quizState.idx++; renderQuizQuestion(); }
     function addCustomFlashcard() { alert('تمت الإضافة ✔️'); }
 
+    const PLAN_DAYS = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+    function getPlanChecksKey() { return `dz_plan_checks_${currentUserLevel}_${currentUserStream}_${selectedPlanDay}`; }
+    function readPlanChecks() { try { return JSON.parse(localStorage.getItem(getPlanChecksKey()) || '{}'); } catch (_) { return {}; } }
+    function togglePlanSlotDone(idx) {
+      const checks = readPlanChecks();
+      const next = !checks[idx];
+      checks[idx] = next;
+      localStorage.setItem(getPlanChecksKey(), JSON.stringify(checks));
+      if (next) awardPlanTaskXp();
+      generateStudyPlan();
+    }
+    function resetDayPlanChecks() {
+      localStorage.removeItem(getPlanChecksKey());
+      generateStudyPlan();
+    }
     function generateStudyPlan() {
-      const out = document.getElementById('planOutput'), spec = getStudentSpec(); if (!out) return;
-      out.innerHTML = spec.subjects.map((s, i) => `<div class="plan-slot"><div><strong>${s.name}</strong><div class="li-sub">معامل ${s.coeff}</div></div><button type="button" class="mini-btn focus" onclick="openFocusScreen('${s.name}')">🎯</button></div>`).join('');
+      const out = document.getElementById('planOutput');
+      const spec = getStudentSpec();
+      const daysRow = document.getElementById('planDaysRow');
+      if (daysRow) {
+        daysRow.innerHTML = PLAN_DAYS.map(d => `<button type="button" class="chip-btn ${d === selectedPlanDay ? 'active' : ''}" onclick="selectedPlanDay='${d}';generateStudyPlan();">${d}</button>`).join('');
+      }
+      if (document.getElementById('planStreamLabel')) {
+        document.getElementById('planStreamLabel').textContent = `${spec.level} · ${spec.stream}`;
+      }
+      if (!out) return;
+      const hours = Number(document.getElementById('planHoursSelect')?.value || 3);
+      const period = document.getElementById('planPeriodSelect')?.value || 'evening';
+      const totalMins = hours * 60;
+      const subjects = spec.subjects || [];
+      if (!subjects.length) { out.innerHTML = '<div class="li-sub">لا توجد مواد مسجلة.</div>'; return; }
+      const totalCoeff = subjects.reduce((a, s) => a + Number(s.coeff || 1), 0) || 1;
+      const checks = readPlanChecks();
+      let startHour = period === 'morning' ? 8 : (period === 'mixed' ? 9 : 17);
+      let cursorMins = startHour * 60;
+      let doneCount = 0;
+      out.innerHTML = subjects.map((s, i) => {
+        const alloc = Math.max(25, Math.round((Number(s.coeff || 1) / totalCoeff) * totalMins));
+        const sh = String(Math.floor(cursorMins / 60) % 24).padStart(2, '0');
+        const sm = String(cursorMins % 60).padStart(2, '0');
+        cursorMins += alloc;
+        const eh = String(Math.floor(cursorMins / 60) % 24).padStart(2, '0');
+        const em = String(cursorMins % 60).padStart(2, '0');
+        cursorMins += 10;
+        const isDone = Boolean(checks[i]);
+        if (isDone) doneCount++;
+        return `<div class="plan-slot ${isDone ? 'done' : ''}">
+          <div style="min-width:0;">
+            <strong style="${isDone ? 'text-decoration:line-through;' : ''}">${s.name}</strong>
+            <div class="li-sub">معامل ${s.coeff} · ${alloc} د · ${sh}:${sm} - ${eh}:${em}</div>
+          </div>
+          <div class="plan-slot-actions">
+            <button type="button" class="mini-btn focus" onclick="openFocusScreen('${s.name.replace(/'/g, "\'")}')">🎯 تركيز</button>
+            <button type="button" class="mini-btn ${isDone ? 'ok' : ''}" onclick="togglePlanSlotDone(${i})">${isDone ? '✓ تم' : 'إنجاز'}</button>
+          </div>
+        </div>`;
+      }).join('');
+      const pct = Math.round((doneCount / subjects.length) * 100);
+      if (document.getElementById('planProgressBar')) document.getElementById('planProgressBar').style.width = `${pct}%`;
+      if (document.getElementById('planProgressText')) document.getElementById('planProgressText').textContent = `${pct}% منجز (${doneCount}/${subjects.length})`;
+      scheduleEmojiRefresh(out);
     }
 
     const SUPABASE_URL = 'https://thiixzmpocvcsabifhpe.supabase.co';
@@ -2549,13 +2707,60 @@
       if (document.getElementById('profilePlan')) document.getElementById('profilePlan').textContent = isPremium ? `Premium (${premiumDaysLeft} يوم)` : 'مجاني';
       if (document.getElementById('planPremiumBadge')) document.getElementById('planPremiumBadge').style.display = isPremium ? 'none' : 'inline-block';
       document.querySelectorAll('.locked-item').forEach(el => { el.classList.toggle('unlocked', isPremium); const b = el.querySelector('.lock-badge'); if (b) b.textContent = isPremium ? '🔓 مفتوح' : '🔒 Premium'; }); syncChatPremiumGateUI();
-      populateAccountSettingsForm(); generateStudyPlan(); initFC(); startStudentQuiz(); loadRankingLeaderboard(); scheduleEmojiRefresh(document.body);
+      populateAccountSettingsForm(); generateStudyPlan(); initFC(); startStudentQuiz(); loadRankingLeaderboard(); initGlobalChatUnreadListener(); scheduleEmojiRefresh(document.body);
     }
 
     function openSubscriptionStatus() { if (!window.isPremium) return openPremiumModal(); alert(`اشتراكك في Premium نشط — متبقي ${window.premiumDaysLeft || 0} يوم`); }
     async function logoutUser() { await db.auth.signOut(); location.reload(); }
     async function trackStudentByParentCode() { const code = normalizeParentCode(document.getElementById('parentCodeInput')?.value || ''); const { data } = await db.rpc('get_student_by_parent_code', { p_code: code }); const s = Array.isArray(data) ? data[0] : null; document.getElementById('parentTrackResult').innerHTML = s ? `<div class="parent-monitor-card">👤 ${s.full_name} · ⭐ ${s.xp} XP</div>` : '<p style="color:#e11d48;">لم يتم العثور على التلميذ.</p>'; }
-    function openBooksPage() { const spec = getStudentSpec(); alert(`كتب وملخصات ${spec.level} · ${spec.stream} — ${spec.subjects.map(s => s.name).join('، ')}`); }
+    const SECTION_META = {
+      books: { title: '📖 الكتب', sub: 'مواد سنتك فقط — مجانية', icon: '📖', bg: '#dcfce7', prefix: 'كتب' },
+      summaries: { title: '📚 ملخصات', sub: 'مواد سنتك فقط — مجانية', icon: '📚', bg: '#dcfce7', prefix: 'ملخصات' },
+      advanced_lessons: { title: '✨ دروس وملخصات متقدمة', sub: 'مواد سنتك فقط — للمشتركين', icon: '✨', bg: '#fef3c7', prefix: 'دروس وملخصات متقدمة في' },
+      advanced_exams: { title: '🎯 الاختبارات المتقدمة', sub: 'أهم أسئلة الامتحانات — للمشتركين', icon: '🎯', bg: '#fee2e2', prefix: 'اختبارات متقدمة في' },
+      videos: { title: '🎬 فيديوهات تعليمية', sub: 'شرح مصوّر للدروس والفروض — للمشتركين', icon: '🎬', bg: '#ede9fe', prefix: 'فيديوهات' }
+    };
+    const SECTION_CONTENT_BANK = {
+      books: {}, summaries: {}, advanced_lessons: {}, advanced_exams: {}, videos: {}
+    };
+    function openSectionModal(type = 'summaries') {
+      const meta = SECTION_META[type] || SECTION_META.summaries;
+      const spec = getStudentSpec();
+      const modal = document.getElementById('sectionSubjectsModal');
+      const titleEl = document.getElementById('sectionSubjectsTitle');
+      const subEl = document.getElementById('sectionSubjectsSub');
+      const gridEl = document.getElementById('sectionSubjectsGrid');
+      if (!modal || !gridEl) return;
+      if (titleEl) titleEl.textContent = `${meta.title} (${spec.level} · ${spec.stream})`;
+      if (subEl) subEl.textContent = meta.sub;
+      gridEl.innerHTML = spec.subjects.map(s => `
+        <div class="tile" onclick="openSectionSubjectItem('${type}', '${s.name.replace(/'/g, "\'")}')">
+          <div class="tile-icon" style="background:${meta.bg};">${meta.icon}</div>
+          <div class="tile-title">${s.name}</div>
+          <div class="tile-sub">معامل ${s.coeff}</div>
+        </div>
+      `).join('');
+      modal.classList.add('show');
+      modal.style.display = 'flex';
+      scheduleEmojiRefresh(modal);
+    }
+    function closeSectionModal() {
+      const modal = document.getElementById('sectionSubjectsModal');
+      if (modal) { modal.classList.remove('show'); modal.style.display = 'none'; }
+    }
+    function openSectionSubjectItem(type, subjectName) {
+      const meta = SECTION_META[type] || SECTION_META.summaries;
+      const spec = getStudentSpec();
+      const key = `${spec.level}_${spec.stream}_${subjectName}`;
+      const content = SECTION_CONTENT_BANK[type]?.[key];
+      if (content) {
+        alert(content);
+      } else {
+        const tag = spec.level === '4AM' ? 'BEM' : (spec.level === '3AS' ? 'BAC' : spec.level);
+        alert(`${meta.prefix} ${subjectName} — ${tag} — قريباً!`);
+      }
+    }
+    function openBooksPage() { openSectionModal('summaries'); }
 
     function openResetModal() { document.getElementById('resetModal').classList.add('show'); }
     function closeResetModal() { document.getElementById('resetModal').classList.remove('show'); }
