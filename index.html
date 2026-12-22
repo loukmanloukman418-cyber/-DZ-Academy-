@@ -628,87 +628,69 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 
   <style id="dz-media-upgrade-style">
- /* Image Lightbox - شاشة كاملة + زر تنزيل */
-.dz-lightbox {
-  position: fixed; inset: 0; z-index: 150000;
-  background: #000; display: none;
-  align-items: center; justify-content: center; flex-direction: column;
-  padding: 0;
-}
-.dz-lightbox.show { display: flex; }
-.dz-lb-topbar {
-  position: fixed; top: 12px; left: 12px; right: 12px;
-  display: flex; align-items: center; justify-content: space-between;
-  z-index: 150003; pointer-events: none;
-}
-.dz-lb-topbar > * { pointer-events: auto; }
-.dz-lb-close, .dz-lb-download {
-  background: rgba(15,23,42,0.72); color: #fff; border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 900;
-  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-}
-.dz-lb-stage {
-  position: relative; display: flex; align-items: center; justify-content: center;
-  width: 100vw; height: 100vh;
-}
-.dz-lb-nav {
-  position: fixed; top: 50%; transform: translateY(-50%);
-  background: rgba(15,23,42,0.55); color: #fff; border: none;
-  border-radius: 50%; width: 42px; height: 42px; font-size: 24px;
-  font-weight: 900; cursor: pointer; display: grid; place-items: center; z-index: 150002;
-}
-#lbPrev { left: 10px; }
-#lbNext { right: 10px; }
-.dz-lb-img {
-  width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh;
-  object-fit: contain; border-radius: 0;
-}
-.dz-lb-counter {
-  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-  background: rgba(15,23,42,0.65); padding: 4px 12px; border-radius: 999px;
-  color: #f8fafc; font-size: 13px; font-weight: 800; direction: ltr; z-index: 150002;
-}
+    /* Image Lightbox */
+    .dz-lightbox {
+      position: fixed; inset: 0; z-index: 150000;
+      background: rgba(0, 0, 0, 0.94); display: none;
+      align-items: center; justify-content: center; flex-direction: column;
+      gap: 12px; padding: 16px;
+    }
+    .dz-lightbox.show { display: flex; }
+    .dz-lb-close {
+      position: fixed; top: 14px; right: 14px;
+      background: rgba(255,255,255,0.18); color: #fff; border: none;
+      border-radius: 10px; padding: 8px 14px; font-size: 16px; font-weight: 900;
+      cursor: pointer; z-index: 150002;
+    }
+    .dz-lb-stage {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; width: 100%; max-width: 960px;
+    }
+    .dz-lb-nav {
+      background: rgba(255,255,255,0.18); color: #fff; border: none;
+      border-radius: 50%; width: 42px; height: 42px; font-size: 24px;
+      font-weight: 900; cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .dz-lb-img {
+      max-width: calc(100vw - 120px); max-height: 78vh;
+      object-fit: contain; border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+    }
+    .dz-lb-counter {
+      color: #e2e8f0; font-size: 13px; font-weight: 800; direction: ltr;
+    }
     .hub-file-card img { cursor: zoom-in; }
 
-    /* Custom Video Player (Overlay -10s / +10s) */
-.dz-video-card {
-  margin-top: 8px; border-radius: 12px; overflow: hidden;
-  background: #0f172a; border: 1px solid #334155;
-}
-.dz-video-frame { position: relative; width: 100%; background: #000; }
-.dz-video-frame.dz-zoomed {
-  position: fixed; inset: 0; z-index: 150000;
-  display: flex; flex-direction: column; justify-content: center;
-  background: #000; padding: 0;
-}
-.dz-video-frame video {
-  width: 100%; max-height: 360px; display: block; background: #000;
-}
-.dz-video-frame.dz-zoomed video { max-height: 100vh; }
-
-/* أزرار ±10ث شفافة داخل الفيديو على الجوانب ولا تزعج المشاهدة */
-.dz-seek-overlay {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  z-index: 4; background: rgba(15, 23, 42, 0.35); color: #fff;
-  border: 1px solid rgba(255,255,255,0.2); border-radius: 999px;
-  padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
-  backdrop-filter: blur(4px); opacity: 0.55; transition: opacity 0.2s, transform 0.15s;
-}
-.dz-seek-overlay:hover, .dz-seek-overlay:active { opacity: 1; transform: translateY(-50%) scale(1.06); }
-.dz-seek-left { left: 10px; }
-.dz-seek-right { right: 10px; }
-
-.dz-video-controls {
-  display: flex; align-items: center; justify-content: flex-end;
-  flex-wrap: wrap; gap: 6px; padding: 6px 10px;
-  background: #0f172a; color: #f8fafc;
-}
-.dz-vbtn {
-  background: rgba(255,255,255,0.14); color: #fff; border: none;
-  border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800;
-  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
-}
-.dz-vbtn:hover { background: rgba(255,255,255,0.24); }
+    /* Custom Video Player */
+    .dz-video-card {
+      margin-top: 8px; border-radius: 12px; overflow: hidden;
+      background: #0f172a; border: 1px solid #334155;
+    }
+    .dz-video-frame {
+      position: relative; width: 100%; background: #000;
+    }
+    .dz-video-frame.dz-zoomed {
+      position: fixed; inset: 0; z-index: 150000;
+      display: flex; flex-direction: column; justify-content: center;
+      background: #000; padding: 12px;
+    }
+    .dz-video-frame video {
+      width: 100%; max-height: 320px; display: block; background: #000;
+    }
+    .dz-video-frame.dz-zoomed video {
+      max-height: 82vh;
+    }
+    .dz-video-controls {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px; padding: 8px 10px;
+      background: #1e293b; color: #f8fafc;
+    }
+    .dz-vbtn {
+      background: rgba(255,255,255,0.14); color: #fff; border: none;
+      border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .dz-vbtn:hover { background: rgba(255,255,255,0.24); }
     .dz-vselect {
       background: #0f172a; color: #fff; border: 1px solid #475569;
       border-radius: 8px; padding: 4px 6px; font-size: 11px; font-weight: 800; cursor: pointer;
@@ -2995,82 +2977,30 @@
     const ADMIN_EMAIL = "loukmanloukman418@gmail.com";
     async function checkAdminAccess() { const { data: { user } } = await db.auth.getUser(); if (user?.email?.toLowerCase() === ADMIN_EMAIL) document.getElementById('adminFabBtn').style.display = 'block'; }
     setInterval(checkAdminAccess, 3000);
-  async function openAdminPanel() {
-  const m = document.getElementById('adminPanelModal');
-  const list = document.getElementById('adminRequestsList');
-  m.style.display = 'block';
-  const { data } = await db.from('payment_requests').select('*').order('created_at', { ascending: false });
-  list.innerHTML = (data || []).map(r => {
-    const safeProof = r.proof_url ? String(r.proof_url).replace(/"/g, '&quot;') : '';
-    const proofHtml = safeProof
-      ? `<div style="margin-top:8px;">
-           <img src="${safeProof}" alt="دليل الدفع" onclick="window.open('${safeProof}','_blank')"
-                style="width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;background:#0f172a;cursor:zoom-in;" />
-           <a href="${safeProof}" target="_blank" rel="noopener noreferrer"
-              style="display:inline-block;margin-top:4px;font-size:12px;font-weight:800;color:#2563eb;text-decoration:none;">🔍 فتح الصورة بحجم كامل</a>
-         </div>`
-      : '';
-    return `
-      <div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:10px;">
-        <strong>${r.full_name || 'تلميذ'}</strong> · <span style="font-weight:800;">${r.status}</span>
-        <div style="margin-top:4px;">المرجع: ${r.reference_number || '—'}</div>
-        ${proofHtml}
-        ${r.status === 'pending' ? `
-          <div style="display:flex;gap:8px;margin-top:10px;">
-            <button onclick="handlePayment('${r.id}','${r.user_id}','approved')" style="flex:1;background:#16a34a;color:#fff;border:none;border-radius:8px;padding:8px;font-weight:800;cursor:pointer;">قبول</button>
-            <button onclick="handlePayment('${r.id}','${r.user_id}','rejected')" style="flex:1;background:#ef4444;color:#fff;border:none;border-radius:8px;padding:8px;font-weight:800;cursor:pointer;">رفض</button>
-          </div>` : ''}
-      </div>`;
-  }).join('') || '<div style="text-align:center;color:#64748b;">لا توجد طلبات حالياً</div>';
-}
-
-async function handlePayment(requestId, userId, status) {
-  await db.from('payment_requests').update({ status }).eq('id', requestId);
-  if (userId) {
-    if (status === 'approved') {
-      await db.from('profiles').update({
-        is_premium: true,
-        premium_until: new Date(Date.now() + 30 * 86400000).toISOString()
-      }).eq('id', userId);
-      await db.from('notifications').insert({
-        user_id: userId,
-        title: 'تم قبولك في بريموم أكاديمية DZ 🎉',
-        body: 'أهلاً بك في عائلة DZ Academy Premium! تم تفعيل اشتراكك لمدة 30 يوماً، يمكنك الآن الاستفادة من جميع المزايا ودردشة الشعبة والمساعد الذكي بدون حدود. بالتوفيق في دراستك!',
-        is_read: false
-      });
-    } else if (status === 'rejected') {
-      await db.from('notifications').insert({
-        user_id: userId,
-        title: 'تم رفض طلبك من قبل أكاديمية DZ',
-        body: 'نعتذر، لم يتم قبول طلب الاشتراك الحالي (قد يكون بسبب عدم وضوح إثبات الدفع أو خطأ في المرجع). يرجى التواصل مع مسؤول الأكاديمية عبر خيارات الدعم بالأسفل لتأكيد طلبك.',
-        is_read: false
-      });
+    async function openAdminPanel() {
+      const m = document.getElementById('adminPanelModal'), list = document.getElementById('adminRequestsList'); m.style.display = 'block';
+      const { data } = await db.from('payment_requests').select('*').order('created_at', { ascending: false });
+      list.innerHTML = (data || []).map(r => `<div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px;"><strong>${r.full_name}</strong> · ${r.status}<div>المرجع: ${r.reference_number}</div>${r.status === 'pending' ? `<div style="display:flex;gap:8px;margin-top:8px;"><button onclick="handlePayment('${r.id}','${r.user_id}','approved')" style="flex:1;background:#16a34a;color:#fff;border:none;border-radius:8px;padding:6px;">قبول</button><button onclick="handlePayment('${r.id}','${r.user_id}','rejected')" style="flex:1;background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px;">رفض</button></div>` : ''}</div>`).join('');
     }
-  }
-  openAdminPanel();
-}
+    async function handlePayment(requestId, userId, status) {
+      await db.from('payment_requests').update({ status }).eq('id', requestId);
+      if (status === 'approved' && userId) await db.from('profiles').update({ is_premium: true, premium_until: new Date(Date.now() + 30 * 86400000).toISOString() }).eq('id', userId);
+      openAdminPanel();
+    }
     function closeStudentNotificationModal() { document.getElementById('studentNotificationModal').style.display = 'none'; }
     async function loadUserNotifications(showPopup = true) {
-if (showPopup) {
-  const notif = data[0];
-  const isRejected = String(notif.title || '').includes('رفض');
-  document.getElementById('studentNotifIcon').textContent = isRejected ? '⚠️' : '🎉';
-  document.getElementById('studentNotifTitle').textContent = notif.title || 'إشعار';
-  document.getElementById('studentNotifBody').textContent = notif.body || '';
-  const supportBox = document.getElementById('studentNotifSupportActions');
-  if (supportBox) {
-    supportBox.style.display = isRejected ? 'flex' : 'none';
-    if (isRejected && !supportBox.innerHTML.trim()) {
-      supportBox.innerHTML = `
-        <a href="https://t.me/Loukman28" target="_blank" rel="noopener noreferrer" style="background:#0ea5e9;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px;">تواصل عبر تليجرام</a>
-        <a href="https://wa.me/213562150530" target="_blank" rel="noopener noreferrer" style="background:#16a34a;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px;">تواصل عبر واتساب</a>
-      `;
+      const { data: { user } } = await db.auth.getUser(); if (!user) return;
+      const { data } = await db.from('notifications').select('*').eq('user_id', user.id).eq('is_read', false).order('created_at', { ascending: false });
+      if (!data?.length) return;
+      const badge = document.querySelector('.topbar .badge'); if (badge) badge.textContent = String(data.length);
+      if (showPopup) {
+        document.getElementById('studentNotifTitle').textContent = data[0].title || 'إشعار';
+        document.getElementById('studentNotifBody').textContent = data[0].body || '';
+        document.getElementById('studentNotificationModal').style.display = 'flex';
+        await db.from('notifications').update({ is_read: true }).in('id', data.map(n => n.id));
+        if (badge) badge.textContent = '0';
+      }
     }
-  }
-  document.getElementById('studentNotificationModal').style.display = 'flex';
-  await db.from('notifications').update({ is_read: true }).in('id', data.map(n => n.id));
-  if (badge) badge.textContent = '0';
-}
 
     window.addEventListener('DOMContentLoaded', () => {
       populateAlgeria58Wilayas(); syncAuthStreams('آداب وفلسفة'); syncSettingsStreams('آداب وفلسفة'); applyRoleToParentUI(currentUserRole);
@@ -3793,18 +3723,16 @@ if (showPopup) {
   </script>
 
   <!-- Image Lightbox Modal -->
-<div id="imgLightbox" class="dz-lightbox" role="dialog" aria-modal="true">
-  <div class="dz-lb-topbar">
-    <a id="lbDownload" class="dz-lb-download" href="#" download="image.jpg" target="_blank" rel="noopener noreferrer">⬇ تنزيل الصورة</a>
-    <button type="button" id="lbClose" class="dz-lb-close" aria-label="إغلاق">✕ إغلاق</button>
+  <div id="imgLightbox" class="dz-lightbox" role="dialog" aria-modal="true">
+    <button type="button" id="lbClose" class="dz-lb-close" aria-label="إغلاق">✕</button>
+    <div class="dz-lb-stage">
+      <button type="button" id="lbPrev" class="dz-lb-nav" aria-label="السابق">‹</button>
+      <img id="lbImg" class="dz-lb-img" src="" alt="" />
+      <button type="button" id="lbNext" class="dz-lb-nav" aria-label="التالي">›</button>
+    </div>
+    <div id="lbCounter" class="dz-lb-counter">1 / 1</div>
   </div>
-  <div class="dz-lb-stage">
-    <button type="button" id="lbPrev" class="dz-lb-nav" aria-label="السابق">‹</button>
-    <img id="lbImg" class="dz-lb-img" src="" alt="" />
-    <button type="button" id="lbNext" class="dz-lb-nav" aria-label="التالي">›</button>
-  </div>
-  <div id="lbCounter" class="dz-lb-counter">1 / 1</div>
-</div>
+
   <script>
     // ===== Lightbox for Images (تكبير الصور والتنقل بينها) =====
     (function initDzLightbox() {
@@ -3825,11 +3753,6 @@ if (showPopup) {
       }
       function openLb(imgs, startIdx) {
         gallery = imgs; idx = startIdx; renderLb(); box.classList.add('show');
-     const dlBtn = document.getElementById('lbDownload');
-if (dlBtn) {
-  dlBtn.href = gallery[idx].src;
-  dlBtn.setAttribute('download', (gallery[idx].alt || 'dz-academy-image') + '.jpg');
-}
       }
       function closeLb() { box.classList.remove('show'); }
       function prevLb() { if (gallery.length > 1) { idx = (idx - 1 + gallery.length) % gallery.length; renderLb(); } }
@@ -3863,24 +3786,35 @@ if (dlBtn) {
 
     // ===== Custom Video Player Renderer (تكبير، ±10ث، جودة يدوية، تنزيل) =====
     function buildDzVideoPlayerHtml(url, fileName) {
-  const safeUrl = escapeHtmlText(url || '');
-  const safeName = escapeHtmlText(fileName || 'video.mp4');
-  const isWmv = /\.wmv(\?|$)/i.test(url || fileName || '');
-  return `
-    <div class="dz-video-card">
-      <div class="dz-video-frame">
-        <video controls playsinline preload="metadata" src="${safeUrl}"></video>
-        <button type="button" class="dz-seek-overlay dz-seek-left" onclick="dzVideoSeek(this, -10)" title="ترجيع 10 ثواني">⏪ 10ث</button>
-        <button type="button" class="dz-seek-overlay dz-seek-right" onclick="dzVideoSeek(this, 10)" title="تقديم 10 ثواني">10ث ⏩</button>
-      </div>
-      <div class="dz-video-controls">
-        <button type="button" class="dz-vbtn" onclick="dzVideoToggleZoom(this)">⛶ تكبير</button>
-        <a href="${safeUrl}" download="${safeName}" class="dz-vbtn" target="_blank" rel="noopener noreferrer">⬇ تنزيل</a>
-      </div>
-      ${isWmv ? '<div style="padding:6px 10px;font-size:11px;color:#fbbf24;background:#1e293b;">ملاحظة: صيغة WMV لا تعمل في أغلب المتصفحات. يُفضّل رفع MP4 أو استخدام زر التنزيل أعلاه.</div>' : ''}
-    </div>
-  `;
-}
+      const safeUrl = escapeHtmlText(url || '');
+      const safeName = escapeHtmlText(fileName || 'video.mp4');
+      const isWmv = /\.wmv(\?|$)/i.test(url || fileName || '');
+      return `
+        <div class="dz-video-card">
+          <div class="dz-video-frame">
+            <video controls playsinline preload="metadata" src="${safeUrl}"></video>
+            <div class="dz-video-controls">
+              <div style="display:flex;gap:5px;align-items:center;">
+                <button type="button" class="dz-vbtn" onclick="dzVideoSeek(this, -10)">⏪ -10ث</button>
+                <button type="button" class="dz-vbtn" onclick="dzVideoSeek(this, 10)">+10ث ⏩</button>
+              </div>
+              <div style="display:flex;gap:5px;align-items:center;">
+                <select class="dz-vselect" aria-label="جودة الفيديو" onchange="dzVideoQualityNote(this)">
+                  <option value="auto">جودة: تلقائي</option>
+                  <option value="1080p">1080p</option>
+                  <option value="720p">720p</option>
+                  <option value="480p">480p</option>
+                  <option value="360p">360p</option>
+                </select>
+                <button type="button" class="dz-vbtn" onclick="dzVideoToggleZoom(this)">⛶ تكبير</button>
+                <a href="${safeUrl}" download="${safeName}" class="dz-vbtn" target="_blank" rel="noopener noreferrer">⬇ تنزيل</a>
+              </div>
+            </div>
+          </div>
+          ${isWmv ? '<div style="padding:6px 10px;font-size:11px;color:#fbbf24;background:#1e293b;">ملاحظة: صيغة WMV لا تعمل في أغلب المتصفحات. يُفضّل رفع MP4 أو استخدام زر التنزيل أعلاه.</div>' : ''}
+        </div>
+      `;
+    }
     function dzVideoSeek(btn, delta) {
       const video = btn.closest('.dz-video-frame')?.querySelector('video');
       if (!video) return;
