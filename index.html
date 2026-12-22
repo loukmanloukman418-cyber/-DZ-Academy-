@@ -3049,39 +3049,54 @@ async function handlePayment(requestId, userId, status) {
   }
   openAdminPanel();
 }
-    function closeStudentNotificationModal() { document.getElementById('studentNotificationModal').style.display = 'none'; }
-    async function loadUserNotifications(showPopup = true) {
-if (showPopup) {
-  const notif = data[0];
-  const isRejected = String(notif.title || '').includes('رفض');
-  document.getElementById('studentNotifIcon').textContent = isRejected ? '⚠️' : '🎉';
-  document.getElementById('studentNotifTitle').textContent = notif.title || 'إشعار';
-  document.getElementById('studentNotifBody').textContent = notif.body || '';
-  const supportBox = document.getElementById('studentNotifSupportActions');
-  if (supportBox) {
-    supportBox.style.display = isRejected ? 'flex' : 'none';
-    if (isRejected && !supportBox.innerHTML.trim()) {
-      supportBox.innerHTML = `
-        <a href="https://t.me/Loukman28" target="_blank" rel="noopener noreferrer" style="background:#0ea5e9;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px;">تواصل عبر تليجرام</a>
-        <a href="https://wa.me/213562150530" target="_blank" rel="noopener noreferrer" style="background:#16a34a;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px;">تواصل عبر واتساب</a>
-      `;
-    }
-  }
-  document.getElementById('studentNotificationModal').style.display = 'flex';
-  await db.from('notifications').update({ is_read: true }).in('id', data.map(n => n.id));
-  if (badge) badge.textContent = '0';}
+  async function loadUserNotifications(showPopup = true) {
+  const badge = document.querySelector('.topbar .badge');
+  try {
+    const { data: { user } } = await db.auth.getUser();
+    const uid = user?.id || window.currentUser?.id;
+    if (!uid) {
+      if (badge) badge.textContent = '0';
+      return;
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      populateAlgeria58Wilayas(); syncAuthStreams('آداب وفلسفة'); syncSettingsStreams('آداب وفلسفة'); applyRoleToParentUI(currentUserRole);
-      initFC(); startStudentQuiz(); generateStudyPlan(); requestPrayerLocation(); applyAppleStyleEmojis(document.body);
-      db.auth.getSession().then(({ data }) => {
-        if (data.session) { window.currentUser = data.session.user; document.getElementById('authModal').classList.remove('show'); loadUserProfile(data.session.user.id); loadUserNotifications(true); }
-        else { document.getElementById('authModal').classList.add('show'); }
-      });
-    });
-    window.alert = (msg) => { document.getElementById('customAlertText').textContent = msg; document.getElementById('customAlertModal').style.display = 'flex'; };
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    const { data, error } = await db
+      .from('notifications')
+      .select('*')
+      .eq('user_id', uid)
+      .eq('is_read', false)
+      .order('created_at', { ascending: false });
+
+    if (error || !Array.isArray(data) || !data.length) {
+      if (badge) badge.textContent = '0';
+      return;
+    }
+
+    if (badge) badge.textContent = String(data.length);
+
+    if (showPopup) {
+      const notif = data[0];
+      const isRejected = String(notif.title || '').includes('رفض');
+      document.getElementById('studentNotifIcon').textContent = isRejected ? '⚠️' : '🎉';
+      document.getElementById('studentNotifTitle').textContent = notif.title || 'إشعار';
+      document.getElementById('studentNotifBody').textContent = notif.body || '';
+
+      const supportBox = document.getElementById('studentNotifSupportActions');
+      if (supportBox) {
+        supportBox.style.display = isRejected ? 'flex' : 'none';
+        if (isRejected && !supportBox.innerHTML.trim()) {
+          supportBox.innerHTML = `
+            <a href="https://t.me/Loukman28" target="_blank" rel="noopener noreferrer" style="background:#0ea5e9;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px;">تواصل عبر تليجرام</a>
+            <a href="https://wa.me/213562150530" target="_blank" rel="noopener noreferrer" style="background:#16a34a;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px;">تواصل عبر واتساب</a>
+          `;
+        }
+      }
+
+      document.getElementById('studentNotificationModal').style.display = 'flex';
+      await db.from('notifications').update({ is_read: true }).in('id', data.map(n => n.id));
+      if (badge) badge.textContent = '0';
+    }
+  } catch (_) {}
+}
 
     // ===== 1) العد التنازلي المباشر (أيام/ساعات/دقائق/ثواني) + تحديث اسم الأرشيف =====
     const EXAM_SCHEDULE_BY_LEVEL = {
