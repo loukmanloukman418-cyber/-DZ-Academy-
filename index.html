@@ -3204,55 +3204,7 @@
       }
     };
 
-    // ===== 4) إصلاح إرسال الفوكال لعدم البقاء محلياً فقط =====
-    const _origSendVoiceDraft = sendVoiceDraft;
-    sendVoiceDraft = async function() {
-      if (isRecordingVoice) {
-        stopAndReviewVoiceRecording();
-        await new Promise(r => setTimeout(r, 260));
-      }
-      if (!draftAudioBlob && !draftAudioUrl) return;
-      const { data: { user } } = await db.auth.getUser();
-      if (!user) return alert('سجّل دخولك أولاً لإرسال الفوكال.');
-      const visible = localStorage.getItem(`dz_chat_visible_${user.id}`) !== 'false';
-      const senderName = visible ? (window.currentProfile?.full_name || 'تلميذ') : 'مشترك';
-      const ext = (draftAudioBlob?.type || '').includes('mp4') ? 'm4a' : 'webm';
-      const path = `${getStreamRoomKey()}/${user.id}_${Date.now()}.${ext}`;
-      let mediaUrl = '';
-      for (const bucket of ['chat-media', 'payment-proofs']) {
-        const up = await db.storage.from(bucket).upload(path, draftAudioBlob, { contentType: draftAudioBlob.type || 'audio/webm', upsert: true });
-        if (!up.error) {
-          mediaUrl = db.storage.from(bucket).getPublicUrl(path)?.data?.publicUrl || '';
-          if (mediaUrl) break;
-        }
-      }
-      if (!mediaUrl) {
-        showChatErrorBanner('تعذر رفع الفوكال إلى التخزين السحابي، تأكد من إعدادات Storage.');
-        return;
-      }
-      const replyMeta = activeReplyTarget ? { reply_to_id: activeReplyTarget.id, reply_to_sender: activeReplyTarget.sender, reply_to_text: activeReplyTarget.text } : {};
-      const payload = {
-        room_key: getStreamRoomKey(),
-        sender_id: user.id,
-        sender_name: senderName,
-        msg_type: 'audio',
-        media_url: mediaUrl,
-        duration_sec: draftAudioDuration || 1,
-        created_at: new Date().toISOString(),
-        ...replyMeta
-      };
-      discardVoiceDraft();
-      cancelChatReply();
-      const { data: inserted, error } = await db.from('stream_messages').insert(payload).select('*').maybeSingle();
-      if (error) {
-        showChatErrorBanner('تعذر حفظ الفوكال في الخادم: ' + error.message);
-        writeLocalMessage({ ...payload, id: 'aud_' + Date.now(), _local: true });
-      } else {
-        document.getElementById('chatErrorBanner')?.classList.remove('show');
-        broadcastChatEvent('new_msg', inserted || payload);
-      }
-      await loadStreamMessages();
-    };
+    // ===== 4) تم توحيد دالة sendVoiceDraft في النسخة النهائية بالأسفل =====
 
     // ===== 5) شاشات المواد المستقلة (ملخصات، كتب، اختبارات متقدمة، فيديوهات، أرشيف، مصطلحات، شخصيات) =====
     let activeHubMode = 'books';
@@ -3896,7 +3848,7 @@
       const isWmv = /\.wmv(\?|$)/i.test(url || fileName || '');
       return `
         <div class="dz-video-card">
-          <div class="dz-video-frame" ondblclick="dzVideoDoubleTap(event, this)">
+          <div class="dz-video-frame" ondblclick="dzVideoDoubleTap(event, this)" ontouchend="dzVideoTouchEnd(event, this)">
             <video controls playsinline preload="metadata" src="${safeUrl}"></video>
             <div class="dz-dtap-badge" style="position:absolute;inset:0;pointer-events:none;display:none;align-items:center;justify-content:space-between;padding:0 24px;color:#fff;font-weight:900;font-size:16px;text-shadow:0 2px 10px #000;"></div>
           </div>
@@ -3919,11 +3871,9 @@
         </div>
       `;
     }
-    function dzVideoDoubleTap(e, frame) {
+    function dzVideoSeekWithBadge(frame, isLeft) {
       const video = frame?.querySelector('video');
       if (!video) return;
-      const rect = frame.getBoundingClientRect();
-      const isLeft = (e.clientX - rect.left) < rect.width / 2;
       const delta = isLeft ? -10 : 10;
       const nextTime = Math.max(0, (video.currentTime || 0) + delta);
       video.currentTime = isFinite(video.duration) ? Math.min(video.duration, nextTime) : nextTime;
@@ -3933,6 +3883,27 @@
         badge.innerHTML = isLeft ? '<span>⏪ -10ث</span><span></span>' : '<span></span><span>+10ث ⏩</span>';
         clearTimeout(frame._dtTimer);
         frame._dtTimer = setTimeout(() => { badge.style.display = 'none'; }, 650);
+      }
+    }
+    function dzVideoDoubleTap(e, frame) {
+      const rect = frame.getBoundingClientRect();
+      const clientX = e.clientX || (e.changedTouches && e.changedTouches[0]?.clientX) || (rect.left + rect.width / 2);
+      const isLeft = (clientX - rect.left) < rect.width / 2;
+      dzVideoSeekWithBadge(frame, isLeft);
+    }
+    function dzVideoTouchEnd(e, frame) {
+      const touch = e.changedTouches && e.changedTouches[0];
+      if (!touch) return;
+      const now = Date.now();
+      const rect = frame.getBoundingClientRect();
+      const isLeft = (touch.clientX - rect.left) < rect.width / 2;
+      if (frame._lastTapTime && (now - frame._lastTapTime) < 320 && frame._lastTapSide === isLeft) {
+        frame._lastTapTime = 0;
+        if (e.cancelable) e.preventDefault();
+        dzVideoSeekWithBadge(frame, isLeft);
+      } else {
+        frame._lastTapTime = now;
+        frame._lastTapSide = isLeft;
       }
     }
     function dzVideoSeek(btn, delta) {
